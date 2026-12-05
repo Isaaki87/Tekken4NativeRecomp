@@ -7,7 +7,36 @@ Antes de empezar:
 - Actualiza este archivo después de cada avance significativo.
 - No hagas copias de estos documentos.
 
-## Última entrada — 2026-12-05 (Claude, F4 EN CURSO — relevo por cuota)
+## Última entrada — 2026-12-05 (Claude 2, cierre de F4)
+
+**Tarea actual:** F4 «Primer combate nativo». **CERRADA, GO para F5.** F5 NO iniciada: necesita autorización del usuario. Vulkan no activado; IronGS (`5aac648`) e IronRender intactos.
+
+**Hecho en esta sesión (continuación de Claude 1):**
+- **Paul con entrada activa [V]:** `combat_paul.lock.json` MATCH en cp2, cp3, cpI (intérprete EE) y cpV (VU1 interpretado). Control negativo (mismo guion sin los golpes): fotogramas idénticos hasta 1900, distintos desde 2000; en 2400 Marduk ≈60 % de vida con entrada, 100 % sin ella.
+- **Combate completo y vuelta al menú [V]:** ronda 1 TIME UP (≈5550) → YOU LOSE → ronda 2 (≈5850) → la CPU gana (≈9450) → CONTINUE? 9…1 → GAME OVER (≈10900) → récords Time Attack/Best Survivors → Start (11250) → **Mode Select** (≈11300) → Start → Choose Your Fighter. Primero por cadena de estados (`endF`, `endH`), después desde el arranque: guion `games/tekken4/inputs/arcade_kazuya_full.txt`, lock `combat_full.lock.json` (11 500 fotogramas, cada 250): MATCH en dos ejecuciones recompiladas simultáneas (fullA escribe el lock, fullB es la réplica; 11 500 fotogramas, 67 829 810 324 ciclos, 46 hashes, 0 fallos, 0 fallos de traducción).
+- **Segundo escenario [V]:** Practice (Mode Select → 4×abajo; VS Battle se salta) → Kazuya → Paul (3×derecha) → escenario de calle → «Command List» se cierra con **Start** → J1 camina y golpea (contador DAMAGE). Guion `practice_kazuya_paul.txt`, lock `practice.lock.json`: MATCH en pc2, pc3, pcI, pcV.
+- **IPU IDEC [V] (D-F4-6):** las 124 IDEC = vistas previas 240×176 de Mode Select (165 macrobloques). El flujo termina con MBAI `1` + ceros + `0x000001B0`; el runtime solo buscaba el código de inicio antes del MBAI → BadCode en el MB 166 → ECD y sin interrupción INTC 8. Salida ya completa (1 309 440 qwords idénticos) y fotogramas idénticos. Parche `patches/ps2-web-recomp/0002-ipu-idec-start-code-after-mbai.patch` (sha256 `3eb82171…`) en `deps.lock.json`. Clase de fallo nueva `ipu_bad_code` (D-F4-7; una clase nueva cuenta como 0 en locks antiguos).
+- **Referencias repetidas tras 0002 [V]:** `diag.lock.json`, `combat.lock.json`, `combat_paul.lock.json`: MATCH (mismos ciclos y hashes) → **ningún lock regenerado**. Solo se añadió el metadato `script` a los locks de combate.
+- **Recuperación desde GitHub [V]:** `recovery_test.py` (ahora verifica cada parche aplicado por `fetch_deps` y reproduce `combat`, `combat_paul` y `practice` en paralelo) sobre `3286525`: OK en 10 min, 208/208, traducción MATCH, SPIR-V idéntico, 4 locks MATCH, 0 rutas locales, 261 MB, borrado. Log `logs/recovery_test-20261205-183743.log`.
+- **VU1 F7 (D-F4-8):** `14A8` (paquete 0x307218, 125 instr., 61,5 %) y `32A0` (0x308C68, 300 instr., 20 %). Sin optimizar.
+- `t4lib.start`: log exclusivo por ejecución (antes, ejecuciones paralelas del mismo segundo compartían log).
+- **Limpieza:** borrados `build/ipulab` (compilación de laboratorio con volcado IPU, 153 MB), 30+ directorios de `build/diag`, `build/after_logo.state`, salidas `.out`, scripts de certificación y 4 logs de trazas exploratorias (22 MB). Al cierre se borró también todo `build/diag`. Total del proyecto: 4 830 216 842 B.
+
+**Ficheros para continuar (en `build/`, ignorado por Git; memoria del juego: NO versionar):** `build/skip.state` (fotograma 820, pantalla de dificultad) y `build/vs.state` (≈1240, VS de Arcade). Desde `skip.state` los fotogramas son relativos (+820 = absolutos del guion).
+
+**Comandos (Git Bash, raíz):**
+- `ISO="$(pwd -W)/Tekken 4 [NTSC-PAL] [Es,Fr,De,En,It]/Tekken 4.iso"`
+- Referencia: `python tools/run_diag.py --iso "$ISO" --label x --script games/tekken4/inputs/<guion>.txt --frames 2400 --frame-every 100 --expect games/tekken4/<lock>.json` (`combat_full`: `--frames 11500 --frame-every 250`, ≈25 min).
+- Recuperación: `python tools/recovery_test.py --iso "$ISO"` (≈10 min; `--no-combat` omite el combate).
+- Laboratorio del runtime sin tocar el árbol fijado: `cmake -S deps/ps2-web-recomp -B build/<lab> -G Ninja …` con las opciones de `build_runtime.py`; restaurar con `git -C deps/ps2-web-recomp checkout <fichero>` (nunca el `dmac.cpp`/`ipu.cpp` parcheados sin reaplicar: `python tools/fetch_deps.py`).
+
+**Siguiente acción (si el usuario autoriza F5):** sonido y vídeo (SPU2, controlador de sonido real, pacer). Pendientes no bloqueantes: paquete VU 435443, Stage 2+ (ganar con guion), VS 2J (el runtime solo inyecta mando 1), 480p con IronGS.
+
+**No repetir:** el diagnóstico IDEC (cerrado, D-F4-6); buscar fallos en EE/JIT de VU; ejecutar certificaciones mientras siga viva otra con la misma etiqueta (comprobar `tasklist` / procesos `ps2run` huérfanos de un relevo anterior); borrar `build/*.out` con ejecuciones en marcha (la salida de consola se pierde; el log de `logs/` sí queda).
+
+---
+
+## Entrada anterior — 2026-12-05 (Claude, F4 EN CURSO — relevo por cuota)
 
 **Tarea actual:** F4 «Primer combate nativo» (AUTORIZADA). **EN CURSO, no cerrada.** No hay GO. Informe F4 aún no escrito (`reports/INFORME_OPERACION_PUNO_DE_ACERO_F4.md`; el mandato llegó cortado en el criterio 8).
 

@@ -1,6 +1,6 @@
 # Estado del proyecto — Tekken 4 Native Recomp
 
-Última actualización: 2026-12-05 (F3 CERRADA con GO definitivo. F4 EN CURSO: bloqueo de carga de escenario diagnosticado).
+Última actualización: 2026-12-05 (F4 CERRADA, GO para F5. F5 no iniciada: necesita autorización).
 
 ## Fase actual
 
@@ -19,11 +19,15 @@
   - MFIFO en uso (ch8 → anillo 0x100000, VIF1 encadena desde el anillo); el runtime lo soporta.
   - Recuperación desde GitHub (`09cdd0e`) con runtime y ejecución de referencia: OK.
   - **F3.0 cerrada:** el runner usaba Clang 20 y la MSVC STL 14.52.37025 exige Clang 22+ (STL1000). IronGS `5aac648` fija LLVM 23.1.4 en el workflow (MSI oficial verificado por SHA-256, extraído con `msiexec /a`, CMake obligado a usar ese clang-cl y a identificar 23.1.4). Actions run `47535488322`: Windows 208/208 (66 fixtures de GPU omitidos por falta de driver) y Linux 137/137 (GCC 15.2.0). Submódulo actualizado en `d6a11f0`; recuperación desde GitHub: 208/208, árbol MATCH, SPIR-V idéntico, `diag.lock.json` MATCH.
-- **F4** (primer combate nativo): **EN CURSO** (autorizada 2026-12-05). Detalle y comandos en `RELEVO.md` (última entrada).
-  - F4.1 modos de vídeo verificados: PAL50 49,9999 Hz (SetGsCrt 1/3/1), PAL60 59,999 Hz (1/2/1), Progresivo 480p 59,999 Hz (0/0x50/1). Sin forzar nada; el runtime fija 50 Hz solo con mode 3.
-  - F4.2: namco → vídeo (IPU sin fallos) → título → menús → Arcade → selección → VS «Stage 1». Bloqueo en la carga del escenario.
-  - Causa raíz: DMA ch9 (toSPR) en cadena con TTE no escribe el tag en el SPR (runtime `dmac.cpp`). Corrección local sin commit en `deps/ps2-web-recomp` (pendiente de verificar y de versionar).
-  - Limitaciones del GS de diagnóstico: vídeo FMV gris, 480p no volcado (640×199).
+- **F4** (primer combate nativo): **CERRADA, GO para F5**. Informe: `reports/INFORME_OPERACION_PUNO_DE_ACERO_F4.md`.
+  - F4.1 modos de vídeo: PAL50 49,9999 Hz (SetGsCrt 1/3/1), PAL60 59,999 Hz (1/2/1), Progresivo 480p 59,999 Hz (0/0x50/1), elegidos en el selector del juego.
+  - F4.2: combate completo desde el arranque: Arcade Kazuya vs Marduk → 2 rondas → CONTINUE? → GAME OVER (≈10900) → récords → Start → Mode Select (≈11300). Practice Kazuya vs Paul (escenario de calle).
+  - Runtime ps2-web-recomp `d8a0a452` + dos parches propios fijados por SHA-256 y aplicados por `fetch_deps`: 0001 (ch9 toSPR + TTE escribe el tag; desbloquea la carga de escenario) y 0002 (IPU IDEC termina con el código de inicio tras el MBAI; 124 `bad code` → 0, sin cambio visible).
+  - F4.3 referencias (desde el arranque, sin estados): `diag.lock.json` (F3), `combat.lock.json`, `combat_paul.lock.json` (J1 ataca; control sin entrada diverge desde el fotograma 2000), `practice.lock.json`, `combat_full.lock.json` (11 500 fotogramas). MATCH en réplicas recompiladas, intérprete del EE y VU1 interpretado (las de 2400) y tras el parche 0002 sin regenerar ninguna.
+  - F4.4 VU1: una imagen de 16 KiB, 16 entradas; `14A8` (61,5 %) y `32A0` (20 %) = candidatas de F7 (sin optimizar). Paquete 435443 sin localizar.
+  - F4.5: clases de fallo de `run_diag` ampliadas con `vif_unknown_command` e `ipu_bad_code`; 0 en todas las referencias.
+  - F4.7: recuperación desde GitHub (`3286525`): parches aplicados automáticamente y verificados, IronGS 208/208, traducción MATCH, SPIR-V idéntico, F3 + 3 referencias de combate MATCH, 0 rutas locales, 261 MB.
+  - Limitaciones: sin audio (SPU2 en F5), volcado 480p del GS de diagnóstico, solo mando 1, Practice con maniquí, Stage 2+ sin alcanzar.
 
 Resultados clave de F1 [V]:
 - CoreGS tiene dos linajes:
