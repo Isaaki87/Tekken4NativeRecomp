@@ -7,7 +7,46 @@ Antes de empezar:
 - Actualiza este archivo después de cada avance significativo.
 - No hagas copias de estos documentos.
 
-## Última entrada — 2026-12-05 (Claude, cierre de F3.0)
+## Última entrada — 2026-12-05 (Claude, F4 EN CURSO — relevo por cuota)
+
+**Tarea actual:** F4 «Primer combate nativo» (AUTORIZADA). **EN CURSO, no cerrada.** No hay GO. Informe F4 aún no escrito (`reports/INFORME_OPERACION_PUNO_DE_ACERO_F4.md`; el mandato llegó cortado en el criterio 8).
+
+**Hecho en F4:**
+- `tools/run_diag.py` ampliado (SIN COMMIT): `--press` / `--axis` repetibles, `--script` (líneas `--press SPEC`), `--save-state FRAME:FICHERO` (relativo a `build/diag/<label>/`), `--load-state`, `--png` (copias PNG para inspección), `--trace=--flag-de-ps2run`. El resumen añade `inputs`.
+- **F4.1 modos de vídeo [V]:** selector en fotograma 100; cursor por defecto PAL50.
+  - PAL50: `--press 150:cross --press 300:cross` (el aviso «Starting game under normal display mode» espera un botón). SetGsCrt (1, 3, 1). 5 898 248 ciclos/fotograma = 49,9999 Hz.
+  - PAL60: `--press 150:down --press 170:cross --press 260:left --press 280:cross`. Aparece el diálogo «Display mode changed… Start game? Yes / No» con el cursor en **No** y sin tiempo límite; hay que pulsar left + cross. SetGsCrt (1, 2, 1). 4 915 284 ciclos = 59,999 Hz.
+  - Progresivo: `--press 150:down --press 165:down --press 185:cross --press 260:left --press 280:cross`. SetGsCrt (0, 0x50, 1) = 480p, **59,999 Hz** (el runtime modela 60 Hz exactos: `hw.cpp` pone PAL solo si mode == 3; el hardware NTSC/480p real es 59,94 Hz [H]). Actividad de IPU y DMA idéntica a PAL60: el juego avanza. El volcado de diagnóstico muestra 640×199 de un solo color = **limitación del GS de diagnóstico** (decodificación DISPLAY en 480p), no del juego.
+  - Arranque directo en progresivo (sin implementar): macro de entrada en el selector (fotogramas 150–280). Alternativa futura: `--patches` del runtime sobre la variable del selector (sin investigar).
+- **F4.2 recorrido [V]:** namco (≈400) → vídeo de introducción (≈700–6700, IPU activa sin fallos; en el volcado sale **gris**: el vídeo se sube como tiras 16×448 PSMCT32 a DBP 0 y se dibuja con sprites sobre el framebuffer PSMCT16 de FBP 0xD2; el rasterizador de software no lo muestra [H: limitación del GS de diagnóstico, verificar con IronGS]) → título «PRESS P1 START BUTTON» (≈7000) → demo de atracción (Paul vs King, se queda en la pantalla VS).
+  - Con Start en el vídeo (fotograma 800): pantalla «Set game difficulty» (primer arranque) → cross → **Mode Select** (Story Battle, Arcade/Time Attack, VS, Team, Survival, Practice, Training, Tekken Force, Options) → down + cross = **Arcade** → Choose Your Fighter (Kazuya por defecto) → cross → **VS «Stage 1» Kazuya vs Marduk** → **BLOQUEO** en la carga del escenario (pantalla VS desvanecida en blanco indefinidamente). La demo de atracción se bloquea igual.
+- **Causa raíz del bloqueo [V]:** DMA **ch9 (toSPR) en modo cadena con TTE=1** (CHCR 0x145). En hardware, con TTE el tag de 128 bits se escribe en el scratchpad delante de los datos. El runtime (`deps/ps2-web-recomp/runtime/src/dmac.cpp`, `run_chain`) solo transfiere el tag para ch0/ch1 (VIF). El juego (código guest 0x257678–0x2576AC) copia una entrada de lista (0x01D453F0, pasos de 80 B) a SPR con ch9, lee `ld16(SPR)` = QWC del tag como número de qwords y lanza ch8 (fromSPR, helper 0x2338B0) desde SPR+16 hacia el anillo MFIFO (RBOR 0x100000, RBSR 0x7FFF0). Sin el tag, lee el QWC del primer qword de datos (un tag REF de 1636 qw → 0x00B71AF0 DIRECTHL) y copia 1636 qw (26 KB, más que el SPR) → basura en el anillo → VIF1 decodifica `unknown command 0x44000000` y `0x886081D0` (bit de interrupción → VIF1 parado) → el juego espera en 0x233210 un flag que borra el manejador DMAC de ch1/ch2 → cuelgue.
+  - Descartado [V]: traducción del EE (idéntico con `PS2_INTERP_RANGE=180000,2b0000`) y JIT de VU (idéntico con `PS2_VU_INTERPRET=1`).
+  - Descartado: hipótesis «SPR usado como tubería ch9/ch8 concurrente» (registro de flujo en dmac.cpp). Implementada, no se activó; **eliminada** con `git checkout`.
+- **Corrección aplicada** (en `deps/ps2-web-recomp` sin commit; copia versionada en `patches/ps2-web-recomp/0001-dmac-tospr-chain-tte-writes-tag.patch`, aún NO aplicada automáticamente por las herramientas; aplicar con `git -C deps/ps2-web-recomp apply ../../patches/ps2-web-recomp/0001-*.patch`): en `run_chain`, tras el bloque de TTE de VIF: si `tte && ch == 9`, copiar los 16 B del tag a `g_spr[sadr]` y avanzar `g_ch[9].sadr` 16 B. Es el único cambio en ese árbol (`git -C deps/ps2-web-recomp diff`). **Resultado de la prueba: ver la siguiente línea de estado.**
+- Clasificación de los 82 avisos (F4.5) [V]: 80 `-Wdeprecated-declarations` del CRT de MSVC (getenv 46, strncpy 18, fopen 9, sscanf 4, gmtime 2, fscanf 1), 1 `-Wunused-parameter` y 1 `-Wunused-function` en `gs.cpp`; 0 en el código generado. Gravedad baja; revisar `strncpy` de `state.hpp:40` (terminador nulo).
+
+**Ficheros para continuar (en `build/`, ignorado por Git; contienen memoria del juego: NO versionar ni publicar):**
+- `build/after_logo.state` (fotograma 600 PAL50, tras el logo); `build/skip.state` (fotograma 820: vídeo saltado, pantalla de dificultad); `build/vs.state` (≈fotograma 1240 = skip.state + 420: pantalla VS de Arcade, **justo antes del bloqueo**).
+- Desde `skip.state`, los fotogramas son relativos: `--press 60:cross --press 150:down --press 180:cross --press 260:cross --press 360:cross --press 460:cross` lleva a la VS de Arcade (Kazuya).
+
+**Comandos exactos (Git Bash, raíz del repo):**
+- Compilar: `python tools/build_runtime.py` (NO poner LLVM en PATH: cambia el compilador de CMake y rompe la caché; si pasa, borrar `build/runtime/CMakeCache.txt` y `build/runtime/CMakeFiles`).
+- ISO: `ISO="$(pwd -W)/Tekken 4 [NTSC-PAL] [Es,Fr,De,En,It]/Tekken 4.iso"`.
+- Reproducir: `python tools/run_diag.py --iso "$ISO" --label vsF --load-state build/vs.state --frames 900 --frame-every 30 --keep-frames --png` y contar `unknown command` en el log; trazas útiles `PS2_TRACE_DMA=1 PS2_TRACE_DMA1=1` (tags de ch1).
+- Referencia F3 (debe seguir MATCH): `python tools/run_diag.py --iso "$ISO" --label f3ref --expect games/tekken4/diag.lock.json`.
+- Hoja de contactos: script del scratchpad (se pierde); basta con PIL sobre `build/diag/<label>/frames/*.png`.
+
+**Siguiente acción concreta:**
+1. Comprobar el resultado de la corrección TTE desde `vs.state` (sin `unknown command`, el escenario carga) y que la referencia F3 sigue MATCH.
+2. Si pasa: decidir cómo versionar el cambio del runtime (D-F4-1: parche en `patches/ps2-web-recomp/` aplicado por `fetch_deps`/`build_runtime` con hash, o fork con historial según D-F2-2; **la creación de un repositorio nuevo requiere permiso del usuario**).
+3. Continuar F4.2: combate completo (entrada del jugador por guion), fin de ronda, fin de combate, vuelta al menú; luego F4.3–F4.7.
+
+**No repetir:** buscar el fallo en el EE o en el JIT de VU; la hipótesis de tubería SPR; poner LLVM en PATH para `build_runtime.py`; `cat > /dev/null` en comandos (se queda esperando stdin).
+
+---
+
+## Entrada anterior — 2026-12-05 (Claude, cierre de F3.0)
 
 **Tarea actual:** cierre de F3.0. **F3 CERRADA, GO definitivo.** La F4 no se ha iniciado y necesita autorización.
 

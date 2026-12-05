@@ -1,6 +1,6 @@
 # Estado del proyecto — Tekken 4 Native Recomp
 
-Última actualización: 2026-12-05 (F3 CERRADA con GO definitivo; F3.0 cerrada). F4 no iniciada.
+Última actualización: 2026-12-05 (F3 CERRADA con GO definitivo. F4 EN CURSO: bloqueo de carga de escenario diagnosticado).
 
 ## Fase actual
 
@@ -19,7 +19,11 @@
   - MFIFO en uso (ch8 → anillo 0x100000, VIF1 encadena desde el anillo); el runtime lo soporta.
   - Recuperación desde GitHub (`09cdd0e`) con runtime y ejecución de referencia: OK.
   - **F3.0 cerrada:** el runner usaba Clang 20 y la MSVC STL 14.52.37025 exige Clang 22+ (STL1000). IronGS `5aac648` fija LLVM 23.1.4 en el workflow (MSI oficial verificado por SHA-256, extraído con `msiexec /a`, CMake obligado a usar ese clang-cl y a identificar 23.1.4). Actions run `47535488322`: Windows 208/208 (66 fixtures de GPU omitidos por falta de driver) y Linux 137/137 (GCC 15.2.0). Submódulo actualizado en `d6a11f0`; recuperación desde GitHub: 208/208, árbol MATCH, SPIR-V idéntico, `diag.lock.json` MATCH.
-- **F4 no se ha iniciado.**
+- **F4** (primer combate nativo): **EN CURSO** (autorizada 2026-12-05). Detalle y comandos en `RELEVO.md` (última entrada).
+  - F4.1 modos de vídeo verificados: PAL50 49,9999 Hz (SetGsCrt 1/3/1), PAL60 59,999 Hz (1/2/1), Progresivo 480p 59,999 Hz (0/0x50/1). Sin forzar nada; el runtime fija 50 Hz solo con mode 3.
+  - F4.2: namco → vídeo (IPU sin fallos) → título → menús → Arcade → selección → VS «Stage 1». Bloqueo en la carga del escenario.
+  - Causa raíz: DMA ch9 (toSPR) en cadena con TTE no escribe el tag en el SPR (runtime `dmac.cpp`). Corrección local sin commit en `deps/ps2-web-recomp` (pendiente de verificar y de versionar).
+  - Limitaciones del GS de diagnóstico: vídeo FMV gris, 480p no volcado (640×199).
 
 Resultados clave de F1 [V]:
 - CoreGS tiene dos linajes:

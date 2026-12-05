@@ -40,6 +40,14 @@ def main():
     ap.add_argument('--timeout', type=int, default=1800)
     ap.add_argument('--expect', default=None, help='lock JSON to compare with (frames, cycles, frame hashes, no faults)')
     ap.add_argument('--write-lock', default=None, help='write this run as the reference lock')
+    # F4: deterministic input and snapshots (passed through to ps2run unchanged).
+    ap.add_argument('--press', action='append', default=[], help='frame:button[+button][:frames] (repeatable)')
+    ap.add_argument('--axis', action='append', default=[], help='ps2run --axis spec (repeatable)')
+    ap.add_argument('--script', default=None, help='input script: one "--press SPEC" / "--axis SPEC" per line, # comments')
+    ap.add_argument('--save-state', default=None, help='frame:file (file relative to build/diag/<label>)')
+    ap.add_argument('--load-state', default=None, help='snapshot file; frames, presses and save-state count on from it')
+    ap.add_argument('--png', action='store_true', help='also write PNG copies of the dumped frames (for inspection)')
+    ap.add_argument('--trace', action='append', default=[], help='extra ps2run trace flag, e.g. --trace=--trace-threads')
     a = ap.parse_args()
     L.start('run_diag')
     exe = L.path('build', 'runtime', 'ps2run' + ('.exe' if os.name == 'nt' else ''))
@@ -56,6 +64,24 @@ def main():
            '--memcard', os.path.join(out, 'card.ps2'), '--frames-dir', frames, '--frame-every', str(a.frame_every)]
     if a.syscalls:
         cmd.append('--trace-syscalls')
+    presses, axes = list(a.press), list(a.axis)
+    if a.script:
+        for line in open(L.path(a.script), encoding='utf-8'):
+            line = line.split('#', 1)[0].split()
+            if len(line) == 2 and line[0] in ('--press', '--axis'):
+                (presses if line[0] == '--press' else axes).append(line[1])
+            elif line:
+                L.fail('bad script line: %s' % line)
+    for p in presses:
+        cmd += ['--press', p]
+    for p in axes:
+        cmd += ['--axis', p]
+    if a.save_state:
+        fr, fn = a.save_state.split(':', 1)
+        cmd += ['--save-state', '%s:%s' % (fr, os.path.join(out, fn))]
+    if a.load_state:
+        cmd += ['--load-state', a.load_state if os.path.isabs(a.load_state) else L.path(a.load_state)]
+    cmd += a.trace
     env = dict(os.environ)
     if a.interp_range:
         env['PS2_INTERP_RANGE'] = a.interp_range
@@ -95,6 +121,12 @@ def main():
     for n in sorted(os.listdir(frames)):
         hashes[n] = L.sha256_file(os.path.join(frames, n))
     s['frame_sha256'] = hashes
+    s['inputs'] = {'press': presses, 'axis': axes, 'load_state': a.load_state, 'save_state': a.save_state}
+    if a.png:
+        from PIL import Image
+        for n in sorted(os.listdir(frames)):
+            if n.endswith('.ppm'):
+                Image.open(os.path.join(frames, n)).save(os.path.join(frames, n[:-4] + '.png'))
     if a.vu_record:
         vu = env['PS2_VU_RECORD']
         s['vu_recorded'] = {n: L.sha256_file(os.path.join(vu, n)) for n in sorted(os.listdir(vu))}

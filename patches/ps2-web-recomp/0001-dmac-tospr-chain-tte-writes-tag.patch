@@ -1,0 +1,17 @@
+diff --git a/runtime/src/dmac.cpp b/runtime/src/dmac.cpp
+index 494c8dd..14abe31 100644
+--- a/runtime/src/dmac.cpp
++++ b/runtime/src/dmac.cpp
+@@ -266,6 +266,12 @@ void run_chain(int ch) {
+             std::memset(q, 0, 8);
+             vif::transfer(ch, q, 1);
+         }
++        // toSPR with TTE: the whole 128-bit tag goes to the scratchpad ahead of its data (Tekken 4 reads
++        // the tag's QWC back from the scratchpad to size the fromSPR copy that follows).
++        if (tte && ch == 9) {
++            std::memcpy(g_spr + (g_ch[9].sadr & (kScratchpadSize - 1)), tagp, 16);
++            g_ch[9].sadr = (g_ch[9].sadr + 16) & (kScratchpadSize - 1);
++        }
+         bool end = false;
+         const std::uint32_t tag_at = c.tadr;
+         std::uint32_t data = c.tadr + 16;
