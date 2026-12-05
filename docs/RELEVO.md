@@ -7,15 +7,59 @@ Antes de empezar:
 - Actualiza este archivo después de cada avance significativo.
 - No hagas copias de estos documentos.
 
-## Última entrada — 2026-12-05 (Claude 2, F5 EN CURSO: integración de IronGS)
+## Última entrada — 2026-12-05 (Claude 2, cierre de F5)
 
-**Tarea actual:** F5 «Integración de IronGS Vulkan» (AUTORIZADA por el usuario). Mandato completo: F5.1–F5.9 y 14 criterios GO; informe único `reports/INFORME_OPERACION_PUNO_DE_ACERO_F5.md`.
+**Tarea actual:** F5 «Integración de IronGS Vulkan». **CERRADA, GO CONDICIONADO para F6.** La condición es la prueba física del usuario (ventana, teclado, mando). F6 no está iniciada y necesita autorización. Informe: `reports/INFORME_OPERACION_PUNO_DE_ACERO_F5.md`.
 
-**Hecho:** F5.1 auditada y documentada (D-F5-1). Parche 0003 (observador GS genérico, D-F5-2) fijado en `deps.lock.json`; SDL3 `release-3.4.22` fijado y descargado (`deps/SDL3`). Host `native/` (`t4native`, D-F5-3). `build_runtime.py` compila `ps2run` + `t4native` desde `native/CMakeLists.txt` (el antiguo `build/runtime` se borró: estaba configurado desde otro árbol). `run_diag.py --gs irongs|both [--window] [--expect-sim lock]`.
+**Último commit:** el de cierre sobre `42c274c` (`main`, publicado). IronGS sigue en `5aac648`.
 
-**Pendiente (orden):** compilar → arranque con IronGS (ventana) → recorrido completo → modos de vídeo → audio → rendimiento → referencias de software repetidas con el `ps2run` nuevo (debe dar MATCH: el parche 0003 no cambia nada sin observador) → locks Vulkan → recuperación → informe.
+**Procesos activos:** ninguno. **Pruebas pendientes:** solo la física del usuario.
 
-**Procesos:** ninguno de larga duración salvo la compilación (`build/build_runtime.out`).
+**Hecho (todo [V]):**
+- **Integración:**
+  - Parche 0003 (observador GS).
+  - `native/` (`t4native` = `host/main.cpp` del runtime + SDL3 + IronGS).
+  - SDL3 fijado.
+  - `build_runtime.py` construye un solo árbol.
+- **Simulación con IronGS idéntica** en las 5 referencias. Partida completa con IronGS ×3.
+- **Referencias de software:** las 4 dan MATCH con el `ps2run` nuevo.
+- **Referencias Vulkan:** 5, con su réplica.
+- **Modos:** PAL50, PAL60 y 480p llegan al combate.
+- **Ventana:** mailbox, ritmo exacto.
+- **Entrada:** ruta en vivo certificada.
+- **Audio:** experimental.
+- **Rendimiento:** línea base medida.
+- **Recuperación desde GitHub:** OK en 14,5 min.
+- **Almacenamiento:** 4,98 GB.
+
+**Comandos (Git Bash, raíz; `ISO` como en la entrada de F4):**
+- **Jugar:**
+  ```
+  T4_GS=irongs build/runtime/t4native.exe cache/tekken4/SCES_508.78 --disc "$ISO" --window
+  ```
+  - Opciones: `--fullscreen`, `T4_AUDIO=1`.
+  - Teclado: flechas, Z = ×, X = ○, A = □, S = △, Enter = Start, Q/W = L1/R1, 1/2 = L2/R2, F11 = pantalla completa, Esc = salir.
+  - Comprobar el nombre exacto del ELF en `cache/tekken4/`.
+- **Referencia IronGS:**
+  ```
+  python tools/run_diag.py --iso "$ISO" --label x --gs irongs --script <guion> --frames 2400 --frame-every 100 --expect-vk games/tekken4/vulkan/<lock> --expect-sim games/tekken4/<lock>
+  ```
+- **Rendimiento:**
+  ```
+  python tools/perf_baseline.py --iso "$ISO" --window
+  ```
+  Necesita la máquina libre.
+
+**Siguiente acción exacta:**
+1. Que el usuario haga la prueba física: ventana, modos, combate con teclado y con mando, F11, cierre.
+2. Si sale bien: el veredicto pasa a GO.
+3. Para F6 (cuando se autorice): audio, J2/VS, revisión de campos. Los pendientes de IronGS (repetibilidad, franja del 1600, contadores) van a su repositorio.
+
+**No repetir:**
+- Usar `SDL_setenv_unsafe` para opciones de IronGS (no llegan a `getenv`).
+- Versionar miniaturas de fotogramas.
+- Esperar hashes exactos de IronGS entre ejecuciones.
+- Lanzar `perf_baseline` con otras ejecuciones en marcha (comprueba que no las haya).
 
 ---
 

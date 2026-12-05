@@ -1,6 +1,6 @@
 # Estado del proyecto — Tekken 4 Native Recomp
 
-Última actualización: 2026-12-05 (F4 CERRADA, GO para F5. F5 no iniciada: necesita autorización).
+Última actualización: 2026-12-05 (F5 CERRADA, GO CONDICIONADO para F6 a la prueba física del usuario; F6 no iniciada: necesita autorización).
 
 ## Fase actual
 
@@ -28,6 +28,30 @@
   - F4.5: clases de fallo de `run_diag` ampliadas con `vif_unknown_command` e `ipu_bad_code`; 0 en todas las referencias.
   - F4.7: recuperación desde GitHub (`3286525`): parches aplicados automáticamente y verificados, IronGS 208/208, traducción MATCH, SPIR-V idéntico, F3 + 3 referencias de combate MATCH, 0 rutas locales, 261 MB.
   - Limitaciones: sin audio (SPU2 en F5), volcado 480p del GS de diagnóstico, solo mando 1, Practice con maniquí, Stage 2+ sin alcanzar.
+- **F5** (integración de IronGS Vulkan): **CERRADA, GO CONDICIONADO para F6** (condición: prueba física de ventana, teclado y mando por el usuario). Informe: `reports/INFORME_OPERACION_PUNO_DE_ACERO_F5.md`.
+  - **Integración:**
+    - Parche 0003 del runtime: observador GS genérico.
+    - `native/`: host `t4native` con SDL3 `release-3.4.22` fijado.
+    - Backends `T4_GS=irongs|both|software`.
+    - IronGS `5aac648` sin cambios.
+    - `build_runtime.py` genera `ps2run` y `t4native` en un solo árbol.
+  - **Simulación con IronGS idéntica** en `diag`, `combat`, `combat_paul`, `practice` y `combat_full` (partida completa hasta Mode Select, ×3).
+  - **Referencias:** las 4 de software dan MATCH con el `ps2run` nuevo. Hay 5 referencias Vulkan en `games/tekken4/vulkan/` (simulación exacta + color 4×4, D-F5-5).
+  - **Ventana:** 6 900 presentaciones Vulkan (mailbox) y ritmo exacto a 50,00/60,00 fps con un monitor de 59 Hz.
+  - **Modos:** PAL50, PAL60 y 480p llegan a un combate.
+  - **Entrada:** la ruta de teclado en vivo está certificada (MATCH con Paul); dispositivo físico pendiente.
+  - **Rendimiento (sin límite):**
+
+| Fase | fps |
+|---|---|
+| Menús y vídeo | 120–190 |
+| Carga y VS | 26 |
+| Combate | 16,5 |
+
+    En combate pesa la VU1 interpretada, unos 51 ms por fotograma (F7).
+  - **Audio experimental** (`T4_AUDIO=1`): sigue al reloj del guest y satura en picos.
+  - **Recuperación desde GitHub** (`42c274c`): OK en 14,5 min, con SDL3, IronGS, `t4native` y prueba Vulkan. 403 MB.
+  - **Almacenamiento:** 4 978 855 240 B.
 
 Resultados clave de F1 [V]:
 - CoreGS tiene dos linajes:

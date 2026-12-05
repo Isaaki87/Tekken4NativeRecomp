@@ -422,7 +422,7 @@ Sin cambios respecto a F0. Se añaden las puertas siguientes:
 - **D-F4-9, recuperación con combate.** `recovery_test.py` comprueba que `fetch_deps` aplicó cada parche fijado (hash + `git apply --reverse --check`) y reproduce en paralelo, desde la entrada del ELF y con sus guiones, las referencias de combate (`combat.lock.json`, `combat_paul.lock.json`, `practice.lock.json`; `--no-combat` para omitirlas). Los locks escritos con `--script` guardan la ruta del guion (`script`). `t4lib.start` crea el log en exclusiva y añade el PID si dos herramientas arrancan en el mismo segundo (antes se mezclaban los logs de ejecuciones paralelas).
 - **D-F4-10, referencia de combate completo.** `combat_full.lock.json` (guion `arcade_kazuya_full.txt`, 11 500 fotogramas, cada 250) certifica desde el arranque el combate entero hasta GAME OVER y la vuelta a Mode Select: MATCH en dos ejecuciones recompiladas, y en 16 de los 17 fotogramas comunes con la cadena de estados `vs → mid → end3000 → endH`. El que difiere se explica por el Start 10 fotogramas antes en la cadena, así que guardar y cargar estados es exacto. Cuesta unos 55 minutos en el host de diagnóstico, por encima de la norma de campañas de 30 minutos, y por eso no forma parte de `recovery_test.py` por defecto. Se repetirá solo si cambia el runtime o la traducción, y entonces con IronGS, más rápido.
 
-## 12. Decisiones técnicas de la F5 (2026-12-05, en curso) — integración de IronGS (Vulkan)
+## 12. Decisiones técnicas de la F5 (2026-12-05, cerrada: GO CONDICIONADO para F6) — integración de IronGS (Vulkan)
 
 ### D-F5-1. Interfaz GS runtime ↔ IronGS (auditoría F5.1) [V: lectura del código fijado]
 
@@ -451,7 +451,7 @@ Flujo del runtime (ps2-web-recomp `d8a0a452` + 0001/0002), en modo de un hilo (e
 
 `patches/ps2-web-recomp/0003-gs-observer-hook.patch` (`dc441376…`): cabecera nueva `ps2/gs_observer.hpp` (`ps2::gs::Observer`: `gif`, `privileged`, `set_crt`, `vblank`, `read_image`; `set_observer(obs, replace_raster)`), y cinco ganchos: `gif::render`, `gs::write_privileged`, `hw::gs_set_crt`, `gs::vblank(true)` (tras alternar el campo) y `gs::render_read_image`. Con `replace_raster` el rasterizador por software deja de dibujar (`cpu_raster()` pasa de `constexpr true` a una variable) y LOCAL→HOST responde el observador; el estado de las transferencias se sigue llevando en el runtime. Sin observador el comportamiento es el de antes (las referencias de software lo certifican). Nada del parche es específico de Tekken 4.
 
-### D-F5-3. Host nativo `t4native` (SDL3) [V: compila]
+### D-F5-3. Host nativo `t4native` (SDL3) [V]
 
 - `native/host_sdl3.cpp` implementa `open_window`/`run_window` de `host/window.hpp` y se enlaza con `host/main.cpp` **sin modificar**: mismas opciones que `ps2run` (`--press`, `--frames`, `--save-state`…), por eso los guiones de F4 se reproducen tal cual.
 - Backend por `T4_GS`: `irongs` (por defecto; rasterizador por software apagado), `both` (el software dibuja y responde; IronGS dibuja en paralelo, para comparar) y `software` (referencia de diagnóstico mostrada con una textura SDL).
@@ -459,6 +459,35 @@ Flujo del runtime (ps2-web-recomp `d8a0a452` + 0001/0002), en modo de un hilo (e
 - SMODE1 de la BIOS a partir de SetGsCrt (modo 2 NTSC `0x740834504`, 3 PAL `0x740836504`, 0x50 480p `0x1742890504`; SMODE2 = INT | FFMD<<1, 0 en 480p).
 - Ritmo: el del guest (50 Hz PAL, 60 Hz NTSC/480p según cuenta el runtime), con `SDL_DelayPrecise`; presentación `mailbox` (IronGS cae a `immediate`/`fifo` si no existe), así un `present` no espera al monitor; un retraso de más de 3 periodos reinicia el reloj sin ráfagas de recuperación. Nunca supera el ritmo del modo del guest.
 - Entrada: teclado (mismo mapa que el host SDL2 del runtime) y mandos SDL3 en J1; un segundo mando conecta J2 (`set_pad_connected(1)`). Mientras quedan pulsaciones de guion, la entrada en vivo no se lee (ejecuciones deterministas).
-- Audio experimental (`T4_AUDIO=1`): `set_audio_sink` → `SDL_AudioStream` 48 kHz s16 estéreo; si la cola supera 250 ms se vacía (el audio nunca marca el reloj).
+- Audio experimental (`T4_AUDIO=1`): `set_audio_sink` → `SDL_AudioStream` 48 kHz s16 estéreo; si la cola supera 250 ms se vacía (el audio nunca marca el reloj). El modo de presentación se fija en el entorno del proceso con `_putenv_s`/`setenv`: `SDL_setenv_unsafe` solo cambia la copia de SDL, e IronGS se quedaba en FIFO.
 - Una sola compilación: `native/CMakeLists.txt` incluye el runtime (con `ps2run`), IronGS (solo bibliotecas) y SDL3 estático; `tools/build_runtime.py` genera `ps2run` y `t4native` en `build/runtime`.
 - SDL3 fijado: `release-3.4.22` = `4efb4a0d95e8187a77f2574d197e6843e483c5bf` (verificado con `git ls-remote`), `deps/SDL3`, por `fetch_deps`.
+
+### D-F5-4. Hechos medidos que fijan el diseño [V]
+- **LOCAL→HOST:** 0 lecturas en todas las ejecuciones, incluida la partida completa. **SIGNAL/FINISH/LABEL:** 0 escrituras. IronGS nunca bloquea la emulación.
+- **Simulación con IronGS:** idéntica a la del software en las 5 referencias (`--expect-sim`).
+- **Entrada en vivo:** la ruta de teclado del host da la misma entrada que el guion (`T4_INPUT_TEST` + `live_paul_*.txt` → MATCH con `combat_paul.lock.json`).
+- **Modos de vídeo:**
+  - PAL60 = SetGsCrt 1/0x02/1 y 480p = 0/0x50/1.
+  - Ambos piden la confirmación «Start game? Yes/No», con el cursor en No.
+  - Escaneo de IronGS: 640×448 en PAL60 y 480p, 640×512 en PAL50.
+- **Rendimiento:** en combate, 9,4 ms por fotograma de GS en CPU frente a ≈51 ms de EE/VU, con ≈2 200 llamadas de VU1 interpretadas por fotograma. El combate se limita por la VU1 (F7).
+
+### D-F5-5. Referencias Vulkan: simulación exacta + estadística de color con tolerancia [V]
+- **Motivo:** las imágenes de IronGS en combate no son repetibles bit a bit. Entre ejecuciones cambian de 18 a 1 112 píxeles en el suelo (y ≥ 442), hasta 56/255, con la simulación idéntica. Un hash exacto daría referencias inestables.
+- **Contenido de `games/tekken4/vulkan/*.lock.json`:**
+  - contadores de simulación exactos;
+  - por fotograma, una cuadrícula 4×4 de medias RGB (48 bytes);
+  - límite: 12/255 por celda (en réplicas, la diferencia observada es 0–1).
+- **Política de datos:** no se versionan miniaturas, que serían una imagen derivada del juego. Las de 32×32 solo quedan en `build/` (ignorado).
+- **Uso:** `run_diag.py --gs irongs --write-vk-lock` / `--expect-vk`. Las referencias de software no cambian ni se sustituyen.
+
+### D-F5-6. Pendientes de F5 que pasan a otras fases
+- **IronGS (en su repositorio, con pruebas):**
+  - falta de repetibilidad en el suelo del combate;
+  - franja negra inferior en el fotograma 1600;
+  - `render_counters()` con los contadores de GPU a 0;
+  - superficie no Win32 (F8).
+- **F6:** audio (reverberación, saturación del mezclador, cortes), progresivo directo, J2/VS, revisión de campos en pantalla.
+- **F7:** AOT de VU1 (`14A8`/`32A0`), hilos.
+- **Usuario:** prueba física de teclado, mando y ventana (condición del GO).
