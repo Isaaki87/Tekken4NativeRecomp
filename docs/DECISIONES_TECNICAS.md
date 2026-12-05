@@ -395,3 +395,16 @@ Sin cambios respecto a F0. Se añaden las puertas siguientes:
 - **D-F2-8, reproducibilidad.** Lo que se compara es la salida regenerable: el árbol generado (`generated.lock.json`) y el SPIR-V de IronGS. Los binarios de herramientas no son bit a bit reproducibles entre directorios (rutas incrustadas) y no se usan como criterio.
 - **D-F2-9, rutas con caracteres especiales.** En Git Bash, las rutas con comas o corchetes no se convierten solas: se pasan con `pwd -W` (forma `C:/...`).
 - **D-F2-10, publicación.** Repositorios privados `Isaaki87/Tekken4NativeRecomp` e `Isaaki87/IronGS`; el principal fija IronGS como submódulo por commit. Las ramas de trabajo de IronGS se publican en su propio repositorio antes que el commit del principal que las fija (si no, la recuperación falla). Los commits llevan la identidad Git global del usuario.
+
+---
+
+## 10. Decisiones técnicas de la F3 (2026-12-05) [V]
+
+- **D-F3-1, runtime sin fork.** ps2-web-recomp `d8a0a452` compila y enlaza en Windows con clang 23.1.4 sin cambios, y el código generado también. No se crea fork; si hiciera falta modificarlo, se haría un fork con historial (D-F2-2).
+- **D-F3-2, ejecutable de diagnóstico.** `ps2run` sin ventana, con el GS por software del runtime (solo diagnóstico, unos 31 fps). Sin WebGPU (`build_runtime.py` falla si aparece `third_party/wgpu-native`) y sin SDL2. SDL3 entrará con la ventana y la entrada (F4).
+- **D-F3-3, verificación de la traducción.** La referencia es el intérprete del propio runtime (`PS2_INTERP_RANGE=180000,2b0000`). Fotogramas, syscalls, contadores y ciclos deben ser idénticos al traducido. Se repite cuando se amplíe la cobertura (menús, combate).
+- **D-F3-4, lock de diagnóstico.** `games/tekken4/diag.lock.json`: 600 fotogramas desde la entrada, volcado cada 100, con ciclos, hashes de fotograma, fallos y misses. Solo hashes; las imágenes nunca se versionan. `recovery_test.py` lo reproduce.
+- **D-F3-5, 60 Hz.** El juego tiene un selector nativo (PAL50/50 Hz, PAL60/60 Hz y Progressive Scan) en el fotograma 100. El modo de 60 Hz se obtiene eligiéndolo con la entrada emulada, nunca alterando el vblank.
+- **D-F3-6, microcódigo VU.** La autoridad son los 23 paquetes VIF MPG de `.vudata`, no las secciones `.DVP.overlay` (fuera de los segmentos y distintas byte a byte). 18 para VU1, 4 para VU0 y 1 (`435443`) sin cargar en el arranque. El AOT con vurecomp se integrará al capturar el conjunto completo (F4); hasta entonces VU1 va por JIT.
+- **D-F3-7, interfaz con IronGS (diseño).** Un sumidero de GS en el host traduce `gif::transfer` a `Renderer::gif_transfer`, `gs::write_privileged` a `write_privileged`, LOCAL→HOST a `read_transfer_fifo`, SIGNAL/FINISH a `set_stream_event_handler` y vblank a `set_display_field` + `end_frame`/`present`. No se toca el renderizado de IronGS.
+- **D-F3-8, CI de IronGS.** No se corrige sin el log real del runner (F3.0). La reproducción local de los jobs de Windows y Linux pasa.

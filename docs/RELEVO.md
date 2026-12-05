@@ -7,7 +7,31 @@ Antes de empezar:
 - Actualiza este archivo después de cada avance significativo.
 - No hagas copias de estos documentos.
 
-## Última entrada — 2026-12-05 (Claude, cierre definitivo F2)
+## Última entrada — 2026-12-05 (Claude, F3)
+
+**Tarea actual:** F3, «Activación del runtime nativo». **COMPLETADA salvo F3.0.** Veredicto: **GO CONDICIONADO** para F4. La F4 no se ha iniciado y necesita autorización.
+
+**Hecho:**
+- `tools/build_runtime.py`: compila el runtime fijado + 75 unidades → `build/runtime/ps2run.exe`. 0 errores y sin modificar nada.
+- `tools/run_diag.py`: desde la entrada del ELF hasta el selector de modo de vídeo del juego. 600 fotogramas, 50,0000 Hz exactos, 0 fallos. Determinista e idéntico al intérprete. Lock en `games/tekken4/diag.lock.json`.
+- `tools/vu_overlays.py`: 23 paquetes MPG (18 VU1, 4 VU0, 1 sin cargar); vurecomp determinista.
+- Subsistemas auditados con actividad medida (informe F3 §4). MFIFO en uso.
+- Recuperación desde GitHub (`09cdd0e`): OK, con runtime y ejecución de referencia MATCH.
+
+**Bloqueo (lo resuelve el usuario):** F3.0, log del job de Windows de GitHub Actions de `Isaaki87/IronGS`. Basta con iniciar sesión en GitHub en el panel del navegador de Claude o pegar el log. El upstream `7b9a763c` pasaba; la reproducción local pasa.
+
+**Siguiente acción exacta:**
+1. Leer el log del job fallido.
+2. Corregir lo mínimo en IronGS.
+3. Hacer push de IronGS y actualizar el submódulo en el principal.
+4. Ejecutar `recovery_test.py`.
+5. Actualizar el informe F3 §2 y §10.
+
+**No repetir:** la reproducción local del CI (pasa); la auditoría de overlays por secciones DVP (la autoridad es `.vudata`); `cmake --build -k` (usar `-- -k 0`).
+
+---
+
+## Entrada anterior — 2026-12-05 (Claude, cierre definitivo F2)
 
 **Tarea actual:** cierre de la F2. **COMPLETADA. Veredicto: GO para F3.** La F3 no se ha iniciado y necesita autorización.
 

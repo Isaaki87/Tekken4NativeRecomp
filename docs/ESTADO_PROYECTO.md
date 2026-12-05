@@ -1,6 +1,6 @@
 # Estado del proyecto — Tekken 4 Native Recomp
 
-Última actualización: 2026-12-05 (F2 CERRADA: publicada en GitHub y recuperada desde GitHub). F3 no iniciada.
+Última actualización: 2026-12-05 (F3 completada salvo F3.0: falta el log de CI de IronGS). F4 no iniciada.
 
 ## Fase actual
 
@@ -12,7 +12,14 @@
   - F2.3 IronGS: clang 23.1.4, cabeceras de Khronos, glslang 16.7.0; CTest 208/208 en serie; ruta escalar y comprobaciones ARM64 y Linux superadas.
   - F2.4 recompilación PAL: ISO verificada, solo el ELF extraído, traducción determinista (77 ficheros, árbol `2d115344…`).
   - F2.5 recuperación desde GitHub en directorio limpio, sin sustituciones: OK (208/208, 77 ficheros MATCH, 38 SPIR-V idénticos). Log `logs/recovery_test-20261205-154758.log` (local, no versionado).
-- **F3 no se ha iniciado.**
+- **F3** (runtime nativo): **COMPLETADA salvo F3.0**, veredicto **GO CONDICIONADO** para F4. Informe: `reports/INFORME_OPERACION_PUNO_DE_ACERO_F3.md`.
+  - `tools/build_runtime.py`: runtime ps2-web-recomp `d8a0a452` (sin modificar) + 75 unidades → `build/runtime/ps2run.exe`. Sin WebGPU ni SDL; GS por software solo para diagnóstico.
+  - `tools/run_diag.py`: ejecución controlada desde la entrada del ELF. 600 fotogramas, 3 538 947 437 ciclos, 50,0000 Hz, 0 fallos, 0 misses. Llega al **selector de modo de vídeo del juego** (PAL50 / PAL60 / Progressive). Determinista e idéntica al intérprete (`PS2_INTERP_RANGE` sobre todo el `.text`). Referencia en `games/tekken4/diag.lock.json`.
+  - `tools/vu_overlays.py`: el microcódigo está en 23 paquetes VIF MPG de `.vudata`. 18 van a VU1 (cadena VIF1 desde 0x305E50), 4 a VU0 (cadena VIF0 desde 0x3095A0) y 1 no se carga en el arranque. vurecomp es determinista.
+  - MFIFO en uso (ch8 → anillo 0x100000, VIF1 encadena desde el anillo); el runtime lo soporta.
+  - Recuperación desde GitHub (`09cdd0e`) con runtime y ejecución de referencia: OK.
+  - **F3.0 abierta:** el CI de Windows de IronGS falla desde `737b4d8` (el upstream `7b9a763c` pasaba). La reproducción local de Windows (clang-cl, sin driver) y la de Linux (WSL, 137/137) pasan. Falta el log de Actions (repositorio privado; el panel del navegador no tiene sesión).
+- **F4 no se ha iniciado.**
 
 Resultados clave de F1 [V]:
 - CoreGS tiene dos linajes:
@@ -76,7 +83,9 @@ Leyenda: **[V]** comprobado en esta sesión · **[H]** hipótesis · **[P]** dec
 ## Modos de vídeo
 
 - El disco declara `VMODE = PAL` y usa `sceGsDefDispEnv` («Not support displaymode»). [V]
-- No se ha determinado si ofrece un modo de 60 Hz (PAL60/NTSC), si renderiza por campos o fotogramas, ni la resolución interna (640×512 o 640×448). [H] Debe medirse en F1 desde los registros SMODE1/SMODE2/DISPLAY1-2 del GS, no suponerse.
+- **El juego ofrece un selector nativo** al arrancar: PAL50/50 Hz (por defecto), PAL60/60 Hz y Progressive Scan. Está en pantalla desde el fotograma 100. [V] (F3)
+- Al arrancar programa `SetGsCrt(interlace=1, mode=3 PAL, field=1)`; la salida de diagnóstico es de 640×512. El reloj del guest da 50,0000 Hz exactos. [V]
+- Pendiente: medir PAL60 y Progressive eligiéndolos con entrada emulada (F4), nunca forzando el vblank.
 
 ## Ecosistema y referencias (2026-12-05)
 
@@ -102,13 +111,13 @@ Leyenda: **[V]** comprobado en esta sesión · **[H]** hipótesis · **[P]** dec
 
 ## Almacenamiento
 
-| Elemento | Tamaño |
+| Medición | Valor |
 |---|---|
-| ISO (entrada del usuario, no versionada) | 4 476 342 811 B con su carpeta |
-| `deps/` | 133 845 624 B |
-| `build/` (IronGS + recompilador) | 40 581 325 B |
-| `generated/` | 20 889 514 B |
-| `irongs/`, `audit/`, `cache/`, `logs/`, `.git` | ≈9,1 MB |
-| Total del proyecto | 4 680 836 778 B (≈4,36 GiB; +204 MB en F2; objetivo < 15 GB) |
+| Línea base previa a F2 (ISO y documentación) | 4 476 342 811 B |
+| Cierre de F2 | 4 681 897 587 B |
+| Cierre de F3 | **4 742 265 561 B** (≈4,42 GiB; objetivo < 15 GB) |
+| `deps/` | Vulkan-Headers 46,6 MB, glslang Windows 63,1 MB, ps2-web-recomp 24,2 MB |
+| `build/` | runtime 56,6 MB, irongs 35,7 MB, recomp 4,9 MB |
+| `generated/` + `cache/` | 20,9 MB + 2,0 MB |
 
-El directorio temporal de la auditoría (`_auditoria_f2_tmp`, 61 MB, con PCSX2 y paraLLEl-GS) se borró al terminar.
+Temporales de F3 eliminados (reproducción de CI, fotogramas, grabaciones VU, glslang de Linux y build de WSL).
