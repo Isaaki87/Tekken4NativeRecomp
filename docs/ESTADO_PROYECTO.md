@@ -1,14 +1,18 @@
 # Estado del proyecto — Tekken 4 Native Recomp
 
-Última actualización: 2026-12-05 (F1 terminada). F2, la fundación del código, necesita autorización.
+Última actualización: 2026-12-05 (F2 ejecutada; su cierre espera la publicación en GitHub y la prueba de recuperación desde GitHub).
 
 ## Fase actual
 
 - **F0** (investigación): COMPLETADA. Informe: `reports/INFORME_OPERACION_PUNO_DE_ACERO_F0.md`.
-- **F1** (certificación de los cimientos): COMPLETADA. Informe: `reports/INFORME_OPERACION_PUNO_DE_ACERO_F1.md`.
-  - Veredicto: **GO CONDICIONADO**.
-  - Decisiones pendientes: D-F1-1 a D-F1-4 (`DECISIONES_TECNICAS.md` §8).
-- **F2** no se ha iniciado. Todavía no hay repositorio Git, código ni compilaciones.
+- **F1** (certificación de los cimientos): COMPLETADA, GO CONDICIONADO. Informe: `reports/INFORME_OPERACION_PUNO_DE_ACERO_F1.md`. Las decisiones D-F1-1 a D-F1-4 quedaron resueltas en el mandato de la F2.
+- **F2** (fundación): EJECUTADA, **no cerrada**. Informe: `reports/INFORME_OPERACION_PUNO_DE_ACERO_F2.md`.
+  - F2.1 auditoría de procedencia: **sin riesgo material** (GO). Evidencia en `audit/f2/`.
+  - F2.2 repositorios locales: principal `5f15b53`+ (rama `main`) e IronGS `737b4d8` (submódulo). **Falta publicarlos**: los repositorios privados de GitHub no existen todavía o no son accesibles sin autenticación (no hay credencial guardada ni `gh`).
+  - F2.3 IronGS: compila con clang 23.1.4, cabeceras de Khronos y glslang 16.7.0; CTest 208/208 en serie (RTX 4080 SUPER); ruta escalar y comprobaciones ARM64 y Linux superadas.
+  - F2.4 recompilación PAL: ISO verificada, solo el ELF extraído, traducción determinista (77 ficheros, árbol `2d115344…`).
+  - F2.5 scripts con logs y prueba de recuperación validada contra un clon local; **la prueba desde GitHub está pendiente**.
+- **F3 no se ha iniciado.**
 
 Resultados clave de F1 [V]:
 - CoreGS tiene dos linajes:
@@ -85,12 +89,26 @@ Leyenda: **[V]** comprobado en esta sesión · **[H]** hipótesis · **[P]** dec
   2. `TheWishin/Tekken4Recomp` (USA SLUS-20328, «public beta», netcode rollback): su fuente es la rama `us-iso` del anterior.
   - No se ha leído su código. Usarlos o no es una decisión pendiente [P] (D-P2).
 
+## Repositorio y herramientas (F2) [V]
+
+| Elemento | Valor |
+|---|---|
+| Repositorio principal | `Tekken4NativeRecomp` (git, `main`), remoto previsto `https://github.com/Isaaki87/Tekken4NativeRecomp.git` (privado) |
+| IronGS | submódulo `irongs/` @ `737b4d8a8568e5f78f57b3727488485572d21998`, base `coregs-base-7b9a763c`, remotos `origin` = `https://github.com/Isaaki87/IronGS.git` y `upstream` = moesuito/coregs |
+| Dependencias | `deps.lock.json`: ps2-web-recomp `d8a0a452`, Vulkan-Headers `vulkan-sdk-1.4.363.0`, glslang 16.7.0 (SHA del zip y de `glslang.exe`) |
+| Herramientas | `tools/`: `bootstrap`, `fetch_deps`, `disc` (verify / extract-elf), `build_irongs`, `build_recomp`, `gen_recomp`, `clean`, `recovery_test`, `audit/provenance`; todas escriben `logs/<herramienta>-<fecha>.log` |
+| Juego | `games/tekken4/`: `iso.lock.json`, `recomp.json`, `entries.txt` (vacío), `generated.lock.json` |
+| Traducción | eerecomp: 301 029 instrucciones, 3 823 funciones, 33 582 entradas, 0 semillas rechazadas; 77 ficheros C++, 20 889 514 B, árbol SHA-256 `2d11534453d4a18abe9453c461c4d7862eee4e13ce3b12b95cfb360ffb0bebae` |
+
 ## Almacenamiento
 
 | Elemento | Tamaño |
 |---|---|
-| ISO (entrada del usuario, no versionada) | 4,17 GiB |
-| Documentación F0 | < 100 KB |
-| Total del proyecto | ≈4,2 GiB (objetivo < 15 GB, revisión a 20 GB) |
+| ISO (entrada del usuario, no versionada) | 4 476 342 811 B con su carpeta |
+| `deps/` | 133 845 624 B |
+| `build/` (IronGS + recompilador) | 40 581 325 B |
+| `generated/` | 20 889 514 B |
+| `irongs/`, `audit/`, `cache/`, `logs/`, `.git` | ≈9,1 MB |
+| Total del proyecto | 4 680 836 778 B (≈4,36 GiB; +204 MB en F2; objetivo < 15 GB) |
 
-No se ha clonado, extraído ni compilado nada. Los temporales están solo en el scratchpad de la sesión.
+El directorio temporal de la auditoría (`_auditoria_f2_tmp`, 61 MB, con PCSX2 y paraLLEl-GS) se borró al terminar.

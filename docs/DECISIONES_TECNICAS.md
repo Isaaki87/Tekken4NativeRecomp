@@ -376,7 +376,21 @@ Sin cambios respecto a F0. Se añaden las puertas siguientes:
 | D-P5 / 0.7 | Distribución de ejecutables | Sigue abierta; todo lo enlazado debe ser permisivo |
 | D-P6 | Perfil Vulkan para Android | Más adelante; preferencia ROAA |
 | D-P7 | GitHub | **Resuelta**: privado |
-| **D-F1-1** | Base de IronGS: L2 Apache-2.0 @ `7b9a763c` (recomendada) o L1 MIT @ `b0008e8a`; licencia de los ficheros nuevos | L2, con los ficheros nuevos en Apache-2.0 |
-| **D-F1-2** | Aceptar el riesgo residual de sala limpia de CoreGS, condicionado a la auditoría automática de similitud (§4b.3) como puerta de la F2 | Aceptarlo con esa condición |
-| **D-F1-3** | ¿Se permite ejecutar la herramienta de similitud contra un checkout de PCSX2 fijado (GPL, solo lectura, fuera del repositorio, borrado después y sin que ningún agente lea el código)? | Sí, con un presupuesto ≤ 1 GB |
-| **D-F1-4** | Sustituir SDL2 por SDL3 en el runtime | Sí |
+| D-F1-1 | Base de IronGS: L2 Apache-2.0 @ `7b9a763c` (recomendada) o L1 MIT @ `b0008e8a`; licencia de los ficheros nuevos | **Resuelta (mandato F2)**: L2 @ `7b9a763c`, ficheros nuevos Apache-2.0 |
+| D-F1-2 | Aceptar el riesgo residual de sala limpia de CoreGS, condicionado a la auditoría automática de similitud (§4b.3) como puerta de la F2 | **Resuelta**: auditoría F2.1 ejecutada, sin riesgo material (§9) |
+| D-F1-3 | ¿Se permite ejecutar la herramienta de similitud contra un checkout de PCSX2 fijado (GPL, solo lectura, fuera del repositorio, borrado después y sin que ningún agente lea el código)? | **Resuelta**: sí; checkout de 16 MB, borrado tras la auditoría |
+| D-F1-4 | Sustituir SDL2 por SDL3 en el runtime | **Resuelta**: SDL3 (`release-3.4.22`, se trae en F3+) |
+
+---
+
+## 9. Decisiones técnicas de la F2 (2026-12-05) [V]
+
+- **D-F2-1, auditoría de procedencia.** `tools/audit/provenance.py` (winnowing de tokens, modos `norm` y `raw`, k/w configurables, solapamiento de comentarios en 8-gramas). La salida contiene ubicaciones, recuentos y hashes, nunca texto de la referencia. Resultados en `audit/f2/` y en el informe F2 §1. Sin riesgo material; las coincidencias son tablas de hardware del GS, código de terceros (IDCT de stb_image) y modismos triviales. La ausencia de coincidencias no es garantía jurídica.
+- **D-F2-2, dependencias no vendorizadas.** ps2-web-recomp, Vulkan-Headers y glslang se traen fijados a `deps/` (ignorado). ps2-web-recomp se usa sin modificar; si hiciera falta cambiarlo (F2c+), se hará un fork propio con su historial, no una copia.
+- **D-F2-3, glslang 16.7.0.** Sustituye al pin 16.2.0 de CoreGS como cambio intencionado: misma suite (CTest 208/208). El pin de hash de CoreGS se mantiene; el hash de `glslang.exe` vive en `deps.lock.json` (`tool_sha256`) y lo pasa `build_irongs.py`.
+- **D-F2-4, carga de Vulkan.** Las bibliotecas de IronGS nunca enlazan el cargador (`hw_gs_vulkan_loader` resuelve en tiempo de ejecución). Solo los fixtures y `coregs_replay` enlazan `coregs_vulkan_loader`; en Windows sin SDK se genera `vulkan-1.lib` desde las exportaciones del `vulkan-1.dll` del sistema (`llvm-readobj` + `llvm-dlltool`). No se instala el Vulkan SDK.
+- **D-F2-5, nombres.** IronGS mantiene el espacio de nombres y los targets `coregs` para que el diff contra upstream sea mínimo; la identidad va en `IRONGS.md`, NOTICE y README.
+- **D-F2-6, perfil GT4.** Opción `IRONGS_BUILD_PROFILE_GT4` (activa con las pruebas): se conserva como referencia de los fixtures heredados; ningún host de juego lo enlaza.
+- **D-F2-7, CTest en serie.** Con `-j8` fallan 5 fixtures de GPU por contención (VK_ERROR_DEVICE_LOST, falta de memoria); en serie pasan todos. `build_irongs.py` ejecuta CTest en serie por defecto.
+- **D-F2-8, reproducibilidad.** Lo que se compara es la salida regenerable: el árbol generado (`generated.lock.json`) y el SPIR-V de IronGS. Los binarios de herramientas no son bit a bit reproducibles entre directorios (rutas incrustadas) y no se usan como criterio.
+- **D-F2-9, rutas con caracteres especiales.** En Git Bash, las rutas con comas o corchetes no se convierten solas: se pasan con `pwd -W` (forma `C:/...`).

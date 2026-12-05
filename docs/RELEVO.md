@@ -7,7 +7,36 @@ Antes de empezar:
 - Actualiza este archivo después de cada avance significativo.
 - No hagas copias de estos documentos.
 
-## Última entrada — 2026-12-05 (Claude, sesión F1)
+## Última entrada — 2026-12-05 (Claude, sesión F2)
+
+**Tarea actual:** F2, «Fundación tecnológica de Tekken 4 Native Recomp e IronGS».
+- **EJECUTADA, NO CERRADA.** Falta publicar los dos repositorios en GitHub (privados) y pasar la prueba de recuperación desde GitHub. Sin eso la F2 no se cierra (mandato).
+- No iniciar la F3.
+
+**Hecho:**
+- F2.1: auditoría de procedencia y similitud (L1↔L2, rc15↔L2 inicial, cabeceras, PCSX2 v2.8.2 y paraLLEl-GS). Sin riesgo material. `audit/f2/`, informe F2 §1, `DECISIONES_TECNICAS.md` §9.
+- F2.2: repositorio principal local (`main`, commits `5f15b53` y siguientes) con `irongs/` como submódulo (`737b4d8`). Escaneo: sin ISO, ELF, DATA, código generado ni credenciales.
+- F2.3: IronGS con Khronos Vulkan-Headers, cargador dinámico, ruta escalar ARM64, perfil GT4 opcional, NOTICE/IRONGS.md. CTest 208/208 en serie.
+- F2.4: `tools/disc.py` (verify / extract-elf), `games/tekken4/*`, `tools/build_recomp.py`, `tools/gen_recomp.py` (determinista, árbol `2d115344…`).
+- F2.5: `tools/clean.py`, `tools/recovery_test.py`; validada con un clon local (sustituyendo la URL del submódulo); OK.
+
+**Bloqueo (lo resuelve el usuario):**
+- Crear en GitHub dos repositorios **privados y vacíos** (sin README, sin licencia): `Isaaki87/Tekken4NativeRecomp` e `Isaaki87/IronGS`, y autenticar Git en este equipo (Git Credential Manager abre el navegador en el primer push; `gh` no está instalado). Si se usan otros nombres, cambiar `.gitmodules`, `git remote set-url origin …` en ambos repositorios y hacer commit.
+
+**Siguiente acción exacta tras el desbloqueo:**
+1. `git -C irongs push -u origin main --tags` y `git push -u origin main`; comprobar con `git ls-remote` que `main` apunta a los mismos commits.
+2. `python tools/recovery_test.py --iso "<ruta de la ISO>"` (sin `--url`: usa `origin`). Pruebas completas de GPU: unos 5 minutos más.
+3. Rellenar en el informe F2 §5 las URL, los commits remotos y el resultado; actualizar el veredicto y `ESTADO_PROYECTO.md`.
+
+**No repetir:**
+- La auditoría F2.1 (el checkout de PCSX2 ya está borrado; los resultados están en `audit/f2/`).
+- Ejecutar CTest de IronGS con `-j` mayor que 1: los fixtures de GPU compiten por el dispositivo.
+- Pasar rutas con comas o corchetes desde Git Bash sin `pwd -W`.
+- Escribir Python con barras invertidas dentro de heredocs de Bash: la herramienta convierte las barras dobles en simples (y `\0` en un byte NUL). Usar Write/Edit.
+
+---
+
+## Entrada anterior — 2026-12-05 (Claude, sesión F1)
 
 **Tarea actual:** F1, «Certificación de los cimientos tecnológicos».
 - **COMPLETADA**, con veredicto **GO CONDICIONADO**.
