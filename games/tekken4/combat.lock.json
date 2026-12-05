@@ -1,0 +1,43 @@
+{
+  "_comment": "F4 combat reference (tools/run_diag.py --script games/tekken4/inputs/arcade_kazuya_stage1.txt --frames 2400 --frame-every 100): boot PAL50 -> Arcade -> Kazuya vs Marduk, Stage 1, fight running. Hashes and counters only, no game output.",
+  "frames": 2400,
+  "ee_cycles": 14155789385,
+  "frame_every": 100,
+  "frame_sha256": {
+    "frame_00100.ppm": "cdbb20b5531c193ad6f0222094564cc6cd57796379ffe1ee42fbe4e8349fa301",
+    "frame_00200.ppm": "e7e7d02a194ba5ca1ea0ec449343140fd7687f6c9d6d1cb02b42007118e12061",
+    "frame_00300.ppm": "e7e7d02a194ba5ca1ea0ec449343140fd7687f6c9d6d1cb02b42007118e12061",
+    "frame_00400.ppm": "2388c1a47badf16f381fd20ecebe50bc02c23c39cc5f3a2f7caab22440a02bfc",
+    "frame_00500.ppm": "2388c1a47badf16f381fd20ecebe50bc02c23c39cc5f3a2f7caab22440a02bfc",
+    "frame_00600.ppm": "0107cd48138a4c5fb346ec77555d5570daa114b67aabf4390242a14fe7b0d28a",
+    "frame_00700.ppm": "2d6a5a5fe8c1670433f2c4190e9d6db98cc8c4d184b67f7ce22b718cf8ac7c9c",
+    "frame_00800.ppm": "055b6a726ac58c9f274375004cc6c1215666a4165dc8de46c2a05e691dac5e3e",
+    "frame_00900.ppm": "081122dfc36bd169377bfc0bbe89fd23dfdb93d0955aeaffc45549c5eac27367",
+    "frame_01000.ppm": "cb73e3050f4851fa2e635478a708f84c4bfa26de3d601ca15f3dd29aa4e73298",
+    "frame_01100.ppm": "4bd3dc5718e5446769e55e584375cea9f46204f944a53a2f1c9ecf576b5f2d94",
+    "frame_01200.ppm": "7b1856886d9d663315965d40b0b947355fefe514ffb3f9a2a8b73f0d4eedbad0",
+    "frame_01300.ppm": "29449da22cc15be9e6eea4bb42707a5d80a53af6e6eceb3b3754a123d9cd7fa9",
+    "frame_01400.ppm": "0e9ed4bdaf4c31b0c627c54f620c78488476d0d47849581fbd3af1a91e4e401b",
+    "frame_01500.ppm": "748b576101e1cc51de8f70f8c146ad88ff98d3c1f07b7710053201f34f2a0d25",
+    "frame_01600.ppm": "9f093dcd4061a5da8d3555041094c224eb9d1eecd8c5b3d4bf082bac4deab39e",
+    "frame_01700.ppm": "9b9b3bd9ee7681458dcfbf6b9449d7f3bcad2e1f0bc68f75730bebc4b1db04a7",
+    "frame_01800.ppm": "6def1eef4e03093abb0e58c294ceea018491b4e9fe73210b8b0ba15278ad8663",
+    "frame_01900.ppm": "f3ecfdf08d505c8392432a591dd36a5848645ebbd76d47b1cde86eb214221719",
+    "frame_02000.ppm": "477a5bc00c056ef51d59ac315a603536313f1967e8637106d5de175cb639a5aa",
+    "frame_02100.ppm": "47462a3e7fa9ca308590ad30508129e708a1d9a05a4e07fd4ecae30d02e78149",
+    "frame_02200.ppm": "dc28e2a199e37d04ec29b61e30515d00cb15b84f943e29f8a32462007c6c6c86",
+    "frame_02300.ppm": "2944ec38efd7af82dd19bdb74add8ac25b778f54e26878c86c955cd502e28f53",
+    "frame_02400.ppm": "8d9ed766a3c9959e9db070c6a5887aee3ecd93e7ecb684ed0097656992ff3654"
+  },
+  "faults": {
+    "unhandled_syscall": 0,
+    "unmapped_access": 0,
+    "iop_unknown_instruction": 0,
+    "ipu_unimplemented": 0,
+    "vu1_cmsar1_unimplemented": 0,
+    "missing_code": 0,
+    "iop_fault": 0,
+    "vif_unknown_command": 0
+  },
+  "translation_misses": 0
+}
