@@ -7,7 +7,37 @@ Antes de empezar:
 - Actualiza este archivo después de cada avance significativo.
 - No hagas copias de estos documentos.
 
-## Última entrada — 2026-12-05 (Claude 2, cierre de F5)
+## Última entrada — 2026-12-06 (Claude, cierre de F5.1 «Espejo de Acero»)
+
+**Tarea actual:** F5.1, anomalías de IronGS. **CERRADA, GO.** Informe: `reports/INFORME_OPERACION_ESPEJO_DE_ACERO_F51.md`. F6 y F7 no iniciadas (necesitan autorización). F5 sigue con su condición: prueba física del usuario.
+
+**Últimos commits:** IronGS `b096d2e` (IN-541, IN-542); proyecto `fe0c99a` (submódulo, diagnósticos, referencias Vulkan) y el de documentación de cierre. Todo publicado en `main`.
+
+**Procesos activos:** ninguno. **Temporales:** borrados (`build/f51`, `build/diag/f51_*`, scratchpad).
+
+**Hecho [V]:**
+- (a) No repetibilidad del suelo = WAR dentro de una pasada (mapa de sombras muestreado y luego reescrito; el interlock no ordena lecturas de textura) → IN-541, barrera selectiva.
+- (b) Franja negra del 1600 = vértice en x = 2 360 px envuelto a −1 736 px por guardarse XY en int16 → Z falsa abajo → IN-542, sesgo por lote.
+- 0/2 400 divergentes por SHA-256 (imagen y memoria GS): PAL50 ×3, FIFO ×2, Mailbox ×2, PAL60 ×2, 480p ×2. CTest 210/210. Software 4/4 MATCH. Vulkan `combat`/`combat_paul` renovadas con evidencia. Rendimiento sin cambio. Recuperación desde GitHub OK (13 min).
+
+**Comandos nuevos (Git Bash, raíz):**
+- Hash exacto por fotograma: `T4_HASHES="$(pwd -W)/build/x.txt" T4_HASH_RANGE=1-2400 T4_HASH_VRAM=1 T4_GS=irongs T4_HEADLESS=1 build/runtime/t4native.exe cache/tekken4/SCES_508.78 --disc "$ISO" --frames 2400 --window <--press …>`; comparar con `python tools/hash_diverge.py a.txt b.txt c.txt`.
+- A/B de IronGS: `COREGS_CORE2_SAMPLED_WAR=0`; contadores `sampled_war_barriers`, `vertex_biased`, `vertex_overflow` en la línea `[core2]`.
+
+**Siguiente acción exacta:**
+1. Usuario: prueba física (ventana, teclado, mando) y revisar en la web el CI de Actions de IronGS `b096d2e` (Windows y Linux).
+2. Repetir `vulkan/combat_full` (11 500 fotogramas, >30 min: pedir autorización); si se sale por la franja, renovarla como `combat`.
+3. F6 cuando se autorice.
+
+**No repetir:**
+- Pensar que IronGS no es repetible: desde `b096d2e` lo es bit a bit (D-F5.1-1).
+- Comparar la imagen con ventana con la de sin ventana (escalada a 1 280×960); comparar la memoria GS.
+- Generar ediciones de C++ con `
+` dentro de heredocs de Bash (se rompen los literales); usar la herramienta de edición.
+
+---
+
+## Entrada anterior — 2026-12-05 (Claude 2, cierre de F5)
 
 **Tarea actual:** F5 «Integración de IronGS Vulkan». **CERRADA, GO CONDICIONADO para F6.** La condición es la prueba física del usuario (ventana, teclado, mando). F6 no está iniciada y necesita autorización. Informe: `reports/INFORME_OPERACION_PUNO_DE_ACERO_F5.md`.
 

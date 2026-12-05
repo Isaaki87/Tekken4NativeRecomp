@@ -1,6 +1,6 @@
 # Estado del proyecto — Tekken 4 Native Recomp
 
-Última actualización: 2026-12-05 (F5 CERRADA, GO CONDICIONADO para F6 a la prueba física del usuario; F6 no iniciada: necesita autorización).
+Última actualización: 2026-12-05 (F5.1 «Espejo de Acero» CERRADA, GO: IronGS determinista y sin la franja del 1600; F5 sigue con GO CONDICIONADO para F6 a la prueba física del usuario; F6 no iniciada).
 
 ## Fase actual
 
@@ -52,6 +52,14 @@
   - **Audio experimental** (`T4_AUDIO=1`): sigue al reloj del guest y satura en picos.
   - **Recuperación desde GitHub** (`42c274c`): OK en 14,5 min, con SDL3, IronGS, `t4native` y prueba Vulkan. 403 MB.
   - **Almacenamiento:** 4 978 855 240 B.
+- **F5.1** («Espejo de Acero», anomalías de IronGS): **CERRADA, GO**. Informe: `reports/INFORME_OPERACION_ESPEJO_DE_ACERO_F51.md`.
+  - **IronGS `b096d2e`** (submódulo; proyecto `fe0c99a`):
+    - IN-541: barrera ante escritura tras lectura de un objetivo muestreado en la misma pasada (la no repetibilidad del suelo: mapas de sombra).
+    - IN-542: sesgo de vértice por lote cuando XY de ventana sale de int16 (la franja negra del 1600: un abanico en x = 2 360 px se envolvía).
+  - **Determinismo por SHA-256 exacto** de imagen y memoria GS: PAL50 ×3, ventana FIFO ×2 y Mailbox ×2, PAL60 ×2, 480p ×2 → 0/2 400 divergentes (antes 361/2 400).
+  - CTest 210/210 (+2 pruebas de regresión). Software 4/4 MATCH. Vulkan `combat` y `combat_paul` renovadas (las antiguas tenían la franja; las nuevas, a ≤ 4 del software).
+  - Rendimiento sin cambio medible (combate 17,0 fps, GS 9,3 ms). Diagnósticos `T4_HASHES`/`T4_HASH_VRAM`/`T4_RAW_FRAMES` y `tools/hash_diverge.py`.
+  - Pendientes: CI de Actions de `b096d2e` sin revisar (sin acceso), `combat_full` Vulkan sin repetir (>30 min).
 
 Resultados clave de F1 [V]:
 - CoreGS tiene dos linajes:

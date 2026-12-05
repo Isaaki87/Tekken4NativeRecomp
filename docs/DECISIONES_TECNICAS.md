@@ -491,3 +491,22 @@ Flujo del runtime (ps2-web-recomp `d8a0a452` + 0001/0002), en modo de un hilo (e
 - **F6:** audio (reverberación, saturación del mezclador, cortes), progresivo directo, J2/VS, revisión de campos en pantalla.
 - **F7:** AOT de VU1 (`14A8`/`32A0`), hilos.
 - **Usuario:** prueba física de teclado, mando y ventana (condición del GO).
+
+## 13. Decisiones técnicas de la F5.1 «Espejo de Acero» (2026-12-05, cerrada: GO)
+
+### D-F5.1-1. Determinismo de IronGS: se mide con hashes exactos [V]
+- `t4native` puede hashear con SHA-256 la imagen de cada fotograma y los 4 MiB de memoria GS (`T4_HASHES`, `T4_HASH_RANGE`, `T4_HASH_VRAM=1`); `tools/hash_diverge.py` da el primer fotograma divergente.
+- La memoria GS separa renderizado de presentación: la imagen con ventana sale escalada (1 280×960) y no se compara con la de sin ventana, la memoria sí.
+- Sustituye a «Esperar hashes exactos de IronGS entre ejecuciones» como algo a evitar: desde IronGS `b096d2e` son exactos.
+
+### D-F5.1-2. IN-541: escritura tras lectura de un objetivo muestreado dentro de una pasada [V]
+- El interlock ordenado ordena las imágenes de almacenamiento por píxel; la lectura de textura no entra. Un lote que reescribe un objetivo muestreado antes en la misma pasada necesita una barrera.
+- Barrera selectiva (solo con WAR real), no global. `COREGS_CORE2_SAMPLED_WAR=0` para A/B. Prueba `hw_core2_sampled_war`.
+
+### D-F5.1-3. IN-542: XY de vértice fuera de int16 [V]
+- La ventana GS cubre [−XYOFFSET, 4096 − XYOFFSET) px: un juego puede recortar ahí (Tekken 4: x = 2 360 px con XYOFFSET 1 728).
+- `GpuVertex` sigue con 16 bits; los lotes que no caben llevan un sesgo que el shader deshace por las palabras de empuje XYOFFSET. Sin cambio de shader; los lotes que caben, bit a bit iguales. Prueba `hw_core2_vertex_range` (4 372 palabras distintas sin la corrección, 0 con ella).
+
+### D-F5.1-4. Referencias Vulkan renovadas con evidencia, sin tocar la tolerancia [V]
+- `vulkan/combat` y `vulkan/combat_paul` se reescribieron porque las antiguas contenían la franja (28–75 respecto al software); las nuevas quedan a ≤ 4 del software y su réplica da 0. Límite 12 sin cambiar. `combat_full` queda por repetir.
+
