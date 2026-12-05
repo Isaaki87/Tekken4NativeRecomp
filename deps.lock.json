@@ -7,7 +7,14 @@
       "commit": "d8a0a452274447b8e1da984bba1a82f7716e3e8f",
       "dest": "deps/ps2-web-recomp",
       "license": "MIT (runtime/src/ipu/tables.hpp: BSD-2-Clause, Play!)",
-      "role": "base of the static recompiler and runtime"
+      "role": "base of the static recompiler and runtime",
+      "patches": [
+        {
+          "file": "patches/ps2-web-recomp/0001-dmac-tospr-chain-tte-writes-tag.patch",
+          "sha256": "c09dfa1827aaf352edaf19fe0d0a4b70e5d9471eabbeb68e3b1c2763fb284416",
+          "why": "F4: toSPR chain with TTE writes the tag to the scratchpad (Tekken 4 stage load; docs/DECISIONES_TECNICAS.md D-F4-1)"
+        }
+      ]
     },
     {
       "name": "Vulkan-Headers",

@@ -6,7 +6,7 @@
 git entries: shallow fetch of the exact commit; rev-parse must equal the pin (the git object hash
 covers every file). archive entries: download, SHA-256 must equal the pin, then extract.
 An entry already present and verified is not downloaded again. There is no silent fallback."""
-import argparse, os, platform, shutil, sys, tarfile, urllib.request, zipfile
+import re, argparse, os, platform, shutil, sys, tarfile, urllib.request, zipfile
 import t4lib as L
 
 
@@ -20,6 +20,7 @@ def fetch_git(e):
     dest = L.path(e['dest'])
     if os.path.isdir(os.path.join(dest, '.git')) and L.git_rev(dest) == e['commit']:
         L.log('%s: present at %s (verified)' % (e['name'], e['commit']))
+        apply_patches(e)
         return
     if os.path.exists(dest):
         L.fail('%s: %s exists but is not the pinned commit; remove it deliberately (tools/clean.py --deps)' % (e['name'], dest))
@@ -32,6 +33,31 @@ def fetch_git(e):
     if got != e['commit']:
         L.fail('%s: fetched %s, pin is %s' % (e['name'], got, e['commit']))
     L.log('%s: fetched and verified %s' % (e['name'], got))
+    apply_patches(e)
+
+
+def apply_patches(e):
+    """Apply the project's own patches listed in the lock (each pinned by SHA-256) on top of the pinned
+    commit. Idempotent: a patch already applied is verified, not applied twice. Any other change in the
+    dependency tree is an error: the build must be the pin plus exactly these patches."""
+    dest = L.path(e['dest'])
+    pats = e.get('patches', [])
+    files = set()
+    for p in pats:
+        f = L.path(p['file'])
+        if L.sha256_file(f) != p['sha256']:
+            L.fail('%s: patch %s does not match its SHA-256 pin' % (e['name'], p['file']))
+        files |= set(re.findall(r'^\+\+\+ b/(\S+)', open(f, encoding='utf-8').read(), re.M))
+        rc, _ = L.run(['git', '-C', dest, 'apply', '--reverse', '--check', f], check=False, capture=True)
+        if rc == 0:
+            L.log('%s: patch %s already applied (verified)' % (e['name'], p['file']))
+            continue
+        L.run(['git', '-C', dest, 'apply', f])
+        L.log('%s: patch %s applied' % (e['name'], p['file']))
+    _, st = L.run(['git', '-C', dest, 'status', '--porcelain', '--untracked-files=no'], capture=True)
+    extra = [l[3:] for l in st.splitlines() if l[3:] not in files]
+    if extra:
+        L.fail('%s: changes outside the pinned patches: %s' % (e['name'], extra))
 
 
 def fetch_archive(e):

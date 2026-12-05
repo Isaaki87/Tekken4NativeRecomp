@@ -39,7 +39,8 @@ Antes de empezar:
 - Hoja de contactos: script del scratchpad (se pierde); basta con PIL sobre `build/diag/<label>/frames/*.png`.
 
 **Siguiente acción concreta:**
-1. HECHO: la corrección TTE desbloquea el combate. Pendiente: explicar el MISMATCH de fotogramas de la referencia F3 (comparar `build/diag/f3old/frames` y `f3new/frames`) y, si los fotogramas nuevos son correctos, regenerar el lock con justificación en DECISIONES.
+1. HECHO: la corrección TTE desbloquea el combate. HECHO: MISMATCH de la referencia F3 explicado (velo gris de basura sin el parche) y lock regenerado (D-F4-5): MATCH recompilado ×2 + intérprete. HECHO: parche formalizado (D-F4-1, opción a): `deps.lock.json` → `patches`, `fetch_deps.apply_patches` (hash, idempotente, rechaza otros cambios; probado con árbol limpio, parcheado y sucio), `build_runtime` lo exige. `run_diag` cuenta `vif_unknown_command` como fallo.
+   - EN CURSO: `build/diag/fightL` = 9000 fotogramas sin entrada desde `vs.state` (guarda `build/diag/fightL/mid.state` en +4000) para ver fin de ronda / combate / continuar.
 2. Si pasa: decidir cómo versionar el cambio del runtime (D-F4-1: parche en `patches/ps2-web-recomp/` aplicado por `fetch_deps`/`build_runtime` con hash, o fork con historial según D-F2-2; **la creación de un repositorio nuevo requiere permiso del usuario**).
 3. Continuar F4.2: combate completo (entrada del jugador por guion), fin de ronda, fin de combate, vuelta al menú; luego F4.3–F4.7.
 

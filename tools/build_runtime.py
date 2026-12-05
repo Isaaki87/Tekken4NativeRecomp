@@ -23,6 +23,8 @@ def main():
     src = L.path(dep['dest'])
     if L.git_rev(src) != dep['commit']:
         L.fail('ps2-web-recomp is not at the pinned commit (run tools/fetch_deps.py)')
+    from fetch_deps import apply_patches
+    apply_patches(dep)  # the pin plus exactly the project's pinned patches (deps.lock.json), nothing else
     if os.path.isdir(os.path.join(src, 'third_party', 'wgpu-native')):
         L.fail('third_party/wgpu-native present: WebGPU is not a dependency of this project')
     gen = L.path('generated', 'tekken4')

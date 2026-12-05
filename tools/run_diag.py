@@ -24,6 +24,7 @@ FAULTS = {
     'vu1_cmsar1_unimplemented': re.compile(r'CMSAR1 \(not implemented\)'),
     'missing_code': re.compile(r'missing code'),
     'iop_fault': re.compile(r'^\[iop\] fault|bad HLE id'),
+    'vif_unknown_command': re.compile(r'^\[vif\d\] unknown command'),  # F4: garbage reaching VIF (ch9 TTE bug)
 }
 
 
