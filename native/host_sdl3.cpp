@@ -432,8 +432,16 @@ int run_window(const std::function<int()> &emulate) {
 #endif
         }
         g.gs = std::make_unique<coregs::Renderer>();
+        // COREGS_HW_* (IronGS chapter 12.8) apply, for diagnosis and bisection; T4_SCALE and T4_GPU_TIMING keep
+        // their meaning when set.
         coregs::Options options;
-        options.scale = std::max(1u, g.scale);
+        try {
+            options = coregs::parse_options([](const char *name) { return std::getenv(name); });
+        } catch (const coregs::OptionError &e) {
+            std::fprintf(stderr, "[host] %s\n", e.what());
+            return 1;
+        }
+        if (std::getenv("T4_SCALE") || !std::getenv("COREGS_HW_SCALE")) options.scale = std::max(1u, g.scale);
         options.gpu_timing = env_on("T4_GPU_TIMING", true);
         std::string error;
         if (!g.gs->init(options, error)) {
@@ -456,6 +464,23 @@ int run_window(const std::function<int()> &emulate) {
         }
         g.observer = std::make_unique<t4::IronGsObserver>(*g.gs);
         g.observer->set_dumps(g.frames_dir, ps2::g_options.frame_every);
+        // F5.1 diagnostics: T4_HASHES=file, T4_HASH_RANGE=from-to, T4_HASH_VRAM=1, T4_RAW_FRAMES=a,b,c (into T4_FRAMES_DIR).
+        if (const char *v = std::getenv("T4_HASHES")) {
+            unsigned long long from = 0, to = ~0ull;
+            if (const char *r = std::getenv("T4_HASH_RANGE")) std::sscanf(r, "%llu-%llu", &from, &to);
+            g.observer->set_hashes(v, from, to, env_on("T4_HASH_VRAM", false));
+        }
+        if (const char *v = std::getenv("T4_RAW_FRAMES")) {
+            std::set<std::uint64_t> frames;
+            for (const char *p = v; *p;) {
+                char *end = nullptr;
+                const unsigned long long n = std::strtoull(p, &end, 10);
+                if (end == p) break;
+                frames.insert(n);
+                p = *end ? end + 1 : end;
+            }
+            g.observer->set_raw(g.frames_dir.empty() ? std::string(".") : g.frames_dir, std::move(frames));
+        }
         ps2::gs::set_observer(g.observer.get(), g.backend == Backend::irongs);
         std::fprintf(stderr, "[host] IronGS on %s, scale %u, present %s\n", g.gs->device_report().device_name.c_str(),
                      options.scale, std::getenv("COREGS_PRESENT_MODE"));

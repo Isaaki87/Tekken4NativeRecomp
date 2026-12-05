@@ -10,6 +10,7 @@
 #include "ps2/gs_observer.hpp"
 
 #include <cstdint>
+#include <set>
 #include <string>
 
 namespace t4 {
@@ -35,6 +36,14 @@ public:
     // Write the composed picture (scanout of GS memory, like the software GS's frame dump) every
     // `every` frames into dir/frame_NNNNN.ppm. Empty dir: no dumps.
     void set_dumps(const std::string &dir, std::uint32_t every) { dump_dir_ = dir, dump_every_ = every; }
+    // F5.1 diagnostics. Exact SHA-256 per frame in [from, to] of the composed picture (scanout()) and,
+    // with `vram`, of the 4 MiB of GS memory after every target is reduced into it (map_vram), one line
+    // per frame into `path`. `raw_frames`: write those frames' picture (RGBA words) and GS memory raw
+    // into raw_dir (never versioned). Reading GS memory reduces the targets: that run is a different
+    // GPU schedule, which is why it is optional.
+    void set_hashes(const std::string &path, std::uint64_t from, std::uint64_t to, bool vram);
+    void set_raw(const std::string &dir, std::set<std::uint64_t> frames) { raw_dir_ = dir, raw_frames_ = std::move(frames); }
+    ~IronGsObserver() override;
     const IronGsTimes &times() const { return t_; }
     coregs::PresentPhase phase(bool odd_field) const;
 
@@ -47,6 +56,12 @@ private:
     std::string dump_dir_;
     std::uint32_t dump_every_ = 0;
     IronGsTimes t_;
+    std::FILE *hash_file_ = nullptr;
+    std::uint64_t hash_from_ = 0, hash_to_ = 0;
+    bool hash_vram_ = false;
+    std::string raw_dir_;
+    std::set<std::uint64_t> raw_frames_;
+    void diagnose(std::uint64_t frame, bool odd_field);
 };
 
 }

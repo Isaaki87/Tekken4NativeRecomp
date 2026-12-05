@@ -4,6 +4,7 @@
 #include "irongs_observer.hpp"
 
 #include "ps2/system.hpp"
+#include "sha256.hpp"
 
 #include <chrono>
 #include <cstdio>
@@ -70,6 +71,7 @@ void IronGsObserver::vblank(bool odd_field) {
     ++t_.vblanks;
     const std::uint64_t frame = ps2::frame_count();
     if (!dump_dir_.empty() && dump_every_ && frame % dump_every_ == 0) dump(frame, odd_field);
+    if ((hash_file_ && frame >= hash_from_ && frame <= hash_to_) || raw_frames_.count(frame)) diagnose(frame, odd_field);
     if (present_) {
         const auto p = Clock::now();
         r_.present(phase(odd_field));
@@ -98,6 +100,48 @@ void IronGsObserver::dump(std::uint64_t frame, bool odd_field) {
             }
             std::fclose(f);
         }
+    }
+    t_.dump_us += us_since(t);
+}
+
+IronGsObserver::~IronGsObserver() {
+    if (hash_file_) std::fclose(hash_file_);
+}
+
+void IronGsObserver::set_hashes(const std::string &path, std::uint64_t from, std::uint64_t to, bool vram) {
+    if (hash_file_) std::fclose(hash_file_);
+    hash_file_ = path.empty() ? nullptr : std::fopen(path.c_str(), "w");
+    hash_from_ = from, hash_to_ = to, hash_vram_ = vram;
+    if (hash_file_) std::fputs(vram ? "frame width height picture_sha256 gs_memory_sha256\n" : "frame width height picture_sha256\n", hash_file_);
+}
+
+void IronGsObserver::diagnose(std::uint64_t frame, bool odd_field) {
+    const auto t = Clock::now();
+    coregs::ScanoutRequest req;
+    req.phase = phase(odd_field);
+    const bool ok = r_.scanout(req) && req.width && req.height;
+    const bool raw = raw_frames_.count(frame) != 0;
+    char name[512];
+    if (ok && raw) {
+        std::snprintf(name, sizeof name, "%s/pic_%05llu_%ux%u.rgba", raw_dir_.c_str(), static_cast<unsigned long long>(frame), req.width, req.height);
+        if (std::FILE *f = std::fopen(name, "wb")) std::fwrite(req.pixels.data(), 4, req.pixels.size(), f), std::fclose(f);
+    }
+    const std::uint8_t *vram = (hash_vram_ || raw) ? r_.map_vram(0, 4u << 20) : nullptr;
+    if (vram && raw) {
+        std::snprintf(name, sizeof name, "%s/gsmem_%05llu.bin", raw_dir_.c_str(), static_cast<unsigned long long>(frame));
+        if (std::FILE *f = std::fopen(name, "wb")) std::fwrite(vram, 1, 4u << 20, f), std::fclose(f);
+    }
+    if (hash_file_ && frame >= hash_from_ && frame <= hash_to_) {
+        Sha256 h;
+        if (ok) h.update(req.pixels.data(), req.pixels.size() * 4);
+        std::fprintf(hash_file_, "%llu %u %u %s", static_cast<unsigned long long>(frame), ok ? req.width : 0, ok ? req.height : 0,
+                     ok ? h.hex().c_str() : "-");
+        if (hash_vram_) {
+            Sha256 m;
+            if (vram) m.update(vram, 4u << 20);
+            std::fprintf(hash_file_, " %s", vram ? m.hex().c_str() : "-");
+        }
+        std::fputc('\n', hash_file_);
     }
     t_.dump_us += us_since(t);
 }
