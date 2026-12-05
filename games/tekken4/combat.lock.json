@@ -1,5 +1,6 @@
 {
   "_comment": "F4 combat reference (tools/run_diag.py --script games/tekken4/inputs/arcade_kazuya_stage1.txt --frames 2400 --frame-every 100): boot PAL50 -> Arcade -> Kazuya vs Marduk, Stage 1, fight running. Hashes and counters only, no game output.",
+  "script": "games/tekken4/inputs/arcade_kazuya_stage1.txt",
   "frames": 2400,
   "ee_cycles": 14155789385,
   "frame_every": 100,

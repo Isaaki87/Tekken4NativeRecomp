@@ -1,0 +1,28 @@
+# F4: deterministic input from boot (PAL50) to Practice mode: Kazuya (P1) vs Paul (CPU dummy) on the stage the
+# select screen offers at frame 1520 (street stage), then P1 walks and attacks. Frames are absolute guest frames.
+--press 150:cross    # video-mode selector: PAL50 (default cursor)
+--press 300:cross    # "Starting game under normal display mode" notice
+--press 800:start    # skip the intro video
+--press 880:cross    # "Set game difficulty" (first boot)
+--press 970:down     # Mode Select: Story Battle -> Arcade -> Team Battle -> Survival -> Practice (VS Battle is skipped)
+--press 990:down
+--press 1010:down
+--press 1030:down
+--press 1080:cross
+--press 1220:cross   # Choose Your Fighter: Kazuya (P1)
+--press 1300:right   # opponent: three to the right = Paul
+--press 1320:right
+--press 1340:right
+--press 1380:cross
+--press 1520:cross   # stage select
+--press 1620:cross
+--press 1900:start   # close the "Command List" instruction
+--press 1970:right:40
+--press 2020:square
+--press 2045:triangle
+--press 2070:square+triangle
+--press 2120:right:30
+--press 2160:cross
+--press 2185:circle
+--press 2220:square
+--press 2245:triangle

@@ -20,7 +20,10 @@ def start(name):
     global _log
     os.makedirs(LOGS, exist_ok=True)
     stamp = datetime.datetime.now().strftime('%Y%m%d-%H%M%S')
-    _log = open(os.path.join(LOGS, '%s-%s.log' % (name, stamp)), 'a', encoding='utf-8')
+    try:  # runs started in the same second (parallel certification) get their own file, never a shared one
+        _log = open(os.path.join(LOGS, '%s-%s.log' % (name, stamp)), 'x', encoding='utf-8')
+    except FileExistsError:
+        _log = open(os.path.join(LOGS, '%s-%s-%d.log' % (name, stamp, os.getpid())), 'x', encoding='utf-8')
     log('tool %s start: %s' % (name, ' '.join(sys.argv)))
     log('root %s | python %s | %s %s' % (ROOT, platform.python_version(), platform.system(), platform.machine()))
     rev = git_rev(ROOT)

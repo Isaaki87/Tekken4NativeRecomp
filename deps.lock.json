@@ -13,6 +13,11 @@
           "file": "patches/ps2-web-recomp/0001-dmac-tospr-chain-tte-writes-tag.patch",
           "sha256": "c09dfa1827aaf352edaf19fe0d0a4b70e5d9471eabbeb68e3b1c2763fb284416",
           "why": "F4: toSPR chain with TTE writes the tag to the scratchpad (Tekken 4 stage load; docs/DECISIONES_TECNICAS.md D-F4-1)"
+        },
+        {
+          "file": "patches/ps2-web-recomp/0002-ipu-idec-start-code-after-mbai.patch",
+          "sha256": "3eb82171d4e3792504f459a29e1bd472bd23d25fc584bd4e458781e1de36c4a8",
+          "why": "F4: IPU IDEC ends the slice when a start code follows the macroblock address increment (124 'bad code' per menu pass; docs/DECISIONES_TECNICAS.md D-F4-6)"
         }
       ]
     },

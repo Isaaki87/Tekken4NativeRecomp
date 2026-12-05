@@ -25,6 +25,7 @@ FAULTS = {
     'missing_code': re.compile(r'missing code'),
     'iop_fault': re.compile(r'^\[iop\] fault|bad HLE id'),
     'vif_unknown_command': re.compile(r'^\[vif\d\] unknown command'),  # F4: garbage reaching VIF (ch9 TTE bug)
+    'ipu_bad_code': re.compile(r'^\[ipu\] bad code in command'),  # F4: IPU VLC/termination error (ECD); IDEC fixed by patch 0002
 }
 
 
@@ -143,12 +144,16 @@ def main():
            'frame_sha256': s['frame_sha256'], 'faults': s['faults'], 'translation_misses': len(s['translation_misses'])}
     if a.write_lock:
         with open(L.path(a.write_lock), 'w', encoding='utf-8', newline='\n') as fo:
-            json.dump(dict({'_comment': 'Reference diagnostic run (tools/run_diag.py): hashes and counters only, no game output.'}, **ref), fo, indent=2)
+            meta = {'_comment': 'Reference diagnostic run (tools/run_diag.py): hashes and counters only, no game output.'}
+            if a.script:  # replayed by recovery_test.py from the ELF entry
+                meta['script'] = os.path.relpath(L.path(a.script), L.ROOT).replace(os.sep, '/')
+            json.dump(dict(meta, **ref), fo, indent=2)
             fo.write('\n')
         L.log('reference lock written: %s' % a.write_lock)
     if a.expect:
         exp = L.load_json(a.expect)
-        diffs = [k for k in ref if exp.get(k) != ref[k]]
+        # A fault class added after a lock was written counts as 0 in that lock (the lock certified zero faults).
+        diffs = [k for k in ref if (dict({c: 0 for c in FAULTS}, **exp.get(k, {})) if k == 'faults' else exp.get(k)) != ref[k]]
         L.log('compared with %s: %s' % (a.expect, 'MATCH' if not diffs else 'MISMATCH in %s' % diffs))
         if diffs:
             L.fail('diagnostic run differs from the reference')

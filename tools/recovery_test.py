@@ -15,6 +15,9 @@ import argparse, datetime, os, re, shutil, stat, subprocess, sys, tempfile
 import t4lib as L
 
 
+COMBAT_LOCKS = ('games/tekken4/combat.lock.json', 'games/tekken4/combat_paul.lock.json', 'games/tekken4/practice.lock.json')
+
+
 def rm_tree(p):
     def onerror(func, path, _):
         os.chmod(path, stat.S_IWRITE)
@@ -30,6 +33,7 @@ def main():
     ap.add_argument('--workdir', default=None, help='default: a new directory under the system temp')
     ap.add_argument('--keep', action='store_true')
     ap.add_argument('--quick-tests', action='store_true', help='IronGS: CPU tests only (no GPU fixtures)')
+    ap.add_argument('--no-combat', action='store_true', help='skip the F4 combat references (games/tekken4/combat*.lock.json)')
     a = ap.parse_args()
     L.start('recovery_test')
     url = a.url or subprocess.run(['git', '-C', L.ROOT, 'remote', 'get-url', 'origin'], capture_output=True, text=True).stdout.strip()
@@ -56,6 +60,18 @@ def main():
         T = lambda *p: os.path.join(clone, 'tools', *p)
         L.run([py, T('bootstrap.py')], cwd=clone)
         L.run([py, T('fetch_deps.py')], cwd=clone)
+        # F4: fetch_deps must have applied every pinned runtime patch by itself (no manual step).
+        import json
+        for dep in json.load(open(os.path.join(clone, 'deps.lock.json'), encoding='utf-8'))['git']:
+            for p in dep.get('patches', []):
+                f = os.path.join(clone, p['file'])
+                if L.sha256_file(f) != p['sha256']:
+                    L.fail('patch %s does not match its pin in the clone' % p['file'])
+                rc, _ = L.run(['git', '-C', os.path.join(clone, dep['dest']), 'apply', '--reverse', '--check', f],
+                              check=False, capture=True)
+                L.log('patch %s on %s: %s' % (p['file'], dep['name'], 'APPLIED (verified)' if rc == 0 else 'NOT APPLIED'))
+                if rc != 0:
+                    L.fail('fetch_deps did not apply %s' % p['file'])
         L.run([py, T('disc.py'), 'verify', '--iso', a.iso], cwd=clone)
         L.run([py, T('disc.py'), 'extract-elf', '--iso', a.iso, '--quick'], cwd=clone)
         bargs = [py, T('build_irongs.py')]
@@ -67,6 +83,26 @@ def main():
         # F3: link the native diagnostic executable and replay the reference run from the ELF entry.
         L.run([py, T('build_runtime.py')], cwd=clone)
         L.run([py, T('run_diag.py'), '--iso', a.iso, '--label', 'recovery', '--expect', 'games/tekken4/diag.lock.json'], cwd=clone)
+        # F4: replay the combat references from the ELF entry with their input scripts, in parallel.
+        if not a.no_combat:
+            procs = []
+            for lock in COMBAT_LOCKS:
+                info = L.load_json(lock)
+                cmd = [py, T('run_diag.py'), '--iso', a.iso, '--label', 'recovery_' + os.path.basename(lock).split('.')[0],
+                       '--script', info['script'], '--frames', str(info['frames']), '--frame-every', str(info['frame_every']),
+                       '--expect', lock, '--timeout', '3500']
+                L.log('start: %s' % ' '.join(cmd[1:]))
+                procs.append((lock, subprocess.Popen(cmd, cwd=clone, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                                                     text=True, encoding='utf-8', errors='replace')))
+            failed = []
+            for lock, p in procs:
+                out = p.communicate()[0]
+                verdict = next((l for l in out.splitlines() if 'compared with' in l), 'no comparison')
+                L.log('%s: exit %d, %s' % (lock, p.returncode, verdict.split(' ', 1)[-1]))
+                if p.returncode != 0:
+                    failed.append(lock)
+            if failed:
+                L.fail('combat references differ: %s' % failed)
         # Regenerables: the SPIR-V the clone compiled must equal this checkout's (when it has a build).
         def spv_hash(root):
             d = os.path.join(root, 'build', 'irongs', 'src', 'shaders')
