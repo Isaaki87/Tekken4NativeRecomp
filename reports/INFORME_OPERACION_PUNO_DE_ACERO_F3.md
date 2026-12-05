@@ -1,6 +1,6 @@
 # Informe — Operación Puño de Acero, F3: activación del runtime nativo
 
-Fecha: 2026-12-05 · Autor: Claude (Opus 5.5) · Estado: **F3 COMPLETADA salvo F3.0**: la causa raíz del fallo de CI de IronGS no está certificada porque falta el log de GitHub Actions [P].
+Fecha: 2026-12-05 · Autor: Claude (Opus 5.5) · Estado: **F3 CERRADA — GO definitivo** (F3.0 cerrada: CI de IronGS en verde en Windows y Linux; recuperación completa desde GitHub MATCH).
 
 Leyenda: **[V]** verificado en esta sesión · **[H]** hipótesis · **[P]** pendiente del usuario.
 
@@ -14,10 +14,11 @@ Leyenda: **[V]** verificado en esta sesión · **[H]** hipótesis · **[P]** pen
 | 2. Ejecutable enlazado | **Sí** [V]. `build/runtime/ps2run.exe` (13 978 624 B): runtime ps2-web-recomp `d8a0a452` + `ps2game.lib`. Sin WebGPU y sin SDL; GS de diagnóstico por software |
 | 3. Entrada guest alcanzada y verificada con trazas | **Sí** [V]. Desde la entrada del ELF (`0x00180088`) hasta el **selector de modo de vídeo del juego** (PAL50/50 Hz · PAL60/60 Hz · Progressive Scan), 600 fotogramas, sin fallos. Deterministas, e **idénticos al intérprete** con todo el `.text` del EE interpretado |
 | 4. Subsistemas necesarios identificados | **Sí** [V]. Ver §4: actividad medida de DMA/MFIFO, VIF0/1, GIF, VU0/1, IOP/SIF, CDVD, IPU, temporizadores y vblank |
-| 5. Bloqueos documentados sin falsos éxitos | **Sí**. F3.0 queda abierta (§2); el resto de límites, en §9 |
-| 6. Recuperación reproducible desde GitHub | **Sí** [V]. `recovery_test.py` desde GitHub, en limpio: 208/208 de IronGS, árbol generado MATCH, SPIR-V idéntico, `ps2run` enlazado y ejecución de referencia **MATCH** |
-| 7. Almacenamiento controlado | **Sí** [V]. 4 742 265 561 B: +61 MB sobre el cierre de F2 y +266 MB sobre la línea base previa a F2. Objetivo < 15 GB |
-| **Veredicto para la F4** | **GO CONDICIONADO** a cerrar F3.0 con el log de CI (§10). No se ha iniciado la F4 |
+| 5. Bloqueos documentados sin falsos éxitos | **Sí**. F3.0 cerrada con causa raíz y corrección mínima (§2); el resto de límites, en §9 |
+| 6. Recuperación reproducible desde GitHub | **Sí** [V]. `recovery_test.py` desde GitHub (`d6a11f0`, IronGS `5aac648`), en limpio: 208/208 de IronGS, árbol generado MATCH, SPIR-V idéntico, `ps2run` enlazado y ejecución de referencia **MATCH** |
+| 7. Almacenamiento controlado | **Sí** [V]. 4 742 845 922 B al cierre de F3.0: +61 MB sobre el cierre de F2 y +267 MB sobre la línea base previa a F2. Objetivo < 15 GB |
+| CI de IronGS (F3.0) | **Sí** [V]. GitHub Actions en verde en Windows (LLVM 23.1.4 fijado) y Linux (§2) |
+| **Veredicto para la F4** | **GO definitivo**; F3 cerrada (§10). No se ha iniciado la F4 |
 
 ---
 
@@ -26,25 +27,26 @@ Leyenda: **[V]** verificado en esta sesión · **[H]** hipótesis · **[P]** pen
 | Repositorio | Commit | Contenido |
 |---|---|---|
 | Tekken4NativeRecomp (`main`, privado) | `09cdd0e7af7847814f8c8b9b454791486aa5a9b1` | `build_runtime.py`, `run_diag.py`, `vu_overlays.py`, `games/tekken4/diag.lock.json`, `recovery_test.py` ampliado y README. Publicado y verificado con `git ls-remote` |
-| Tekken4NativeRecomp | commit siguiente | Este informe y los cuatro documentos de continuidad |
-| IronGS (`main`, privado) | `737b4d8a8568e5f78f57b3727488485572d21998` (**sin cambios en F3**) | No se ha modificado el renderizador ni el submódulo |
+| Tekken4NativeRecomp | `472abde075378a88929916ecf5ce242e9e2af3ec` | Informe F3 y documentos de continuidad (F3 salvo F3.0) |
+| IronGS (`main`, privado) | `5aac648ea39aa544bb1396ad1884462e0927ccb0` (F3.0) | Solo `.github/workflows/build.yml`: LLVM 23.1.4 fijado para el job de Windows. Renderizador sin cambios. Antes: `737b4d8` |
+| Tekken4NativeRecomp | `d6a11f062f7f8ccbc00c2366d5f913ca545f733c` (F3.0) | Submódulo `irongs` → `5aac648`. Publicado y verificado con `git ls-remote` |
+| Tekken4NativeRecomp | commit siguiente | Cierre de F3.0 en este informe y en los cuatro documentos de continuidad |
 | ps2-web-recomp | `d8a0a452274447b8e1da984bba1a82f7716e3e8f` | Usado **sin modificar** (no hace falta fork) |
 
 ---
 
-## 2. F3.0: incidencia de CI de IronGS
+## 2. F3.0: incidencia de CI de IronGS — CERRADA [V]
 
 | Comprobación | Resultado |
 |---|---|
-| Historial de CI del upstream (`moesuito/coregs`, API pública) [V] | El último commit del upstream, `7b9a763c` (nuestra base), pasó (`success`, 2026-11-06 18:26Z). Los cinco anteriores fallaron mientras el autor ajustaba el SDK, el pin y Lavapipe. **El fallo aparece con el commit de IronGS `737b4d8`**, o con un cambio del entorno del runner desde el 2026-11-06 |
-| Log del run fallido de IronGS [P] | **No disponible.** El repositorio es privado; GitHub exige sesión para ver Actions y el panel del navegador no tiene sesión iniciada. No se ha usado el token de Git Credential Manager fuera de Git |
-| Reproducción local del job de Windows [V] | Mismo comando que CI (`clang-cl`, Ninja, Release, sin `IRONGS_VULKAN_HEADERS_DIR`; aquí con Vulkan-Headers y `vulkan-1.lib` generada): **compila los 221 objetivos**. `ctest -j 4` sin driver Vulkan visible (`VK_DRIVER_FILES` inexistente): **exit 0**, con los fixtures de GPU omitidos (código 77) como en el runner |
-| Reproducción de Linux (WSL Ubuntu 24.04, clang 18.1.3, glslang 16.7.0 fijado) [V] | Compila y pasa **137/137**. Los fixtures de GPU no se construyen porque WSL no tiene `libvulkan.so` de desarrollo; el runner instala `libvulkan-dev` |
-| Windows local completo [V] | 208/208 en serie (también en la recuperación desde GitHub) |
-| Revisión del diff `7b9a763c..737b4d8` | En el job de Windows, cabeceras y `vulkan-1.lib` siguen saliendo de `VULKAN_SDK` como antes. No se ve un fallo mecánico. Hipótesis [H]: (a) cambio de la imagen `windows-latest` o de la descarga de LunarG desde el 2026-11-06; (b) aviso nuevo de configuración tratado como error en algún paso; (c) diferencia de `clang-cl` entre el runner y LLVM 23 local |
-| **Corrección aplicada** | **Ninguna.** El mandato pide corregir solo lo necesario desde la causa raíz. Sin log, cualquier cambio sería especulativo. IronGS no cambia, así que no hace falta actualizar el submódulo |
-
-**Para cerrar F3.0:** hace falta el log del job de Windows (§10).
+| Causa raíz (captura del log real aportada por el usuario) [V] | El runner `windows-latest` compila con su **Clang 20** preinstalado. La MSVC STL de la imagen (**14.52.37025**) exige Clang 22 o superior: `STL1000: Unexpected compiler version, expected Clang 22 or newer`. En local se usa Clang 23.1.4, por eso la reproducción local pasaba. El upstream `7b9a763c` pasó el 2026-11-06 con una imagen anterior |
+| Corrección (solo `.github/workflows/build.yml` de IronGS, commit `5aac648`) | Paso **«LLVM (pinned)»**: descarga `LLVM-23.1.4-win64.msi` de la release oficial `llvmorg-23.1.4`, comprueba el SHA-256 publicado (`15e49aca…9127`) y lo extrae con `msiexec /a` en `RUNNER_TEMP` (sin instalar en el sistema ni tocar el LLVM preinstalado). Falla si `clang-cl --version` no es 23.1.4. **Configure** pasa `-DCMAKE_CXX_COMPILER=<LLVM fijado>/clang-cl.exe` y falla si CMake no identifica la versión 23.1.4. Paso **«Compiler report»**: registra el clang-cl usado, los preinstalados, el toolset MSVC y el Windows SDK |
+| Lo que no cambia | Comprobaciones de compatibilidad de la MSVC STL activas (no se define `_ALLOW_COMPILER_AND_STL_VERSION_MISMATCH`); renderizador, CMake del proyecto y pruebas intactos; job de Linux sin cambios |
+| Disponibilidad de la versión [V] | Release oficial LLVM 23.1.4 (2026-10-20): `LLVM-23.1.4-win64.msi`, 639 641 329 B. Descarga, hash y extracción correctos en el runner (32 s) |
+| Compilador efectivo en Windows (log del run) [V] | `D:\a\_temp\llvm-23.1.4\LLVM\bin\clang-cl.exe`, `clang version 23.1.4 (llvm-project 7a941dfb)`, `x86_64-pc-windows-msvc`. CMake: `CMAKE_CXX_COMPILER` = esa ruta, `CMAKE_CXX_COMPILER_VERSION "23.1.4"`, enlazador `lld-link.exe` y `llvm-lib.exe` del mismo directorio. **No usados:** `C:\Program Files\LLVM\bin\clang-cl.exe` y el Clang de Visual Studio 18 (`VC\Tools\Llvm\x64\bin`). MSVC toolset 14.52.37025 (Visual Studio 18 Enterprise), Windows SDK 10.0.26100.0, glslangValidator 16.2.0 con el hash fijado |
+| **Resultado real de GitHub Actions** [V] | run #2 `47535488322` de `build.yml` sobre `5aac648`: **Success** (2 min 47 s). **Windows** 2 min 44 s: 208/208 (142 superadas y 66 fixtures de GPU omitidos con código 77, porque el runner no tiene driver Vulkan; mismo diseño que el upstream). **Linux** 2 min 3 s: GCC 15.2.0, glslang 16.2.0 de la distribución, Lavapipe, 137/137 |
+| Aviso no bloqueante | GitHub avisa de que `actions/checkout@v4` e `ilammy/msvc-dev-cmd@v1` apuntan a Node.js 20 y se ejecutan forzados en Node.js 24. No falla; queda como riesgo R7 |
+| Submódulo | `irongs` → `5aac648` en el repositorio principal (`d6a11f0`), publicado y verificado con `git ls-remote` |
 
 ---
 
@@ -154,19 +156,19 @@ Contadores de 600 fotogramas del arranque y el selector:
 
 ## 6. Recuperación desde GitHub [V]
 
-`logs/recovery_test-20261205-160703.log`, de 16:07:03 a 16:11:56 (4 min 53 s), sin `insteadOf`:
+Cierre de F3.0: `logs/recovery_test-20261205-161923.log`, de 16:19:23 a 16:24:10 (4 min 47 s), sin `insteadOf`. La ejecución anterior (`09cdd0e`, IronGS `737b4d8`, `logs/recovery_test-20261205-160703.log`) también pasó.
 
 | Paso | Resultado |
 |---|---|
-| Clon de `https://github.com/Isaaki87/Tekken4NativeRecomp.git` con submódulos | `09cdd0e7…` OK; IronGS `737b4d8a…` OK |
+| Clon de `https://github.com/Isaaki87/Tekken4NativeRecomp.git` con submódulos | `d6a11f06…` OK; IronGS `5aac648e…` OK |
 | bootstrap, fetch_deps, ISO por ruta (verify y extract-elf) | OK |
-| IronGS | **208/208** en serie (178,3 s) |
+| IronGS | **208/208** en serie |
 | Árbol generado | `2d115344…` **MATCH** e IDENTICAL |
 | SPIR-V | 38/38 **IDENTICAL** (`a45610fa…`) |
 | `build_runtime.py` | `ps2run.exe` enlazado, 76 objetos traducidos |
 | `run_diag.py --expect games/tekken4/diag.lock.json` | **MATCH**: 600 fotogramas, ciclos, 6 hashes de fotograma, 0 fallos y 0 misses |
 | Rutas locales en lo versionado | 0 |
-| Disco del clon | 260 876 132 B; directorio borrado |
+| Disco del clon | 260 949 113 B; directorio borrado |
 
 ---
 
@@ -188,9 +190,10 @@ No hay errores pendientes en el runtime ni en el código generado.
 |---|---|
 | Línea base previa a F2 | 4 476 342 811 B |
 | Cierre de F2 | 4 681 897 587 B |
-| **Cierre de F3** | **4 742 265 561 B** (+60,4 MB) |
+| Cierre de F3 (salvo F3.0) | 4 742 265 561 B (+60,4 MB) |
+| **Cierre de F3.0** | **4 742 845 922 B** (+0,58 MB: logs) |
 | Desglose de `build/` | `runtime` 56,6 MB (`ps2run` y objetos), `irongs` 35,7 MB, `recomp` 4,9 MB, `vu` 0,02 MB (informes) |
-| Temporales eliminados | `build/ci-win` (31 MB), `build/diag` (fotogramas y grabaciones VU), `build/vu/gen` (código VU generado), `deps/glslang-…-linux` (27 MB), build de WSL, script del scratchpad. Clones de recuperación borrados automáticamente |
+| Temporales eliminados | `build/ci-win` (31 MB), `build/diag` (fotogramas y grabaciones VU), `build/vu/gen` (código VU generado), `deps/glslang-…-linux` (27 MB), build de WSL, script del scratchpad. Clones de recuperación borrados automáticamente. F3.0: salida temporal de la recuperación borrada; el MSI de LLVM solo existe en el runner (se borra tras extraerlo) |
 | Libre en C: | 323,5 GB |
 
 Nada protegido está versionado.
@@ -204,13 +207,14 @@ Nada protegido está versionado.
 
 | # | Tipo | Descripción |
 |---|---|---|
-| P1 | **Bloqueo** [P] | F3.0: log del job de Windows de IronGS en GitHub Actions |
+| P1 | Resuelto [V] | F3.0: CI de IronGS en verde en Windows y Linux (§2) |
 | R1 | Cobertura | Solo se ha ejercitado arranque más selector (600 fotogramas). Menús, combate, vídeos, audio y tarjeta no se han ejecutado: hace falta entrada (`--press`), lo que es F4 |
 | R2 | Técnico | El GS de software es solo diagnóstico (unos 31 fps); la salida final será IronGS (Vulkan) mediante el sumidero de §3.3 |
 | R3 | Técnico | El paquete VU `435443` no se ha cargado; el AOT de VU1 necesita captura en combate |
 | R4 | Técnico | `argv[0]` del guest es la ruta del host [H: sin efecto hasta ahora] |
 | R5 | Técnico | Linux y ARM64 del runtime y del juego, sin probar (F8/F9) |
 | R6 | Jurídico | Sin cambios respecto a F2 (salvedad de sala limpia de CoreGS) |
+| R7 | CI | Acciones con Node.js 20 obsoleto (`actions/checkout@v4`, `ilammy/msvc-dev-cmd@v1`): hoy solo aviso. Las pruebas de GPU de Windows se omiten en CI por falta de driver (ya era así); la cobertura de GPU la dan las ejecuciones locales 208/208 |
 
 Tareas para F4 (no iniciadas):
 - selección del modo en el menú con `--press`;
@@ -223,7 +227,7 @@ Tareas para F4 (no iniciadas):
 
 ## 10. Veredicto GO/NO-GO para la F4
 
-**GO CONDICIONADO.**
+**GO definitivo. F3 CERRADA.**
 
 - Los criterios 1–7 se cumplen y están verificados:
   - código generado compilado y ejecutable enlazado;
@@ -231,5 +235,5 @@ Tareas para F4 (no iniciadas):
   - subsistemas identificados;
   - recuperación desde GitHub;
   - almacenamiento controlado.
-- **Condición:** cerrar F3.0. Con el log del job de Windows se identifica la causa raíz, se aplica la corrección mínima en IronGS y, si cambia, se actualiza el submódulo y se vuelve a certificar la recuperación.
-- No se ha iniciado la F4, no se ha modificado el renderizador ni IronRender, la ISO no se ha duplicado y no se ha publicado nada protegido.
+- **F3.0 cerrada:** causa raíz identificada (Clang 20 del runner frente a la MSVC STL 14.52), corregida solo en el workflow de IronGS con LLVM 23.1.4 fijado por versión y hash. GitHub Actions pasa en **Windows y Linux** (run `47535488322`), y la recuperación completa desde GitHub (`d6a11f0` / IronGS `5aac648`) coincide con `diag.lock.json` y con la referencia.
+- No se ha iniciado la F4 (necesita autorización), no se ha modificado el renderizador ni IronRender, no se han desactivado pruebas ni comprobaciones de la STL, la ISO no se ha duplicado y no se ha publicado nada protegido.

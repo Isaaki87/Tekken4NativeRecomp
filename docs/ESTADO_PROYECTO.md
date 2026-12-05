@@ -1,6 +1,6 @@
 # Estado del proyecto — Tekken 4 Native Recomp
 
-Última actualización: 2026-12-05 (F3 completada salvo F3.0: falta el log de CI de IronGS). F4 no iniciada.
+Última actualización: 2026-12-05 (F3 CERRADA con GO definitivo; F3.0 cerrada). F4 no iniciada.
 
 ## Fase actual
 
@@ -12,13 +12,13 @@
   - F2.3 IronGS: clang 23.1.4, cabeceras de Khronos, glslang 16.7.0; CTest 208/208 en serie; ruta escalar y comprobaciones ARM64 y Linux superadas.
   - F2.4 recompilación PAL: ISO verificada, solo el ELF extraído, traducción determinista (77 ficheros, árbol `2d115344…`).
   - F2.5 recuperación desde GitHub en directorio limpio, sin sustituciones: OK (208/208, 77 ficheros MATCH, 38 SPIR-V idénticos). Log `logs/recovery_test-20261205-154758.log` (local, no versionado).
-- **F3** (runtime nativo): **COMPLETADA salvo F3.0**, veredicto **GO CONDICIONADO** para F4. Informe: `reports/INFORME_OPERACION_PUNO_DE_ACERO_F3.md`.
+- **F3** (runtime nativo): **CERRADA, GO definitivo** para F4. Informe: `reports/INFORME_OPERACION_PUNO_DE_ACERO_F3.md`.
   - `tools/build_runtime.py`: runtime ps2-web-recomp `d8a0a452` (sin modificar) + 75 unidades → `build/runtime/ps2run.exe`. Sin WebGPU ni SDL; GS por software solo para diagnóstico.
   - `tools/run_diag.py`: ejecución controlada desde la entrada del ELF. 600 fotogramas, 3 538 947 437 ciclos, 50,0000 Hz, 0 fallos, 0 misses. Llega al **selector de modo de vídeo del juego** (PAL50 / PAL60 / Progressive). Determinista e idéntica al intérprete (`PS2_INTERP_RANGE` sobre todo el `.text`). Referencia en `games/tekken4/diag.lock.json`.
   - `tools/vu_overlays.py`: el microcódigo está en 23 paquetes VIF MPG de `.vudata`. 18 van a VU1 (cadena VIF1 desde 0x305E50), 4 a VU0 (cadena VIF0 desde 0x3095A0) y 1 no se carga en el arranque. vurecomp es determinista.
   - MFIFO en uso (ch8 → anillo 0x100000, VIF1 encadena desde el anillo); el runtime lo soporta.
   - Recuperación desde GitHub (`09cdd0e`) con runtime y ejecución de referencia: OK.
-  - **F3.0 abierta:** el CI de Windows de IronGS falla desde `737b4d8` (el upstream `7b9a763c` pasaba). La reproducción local de Windows (clang-cl, sin driver) y la de Linux (WSL, 137/137) pasan. Falta el log de Actions (repositorio privado; el panel del navegador no tiene sesión).
+  - **F3.0 cerrada:** el runner usaba Clang 20 y la MSVC STL 14.52.37025 exige Clang 22+ (STL1000). IronGS `5aac648` fija LLVM 23.1.4 en el workflow (MSI oficial verificado por SHA-256, extraído con `msiexec /a`, CMake obligado a usar ese clang-cl y a identificar 23.1.4). Actions run `47535488322`: Windows 208/208 (66 fixtures de GPU omitidos por falta de driver) y Linux 137/137 (GCC 15.2.0). Submódulo actualizado en `d6a11f0`; recuperación desde GitHub: 208/208, árbol MATCH, SPIR-V idéntico, `diag.lock.json` MATCH.
 - **F4 no se ha iniciado.**
 
 Resultados clave de F1 [V]:
@@ -103,7 +103,7 @@ Leyenda: **[V]** comprobado en esta sesión · **[H]** hipótesis · **[P]** dec
 | Elemento | Valor |
 |---|---|
 | Repositorio principal | `Tekken4NativeRecomp` (git, `main`), `origin` = `https://github.com/Isaaki87/Tekken4NativeRecomp.git` (privado, publicado) |
-| IronGS | submódulo `irongs/` @ `737b4d8a8568e5f78f57b3727488485572d21998`, base `coregs-base-7b9a763c`, remotos `origin` = `https://github.com/Isaaki87/IronGS.git` y `upstream` = moesuito/coregs |
+| IronGS | submódulo `irongs/` @ `5aac648ea39aa544bb1396ad1884462e0927ccb0` (CI con LLVM 23.1.4 fijado), base `coregs-base-7b9a763c`, remotos `origin` = `https://github.com/Isaaki87/IronGS.git` y `upstream` = moesuito/coregs |
 | Dependencias | `deps.lock.json`: ps2-web-recomp `d8a0a452`, Vulkan-Headers `vulkan-sdk-1.4.363.0`, glslang 16.7.0 (SHA del zip y de `glslang.exe`) |
 | Herramientas | `tools/`: `bootstrap`, `fetch_deps`, `disc` (verify / extract-elf), `build_irongs`, `build_recomp`, `gen_recomp`, `clean`, `recovery_test`, `audit/provenance`; todas escriben `logs/<herramienta>-<fecha>.log` |
 | Juego | `games/tekken4/`: `iso.lock.json`, `recomp.json`, `entries.txt` (vacío), `generated.lock.json` |
@@ -115,7 +115,8 @@ Leyenda: **[V]** comprobado en esta sesión · **[H]** hipótesis · **[P]** dec
 |---|---|
 | Línea base previa a F2 (ISO y documentación) | 4 476 342 811 B |
 | Cierre de F2 | 4 681 897 587 B |
-| Cierre de F3 | **4 742 265 561 B** (≈4,42 GiB; objetivo < 15 GB) |
+| Cierre de F3 (salvo F3.0) | 4 742 265 561 B |
+| Cierre de F3.0 | **4 742 845 922 B** (≈4,42 GiB; objetivo < 15 GB) |
 | `deps/` | Vulkan-Headers 46,6 MB, glslang Windows 63,1 MB, ps2-web-recomp 24,2 MB |
 | `build/` | runtime 56,6 MB, irongs 35,7 MB, recomp 4,9 MB |
 | `generated/` + `cache/` | 20,9 MB + 2,0 MB |

@@ -7,9 +7,26 @@ Antes de empezar:
 - Actualiza este archivo después de cada avance significativo.
 - No hagas copias de estos documentos.
 
-## Última entrada — 2026-12-05 (Claude, F3)
+## Última entrada — 2026-12-05 (Claude, cierre de F3.0)
 
-**Tarea actual:** F3, «Activación del runtime nativo». **COMPLETADA salvo F3.0.** Veredicto: **GO CONDICIONADO** para F4. La F4 no se ha iniciado y necesita autorización.
+**Tarea actual:** cierre de F3.0. **F3 CERRADA, GO definitivo.** La F4 no se ha iniciado y necesita autorización.
+
+**Hecho:**
+- Causa (log real aportado por el usuario): el runner usaba Clang 20 y la MSVC STL 14.52.37025 exige Clang 22+ (STL1000).
+- IronGS `5aac648`: solo `.github/workflows/build.yml`. LLVM 23.1.4 (MSI oficial, SHA-256 fijado, `msiexec /a` en `RUNNER_TEMP`), `-DCMAKE_CXX_COMPILER` explícito, comprobación de versión en CMake y paso «Compiler report».
+- Actions run `47535488322`: Windows OK (208/208; 66 fixtures de GPU omitidos por falta de driver, como siempre) y Linux OK (137/137, GCC 15.2.0).
+- Principal `d6a11f0`: submódulo → `5aac648`. Recuperación desde GitHub OK (`logs/recovery_test-20261205-161923.log`): 208/208, árbol MATCH, SPIR-V idéntico, `diag.lock.json` MATCH.
+- Almacenamiento 4 742 845 922 B; temporales borrados.
+
+**Siguiente acción exacta (si el usuario autoriza la F4):** selección de modo con `--press` en el selector, trazas de menús y combate, captura de VU1 y sumidero de GS hacia IronGS (informe F3 §9). Antes de trabajar: `git pull --recurse-submodules`.
+
+**Notas:** para ver Actions de los repositorios privados, el usuario inicia sesión en GitHub en el panel del navegador; el log crudo de un job se obtiene en la página con `fetch('/<owner>/<repo>/commit/<sha>/checks/<job>/logs')`. Nunca usar el token de GCM fuera de Git. Aviso pendiente: Node.js 20 en `actions/checkout@v4` y `ilammy/msvc-dev-cmd@v1` (riesgo R7).
+
+---
+
+## Entrada anterior — 2026-12-05 (Claude, F3)
+
+**Tarea actual:** F3, «Activación del runtime nativo». COMPLETADA salvo F3.0 (cerrada después, ver la entrada de arriba).
 
 **Hecho:**
 - `tools/build_runtime.py`: compila el runtime fijado + 75 unidades → `build/runtime/ps2run.exe`. 0 errores y sin modificar nada.
