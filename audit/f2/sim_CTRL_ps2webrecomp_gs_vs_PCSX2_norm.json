@@ -1,0 +1,305 @@
+{
+ "summary": {
+  "mode": "norm",
+  "k": 20,
+  "w": 8,
+  "min_tokens": 60,
+  "candidate_files": 12,
+  "candidate_tokens": 63099,
+  "reference_files": 332,
+  "reference_tokens": 1214790,
+  "fragments": 14,
+  "covered_tokens": 1014,
+  "covered_pct": 1.607,
+  "max_fragment_tokens": 90,
+  "comment_shingle_hits": 0,
+  "seconds": 3.5
+ },
+ "fragments": [
+  {
+   "candidate": "gs.cpp",
+   "c_lines": [
+    72,
+    72
+   ],
+   "reference": "pcsx2/GS/GSTables.cpp",
+   "r_lines": [
+    29,
+    39
+   ],
+   "tokens": 90,
+   "distinct_tokens": 9,
+   "sha256_norm": "f9ff08727679fc73"
+  },
+  {
+   "candidate": "gs.cpp",
+   "c_lines": [
+    73,
+    73
+   ],
+   "reference": "pcsx2/GS/GSTables.cpp",
+   "r_lines": [
+    29,
+    39
+   ],
+   "tokens": 90,
+   "distinct_tokens": 9,
+   "sha256_norm": "f9ff08727679fc73"
+  },
+  {
+   "candidate": "gs.cpp",
+   "c_lines": [
+    74,
+    74
+   ],
+   "reference": "pcsx2/GS/GSTables.cpp",
+   "r_lines": [
+    29,
+    39
+   ],
+   "tokens": 90,
+   "distinct_tokens": 9,
+   "sha256_norm": "f9ff08727679fc73"
+  },
+  {
+   "candidate": "gs.cpp",
+   "c_lines": [
+    75,
+    75
+   ],
+   "reference": "pcsx2/GS/GSTables.cpp",
+   "r_lines": [
+    29,
+    39
+   ],
+   "tokens": 90,
+   "distinct_tokens": 9,
+   "sha256_norm": "f9ff08727679fc73"
+  },
+  {
+   "candidate": "gs.cpp",
+   "c_lines": [
+    1301,
+    1313
+   ],
+   "reference": "pcsx2/Pcsx2Config.cpp",
+   "r_lines": [
+    2005,
+    2023
+   ],
+   "tokens": 83,
+   "distinct_tokens": 5,
+   "sha256_norm": "a763ca1b6ecfc29c"
+  },
+  {
+   "candidate": "gs.cpp",
+   "c_lines": [
+    1304,
+    1316
+   ],
+   "reference": "pcsx2/Pcsx2Config.cpp",
+   "r_lines": [
+    2005,
+    2023
+   ],
+   "tokens": 83,
+   "distinct_tokens": 5,
+   "sha256_norm": "a763ca1b6ecfc29c"
+  },
+  {
+   "candidate": "gs.cpp",
+   "c_lines": [
+    69,
+    69
+   ],
+   "reference": "pcsx2/GS/GSTables.cpp",
+   "r_lines": [
+    21,
+    27
+   ],
+   "tokens": 82,
+   "distinct_tokens": 9,
+   "sha256_norm": "8e704b059a1e6691"
+  },
+  {
+   "candidate": "gs.cpp",
+   "c_lines": [
+    70,
+    70
+   ],
+   "reference": "pcsx2/GS/GSTables.cpp",
+   "r_lines": [
+    21,
+    27
+   ],
+   "tokens": 82,
+   "distinct_tokens": 9,
+   "sha256_norm": "8e704b059a1e6691"
+  },
+  {
+   "candidate": "gs.cpp",
+   "c_lines": [
+    76,
+    76
+   ],
+   "reference": "pcsx2/GS/GSTables.cpp",
+   "r_lines": [
+    91,
+    96
+   ],
+   "tokens": 76,
+   "distinct_tokens": 8,
+   "sha256_norm": "90aee86645931ee8"
+  },
+  {
+   "candidate": "gs.cpp",
+   "c_lines": [
+    9,
+    24
+   ],
+   "reference": "pcsx2/PrecompiledHeader.h",
+   "r_lines": [
+    9,
+    27
+   ],
+   "tokens": 63,
+   "distinct_tokens": 7,
+   "sha256_norm": "4dd7e06d73012bd0"
+  },
+  {
+   "candidate": "gs.cpp",
+   "c_lines": [
+    598,
+    606
+   ],
+   "reference": "pcsx2/GS/Renderers/OpenGL/GLShaderCache.cpp",
+   "r_lines": [
+    345,
+    353
+   ],
+   "tokens": 63,
+   "distinct_tokens": 4,
+   "sha256_norm": "4051071c158aa594"
+  },
+  {
+   "candidate": "gpu/gpu.cpp",
+   "c_lines": [
+    1488,
+    1492
+   ],
+   "reference": "pcsx2/GS/GSState.cpp",
+   "r_lines": [
+    5603,
+    5607
+   ],
+   "tokens": 62,
+   "distinct_tokens": 8,
+   "sha256_norm": "64b064fcf186b31b"
+  },
+  {
+   "candidate": "gs.cpp",
+   "c_lines": [
+    615,
+    619
+   ],
+   "reference": "pcsx2/GS/GSState.cpp",
+   "r_lines": [
+    5603,
+    5607
+   ],
+   "tokens": 61,
+   "distinct_tokens": 8,
+   "sha256_norm": "31a732e05df5f17c"
+  },
+  {
+   "candidate": "gs.cpp",
+   "c_lines": [
+    626,
+    630
+   ],
+   "reference": "pcsx2/GS/GSState.cpp",
+   "r_lines": [
+    5604,
+    5608
+   ],
+   "tokens": 61,
+   "distinct_tokens": 8,
+   "sha256_norm": "03b695333d0986bb"
+  }
+ ],
+ "comment_hits": [],
+ "top_files": [
+  {
+   "file": "gs.cpp",
+   "tokens": 16668,
+   "covered": 952,
+   "pct": 5.71
+  },
+  {
+   "file": "gpu/gpu.cpp",
+   "tokens": 22577,
+   "covered": 62,
+   "pct": 0.27
+  },
+  {
+   "file": "gif.cpp",
+   "tokens": 2933,
+   "covered": 0,
+   "pct": 0.0
+  },
+  {
+   "file": "gif.hpp",
+   "tokens": 156,
+   "covered": 0,
+   "pct": 0.0
+  },
+  {
+   "file": "gs.hpp",
+   "tokens": 801,
+   "covered": 0,
+   "pct": 0.0
+  },
+  {
+   "file": "queue.cpp",
+   "tokens": 1521,
+   "covered": 0,
+   "pct": 0.0
+  },
+  {
+   "file": "queue.hpp",
+   "tokens": 448,
+   "covered": 0,
+   "pct": 0.0
+  },
+  {
+   "file": "raster.cpp",
+   "tokens": 6601,
+   "covered": 0,
+   "pct": 0.0
+  },
+  {
+   "file": "raster.hpp",
+   "tokens": 36,
+   "covered": 0,
+   "pct": 0.0
+  },
+  {
+   "file": "gpu/blit.wgsl",
+   "tokens": 1100,
+   "covered": 0,
+   "pct": 0.0
+  },
+  {
+   "file": "gpu/gpu.hpp",
+   "tokens": 429,
+   "covered": 0,
+   "pct": 0.0
+  },
+  {
+   "file": "gpu/gs.wgsl",
+   "tokens": 9829,
+   "covered": 0,
+   "pct": 0.0
+  }
+ ]
+}

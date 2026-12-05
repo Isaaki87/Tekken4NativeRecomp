@@ -1,0 +1,382 @@
+# Decisiones técnicas — Tekken 4 Native Recomp
+
+Registro vivo, que se actualiza en este mismo fichero (sin copias). Última revisión: **F1, 2026-12-05**.
+
+Estados de cada decisión:
+- **APROBADA**: la decidió el usuario.
+- **ADOPTADA**: la impone el mandato.
+- **PROPUESTA**: necesita el visto bueno del usuario.
+- **[P]**: decisión pendiente del usuario.
+
+Marcas de evidencia: **[V]** verificado · **[H]** hipótesis.
+
+---
+
+## 0. Principios
+
+| # | Principio | Estado |
+|---|---|---|
+| 0.1 | Vulkan nativo como API principal; no se usa WebGPU ni wgpu | APROBADA |
+| 0.2 | Base de recompilación ps2-web-recomp (MIT) @ `d8a0a452274447b8e1da984bba1a82f7716e3e8f` | APROBADA (candidata) |
+| 0.3 | IronGS es un fork de CoreGS 2.0 que evoluciona de forma independiente | APROBADA |
+| 0.4 | IronRender queda congelado; no se modifica ni se enlaza | APROBADA |
+| 0.5 | Ningún código GPL ni LGPL entra en el ejecutable. PCSX2 solo se usa como oráculo externo, en otro proceso | APROBADA |
+| 0.6 | El repositorio en GitHub empieza siendo privado | APROBADA |
+| 0.7 | No se descarta distribuir ejecutables más adelante, así que todo componente enlazado debe permitirlo | APROBADA |
+| 0.8 | Android se estudiará después, pero el diseño no debe ponerle barreras: nada de x86, Win32 ni extensiones obligatorias | APROBADA |
+| 0.9 | Recuperabilidad completa desde GitHub y la ISO. Los datos del juego nunca se versionan | ADOPTADA |
+| 0.10 | Fidelidad antes que velocidad. Las optimizaciones se integran solo si pasan la validación diferencial (§7) | ADOPTADA |
+| 0.11 | Almacenamiento por debajo de 15 GB, con revisión a partir de 20 GB | ADOPTADA |
+
+---
+
+## 1. Base de recompilación: ps2-web-recomp @ `d8a0a45` — APROBADA
+
+Hechos [V] (lectura web del árbol en `d8a0a45`, sin clonar):
+- **Licencia.** MIT, Copyright (c) 2026 Samir Nuri. No hay `third_party/` ni código vendorizado.
+  - Única excepción: `runtime/src/ipu/tables.hpp`, con tablas VLC adaptadas de Play! (BSD-2-Clause, J.-P. Desjardins). El aviso está en `runtime/src/ipu/NOTICE`.
+- **GPL.** No se ha encontrado código GPL en las cabeceras revisadas (`vu_micro.cpp`, `ipu/ipu.cpp`, `iop/spu2.cpp`, `gs/gs.cpp`).
+  - Solo hay comentarios que citan el comportamiento de PCSX2 (p. ej. «as PCSX2 does»); no es código copiado.
+  - El README declara que PCSX2, Play! y las cabeceras de ps2sdk fueron referencias de comportamiento.
+- **Dependencias externas.**
+  - wgpu-native v29.0.1.1, sin verificación de checksum. Se elimina.
+  - emsdk 6.0.11. Se elimina.
+  - SDL2, sin versión fijada.
+  - zlib, opcional y solo para `mgs_stages`.
+- **Distancia con la copia de Tekken Tag.** La copia local (`work/repos/ps2-web-recomp` @ `e026b97`) va 26 commits por detrás de `d8a0a45`. Entre los 26 hay tres útiles para Tekken 4:
+  - `686d9aa2`: intérprete EE para el código que falte en la traducción.
+  - `1cd38872`: etiquetas de delay slot. Probablemente es la corrección del error «salto en la última instrucción de una unidad de 16 KiB»; el commit no lo dice. [H]
+  - `9d86fe30`: segmentos ELF fuera de RAM.
+- **Consecuencia.** El runtime es MIT y apto para distribuir. Al fundar el repositorio hay que conservar el LICENSE MIT y el NOTICE de Play!.
+
+---
+
+## 2. Certificación de licencias de CoreGS 2.0 (F1.1)
+
+### 2.1 Linajes de CoreGS [V]
+
+| Linaje | Ubicación y revisión | Licencia declarada | Notas |
+|---|---|---|---|
+| **L1. CoreGS dentro de GT4Recomp** | `moesuito/gt4-staticrecomp` @ `b0008e8a93b05ff0556cb3347204699c225d85bc` (es `main`, 2026-11-11), ruta `native/hw_gs/`. Último commit en `native/hw_gs`: `cb1704b4811c59930304320471cf22ccce455ac5` (2026-11-04). La etiqueta `v1.3.0-rc16` apunta a `7e069b4b9a9939cda48942994aa2e509c95a00ff` | MIT («João Alano and GT4Recomp contributors»). La API de GitHub dice `NOASSERTION` por la nota de terceros del LICENSE | Acoplado a GT4 mediante ganchos `alt_gif_transfer/alt_present/alt_vblank` empalmados en `gs.cpp`, `gif.cpp` y `hw.cpp` del donante, y mediante `GT4_*` |
+| **L2. CoreGS independiente** | `moesuito/coregs` @ `7b9a763c0cddd98ed425ca9c1de51481745834ff` (`main`, 2026-11-06 18:26Z). Su NOTICE dice que se extrajo de GT4Recomp @ `ebfe1ca5` (rama `release/1.3.0-rc15`); ese commit no se ha podido verificar | **Apache-2.0**. El commit `4b11f0a7` («Relicense CoreGS from MIT to Apache-2.0») afirma que lo hizo el único titular. La descripción del repositorio aún dice «MIT» | Biblioteca separada: `include/coregs/{coregs.h,options.h,profile.h}` (API sin Vulkan); `profiles/gt4/` aislado; ayudantes de plataforma; CI Linux con Lavapipe. 0 estrellas y 0 forks; todo se creó el 2026-11-06 |
+| L0. CoreGS 1.1 | Renderizador WGSL compute del donante ps2-web-recomp | MIT | Es otro motor, no es CoreGS 2.0 |
+
+### 2.2 Componentes y licencias
+
+| Componente | Dónde | Licencia | ¿Se enlaza en el ejecutable? | Atribución obligatoria |
+|---|---|---|---|---|
+| Núcleo CoreGS (`core2/`, `writeback/`, `frontend/`, `memory/`, `clut/`, `pixel/`, `decide/`, `display/`, `lod/`, `cache/`, `replace/`) | L1 y L2 | MIT (L1) / Apache-2.0 (L2). Cabeceras: `// MIT License. Copyright (c) 2026 João Alano and GT4Recomp contributors` en `.cpp` (sin SPDX); en L2, `coregs.h` lleva `SPDX-License-Identifier: Apache-2.0` | Sí | MIT: aviso y permiso. Apache-2.0: LICENSE más NOTICE y señalar los ficheros modificados (§4b) |
+| Shaders GLSL (`hw_pixel_uber.frag`, `hw_pixel_core.glsl`, …) | L1 y L2 | `SPDX-License-Identifier: MIT` | Sí, como SPIR-V incrustado | Aviso MIT |
+| `core2_present_scale.comp` (EASU y RCAS al estilo FSR1) | L1 y L2 | MIT, más el aviso «Copyright (c) 2021 Advanced Micro Devices, Inc.» reproducido en la cabecera | Sí | Conservar el aviso de AMD. **L1 no lo lista en THIRD_PARTY.md; L2 sí lo hace en NOTICE** |
+| xxHash 0.8.3 (`replace/third_party/xxhash.h`) | L1 y L2 | BSD-2-Clause (Yann Collet) | Sí | Aviso BSD-2 |
+| stb_image 2.30 (`replace/third_party/stb_image.h`) | L1 y L2 | Dominio público o MIT | Sí | Ninguna (es recomendable conservarla) |
+| glslangValidator 16.2.0 | Herramienta de compilación del Vulkan SDK 1.4.341.1 (L1 fija su SHA-256 `db832826d73049193882d5572ad76e14fcb7b1cdfc1a6b892ac25217b850b6bc`) | BSD-3, BSD-2, MIT, Apache-2.0 y «GPL-3 con excepción de Bison» (solo para la gramática Bison, ya retirada del flujo) | **No**: solo genera el SPIR-V | Ninguna en el binario. La salida de un compilador no hereda la licencia del compilador |
+| Cabeceras Vulkan | No están en el árbol de `hw_gs` de L1 ni en L2 (L1 tiene ~90 % de la lista verificada; L2, la parte leída). Se toman del Vulkan SDK o de `find_package(Vulkan)` | Apache-2.0 OR MIT (Khronos) | Solo en compilación | Ninguna en el binario |
+| Nota «Vulkan headers copied from a PCSX2 checkout» (THIRD_PARTY §3 de L1) | Se refiere a la ruta Vulkan general de GT4Recomp (`native_vulkan.cpp`), no a `hw_gs` [H] | Aunque fueran copias de PCSX2, las cabeceras siguen siendo Apache-2.0 OR MIT de Khronos. El riesgo es solo de procedencia y versión, no de GPL | — | Sustituirlas por Khronos `Vulkan-Headers` fijado (§4b) |
+| paraLLEl-GS (LGPL-3.0+) y Granite (MIT) | Citados en el LICENSE de L1 | — | **No.** La decisión 0070 de GT4Recomp los retiró; no aparecen en ninguna ruta ni CMakeLists de `hw_gs` | — |
+| GSdx/PCSX2 (`gt4-gs.exe`, GPL-3.0+; fork `moesuito/gt4recomp-gs`, etiqueta `gt4gs-v1.0.1` = `e4b3d6c8…`) | Proceso separado en GT4Recomp | GPL-3.0+ | **No.** No se importa | — |
+| FFmpeg/x264 (GPL-2.0+), pycdlib (LGPL-2.1) y rcheevos | GT4Recomp, fuera de `hw_gs` | — | No se importan | — |
+
+### 2.3 Presencia real de código GPL o LGPL en CoreGS
+
+- **No se ha encontrado código GPL ni LGPL** en el árbol de `hw_gs` (L1) ni en L2.
+  - Se revisaron las cabeceras de 4 `.cpp` grandes y 3 shaders.
+  - Se buscaron palabras clave en sus primeros ~40 KB.
+  - Se revisaron la lista de rutas y los CMakeLists.
+- **Pero la procedencia de sala limpia NO es pura** [V]:
+  - Según la decisión 0069, un equipo de especificación (TASK-026) leyó el código de PCSX2 y escribió especificaciones en prosa. Otro equipo (TASK-027) escribió el código sin abrir PCSX2.
+  - El documento `docs/hw-renderer-spec/Q-GSDX-COMPARISON.md` se declara sin identificadores, pero en sus §14–16 contiene:
+    - nombres de funciones y clases de PCSX2 (`GSRendererHW::Draw`, `GSTextureCache::LookupSource`, `EmulateAlphaTest`, `ps_blend`, …);
+    - rutas a ficheros (`pcsx2/GS/Renderers/HW/GSTextureCache.cpp`, `tfx.glsl`);
+    - comentarios citados textualmente;
+    - expresiones casi parafraseadas.
+  - Dos ficheros de código (`hw_gs_writeback.cpp`, `hw_gs_writeback_gpu.cpp`) citan secciones de ese documento («Q-GSDX-COMPARISON 15/17»).
+  - `scripts/coregs2_bench/replay-gsdx.sh` usa `gt4-gs.exe` como caja negra. Eso es correcto.
+  - Todo el código lo escribieron agentes de IA. Los commits de L2 llevan «Assisted-By: DeepSeek V4.1 Flash».
+- **Valoración (no es dictamen jurídico).**
+  - La licencia de los ficheros de CoreGS es permisiva y no contiene GPL declarada.
+  - Hay un **riesgo residual de derivación**: ideas y estructura tomadas de GPL a través de una especificación contaminada en parte.
+  - El propio GT4Recomp lo reconoce: «Clean room reduces but does not remove copyright risk».
+  - El riesgo es bajo si el código no reproduce la expresión de PCSX2, pero **no se puede certificar sin la auditoría automática de similitud de §4b.3**.
+
+### 2.4 Revisión recomendada para fundar IronGS — PROPUESTA
+
+- **Base de código: L2, `moesuito/coregs` @ `7b9a763c0cddd98ed425ca9c1de51481745834ff`.**
+  - Ya está separado de GT4 (perfil en `profiles/gt4/`) y tiene una API pública sin Vulkan.
+  - Compila en Linux, ya ha retirado `_wgetenv` e `intrin.h` del núcleo y fija el SDK y glslang en CI.
+  - Son ≈1,3 MB, no hace falta el GT4Recomp entero.
+- **Referencia de licencia paralela: L1 @ `b0008e8a`** (MIT), para los mismos ficheros.
+  - Si la relicencia a Apache-2.0 resultara dudosa (por ejemplo, porque hubiera otros contribuyentes), la versión MIT anterior sigue siendo válida para el código que coincida.
+  - IronGS conserva LICENSE y NOTICE de L2 y añade el aviso MIT de L1. Los ficheros nuevos de IronGS se publican bajo **Apache-2.0**, para tener una sola licencia con concesión de patentes. **[P] D-F1-1**
+- **Riesgo de L2:** extraído de rc15 (2026-11-06) y no de `main`. Las correcciones de `hw_gs` entre rc15 y `cb1704b` (2026-11-04) probablemente ya están incluidas, porque son anteriores [H]. Hay que comparar L1 `native/hw_gs` con L2 `src/` antes de congelar el pin (paso 1 de la F2).
+
+---
+
+## 3. Conocimiento reutilizable de Tekken Tag
+
+Esta sección no cambia respecto a F0; la tabla completa está en el informe F0.
+
+Puntos clave:
+- VU0 exacto (TwoProduct y Fast2Sum).
+- Flags sticky exactas.
+- Cola SPSC del hilo VU1 con espera acotada (FIX2).
+- El pacer es la causa de los P99.
+- Regla del alfa constante.
+- FX5, CLUT y `decode_multi`.
+- Escalado entero más escalador de salida.
+- Método de medida pareado.
+- Tarjeta de memoria con escritura atómica.
+- Bloqueo legal por código GPL de PCSX2 enlazado en el ejecutable (motivo de 0.5).
+
+Pruebas MFIFO ya existentes en TTT: `work/phase*_test_mfifo_partial.exe`. Indican que el runtime base ya modela el MFIFO parcial [H].
+
+---
+
+## 4. Arquitectura IronGS (F1.2) — PROPUESTA
+
+### 4a. Separación de módulos
+
+```
+irongs/
+  include/irongs/        API pública C++ SIN Vulkan (heredada de coregs.h/options.h/profile.h)
+  core/gif/              GIF: PATH1/2/3, tags PACKED/REGLIST/IMAGE, FLG=3≡IMAGE, cola de entrada  (← frontend/hw_gif_parser, hw_transfers)
+  core/state/            registros GS (contextos 1/2, PRMODE, privilegiados SMODE/DISPFB/PMODE/CSR)   (← frontend/hw_gs_registers)
+  core/batch/            agrupación de primitivas, decisión de método por draw          (← frontend/hw_batch, decide/)
+  core/vram/             SLM 4 MiB (CPU), swizzle de todos los PSM, CLUT, autoridad por byte, coherencia y readback (← memory/, clut/, core2_renderer coherencia)
+  core/pixel/            semántica de píxel de referencia (blend, ATST, DATE, ZTST, FBA, dither, COLCLAMP) compartida con cpuref (← pixel/)
+  cpuref/                rasterizador CPU de referencia (oráculo, no se usa en producción)
+  backend/vulkan/        dispositivo, cargador dinámico, superficies y targets, pipelines y variantes, barreras/interlock, GLM, subidas (← core2_gpu, hw_gs_backend, hw_gs_vulkan_loader)
+  backend/vulkan/shaders/ GLSL → SPIR-V incrustado
+  present/               composición de display (PMODE/merge), desentrelazado, programador de presentación   (← display/, present_scheduler)
+  scale/                 escala interna entera (Sx,Sy), media píxel, escaladores de salida (área, Lanczos-2, EASU/RCAS) (← core2_present_scale, hw_scale_*)
+  platform/              interfaz mínima: superficie (VkSurface creada por el host), reloj, entorno y rutas, hilos   (← ayudantes de plataforma de L2)
+  profiles/              perfiles de juego declarativos: profiles/tekken4/ (nuevo); profiles/gt4/ solo como referencia de pruebas
+```
+
+Reglas de dependencia:
+- `core/*` no conoce Vulkan ni la plataforma.
+- `backend` depende de `core` y de `platform`.
+- `present` y `scale` cuelgan de `backend`.
+- `profiles` solo actúa a través de las opciones y los ganchos de la API.
+
+### 4b. Tareas de fundación del fork (F2)
+
+1. **Pin y comparación.**
+   - Traer L2 @ `7b9a763c` (≈1,3 MB, un solo commit, sin historial).
+   - Hacer un diff automático contra L1 `native/hw_gs` @ `b0008e8a` mediante la API de GitHub, sin clonar GT4Recomp.
+2. **Atribución.**
+   - LICENSE (Apache-2.0) y NOTICE de L2, más el aviso MIT de L1.
+   - Avisos de AMD (FSR1), xxHash y stb.
+   - Fichero `THIRD_PARTY.md` con SHA-256 por componente.
+   - Cabecera «Modified by IronGS» en cada fichero modificado (Apache §4b).
+3. **Auditoría automática de procedencia (puerta de entrada):**
+   - Búsqueda de identificadores y rutas de PCSX2 (GSRendererHW, GSTextureCache, GSState, tfx, ps_blend, EmulateAlphaTest…) en todo el árbol, comentarios incluidos.
+   - Detección de clones por tokens (p. ej. dolos/JPlag) contra el GS de PCSX2 en una revisión fijada. La ejecuta un script; **ningún agente que vaya a escribir IronGS lee el código de PCSX2**. El script solo informa de las puntuaciones y los fragmentos que coinciden.
+   - Retirar los comentarios que citan Q-GSDX-COMPARISON y sustituirlos por referencias a especificaciones propias.
+4. **Cabeceras de Khronos.** `KhronosGroup/Vulkan-Headers` en la etiqueta `vulkan-sdk-1.4.363.0` = `6802bb4733b63ed5efd3adb308a6c885ef180ea1` (Apache-2.0 OR MIT). Se sustituyen sin conflicto: son las mismas cabeceras oficiales.
+5. **Cargador dinámico.**
+   - Mantener el cargador propio de CoreGS (`hw_gs_vulkan_loader`) o adoptar volk 1.4.350 (`3ca312a4…`, MIT).
+   - **No enlazar `vulkan-1.lib`.**
+6. **Aislar GT4:**
+   - HLE de tono y canal (`core2_tone.comp`, `hw_tone_strips.comp`, `hw_scale_tone_carry.comp`), tabla de destellos (`flare_table.hpp`).
+   - Borrado doble a rayas, sprites de paleta en CPU, retención 480p y `GT4_FORCE_*`.
+   - Funciones con dirección de GT4 (`func_004A2A10`, scratchpad 0x2C0).
+   - Valores por defecto: half-pixel `native`, autoflush `sprites`, blend `high`, dither `fine`, `GT4_HW_GAME_FIXES`.
+   - `known_shader_variants.inc` (94 KB, específico de GT4).
+   - Ruta: pasan todos a `profiles/gt4/`. Las variables de entorno `GT4_*` se sustituyen por `irongs::Options`, con los valores por defecto del perfil activo.
+7. **Fuera:**
+   - Rutas Win32 (ventana de ejemplo, `GetThreadTimes`) y lanzador Rust.
+   - Regla del swapchain RDNA4 (se mantiene como solución condicionada por fabricante).
+
+### 4c. Interlock frente a las alternativas de CoreGS
+
+Estado de CoreGS [V, `IMPLEMENTATION-NOTES` IN-345/352/436/438/466/475/479]:
+- Los targets son `r32ui` storage images de palabras GS, tanto de color como de profundidad.
+- El fragment shader uber hace en shader el blend, ATST, DATE, dither, niebla y ZTST.
+- Con `VK_EXT_fragment_shader_interlock` (pixel interlock, imágenes `coherent`), las secuencias de triángulos comparten un render pass. Sin la extensión, hay una barrera por primitiva (≈7 100 barreras por fotograma).
+- Sin `coherent` el interlock diverge (269 fotogramas de menú distintos).
+- Hay interruptores para desactivarlo (`--no-interlock`, `GT4_HW_INTERLOCK=0`).
+- El modo ROP de función fija (`ropBatches`) existe, pero no es exacto para el blend.
+- La textura sobre el target actual se resuelve copiando antes del lote (`selfCopy`).
+- `VK_EXT_rasterization_order_attachment_access` y `attachment_feedback_loop_layout` aparecen en la especificación como opcionales, pero no se usan.
+
+| Mecanismo | Blend PS2 (factor > 1, `(A−B)·C>>7`, wrap COLCLAMP=0, PABE) | Feedback (leer el target al dibujar) | Profundidad (Z24/Z32 exactas, ZTE/ZMSK, AFAIL ZB_ONLY) | Fidelidad | Coste | Disponibilidad |
+|---|---|---|---|---|---|---|
+| **Interlock + storage images** (CoreGS por defecto) | Exacto: aritmética entera en el shader | Lectura y escritura ordenadas por píxel dentro del draw; entre draws, coherente | Exacto: comparación entera, Z en palabras GS | Máxima. Ya validada en IronRender 0.6–0.7 (VRAM bit-idéntica entre D3D12/ROV y Vulkan/interlock, 99,98 % de píxeles exactos frente a CPU) | Se pierden el early-Z y la compresión de color. En CoreGS, quitar el interlock apenas cambia el coste (≈2 %, IN-436/438) | NVIDIA, Intel (HD 620 lo tiene, IN-475) y AMD RDNA en Windows. RADV/Steam Deck: **a verificar en el dispositivo [H]**. Android: casi nunca [H] |
+| Barrera por primitiva (respaldo de CoreGS) | Exacto | Exacto | Exacto | Igual que interlock | Muy alto, con 7 100 barreras por fotograma | Universal (Vulkan 1.2) |
+| Función fija (ROP) + depth attachment | Solo modos expresibles con factor ≤ 0x80. Sin wrap ni PABE complejo | Necesita copias | D32F: no es exacto en Z32 > 2^24 | Parcial | El más bajo (early-Z y compresión) | Universal |
+| `rasterization_order_attachment_access` + input attachments | Exacto, con blend en shader leyendo el attachment | Exacto dentro del pass | Exacto si Z va en un color attachment `r32ui` | Alta | Medio | ARM, Qualcomm y AMD en algunos drivers. **Buena candidata para Android [H]** |
+| Copia previa (`selfCopy`) | — | Exacto para la lectura de textura sobre el target, no para el blend | — | Correcta para RTT | Coste de la copia | Universal |
+
+**Decisión propuesta:** el interlock **no se descarta; es la ruta principal** en escritorio y Steam Deck cuando existe.
+- **Por qué:** es el único mecanismo que hace exactos a la vez el blend completo de la PS2, el feedback y la Z entera sin una barrera por primitiva. Además, tenemos prueba propia de exactitud (IronRender 0.6–0.7) y CoreGS ya lo ha integrado y validado (249/250 CTest en ambos modos).
+- **Cadena de respaldo, seleccionada en tiempo de ejecución por capacidades:**
+  1. `rasterization_order_attachment_access`, sobre todo en Android (Mali/Adreno).
+  2. Barreras por lotes no solapados. Requiere un análisis de solapamiento de rectángulos por draw: es una mejora sobre «una barrera por primitiva».
+  3. ROP de función fija solo para los draws cuya clasificación demuestre que son exactos (factor ≤ 0x80, sin wrap, sin feedback, Z16/Z24).
+- **Criterio de selección:** cada respaldo debe dar la misma VRAM que la ruta con interlock en los fixtures (el oráculo `cpuref`). Si no la da, queda marcado como «aproximado» y desactivado por defecto.
+- Primera tarea de F2/F3: medir con el histograma GS de Tekken 4 cuántos draws necesitan ruta en shader.
+
+### 4d. Escalado y presentación
+
+- Escala interna entera (Sx, Sy) de 1 a 12. Es el modelo CORE2: un solo target a escala, sin copia 1×.
+- Media píxel `native` como valor de partida, a validar en Tekken 4.
+- Escalador de salida: área cuando la imagen se reduce; Lanczos-2 o EASU (FSR1) cuando se amplía; RCAS opcional. Coincide con las conclusiones de «Escalado eficiente» en TTT.
+- Una presentación por vblank del juego. El programador decide entre presentar un fotograma nuevo, retener el anterior o no presentar. Modos FIFO y Mailbox.
+- **La presentación no altera el reloj de emulación** (§5.6).
+
+### 4e. Plataforma
+
+| Plataforma | Implicación en IronGS |
+|---|---|
+| Windows | Vulkan con cargador dinámico. Interlock disponible en NVIDIA, AMD e Intel |
+| Linux / Steam Deck | El mismo código. RADV; el interlock se comprueba en el dispositivo [H] |
+| Android | Superficie que crea el host. Sin interlock; ROAA o barreras. El perfil Vulkan (1.1 o 1.3) se decide más adelante |
+
+El núcleo exige Vulkan 1.2, timeline semaphores, `fragmentStoresAndAtomics` y R32_UINT storage, igual que CoreGS. El interlock y ROAA son opcionales.
+
+---
+
+## 5. Recompilación PAL de SCES_508.78 (F1.3) — PROPUESTA
+
+### 5.1 Hechos estáticos nuevos [V] (lectura del ELF dentro de la ISO, sin extraer)
+
+- **Overlays DVP.**
+  - `.DVP.ovlytab` contiene 23 entradas de 12 B.
+  - Los LMA están en `.vudata`, entre 0x305E88 y 0x30A368, así que **el microcódigo VU va incrustado en el ELF**.
+  - Grupos:
+    - grupo 1: 18 overlays con VMA de 0x0000 a 0x3C00, hasta 0x3E90, lo que solo cabe en los 16 KiB de VU1. Hay que confirmar si es VU1 [H];
+    - grupo 2: 4 overlays con VMA hasta 0xEB8 (4 KiB): VU0 micro o VU1 [H];
+    - grupo 3: 1 overlay;
+    - dos overlays tienen «unknvma»: se cargan en una dirección dinámica.
+- **Syscalls.** El código usa ≈145 números de syscall distintos (heurística `li v1,N; syscall`): ≈107 positivos y 38 negativos (variantes de interrupción). Esa es la lista de cobertura que debe tener el kernel HLE.
+- **SetGsCrt** (syscall 2):
+  - El envoltorio está en `0x00280BE0`.
+  - Se llega por saltos de cola desde `0x0028AAC8` y `0x0028AB40` (rutinas de libgraph, probablemente `sceGsResetGraph`).
+  - Los argumentos de entrelazado, modo y FFMD llegan por registro. **El modo de vídeo se decide en tiempo de ejecución, así que hay que trazarlo; no se puede leer estáticamente.**
+- **Acceso a hardware.**
+  - `lui 0x1000` (DMAC, timers, VIF y GIF) aparece 515 veces.
+  - `0x1001` aparece 22 veces, `0x1100` (memoria VU) 28 veces y `0x1200` (GS privilegiado) 10 veces.
+  - Las únicas cadenas de rutas son `cdrom:\IRX\IOPRP243.IMG;1`, `rom0:UDNL` y `rom0:ROMVER`.
+  - **No hay IRX incrustados en el ELF** (ni una cabecera ELF en `.data`, `.rodata` ni `.vudata`).
+  - Los módulos de pad, tarjeta y sonido se cargan desde `rom0:` o desde un búfer leído de DATA.BIN, con nombres que no aparecen en claro [H].
+- **MFIFO.** `.mfifo` (0x80040 B) está en `0x00100000` y `.ot` en `0x00180040`: un anillo MFIFO de 512 KiB y una tabla de orden.
+
+### 5.2 Procedimiento reproducible (diseño)
+
+1. `tools/verify_iso`: tamaño, SHA-256, SYSTEM.CNF, ELF SHA-256 `30caf994…`. Si algo no coincide, la ejecución se rechaza.
+2. `tools/elf_extract`: lee el ELF de la ISO y lo deja en `cache/` (ignorado por Git). Comprueba su SHA-256.
+3. **EE.** Se usa `eerecomp` de ps2-web-recomp con un fichero de configuración versionado `games/tekken4/recomp.toml`, que solo contiene direcciones, no datos.
+   - Semillas: el punto de entrada, los punteros a función encontrados en `.data` y `.rodata`, las tablas de saltos y los manejadores registrados en tiempo de ejecución (INTC, DMAC, alarmas).
+   - El código que falte se ejecuta en el intérprete EE (`686d9aa2`) y se **registra**. Cada dirección registrada se convierte en una semilla nueva, en un bucle iterativo hasta cubrirlo todo.
+   - Se prueba por unidad. La salida es determinista: el mismo ELF y la misma configuración producen el mismo hash de `generated/`.
+4. **VU.**
+   - Se enumeran estáticamente los 23 overlays (`.DVP.ovlytab`) y se compilan AOT.
+   - Se registran en tiempo de ejecución los microprogramas subidos por VIF MPG desde otras zonas (equivalente a `PS2_VU_RECORD`). Los nuevos se añaden a la lista versionada, que solo guarda hashes y direcciones.
+   - Objetivo: 0 ejecuciones en el intérprete VU1 en los escenarios canónicos.
+5. **DMA, MFIFO y GIF.**
+   - DMAC completo, incluidos el modo cadena y el MFIFO con D_CTRL MFD=GIF (anillo en 0x100000, `D_RBOR/D_RBSZ`) y el drenaje parcial.
+   - Caminos GIF: PATH1 (XGKICK de VU1), PATH2 (VIF1 DIRECT/DIRECTHL) y PATH3 (DMA GIF), con su arbitraje.
+   - `sceGsSyncPath` se modela sin bucles de espera activa.
+   - Todo lo que sale del GIF entra en la cola de IronGS.
+6. **IOP.**
+   - El arranque hace `rom0:UDNL cdrom:\IRX\IOPRP243.IMG`. Los módulos de kernel que trae IOPRP243 (CDVDMAN, CDVDFSV, FILEIO, MODLOAD, THREADMAN, SIF…) los atiende la HLE del runtime.
+   - Los IRX de juego cargados desde búfer o desde el disco se interpretan en el R3000, como hace ps2-web-recomp.
+   - Hay que localizar el controlador de sonido y verificar que se carga desde memoria (como GoW II).
+7. **Vídeo.**
+   - Se trazan `SetGsCrt(interlace, omode, ffmd)` y las escrituras de SMODE1/SMODE2/DISPLAY.
+   - Si el juego ofrece un selector de 60 Hz, se respeta su elección: el runtime **sigue el modo que programa el juego**.
+   - Nunca se fuerza 60 Hz cambiando la cadencia del vblank emulado. Es decir: en PAL 50 Hz, el vblank emulado va a 50 Hz y la lógica del juego no se acelera.
+   - La adaptación a un monitor de 60, 120 o 144 Hz la hace la presentación: repite o retiene fotogramas, o usa VRR. El reloj de simulación no cambia.
+8. **Enlace.** Se compila el código generado más el runtime, IronGS y la plataforma con el clang fijado (§6). Los resultados se registran en `build/manifest.json`.
+
+---
+
+## 6. Recuperación total y versiones fijadas (F1.4) — PROPUESTA
+
+### 6.1 Qué se versiona y qué se regenera
+
+| Se versiona (GitHub, privado) | Se regenera (está en `.gitignore`) | Nunca se versiona |
+|---|---|---|
+| `docs/`, `reports/`, `tools/`, `runtime/`, `irongs/`, `platform/`, `recomp/` (código propio y los forks) | `cache/` (ELF extraído, índices) | La ISO y cualquier fichero extraído (ELF, DATA*.BIN, IOPRP, IRX) |
+| `games/tekken4/` (configuración, direcciones, hashes y lista de programas VU como hashes) | `generated/` (código C++ traducido) | Estados, tarjetas, capturas GIF y VRAM, volcados |
+| `deps.lock.json` (cada dependencia con URL, versión, commit y SHA-256) | `build*/`, `out/` | Credenciales y tokens |
+| `toolchain.lock.json` (versiones exactas y hashes de los instaladores) | `deps/` (descargas fijadas) | Binarios con código del juego (hasta que D-P5/0.7 lo decida) |
+| Fixtures sintéticos sin datos del juego, y hashes esperados | `.vkcache/` (caché de pipelines) | |
+| `LICENSE`, `NOTICE`, `THIRD_PARTY.md`, `.gitignore`, `.gitattributes` | | |
+
+### 6.2 Versiones fijadas propuestas (2026-12-05) [V: versiones y SHA consultados]
+
+| Elemento | Versión / commit | Licencia |
+|---|---|---|
+| ps2-web-recomp | `d8a0a452274447b8e1da984bba1a82f7716e3e8f` | MIT |
+| CoreGS (L2) | `7b9a763c0cddd98ed425ca9c1de51481745834ff` | Apache-2.0 |
+| CoreGS (L1, referencia MIT) | gt4-staticrecomp `b0008e8a93b05ff0556cb3347204699c225d85bc` | MIT |
+| Vulkan-Headers | `vulkan-sdk-1.4.363.0` = `6802bb4733b63ed5efd3adb308a6c885ef180ea1` | Apache-2.0 OR MIT |
+| glslangValidator | 16.2.0, SHA-256 `db832826…b6bc` (el pin de CoreGS). Subir a 16.7.0 (`d1af4663…`) solo como cambio intencionado y verificado (mismo SPIR-V o mismas pruebas) | BSD/MIT/Apache, más la excepción Bison (solo herramienta) |
+| Vulkan SDK (cargador para desarrollo y capas de validación) | LunarG 1.4.363.1 | Varias (herramienta) |
+| volk (opcional) | 1.4.350 = `3ca312a4f38baa63d8006b6905abbeeb89c8087d` | MIT |
+| SDL3 (ventana, entrada, audio; sustituye a SDL2) | `release-3.4.22` = `4efb4a0d95e8187a77f2574d197e6843e483c5bf` | Zlib |
+| xxHash | 0.8.3, vendorizado en CoreGS (la 0.8.4 existe; no se cambia sin motivo) | BSD-2 |
+| stb_image | 2.30, vendorizado en CoreGS | PD/MIT |
+| Compilador | LLVM clang **23.1.4** (`7a941dfb2877a0b8cf30323fefa85ad019e0b0f5`), el mismo que Tekken Tag (`C:\Program Files\LLVM`) | Apache-2.0 con excepción LLVM |
+| Windows SDK / CRT | 10.0.26100.0; MSVC 14.44.35207 (VS 2022 Build Tools) | MS |
+| CMake / Ninja / Python / Git | 4.4.4 / 1.13.2 / 3.10.5 / 2.47.1 (los instalados hoy) | — |
+
+Notas:
+- La versión de clang se fija por hash del instalador en `toolchain.lock.json`.
+- Linux y Steam Deck: clang 23.1.4 del mismo commit (paquete o compilado), definido en la F8.
+
+### 6.3 Procedimiento de reconstrucción en un equipo limpio
+
+1. Instalar la toolchain de `toolchain.lock.json`. `tools/bootstrap` comprueba versiones y hashes.
+2. `git clone` del repositorio privado.
+3. `tools/fetch_deps`: descarga las dependencias de `deps.lock.json` a `deps/`, comprobando el SHA-256. Si un archivo no coincide, se rechaza y no hay respaldo silencioso.
+4. `tools/verify_iso <ruta>`: comprueba la ISO del usuario (§5.2-1). La ISO no se copia.
+5. `tools/build_all <ruta ISO>`: extrae el ELF a `cache/`, ejecuta `eerecomp` y `vurecomp` hacia `generated/`, y compila.
+6. `tools/selftest`: ejecuta los fixtures sintéticos, los hashes de `generated/` y el arranque determinista de N vblank con el hash de fotograma esperado.
+
+### 6.4 Prueba obligatoria de recuperación completa — PROPUESTA
+
+- **Cuándo:**
+  - al cerrar cada fase desde la F2;
+  - antes de cualquier paquete;
+  - tras cambiar `deps.lock.json` o `toolchain.lock.json`.
+- **Dónde:**
+  - en un directorio nuevo **fuera** del proyecto, por ejemplo `%TEMP%\t4_recovery_<fecha>`, con presupuesto ≤ 3 GB, que se borra al terminar;
+  - o en un usuario o VM limpios, opcional.
+  - Nunca se copia la ISO: se pasa la ruta original, de solo lectura.
+- **Criterio de aprobado:**
+  - (a) `fetch_deps`, `verify_iso`, `build_all` y `selftest` pasan sin red, aparte de las URL fijadas;
+  - (b) el hash de `generated/` es igual al de referencia;
+  - (c) el ejecutable es igual al de referencia tras normalizar el PE (sello de tiempo), con la técnica que usó TTT en F3 de cierre;
+  - (d) los hashes de los fotogramas de los escenarios deterministas coinciden;
+  - (e) en el informe de recuperación figura cuánto disco se usó y que se limpió.
+- **Si falla:** bloquea el cierre de la fase.
+
+---
+
+## 7. Metodología de validación diferencial
+
+Sin cambios respecto a F0. Se añaden las puertas siguientes:
+- Puerta de procedencia de IronGS (§4b.3).
+- Equivalencia de los respaldos de interlock (§4c).
+- Prueba de recuperación (§6.4).
+
+---
+
+## 8. Decisiones pendientes del usuario
+
+| ID | Decisión | Recomendación |
+|---|---|---|
+| D-P1 | Base de recompilación | **Resuelta**: ps2-web-recomp @ `d8a0a45` |
+| D-P2 | Uso de los proyectos GPL de Tekken 4 | Leer solo los README; no consultar su código (coherente con 0.5) |
+| D-P3 | Nombre IronGS / IronRender | **Resuelta**: IronRender queda congelado; IronGS = fork de CoreGS |
+| D-P4 | GS principal | **Resuelta**: IronGS. El compute exacto de ps2-web-recomp queda como oráculo |
+| D-P5 / 0.7 | Distribución de ejecutables | Sigue abierta; todo lo enlazado debe ser permisivo |
+| D-P6 | Perfil Vulkan para Android | Más adelante; preferencia ROAA |
+| D-P7 | GitHub | **Resuelta**: privado |
+| **D-F1-1** | Base de IronGS: L2 Apache-2.0 @ `7b9a763c` (recomendada) o L1 MIT @ `b0008e8a`; licencia de los ficheros nuevos | L2, con los ficheros nuevos en Apache-2.0 |
+| **D-F1-2** | Aceptar el riesgo residual de sala limpia de CoreGS, condicionado a la auditoría automática de similitud (§4b.3) como puerta de la F2 | Aceptarlo con esa condición |
+| **D-F1-3** | ¿Se permite ejecutar la herramienta de similitud contra un checkout de PCSX2 fijado (GPL, solo lectura, fuera del repositorio, borrado después y sin que ningún agente lea el código)? | Sí, con un presupuesto ≤ 1 GB |
+| **D-F1-4** | Sustituir SDL2 por SDL3 en el runtime | Sí |

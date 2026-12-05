@@ -1,0 +1,1235 @@
+{
+ "summary": {
+  "identical": 0,
+  "eol_only": 4,
+  "modified": 141,
+  "only_l1": 31,
+  "only_l2": 40
+ },
+ "detail": {
+  "identical": [],
+  "eol_only": [
+   [
+    "replace/src/stb_image_impl.cpp",
+    "src/replace/src/stb_image_impl.cpp"
+   ],
+   [
+    "replace/src/xxh3_impl.cpp",
+    "src/replace/src/xxh3_impl.cpp"
+   ],
+   [
+    "replace/third_party/stb_image.h",
+    "src/replace/third_party/stb_image.h"
+   ],
+   [
+    "replace/third_party/xxhash.h",
+    "src/replace/third_party/xxhash.h"
+   ]
+  ],
+  "modified": [
+   {
+    "l1": "CMakeLists.txt",
+    "l2": "src/CMakeLists.txt",
+    "l1_lines": 226,
+    "l2_lines": 131,
+    "common_lines": 22,
+    "ratio": 0.1232
+   },
+   {
+    "l1": "cache/hw_cache.cpp",
+    "l2": "src/cache/hw_cache.cpp",
+    "l1_lines": 632,
+    "l2_lines": 632,
+    "common_lines": 629,
+    "ratio": 0.9953
+   },
+   {
+    "l1": "cache/hw_cache.hpp",
+    "l2": "src/cache/hw_cache.hpp",
+    "l1_lines": 275,
+    "l2_lines": 275,
+    "common_lines": 272,
+    "ratio": 0.9891
+   },
+   {
+    "l1": "cache/hw_cache_dirty.cpp",
+    "l2": "src/cache/hw_cache_dirty.cpp",
+    "l1_lines": 66,
+    "l2_lines": 66,
+    "common_lines": 63,
+    "ratio": 0.9545
+   },
+   {
+    "l1": "cache/hw_cache_dirty.hpp",
+    "l2": "src/cache/hw_cache_dirty.hpp",
+    "l1_lines": 55,
+    "l2_lines": 55,
+    "common_lines": 52,
+    "ratio": 0.9455
+   },
+   {
+    "l1": "cache/hw_cache_fake_gpu.cpp",
+    "l2": "src/cache/hw_cache_fake_gpu.cpp",
+    "l1_lines": 176,
+    "l2_lines": 176,
+    "common_lines": 173,
+    "ratio": 0.983
+   },
+   {
+    "l1": "cache/hw_cache_fake_gpu.hpp",
+    "l2": "src/cache/hw_cache_fake_gpu.hpp",
+    "l1_lines": 67,
+    "l2_lines": 67,
+    "common_lines": 64,
+    "ratio": 0.9552
+   },
+   {
+    "l1": "cache/hw_cache_geometry.cpp",
+    "l2": "src/cache/hw_cache_geometry.cpp",
+    "l1_lines": 309,
+    "l2_lines": 309,
+    "common_lines": 306,
+    "ratio": 0.9903
+   },
+   {
+    "l1": "cache/hw_cache_geometry.hpp",
+    "l2": "src/cache/hw_cache_geometry.hpp",
+    "l1_lines": 148,
+    "l2_lines": 148,
+    "common_lines": 144,
+    "ratio": 0.973
+   },
+   {
+    "l1": "cache/hw_cache_tests.cpp",
+    "l2": "src/cache/hw_cache_tests.cpp",
+    "l1_lines": 657,
+    "l2_lines": 657,
+    "common_lines": 654,
+    "ratio": 0.9954
+   },
+   {
+    "l1": "clut/hw_clut.cpp",
+    "l2": "src/clut/hw_clut.cpp",
+    "l1_lines": 547,
+    "l2_lines": 552,
+    "common_lines": 541,
+    "ratio": 0.9845
+   },
+   {
+    "l1": "clut/hw_clut.hpp",
+    "l2": "src/clut/hw_clut.hpp",
+    "l1_lines": 171,
+    "l2_lines": 179,
+    "common_lines": 165,
+    "ratio": 0.9429
+   },
+   {
+    "l1": "core2/core2_depth_alias.cpp",
+    "l2": "src/core2/core2_depth_alias.cpp",
+    "l1_lines": 144,
+    "l2_lines": 145,
+    "common_lines": 141,
+    "ratio": 0.9758
+   },
+   {
+    "l1": "core2/core2_depth_alias.hpp",
+    "l2": "src/core2/core2_depth_alias.hpp",
+    "l1_lines": 37,
+    "l2_lines": 38,
+    "common_lines": 33,
+    "ratio": 0.88
+   },
+   {
+    "l1": "core2/core2_depth_alias_fixture.cpp",
+    "l2": "src/core2/core2_depth_alias_fixture.cpp",
+    "l1_lines": 162,
+    "l2_lines": 163,
+    "common_lines": 155,
+    "ratio": 0.9538
+   },
+   {
+    "l1": "core2/core2_gpu.cpp",
+    "l2": "src/core2/core2_gpu.cpp",
+    "l1_lines": 4547,
+    "l2_lines": 4810,
+    "common_lines": 4192,
+    "ratio": 0.896
+   },
+   {
+    "l1": "core2/core2_gpu.hpp",
+    "l2": "src/core2/core2_gpu.hpp",
+    "l1_lines": 290,
+    "l2_lines": 313,
+    "common_lines": 283,
+    "ratio": 0.9386
+   },
+   {
+    "l1": "core2/core2_renderer.cpp",
+    "l2": "src/core2/core2_renderer.cpp",
+    "l1_lines": 5397,
+    "l2_lines": 5760,
+    "common_lines": 5085,
+    "ratio": 0.9115
+   },
+   {
+    "l1": "core2/core2_renderer.hpp",
+    "l2": "src/core2/core2_renderer.hpp",
+    "l1_lines": 160,
+    "l2_lines": 180,
+    "common_lines": 154,
+    "ratio": 0.9059
+   },
+   {
+    "l1": "core2/core2_replace.cpp",
+    "l2": "src/core2/core2_replace.cpp",
+    "l1_lines": 131,
+    "l2_lines": 132,
+    "common_lines": 128,
+    "ratio": 0.9734
+   },
+   {
+    "l1": "core2/core2_replace.hpp",
+    "l2": "src/core2/core2_replace.hpp",
+    "l1_lines": 70,
+    "l2_lines": 71,
+    "common_lines": 67,
+    "ratio": 0.9504
+   },
+   {
+    "l1": "core2/core2_upload.cpp",
+    "l2": "src/core2/core2_upload.cpp",
+    "l1_lines": 377,
+    "l2_lines": 378,
+    "common_lines": 371,
+    "ratio": 0.9828
+   },
+   {
+    "l1": "core2/core2_upload.hpp",
+    "l2": "src/core2/core2_upload.hpp",
+    "l1_lines": 48,
+    "l2_lines": 49,
+    "common_lines": 44,
+    "ratio": 0.9072
+   },
+   {
+    "l1": "core2/core2_upload_fixture.cpp",
+    "l2": "src/core2/core2_upload_fixture.cpp",
+    "l1_lines": 254,
+    "l2_lines": 255,
+    "common_lines": 241,
+    "ratio": 0.947
+   },
+   {
+    "l1": "cpuref/cpuref_draw.cpp",
+    "l2": "src/cpuref/cpuref_draw.cpp",
+    "l1_lines": 682,
+    "l2_lines": 696,
+    "common_lines": 675,
+    "ratio": 0.9797
+   },
+   {
+    "l1": "cpuref/cpuref_draw.hpp",
+    "l2": "src/cpuref/cpuref_draw.hpp",
+    "l1_lines": 58,
+    "l2_lines": 58,
+    "common_lines": 55,
+    "ratio": 0.9483
+   },
+   {
+    "l1": "cpuref/cpuref_memory.cpp",
+    "l2": "src/cpuref/cpuref_memory.cpp",
+    "l1_lines": 92,
+    "l2_lines": 92,
+    "common_lines": 89,
+    "ratio": 0.9674
+   },
+   {
+    "l1": "cpuref/cpuref_memory.hpp",
+    "l2": "src/cpuref/cpuref_memory.hpp",
+    "l1_lines": 54,
+    "l2_lines": 54,
+    "common_lines": 51,
+    "ratio": 0.9444
+   },
+   {
+    "l1": "cpuref/cpuref_renderer.cpp",
+    "l2": "src/cpuref/cpuref_renderer.cpp",
+    "l1_lines": 221,
+    "l2_lines": 221,
+    "common_lines": 218,
+    "ratio": 0.9864
+   },
+   {
+    "l1": "cpuref/cpuref_renderer.hpp",
+    "l2": "src/cpuref/cpuref_renderer.hpp",
+    "l1_lines": 136,
+    "l2_lines": 136,
+    "common_lines": 132,
+    "ratio": 0.9706
+   },
+   {
+    "l1": "cpuref/cpuref_replay.cpp",
+    "l2": "src/cpuref/cpuref_replay.cpp",
+    "l1_lines": 255,
+    "l2_lines": 255,
+    "common_lines": 252,
+    "ratio": 0.9882
+   },
+   {
+    "l1": "cpuref/cpuref_replay.hpp",
+    "l2": "src/cpuref/cpuref_replay.hpp",
+    "l1_lines": 92,
+    "l2_lines": 92,
+    "common_lines": 87,
+    "ratio": 0.9457
+   },
+   {
+    "l1": "cpuref/cpuref_replay_v2.cpp",
+    "l2": "src/cpuref/cpuref_replay_v2.cpp",
+    "l1_lines": 178,
+    "l2_lines": 178,
+    "common_lines": 174,
+    "ratio": 0.9775
+   },
+   {
+    "l1": "cpuref/cpuref_vram_dump.cpp",
+    "l2": "src/cpuref/cpuref_vram_dump.cpp",
+    "l1_lines": 103,
+    "l2_lines": 103,
+    "common_lines": 99,
+    "ratio": 0.9612
+   },
+   {
+    "l1": "cpuref/hw_cpuref_replay.cpp",
+    "l2": "src/cpuref/hw_cpuref_replay.cpp",
+    "l1_lines": 170,
+    "l2_lines": 169,
+    "common_lines": 150,
+    "ratio": 0.885
+   },
+   {
+    "l1": "cpuref/tests/cpuref_replay_v2_tests.cpp",
+    "l2": "src/cpuref/tests/cpuref_replay_v2_tests.cpp",
+    "l1_lines": 264,
+    "l2_lines": 264,
+    "common_lines": 259,
+    "ratio": 0.9811
+   },
+   {
+    "l1": "cpuref/tests/cpuref_tests.cpp",
+    "l2": "src/cpuref/tests/cpuref_tests.cpp",
+    "l1_lines": 611,
+    "l2_lines": 612,
+    "common_lines": 607,
+    "ratio": 0.9926
+   },
+   {
+    "l1": "cpuref/tests/cpuref_vram_dump_tests.cpp",
+    "l2": "src/cpuref/tests/cpuref_vram_dump_tests.cpp",
+    "l1_lines": 196,
+    "l2_lines": 196,
+    "common_lines": 193,
+    "ratio": 0.9847
+   },
+   {
+    "l1": "decide/hw_gs_decide.cpp",
+    "l2": "src/decide/hw_gs_decide.cpp",
+    "l1_lines": 966,
+    "l2_lines": 966,
+    "common_lines": 963,
+    "ratio": 0.9969
+   },
+   {
+    "l1": "decide/hw_gs_decide.hpp",
+    "l2": "src/decide/hw_gs_decide.hpp",
+    "l1_lines": 639,
+    "l2_lines": 627,
+    "common_lines": 621,
+    "ratio": 0.981
+   },
+   {
+    "l1": "decide/hw_gs_decide_extra.cpp",
+    "l2": "src/decide/hw_gs_decide_extra.cpp",
+    "l1_lines": 432,
+    "l2_lines": 406,
+    "common_lines": 402,
+    "ratio": 0.9594
+   },
+   {
+    "l1": "decide/hw_gs_decide_fixture.cpp",
+    "l2": "src/decide/hw_gs_decide_fixture.cpp",
+    "l1_lines": 1038,
+    "l2_lines": 1014,
+    "common_lines": 1008,
+    "ratio": 0.9825
+   },
+   {
+    "l1": "display/hw_gs_display.cpp",
+    "l2": "src/display/hw_gs_display.cpp",
+    "l1_lines": 852,
+    "l2_lines": 852,
+    "common_lines": 848,
+    "ratio": 0.9953
+   },
+   {
+    "l1": "display/hw_gs_display.hpp",
+    "l2": "src/display/hw_gs_display.hpp",
+    "l1_lines": 340,
+    "l2_lines": 340,
+    "common_lines": 336,
+    "ratio": 0.9882
+   },
+   {
+    "l1": "display/hw_gs_display_fixture.cpp",
+    "l2": "src/display/hw_gs_display_fixture.cpp",
+    "l1_lines": 767,
+    "l2_lines": 767,
+    "common_lines": 761,
+    "ratio": 0.9922
+   },
+   {
+    "l1": "frontend/hw_batch.cpp",
+    "l2": "src/frontend/hw_batch.cpp",
+    "l1_lines": 485,
+    "l2_lines": 545,
+    "common_lines": 481,
+    "ratio": 0.934
+   },
+   {
+    "l1": "frontend/hw_batch.hpp",
+    "l2": "src/frontend/hw_batch.hpp",
+    "l1_lines": 133,
+    "l2_lines": 170,
+    "common_lines": 130,
+    "ratio": 0.8581
+   },
+   {
+    "l1": "frontend/hw_front_end.cpp",
+    "l2": "src/frontend/hw_front_end.cpp",
+    "l1_lines": 1048,
+    "l2_lines": 1283,
+    "common_lines": 963,
+    "ratio": 0.8263
+   },
+   {
+    "l1": "frontend/hw_front_end.hpp",
+    "l2": "src/frontend/hw_front_end.hpp",
+    "l1_lines": 227,
+    "l2_lines": 275,
+    "common_lines": 219,
+    "ratio": 0.8725
+   },
+   {
+    "l1": "frontend/hw_gif_parser.cpp",
+    "l2": "src/frontend/hw_gif_parser.cpp",
+    "l1_lines": 351,
+    "l2_lines": 352,
+    "common_lines": 347,
+    "ratio": 0.9872
+   },
+   {
+    "l1": "frontend/hw_gif_parser.hpp",
+    "l2": "src/frontend/hw_gif_parser.hpp",
+    "l1_lines": 121,
+    "l2_lines": 122,
+    "common_lines": 117,
+    "ratio": 0.963
+   },
+   {
+    "l1": "frontend/hw_gs_counters.hpp",
+    "l2": "src/frontend/hw_gs_counters.hpp",
+    "l1_lines": 78,
+    "l2_lines": 79,
+    "common_lines": 75,
+    "ratio": 0.9554
+   },
+   {
+    "l1": "frontend/hw_gs_registers.cpp",
+    "l2": "src/frontend/hw_gs_registers.cpp",
+    "l1_lines": 212,
+    "l2_lines": 213,
+    "common_lines": 209,
+    "ratio": 0.9835
+   },
+   {
+    "l1": "frontend/hw_gs_registers.hpp",
+    "l2": "src/frontend/hw_gs_registers.hpp",
+    "l1_lines": 158,
+    "l2_lines": 159,
+    "common_lines": 155,
+    "ratio": 0.9779
+   },
+   {
+    "l1": "frontend/hw_gs_types.hpp",
+    "l2": "src/frontend/hw_gs_types.hpp",
+    "l1_lines": 224,
+    "l2_lines": 225,
+    "common_lines": 220,
+    "ratio": 0.98
+   },
+   {
+    "l1": "frontend/hw_transfers.cpp",
+    "l2": "src/frontend/hw_transfers.cpp",
+    "l1_lines": 228,
+    "l2_lines": 229,
+    "common_lines": 225,
+    "ratio": 0.9847
+   },
+   {
+    "l1": "frontend/hw_transfers.hpp",
+    "l2": "src/frontend/hw_transfers.hpp",
+    "l1_lines": 134,
+    "l2_lines": 135,
+    "common_lines": 131,
+    "ratio": 0.974
+   },
+   {
+    "l1": "frontend/tests/hw_m3_tests.cpp",
+    "l2": "src/frontend/tests/hw_m3_tests.cpp",
+    "l1_lines": 1633,
+    "l2_lines": 2218,
+    "common_lines": 1628,
+    "ratio": 0.8455
+   },
+   {
+    "l1": "hw_gs_backend.cpp",
+    "l2": "src/hw_gs_backend.cpp",
+    "l1_lines": 1937,
+    "l2_lines": 2258,
+    "common_lines": 1688,
+    "ratio": 0.8048
+   },
+   {
+    "l1": "hw_gs_options.cpp",
+    "l2": "src/hw_gs_options.cpp",
+    "l1_lines": 320,
+    "l2_lines": 303,
+    "common_lines": 217,
+    "ratio": 0.6966
+   },
+   {
+    "l1": "hw_gs_present_rect.hpp",
+    "l2": "src/hw_gs_present_rect.hpp",
+    "l1_lines": 81,
+    "l2_lines": 82,
+    "common_lines": 76,
+    "ratio": 0.9325
+   },
+   {
+    "l1": "hw_gs_vulkan_loader.cpp",
+    "l2": "src/hw_gs_vulkan_loader.cpp",
+    "l1_lines": 126,
+    "l2_lines": 224,
+    "common_lines": 72,
+    "ratio": 0.4114
+   },
+   {
+    "l1": "hw_gs_vulkan_loader.hpp",
+    "l2": "src/hw_gs_vulkan_loader.hpp",
+    "l1_lines": 125,
+    "l2_lines": 146,
+    "common_lines": 33,
+    "ratio": 0.2435
+   },
+   {
+    "l1": "hw_options_fixture.cpp",
+    "l2": "src/hw_options_fixture.cpp",
+    "l1_lines": 190,
+    "l2_lines": 172,
+    "common_lines": 107,
+    "ratio": 0.5912
+   },
+   {
+    "l1": "hw_present_latency.hpp",
+    "l2": "src/hw_present_latency.hpp",
+    "l1_lines": 132,
+    "l2_lines": 132,
+    "common_lines": 130,
+    "ratio": 0.9848
+   },
+   {
+    "l1": "hw_present_latency_fixture.cpp",
+    "l2": "src/hw_present_latency_fixture.cpp",
+    "l1_lines": 137,
+    "l2_lines": 137,
+    "common_lines": 136,
+    "ratio": 0.9927
+   },
+   {
+    "l1": "hw_present_spacing.hpp",
+    "l2": "src/hw_present_spacing.hpp",
+    "l1_lines": 58,
+    "l2_lines": 58,
+    "common_lines": 56,
+    "ratio": 0.9655
+   },
+   {
+    "l1": "hw_present_spacing_fixture.cpp",
+    "l2": "src/hw_present_spacing_fixture.cpp",
+    "l1_lines": 90,
+    "l2_lines": 90,
+    "common_lines": 89,
+    "ratio": 0.9889
+   },
+   {
+    "l1": "lod/hw_gs_lod.cpp",
+    "l2": "src/lod/hw_gs_lod.cpp",
+    "l1_lines": 233,
+    "l2_lines": 233,
+    "common_lines": 230,
+    "ratio": 0.9871
+   },
+   {
+    "l1": "lod/hw_gs_lod.hpp",
+    "l2": "src/lod/hw_gs_lod.hpp",
+    "l1_lines": 128,
+    "l2_lines": 128,
+    "common_lines": 125,
+    "ratio": 0.9766
+   },
+   {
+    "l1": "lod/hw_gs_lod_fixture.cpp",
+    "l2": "src/lod/hw_gs_lod_fixture.cpp",
+    "l1_lines": 283,
+    "l2_lines": 283,
+    "common_lines": 281,
+    "ratio": 0.9929
+   },
+   {
+    "l1": "memory/hw_memory.cpp",
+    "l2": "src/memory/hw_memory.cpp",
+    "l1_lines": 755,
+    "l2_lines": 755,
+    "common_lines": 752,
+    "ratio": 0.996
+   },
+   {
+    "l1": "memory/hw_memory.hpp",
+    "l2": "src/memory/hw_memory.hpp",
+    "l1_lines": 298,
+    "l2_lines": 298,
+    "common_lines": 293,
+    "ratio": 0.9832
+   },
+   {
+    "l1": "memory/hw_memory_tests.cpp",
+    "l2": "src/memory/hw_memory_tests.cpp",
+    "l1_lines": 571,
+    "l2_lines": 571,
+    "common_lines": 569,
+    "ratio": 0.9965
+   },
+   {
+    "l1": "pixel/hw_gs_pixel.cpp",
+    "l2": "src/pixel/hw_gs_pixel.cpp",
+    "l1_lines": 568,
+    "l2_lines": 568,
+    "common_lines": 565,
+    "ratio": 0.9947
+   },
+   {
+    "l1": "pixel/hw_gs_pixel.hpp",
+    "l2": "src/pixel/hw_gs_pixel.hpp",
+    "l1_lines": 270,
+    "l2_lines": 270,
+    "common_lines": 267,
+    "ratio": 0.9889
+   },
+   {
+    "l1": "pixel/hw_gs_pixel_fixture.cpp",
+    "l2": "src/pixel/hw_gs_pixel_fixture.cpp",
+    "l1_lines": 870,
+    "l2_lines": 870,
+    "common_lines": 866,
+    "ratio": 0.9954
+   },
+   {
+    "l1": "replace/include/hw_gs_replace/clut.hpp",
+    "l2": "src/replace/include/hw_gs_replace/clut.hpp",
+    "l1_lines": 39,
+    "l2_lines": 40,
+    "common_lines": 38,
+    "ratio": 0.962
+   },
+   {
+    "l1": "replace/include/hw_gs_replace/gs_types.hpp",
+    "l2": "src/replace/include/hw_gs_replace/gs_types.hpp",
+    "l1_lines": 132,
+    "l2_lines": 133,
+    "common_lines": 131,
+    "ratio": 0.9887
+   },
+   {
+    "l1": "replace/include/hw_gs_replace/images.hpp",
+    "l2": "src/replace/include/hw_gs_replace/images.hpp",
+    "l1_lines": 58,
+    "l2_lines": 59,
+    "common_lines": 57,
+    "ratio": 0.9744
+   },
+   {
+    "l1": "replace/include/hw_gs_replace/keys.hpp",
+    "l2": "src/replace/include/hw_gs_replace/keys.hpp",
+    "l1_lines": 83,
+    "l2_lines": 84,
+    "common_lines": 80,
+    "ratio": 0.9581
+   },
+   {
+    "l1": "replace/include/hw_gs_replace/names.hpp",
+    "l2": "src/replace/include/hw_gs_replace/names.hpp",
+    "l1_lines": 58,
+    "l2_lines": 59,
+    "common_lines": 57,
+    "ratio": 0.9744
+   },
+   {
+    "l1": "replace/include/hw_gs_replace/packs.hpp",
+    "l2": "src/replace/include/hw_gs_replace/packs.hpp",
+    "l1_lines": 97,
+    "l2_lines": 98,
+    "common_lines": 96,
+    "ratio": 0.9846
+   },
+   {
+    "l1": "replace/include/hw_gs_replace/xxh3.hpp",
+    "l2": "src/replace/include/hw_gs_replace/xxh3.hpp",
+    "l1_lines": 29,
+    "l2_lines": 30,
+    "common_lines": 28,
+    "ratio": 0.9492
+   },
+   {
+    "l1": "replace/src/clut.cpp",
+    "l2": "src/replace/src/clut.cpp",
+    "l1_lines": 101,
+    "l2_lines": 102,
+    "common_lines": 100,
+    "ratio": 0.9852
+   },
+   {
+    "l1": "replace/src/gs_types.cpp",
+    "l2": "src/replace/src/gs_types.cpp",
+    "l1_lines": 156,
+    "l2_lines": 157,
+    "common_lines": 155,
+    "ratio": 0.9904
+   },
+   {
+    "l1": "replace/src/images.cpp",
+    "l2": "src/replace/src/images.cpp",
+    "l1_lines": 348,
+    "l2_lines": 349,
+    "common_lines": 347,
+    "ratio": 0.9957
+   },
+   {
+    "l1": "replace/src/keys.cpp",
+    "l2": "src/replace/src/keys.cpp",
+    "l1_lines": 334,
+    "l2_lines": 335,
+    "common_lines": 333,
+    "ratio": 0.9955
+   },
+   {
+    "l1": "replace/src/names.cpp",
+    "l2": "src/replace/src/names.cpp",
+    "l1_lines": 280,
+    "l2_lines": 281,
+    "common_lines": 279,
+    "ratio": 0.9947
+   },
+   {
+    "l1": "replace/src/packs.cpp",
+    "l2": "src/replace/src/packs.cpp",
+    "l1_lines": 231,
+    "l2_lines": 232,
+    "common_lines": 230,
+    "ratio": 0.9935
+   },
+   {
+    "l1": "replace/src/xxh3.cpp",
+    "l2": "src/replace/src/xxh3.cpp",
+    "l1_lines": 41,
+    "l2_lines": 42,
+    "common_lines": 40,
+    "ratio": 0.9639
+   },
+   {
+    "l1": "replace/tests/hw_gs_replace_tests.cpp",
+    "l2": "src/replace/tests/hw_gs_replace_tests.cpp",
+    "l1_lines": 783,
+    "l2_lines": 834,
+    "common_lines": 771,
+    "ratio": 0.9536
+   },
+   {
+    "l1": "replace/tests/png_encode.cpp",
+    "l2": "src/replace/src/png_encode.cpp",
+    "l1_lines": 102,
+    "l2_lines": 103,
+    "common_lines": 101,
+    "ratio": 0.9854
+   },
+   {
+    "l1": "replace/tests/png_encode.hpp",
+    "l2": "src/replace/src/png_encode.hpp",
+    "l1_lines": 18,
+    "l2_lines": 19,
+    "common_lines": 17,
+    "ratio": 0.9189
+   },
+   {
+    "l1": "replace/tests/reference_gs_memory.cpp",
+    "l2": "src/replace/tests/reference_gs_memory.cpp",
+    "l1_lines": 215,
+    "l2_lines": 216,
+    "common_lines": 214,
+    "ratio": 0.993
+   },
+   {
+    "l1": "replace/tests/reference_gs_memory.hpp",
+    "l2": "src/replace/tests/reference_gs_memory.hpp",
+    "l1_lines": 44,
+    "l2_lines": 45,
+    "common_lines": 43,
+    "ratio": 0.9663
+   },
+   {
+    "l1": "shaders/CMakeLists.txt",
+    "l2": "src/shaders/CMakeLists.txt",
+    "l1_lines": 146,
+    "l2_lines": 125,
+    "common_lines": 29,
+    "ratio": 0.214
+   },
+   {
+    "l1": "shaders/core2_clut_target.comp",
+    "l2": "src/shaders/core2_clut_target.comp",
+    "l1_lines": 101,
+    "l2_lines": 101,
+    "common_lines": 99,
+    "ratio": 0.9802
+   },
+   {
+    "l1": "shaders/core2_compose.comp",
+    "l2": "src/shaders/core2_compose.comp",
+    "l1_lines": 121,
+    "l2_lines": 121,
+    "common_lines": 120,
+    "ratio": 0.9917
+   },
+   {
+    "l1": "shaders/core2_fill.comp",
+    "l2": "src/shaders/core2_fill.comp",
+    "l1_lines": 106,
+    "l2_lines": 106,
+    "common_lines": 104,
+    "ratio": 0.9811
+   },
+   {
+    "l1": "shaders/core2_materialize.comp",
+    "l2": "src/shaders/core2_materialize.comp",
+    "l1_lines": 49,
+    "l2_lines": 49,
+    "common_lines": 48,
+    "ratio": 0.9796
+   },
+   {
+    "l1": "shaders/core2_patch.comp",
+    "l2": "src/shaders/core2_patch.comp",
+    "l1_lines": 46,
+    "l2_lines": 46,
+    "common_lines": 45,
+    "ratio": 0.9783
+   },
+   {
+    "l1": "shaders/core2_patch_glm.comp",
+    "l2": "src/shaders/core2_patch_glm.comp",
+    "l1_lines": 43,
+    "l2_lines": 43,
+    "common_lines": 42,
+    "ratio": 0.9767
+   },
+   {
+    "l1": "shaders/core2_present_scale.comp",
+    "l2": "src/shaders/core2_present_scale.comp",
+    "l1_lines": 225,
+    "l2_lines": 225,
+    "common_lines": 224,
+    "ratio": 0.9956
+   },
+   {
+    "l1": "shaders/core2_reduce.comp",
+    "l2": "src/shaders/core2_reduce.comp",
+    "l1_lines": 35,
+    "l2_lines": 35,
+    "common_lines": 34,
+    "ratio": 0.9714
+   },
+   {
+    "l1": "shaders/core2_tone.comp",
+    "l2": "src/shaders/core2_tone.comp",
+    "l1_lines": 36,
+    "l2_lines": 36,
+    "common_lines": 33,
+    "ratio": 0.9167
+   },
+   {
+    "l1": "shaders/embed_spirv.cmake",
+    "l2": "src/shaders/embed_spirv.cmake",
+    "l1_lines": 34,
+    "l2_lines": 33,
+    "common_lines": 28,
+    "ratio": 0.8358
+   },
+   {
+    "l1": "shaders/hw_blend_exact.comp",
+    "l2": "src/shaders/hw_blend_exact.comp",
+    "l1_lines": 49,
+    "l2_lines": 49,
+    "common_lines": 48,
+    "ratio": 0.9796
+   },
+   {
+    "l1": "shaders/hw_deinterlace_scaled.comp",
+    "l2": "src/shaders/hw_deinterlace_scaled.comp",
+    "l1_lines": 158,
+    "l2_lines": 174,
+    "common_lines": 156,
+    "ratio": 0.9398
+   },
+   {
+    "l1": "shaders/hw_display_compose.comp",
+    "l2": "src/shaders/hw_display_compose.comp",
+    "l1_lines": 110,
+    "l2_lines": 110,
+    "common_lines": 109,
+    "ratio": 0.9909
+   },
+   {
+    "l1": "shaders/hw_display_compose_scaled.comp",
+    "l2": "src/shaders/hw_display_compose_scaled.comp",
+    "l1_lines": 152,
+    "l2_lines": 152,
+    "common_lines": 151,
+    "ratio": 0.9934
+   },
+   {
+    "l1": "shaders/hw_glm_clut.comp",
+    "l2": "src/shaders/hw_glm_clut.comp",
+    "l1_lines": 68,
+    "l2_lines": 68,
+    "common_lines": 67,
+    "ratio": 0.9853
+   },
+   {
+    "l1": "shaders/hw_glm_common.glsl",
+    "l2": "src/shaders/hw_glm_common.glsl",
+    "l1_lines": 70,
+    "l2_lines": 70,
+    "common_lines": 69,
+    "ratio": 0.9857
+   },
+   {
+    "l1": "shaders/hw_glm_decode.comp",
+    "l2": "src/shaders/hw_glm_decode.comp",
+    "l1_lines": 144,
+    "l2_lines": 144,
+    "common_lines": 143,
+    "ratio": 0.9931
+   },
+   {
+    "l1": "shaders/hw_glm_host_upload.comp",
+    "l2": "src/shaders/hw_glm_host_upload.comp",
+    "l1_lines": 54,
+    "l2_lines": 54,
+    "common_lines": 53,
+    "ratio": 0.9815
+   },
+   {
+    "l1": "shaders/hw_glm_merge.comp",
+    "l2": "src/shaders/hw_glm_merge.comp",
+    "l1_lines": 34,
+    "l2_lines": 34,
+    "common_lines": 33,
+    "ratio": 0.9706
+   },
+   {
+    "l1": "shaders/hw_glm_swizzle.comp",
+    "l2": "src/shaders/hw_glm_swizzle.comp",
+    "l1_lines": 38,
+    "l2_lines": 38,
+    "common_lines": 37,
+    "ratio": 0.9737
+   },
+   {
+    "l1": "shaders/hw_glm_unswizzle.comp",
+    "l2": "src/shaders/hw_glm_unswizzle.comp",
+    "l1_lines": 37,
+    "l2_lines": 37,
+    "common_lines": 35,
+    "ratio": 0.9459
+   },
+   {
+    "l1": "shaders/hw_hud.frag",
+    "l2": "src/shaders/hw_hud.frag",
+    "l1_lines": 12,
+    "l2_lines": 13,
+    "common_lines": 11,
+    "ratio": 0.88
+   },
+   {
+    "l1": "shaders/hw_hud.vert",
+    "l2": "src/shaders/hw_hud.vert",
+    "l1_lines": 16,
+    "l2_lines": 17,
+    "common_lines": 15,
+    "ratio": 0.9091
+   },
+   {
+    "l1": "shaders/hw_pixel_core.glsl",
+    "l2": "src/shaders/hw_pixel_core.glsl",
+    "l1_lines": 500,
+    "l2_lines": 500,
+    "common_lines": 499,
+    "ratio": 0.998
+   },
+   {
+    "l1": "shaders/hw_pixel_exact.comp",
+    "l2": "src/shaders/hw_pixel_exact.comp",
+    "l1_lines": 127,
+    "l2_lines": 127,
+    "common_lines": 126,
+    "ratio": 0.9921
+   },
+   {
+    "l1": "shaders/hw_pixel_gpu_fixture.cpp",
+    "l2": "src/shaders/hw_pixel_gpu_fixture.cpp",
+    "l1_lines": 758,
+    "l2_lines": 766,
+    "common_lines": 750,
+    "ratio": 0.9843
+   },
+   {
+    "l1": "shaders/hw_pixel_uber.frag",
+    "l2": "src/shaders/hw_pixel_uber.frag",
+    "l1_lines": 709,
+    "l2_lines": 728,
+    "common_lines": 695,
+    "ratio": 0.9673
+   },
+   {
+    "l1": "shaders/hw_postfx_fxaa.comp",
+    "l2": "src/shaders/hw_postfx_fxaa.comp",
+    "l1_lines": 136,
+    "l2_lines": 136,
+    "common_lines": 135,
+    "ratio": 0.9926
+   },
+   {
+    "l1": "shaders/hw_scale_tone_carry.comp",
+    "l2": "src/shaders/hw_scale_tone_carry.comp",
+    "l1_lines": 130,
+    "l2_lines": 130,
+    "common_lines": 128,
+    "ratio": 0.9846
+   },
+   {
+    "l1": "shaders/hw_scale_upsample.comp",
+    "l2": "src/shaders/hw_scale_upsample.comp",
+    "l1_lines": 88,
+    "l2_lines": 88,
+    "common_lines": 84,
+    "ratio": 0.9545
+   },
+   {
+    "l1": "shaders/hw_shader_blobs.hpp",
+    "l2": "src/shaders/hw_shader_blobs.hpp",
+    "l1_lines": 98,
+    "l2_lines": 107,
+    "common_lines": 94,
+    "ratio": 0.9171
+   },
+   {
+    "l1": "shaders/hw_tone_strips.comp",
+    "l2": "src/shaders/hw_tone_strips.comp",
+    "l1_lines": 66,
+    "l2_lines": 66,
+    "common_lines": 63,
+    "ratio": 0.9545
+   },
+   {
+    "l1": "shaders/hw_vertex.vert",
+    "l2": "src/shaders/hw_vertex.vert",
+    "l1_lines": 75,
+    "l2_lines": 106,
+    "common_lines": 70,
+    "ratio": 0.7735
+   },
+   {
+    "l1": "writeback/hw_gs_present_scheduler.cpp",
+    "l2": "src/writeback/hw_gs_present_scheduler.cpp",
+    "l1_lines": 55,
+    "l2_lines": 56,
+    "common_lines": 52,
+    "ratio": 0.9369
+   },
+   {
+    "l1": "writeback/hw_gs_present_scheduler.hpp",
+    "l2": "src/writeback/hw_gs_present_scheduler.hpp",
+    "l1_lines": 87,
+    "l2_lines": 88,
+    "common_lines": 84,
+    "ratio": 0.96
+   },
+   {
+    "l1": "writeback/hw_gs_vulkan_device_table.cpp",
+    "l2": "src/writeback/hw_gs_vulkan_device_table.cpp",
+    "l1_lines": 93,
+    "l2_lines": 107,
+    "common_lines": 29,
+    "ratio": 0.29
+   },
+   {
+    "l1": "writeback/hw_gs_vulkan_device_table.hpp",
+    "l2": "src/writeback/hw_gs_vulkan_device_table.hpp",
+    "l1_lines": 145,
+    "l2_lines": 146,
+    "common_lines": 15,
+    "ratio": 0.1031
+   },
+   {
+    "l1": "writeback/hw_gs_writeback.cpp",
+    "l2": "src/writeback/hw_gs_writeback.cpp",
+    "l1_lines": 3822,
+    "l2_lines": 3854,
+    "common_lines": 3749,
+    "ratio": 0.9768
+   },
+   {
+    "l1": "writeback/hw_gs_writeback.hpp",
+    "l2": "src/writeback/hw_gs_writeback.hpp",
+    "l1_lines": 412,
+    "l2_lines": 431,
+    "common_lines": 390,
+    "ratio": 0.9253
+   },
+   {
+    "l1": "writeback/hw_gs_writeback_gpu.cpp",
+    "l2": "src/writeback/hw_gs_writeback_gpu.cpp",
+    "l1_lines": 4020,
+    "l2_lines": 4045,
+    "common_lines": 3679,
+    "ratio": 0.9123
+   },
+   {
+    "l1": "writeback/hw_gs_writeback_gpu.hpp",
+    "l2": "src/writeback/hw_gs_writeback_gpu.hpp",
+    "l1_lines": 409,
+    "l2_lines": 429,
+    "common_lines": 396,
+    "ratio": 0.9451
+   },
+   {
+    "l1": "writeback/hw_writeback_replay.cpp",
+    "l2": "src/writeback/hw_writeback_replay.cpp",
+    "l1_lines": 664,
+    "l2_lines": 672,
+    "common_lines": 640,
+    "ratio": 0.9581
+   },
+   {
+    "l1": "writeback/hw_writeback_replay_target.hpp",
+    "l2": "src/writeback/hw_writeback_replay_target.hpp",
+    "l1_lines": 102,
+    "l2_lines": 103,
+    "common_lines": 98,
+    "ratio": 0.9561
+   },
+   {
+    "l1": "writeback/tests/hw_writeback_tests.cpp",
+    "l2": "src/writeback/tests/hw_writeback_tests.cpp",
+    "l1_lines": 6652,
+    "l2_lines": 7438,
+    "common_lines": 6435,
+    "ratio": 0.9134
+   }
+  ],
+  "only_l1": [
+   "cache/CMakeLists.txt",
+   "core2/core2_known_variants.inc",
+   "cpuref/CMakeLists.txt",
+   "decide/CMakeLists.txt",
+   "display/CMakeLists.txt",
+   "frontend/CMakeLists.txt",
+   "hud/hw_hud.cpp",
+   "hud/hw_hud.hpp",
+   "hud/hw_hud_fixture.cpp",
+   "hud/hw_hud_layer.cpp",
+   "hud/hw_hud_layer.hpp",
+   "hud/hw_hud_system.cpp",
+   "hud/hw_hud_system.hpp",
+   "hw_cpu_sampler.cpp",
+   "hw_cpu_sampler.hpp",
+   "hw_cpu_sampler_fixture.cpp",
+   "hw_flare_table.hpp",
+   "hw_flare_table_fixture.cpp",
+   "hw_gs_backend.hpp",
+   "hw_gs_dispatch.cpp",
+   "hw_gs_dispatch.hpp",
+   "hw_gs_options.hpp",
+   "hw_gs_prepare.cpp",
+   "hw_gs_smoke.cpp",
+   "hw_gs_stream_sink.cpp",
+   "hw_present_rect_fixture.cpp",
+   "hw_stream_sink_fixture.cpp",
+   "lod/CMakeLists.txt",
+   "memory/CMakeLists.txt",
+   "pixel/CMakeLists.txt",
+   "replace/CMakeLists.txt"
+  ],
+  "only_l2": [
+   ".gitattributes",
+   ".github/workflows/build.yml",
+   ".gitignore",
+   "CMakeLists.txt",
+   "CONTRIBUTING.md",
+   "LICENSE",
+   "NOTICE",
+   "README.md",
+   "docs/ARCHITECTURE.md",
+   "docs/FEATURES.md",
+   "docs/INTEGRATION.md",
+   "docs/PROFILES.md",
+   "examples/host/CMakeLists.txt",
+   "examples/host/main.cpp",
+   "include/coregs/coregs.h",
+   "include/coregs/options.h",
+   "include/coregs/profile.h",
+   "profiles/gt4/CMakeLists.txt",
+   "profiles/gt4/flare_table.hpp",
+   "profiles/gt4/flare_table_tests.cpp",
+   "profiles/gt4/gt4_profile.cpp",
+   "profiles/gt4/gt4_profile.h",
+   "profiles/gt4/known_shader_variants.inc",
+   "profiles/gt4/patterns.cpp",
+   "profiles/gt4/patterns.h",
+   "profiles/gt4/patterns_tests.cpp",
+   "src/gs_stream/gs_stream_protocol.h",
+   "src/hw_device_profile.hpp",
+   "src/hw_device_profile_fixture.cpp",
+   "src/hw_present_mode.cpp",
+   "src/hw_present_mode.hpp",
+   "src/hw_present_transform.hpp",
+   "src/hw_present_transform_fixture.cpp",
+   "src/hw_queue_lock.hpp",
+   "src/hw_queue_lock_fixture.cpp",
+   "src/hw_shared_present.hpp",
+   "src/platform/hw_platform.hpp",
+   "tests/CMakeLists.txt",
+   "tests/present_rect_tests.cpp",
+   "tools/CMakeLists.txt"
+  ]
+ }
+}

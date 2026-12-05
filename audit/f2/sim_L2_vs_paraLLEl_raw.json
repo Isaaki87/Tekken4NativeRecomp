@@ -1,0 +1,383 @@
+{
+ "summary": {
+  "mode": "raw",
+  "k": 12,
+  "w": 8,
+  "min_tokens": 25,
+  "candidate_files": 166,
+  "candidate_tokens": 675181,
+  "reference_files": 55,
+  "reference_tokens": 544838,
+  "fragments": 14,
+  "covered_tokens": 393,
+  "covered_pct": 0.058,
+  "max_fragment_tokens": 36,
+  "comment_shingle_hits": 0,
+  "seconds": 2.9
+ },
+ "fragments": [
+  {
+   "candidate": "src/core2/core2_gpu.cpp",
+   "c_lines": [
+    1392,
+    1394
+   ],
+   "reference": "gs/gs_registers_debug.hpp",
+   "r_lines": [
+    458,
+    474
+   ],
+   "tokens": 36,
+   "distinct_tokens": 6,
+   "sha256_norm": "17cbb2e77fdc44a2"
+  },
+  {
+   "candidate": "src/core2/core2_renderer.cpp",
+   "c_lines": [
+    34,
+    45
+   ],
+   "reference": "tools/gs_dump_replayer.cpp",
+   "r_lines": [
+    6,
+    17
+   ],
+   "tokens": 35,
+   "distinct_tokens": 3,
+   "sha256_norm": "78f9a7246695b066"
+  },
+  {
+   "candidate": "src/writeback/tests/hw_writeback_tests.cpp",
+   "c_lines": [
+    32,
+    43
+   ],
+   "reference": "tools/gs_dump_replayer.cpp",
+   "r_lines": [
+    6,
+    17
+   ],
+   "tokens": 35,
+   "distinct_tokens": 3,
+   "sha256_norm": "78f9a7246695b066"
+  },
+  {
+   "candidate": "src/hw_gs_options.cpp",
+   "c_lines": [
+    194,
+    200
+   ],
+   "reference": "gs/gs_registers_debug.hpp",
+   "r_lines": [
+    458,
+    474
+   ],
+   "tokens": 34,
+   "distinct_tokens": 4,
+   "sha256_norm": "b913af2df1cd9eb1"
+  },
+  {
+   "candidate": "src/hw_gs_options.cpp",
+   "c_lines": [
+    201,
+    207
+   ],
+   "reference": "gs/gs_registers_debug.hpp",
+   "r_lines": [
+    459,
+    475
+   ],
+   "tokens": 34,
+   "distinct_tokens": 4,
+   "sha256_norm": "606d5d03fc2ecf71"
+  },
+  {
+   "candidate": "src/core2/core2_renderer.cpp",
+   "c_lines": [
+    5590,
+    5592
+   ],
+   "reference": "gs/gs_registers_debug.hpp",
+   "r_lines": [
+    458,
+    473
+   ],
+   "tokens": 33,
+   "distinct_tokens": 6,
+   "sha256_norm": "fd7ea093546b3fd2"
+  },
+  {
+   "candidate": "src/hw_gs_options.cpp",
+   "c_lines": [
+    199,
+    204
+   ],
+   "reference": "gs/gs_registers_debug.hpp",
+   "r_lines": [
+    459,
+    474
+   ],
+   "tokens": 32,
+   "distinct_tokens": 2,
+   "sha256_norm": "5e23f492b0d8b607"
+  },
+  {
+   "candidate": "src/core2/core2_gpu.cpp",
+   "c_lines": [
+    1394,
+    1395
+   ],
+   "reference": "gs/gs_registers_debug.hpp",
+   "r_lines": [
+    459,
+    474
+   ],
+   "tokens": 32,
+   "distinct_tokens": 2,
+   "sha256_norm": "5e23f492b0d8b607"
+  },
+  {
+   "candidate": "src/core2/core2_renderer.cpp",
+   "c_lines": [
+    26,
+    36
+   ],
+   "reference": "tools/gs_dump_replayer.cpp",
+   "r_lines": [
+    7,
+    17
+   ],
+   "tokens": 32,
+   "distinct_tokens": 3,
+   "sha256_norm": "972b379b84ccbe67"
+  },
+  {
+   "candidate": "src/cpuref/tests/cpuref_tests.cpp",
+   "c_lines": [
+    15,
+    25
+   ],
+   "reference": "tools/gs_dump_replayer.cpp",
+   "r_lines": [
+    7,
+    17
+   ],
+   "tokens": 32,
+   "distinct_tokens": 3,
+   "sha256_norm": "972b379b84ccbe67"
+  },
+  {
+   "candidate": "src/writeback/tests/hw_writeback_tests.cpp",
+   "c_lines": [
+    27,
+    37
+   ],
+   "reference": "tools/gs_dump_replayer.cpp",
+   "r_lines": [
+    7,
+    17
+   ],
+   "tokens": 32,
+   "distinct_tokens": 3,
+   "sha256_norm": "972b379b84ccbe67"
+  },
+  {
+   "candidate": "src/hw_gs_backend.cpp",
+   "c_lines": [
+    10,
+    22
+   ],
+   "reference": "tools/gs_dump_replayer.cpp",
+   "r_lines": [
+    7,
+    17
+   ],
+   "tokens": 30,
+   "distinct_tokens": 3,
+   "sha256_norm": "d5a73966b3b32c98"
+  },
+  {
+   "candidate": "src/writeback/hw_gs_writeback.cpp",
+   "c_lines": [
+    25,
+    34
+   ],
+   "reference": "tools/gs_dump_replayer.cpp",
+   "r_lines": [
+    7,
+    16
+   ],
+   "tokens": 30,
+   "distinct_tokens": 3,
+   "sha256_norm": "1f1c4231b17ee485"
+  },
+  {
+   "candidate": "src/cpuref/tests/cpuref_vram_dump_tests.cpp",
+   "c_lines": [
+    177,
+    180
+   ],
+   "reference": "gs/gs_registers_debug.hpp",
+   "r_lines": [
+    462,
+    474
+   ],
+   "tokens": 25,
+   "distinct_tokens": 2,
+   "sha256_norm": "db5440980c137fc3"
+  }
+ ],
+ "comment_hits": [],
+ "top_files": [
+  {
+   "file": "src/hw_gs_options.cpp",
+   "tokens": 3343,
+   "covered": 72,
+   "pct": 2.15
+  },
+  {
+   "file": "src/cpuref/tests/cpuref_vram_dump_tests.cpp",
+   "tokens": 2896,
+   "covered": 25,
+   "pct": 0.86
+  },
+  {
+   "file": "src/cpuref/tests/cpuref_tests.cpp",
+   "tokens": 5816,
+   "covered": 32,
+   "pct": 0.55
+  },
+  {
+   "file": "src/hw_gs_backend.cpp",
+   "tokens": 16682,
+   "covered": 30,
+   "pct": 0.18
+  },
+  {
+   "file": "src/core2/core2_renderer.cpp",
+   "tokens": 57715,
+   "covered": 92,
+   "pct": 0.16
+  },
+  {
+   "file": "src/core2/core2_gpu.cpp",
+   "tokens": 47363,
+   "covered": 62,
+   "pct": 0.13
+  },
+  {
+   "file": "src/writeback/hw_gs_writeback.cpp",
+   "tokens": 32726,
+   "covered": 30,
+   "pct": 0.09
+  },
+  {
+   "file": "src/writeback/tests/hw_writeback_tests.cpp",
+   "tokens": 84707,
+   "covered": 50,
+   "pct": 0.06
+  },
+  {
+   "file": "examples/host/main.cpp",
+   "tokens": 1823,
+   "covered": 0,
+   "pct": 0.0
+  },
+  {
+   "file": "include/coregs/coregs.h",
+   "tokens": 1218,
+   "covered": 0,
+   "pct": 0.0
+  },
+  {
+   "file": "include/coregs/options.h",
+   "tokens": 608,
+   "covered": 0,
+   "pct": 0.0
+  },
+  {
+   "file": "include/coregs/profile.h",
+   "tokens": 241,
+   "covered": 0,
+   "pct": 0.0
+  },
+  {
+   "file": "profiles/gt4/flare_table.hpp",
+   "tokens": 702,
+   "covered": 0,
+   "pct": 0.0
+  },
+  {
+   "file": "profiles/gt4/flare_table_tests.cpp",
+   "tokens": 1170,
+   "covered": 0,
+   "pct": 0.0
+  },
+  {
+   "file": "profiles/gt4/gt4_profile.cpp",
+   "tokens": 370,
+   "covered": 0,
+   "pct": 0.0
+  },
+  {
+   "file": "profiles/gt4/gt4_profile.h",
+   "tokens": 112,
+   "covered": 0,
+   "pct": 0.0
+  },
+  {
+   "file": "profiles/gt4/known_shader_variants.inc",
+   "tokens": 35904,
+   "covered": 0,
+   "pct": 0.0
+  },
+  {
+   "file": "profiles/gt4/patterns.cpp",
+   "tokens": 173,
+   "covered": 0,
+   "pct": 0.0
+  },
+  {
+   "file": "profiles/gt4/patterns.h",
+   "tokens": 77,
+   "covered": 0,
+   "pct": 0.0
+  },
+  {
+   "file": "profiles/gt4/patterns_tests.cpp",
+   "tokens": 326,
+   "covered": 0,
+   "pct": 0.0
+  },
+  {
+   "file": "src/hw_device_profile.hpp",
+   "tokens": 1580,
+   "covered": 0,
+   "pct": 0.0
+  },
+  {
+   "file": "src/hw_device_profile_fixture.cpp",
+   "tokens": 1448,
+   "covered": 0,
+   "pct": 0.0
+  },
+  {
+   "file": "src/hw_gs_present_rect.hpp",
+   "tokens": 613,
+   "covered": 0,
+   "pct": 0.0
+  },
+  {
+   "file": "src/hw_gs_vulkan_loader.cpp",
+   "tokens": 1688,
+   "covered": 0,
+   "pct": 0.0
+  },
+  {
+   "file": "src/hw_gs_vulkan_loader.hpp",
+   "tokens": 560,
+   "covered": 0,
+   "pct": 0.0
+  }
+ ]
+}

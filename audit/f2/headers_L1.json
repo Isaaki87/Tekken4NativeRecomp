@@ -1,0 +1,4332 @@
+{
+ "summary": {
+  "files": 176,
+  "licence_headers": {
+   "no licence header": 36,
+   "MIT header (no SPDX)": 67,
+   "spdx:MIT": 72,
+   "spdx:MIT+MIT\\n\"": 1
+  },
+  "keyword_counts": {
+   "Copyright": 159,
+   "gt4-gs": 2,
+   "paraLLEl": 6,
+   "parallel-gs": 5,
+   "Q-GSDX": 7,
+   "GSdx": 1,
+   "PCSX2": 6,
+   "SPDX-License-Identifier": 74,
+   "derived from": 6,
+   "taken from": 13,
+   "\\btfx\\b": 103,
+   "\\bAMD\\b": 4,
+   "based on": 6,
+   "adapted from": 1,
+   "FidelityFX": 1,
+   "All rights reserved": 1,
+   "\\bGPL": 1,
+   "copied from": 12
+  }
+ },
+ "files": [
+  {
+   "file": "CMakeLists.txt",
+   "bytes": 14942,
+   "sha256": "33ed6d71730d6b7099f201123b3b77d435383276cbc9e855bc1d51ac6669c715",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "hw_cpu_sampler.cpp",
+   "bytes": 17986,
+   "sha256": "e8e042b132275187c42ddb711e1cee5acbff8214310f01080872a7a02b901a8f",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [
+    "Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   ],
+   "mit_head": true,
+   "apache_head": false
+  },
+  {
+   "file": "hw_cpu_sampler.hpp",
+   "bytes": 1649,
+   "sha256": "3d81253574fb4d0b64c1c23a43a95099b4d35e5c71fa770f13df1171f19ce625",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [
+    "Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   ],
+   "mit_head": true,
+   "apache_head": false
+  },
+  {
+   "file": "hw_cpu_sampler_fixture.cpp",
+   "bytes": 4866,
+   "sha256": "c66396dc882824e4df8e6f15907fafbfe7611bec89f49fd8fd88ed8459247466",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [
+    "Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   ],
+   "mit_head": true,
+   "apache_head": false
+  },
+  {
+   "file": "hw_flare_table.hpp",
+   "bytes": 5020,
+   "sha256": "fc5cd501968d0c17b4ba0807ac526f2615824b770161fecde1de9c37902455ae",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "hw_flare_table_fixture.cpp",
+   "bytes": 5602,
+   "sha256": "34c1c6f690dbbbad268d63b797a0708825e85f9e932433c7f90a5019dc7f5019",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "hw_gs_backend.cpp",
+   "bytes": 98801,
+   "sha256": "b5e579ce798515da77bbf0f7452a741cf90639e2ab0f8a031f62c597729259f8",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [
+    "Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   ],
+   "mit_head": true,
+   "apache_head": false
+  },
+  {
+   "file": "hw_gs_backend.hpp",
+   "bytes": 11906,
+   "sha256": "e8a296c768f0aa4d14addefe6472496fe683936fdb542fa2f68bbc2ec55292b0",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [
+    "Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   ],
+   "mit_head": true,
+   "apache_head": false
+  },
+  {
+   "file": "hw_gs_dispatch.cpp",
+   "bytes": 1052,
+   "sha256": "9d21490c64e911434195b0e1d83a9767a2eb2b53af669820687f69867ccc0780",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [
+    "Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   ],
+   "mit_head": true,
+   "apache_head": false
+  },
+  {
+   "file": "hw_gs_dispatch.hpp",
+   "bytes": 1575,
+   "sha256": "f31f176e16b398f276272d061930a96d3f2a8fd6cae04d755bad0d54185a6767",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [
+    "Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   ],
+   "mit_head": true,
+   "apache_head": false
+  },
+  {
+   "file": "hw_gs_options.cpp",
+   "bytes": 16898,
+   "sha256": "93d8cd2981d4152fc7187b00010e0bdc4cf8009183d6f6fb9e67795ccfc25c56",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [
+    "Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   ],
+   "mit_head": true,
+   "apache_head": false
+  },
+  {
+   "file": "hw_gs_options.hpp",
+   "bytes": 5211,
+   "sha256": "f38e282086161d7f4105e96d8c9f1a7312d9549d5f822e8e95721eb008520357",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [
+    "Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   ],
+   "mit_head": true,
+   "apache_head": false
+  },
+  {
+   "file": "hw_gs_prepare.cpp",
+   "bytes": 2104,
+   "sha256": "17dcf80a0c5ffdd626b5ae9cfe85e9d833c8d9f5ab8d96051de2df08a05e072d",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [
+    "Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   ],
+   "mit_head": true,
+   "apache_head": false
+  },
+  {
+   "file": "hw_gs_present_rect.hpp",
+   "bytes": 4801,
+   "sha256": "d85ebb078a894cbd19e900b7aebc93879bd132bbe6c4039bf88d5ca4d550dba9",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [
+    "Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   ],
+   "mit_head": true,
+   "apache_head": false
+  },
+  {
+   "file": "hw_gs_smoke.cpp",
+   "bytes": 11760,
+   "sha256": "018321e98f422878490664f21bdc8ae4efb6d3dacdee2cba471e9c04b6a5519e",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [
+    "Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   ],
+   "mit_head": true,
+   "apache_head": false
+  },
+  {
+   "file": "hw_gs_stream_sink.cpp",
+   "bytes": 58562,
+   "sha256": "2b7a0dc5223048d1f6848729910f1724863e17ec161aa20a15246cf2855caafc",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [
+    "Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   ],
+   "mit_head": true,
+   "apache_head": false
+  },
+  {
+   "file": "hw_gs_vulkan_loader.cpp",
+   "bytes": 6844,
+   "sha256": "829123274885732b7e8a1752e9482409d1bae42a1e803636d362c3eac747fa60",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [
+    "Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   ],
+   "mit_head": true,
+   "apache_head": false
+  },
+  {
+   "file": "hw_gs_vulkan_loader.hpp",
+   "bytes": 7789,
+   "sha256": "349044147ec34ef6efeaa8348e37fd4f738669a1a96b4fe9fab989d1faeebf19",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [
+    "Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   ],
+   "mit_head": true,
+   "apache_head": false
+  },
+  {
+   "file": "hw_options_fixture.cpp",
+   "bytes": 9730,
+   "sha256": "6528650521ad1ff6d126622d4a819a249c1af104a56f8cefae1ce716a2be4d2d",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [
+    "Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   ],
+   "mit_head": true,
+   "apache_head": false
+  },
+  {
+   "file": "hw_present_latency.hpp",
+   "bytes": 5369,
+   "sha256": "cf727d53bf2d39ee6dccd898ee3ebb6e74334e4551fb1abc73d8ada65671bc4f",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "hw_present_latency_fixture.cpp",
+   "bytes": 6663,
+   "sha256": "13cb74b86bd271dbfd7b10f808e7ae881fa75776bb4cf3a591bb5730f0549831",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "hw_present_rect_fixture.cpp",
+   "bytes": 8381,
+   "sha256": "b3e5faf39bdb2a5f58db6582aaf70424a8103c589c59ca7a608367b9a9cc823e",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [
+    "Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   ],
+   "mit_head": true,
+   "apache_head": false
+  },
+  {
+   "file": "hw_present_spacing.hpp",
+   "bytes": 2603,
+   "sha256": "8ca52f69a8cae8cc95a30eae88fb342157ef050088ae77ca2f1d3972e1baa3ae",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "hw_present_spacing_fixture.cpp",
+   "bytes": 3332,
+   "sha256": "8ae7a2f861dced87f3ba9a31fbcfb7be4931850fe4e07b7e401b9c5653bea4ea",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "hw_stream_sink_fixture.cpp",
+   "bytes": 4445,
+   "sha256": "72c6d288529a4b28d26970b8608a7526dadb410dbadb22a06f28fe96fa4952a0",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [
+    "Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   ],
+   "mit_head": true,
+   "apache_head": false
+  },
+  {
+   "file": "cache/CMakeLists.txt",
+   "bytes": 1382,
+   "sha256": "15258936b13f41f41f8975b6d03954936d3d36213ca089617eec84242fd1e383",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "cache/hw_cache.cpp",
+   "bytes": 28796,
+   "sha256": "82c2fd6a48aeb1b99ea4985ae09335da95784d8c080bc9f13d5dfb8970c885d4",
+   "binary": false,
+   "spdx": [
+    "MIT"
+   ],
+   "copyright_head": [
+    "Copyright 2026 GT4Recomp contributors"
+   ],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "cache/hw_cache.hpp",
+   "bytes": 11331,
+   "sha256": "0e0a01f99b02855ebf328c1a36fd9ac4034d53b73c473cc05a73c9d589cd3fce",
+   "binary": false,
+   "spdx": [
+    "MIT"
+   ],
+   "copyright_head": [
+    "Copyright 2026 GT4Recomp contributors"
+   ],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "cache/hw_cache_dirty.cpp",
+   "bytes": 2512,
+   "sha256": "88cf4bc87aaae99843edca48cd18796d949a8106e87b216d3117ef4c45382148",
+   "binary": false,
+   "spdx": [
+    "MIT"
+   ],
+   "copyright_head": [
+    "Copyright 2026 GT4Recomp contributors"
+   ],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "cache/hw_cache_dirty.hpp",
+   "bytes": 1965,
+   "sha256": "e72a3b85a990c4001a81bf2feee1091d9971d5489cd735f617daf2196d008ba2",
+   "binary": false,
+   "spdx": [
+    "MIT"
+   ],
+   "copyright_head": [
+    "Copyright 2026 GT4Recomp contributors"
+   ],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "cache/hw_cache_fake_gpu.cpp",
+   "bytes": 8590,
+   "sha256": "f72e209bb56683152087f2cc2f41c6d3067f9d93bab1282fa05125a21ac1307a",
+   "binary": false,
+   "spdx": [
+    "MIT"
+   ],
+   "copyright_head": [
+    "Copyright 2026 GT4Recomp contributors"
+   ],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "cache/hw_cache_fake_gpu.hpp",
+   "bytes": 2636,
+   "sha256": "55eea7813e8ef6703c938f32c099b9cebd1784d5d28a240f44f59b8f38cbeb75",
+   "binary": false,
+   "spdx": [
+    "MIT"
+   ],
+   "copyright_head": [
+    "Copyright 2026 GT4Recomp contributors"
+   ],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "cache/hw_cache_geometry.cpp",
+   "bytes": 13343,
+   "sha256": "5f4bb4818818127e1ad3b72e04b15839baf21102be048a0f84cfcfa3133caf72",
+   "binary": false,
+   "spdx": [
+    "MIT"
+   ],
+   "copyright_head": [
+    "Copyright 2026 GT4Recomp contributors"
+   ],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "cache/hw_cache_geometry.hpp",
+   "bytes": 6360,
+   "sha256": "be5e3c58857890538d252e3706209513b72c4220e524e6947f03f0b42e4c1fac",
+   "binary": false,
+   "spdx": [
+    "MIT"
+   ],
+   "copyright_head": [
+    "Copyright 2026 GT4Recomp contributors"
+   ],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "cache/hw_cache_tests.cpp",
+   "bytes": 34460,
+   "sha256": "ffc0e2c5d51a162df5ede025d11d24c18125dc145613977584753381d032ca78",
+   "binary": false,
+   "spdx": [
+    "MIT"
+   ],
+   "copyright_head": [
+    "Copyright 2026 GT4Recomp contributors"
+   ],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "clut/hw_clut.cpp",
+   "bytes": 21065,
+   "sha256": "25899f14c8b15af63228f1bc6a9017cc6327e53df434f99f95b1cac792415556",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [
+    "Copyright 2026 GT4Recomp contributors. Licensed under the MIT License (see LICENSE)."
+   ],
+   "mit_head": true,
+   "apache_head": false
+  },
+  {
+   "file": "clut/hw_clut.hpp",
+   "bytes": 7497,
+   "sha256": "023251afc2966f2c0ad3dd637410cf056cbf90792b79d26f3f04dd5fc497b86d",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [
+    "Copyright 2026 GT4Recomp contributors. Licensed under the MIT License (see LICENSE)."
+   ],
+   "mit_head": true,
+   "apache_head": false
+  },
+  {
+   "file": "core2/core2_depth_alias.cpp",
+   "bytes": 7127,
+   "sha256": "c235c26b1febf7210ce893f58e7851ff2ee418ed66f06de512c4730925e7e0b6",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [
+    "Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   ],
+   "mit_head": true,
+   "apache_head": false
+  },
+  {
+   "file": "core2/core2_depth_alias.hpp",
+   "bytes": 2497,
+   "sha256": "6b17f90d4a92e251e9a01c3274e75f9441cd52e56d54a515e6903ef80b01b833",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [
+    "Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   ],
+   "mit_head": true,
+   "apache_head": false
+  },
+  {
+   "file": "core2/core2_depth_alias_fixture.cpp",
+   "bytes": 8702,
+   "sha256": "0ab7977a410c2e5887a66ace12b77a6f485ec7f8b4d21db25b4d6edba3918eeb",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [
+    "Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   ],
+   "mit_head": true,
+   "apache_head": false
+  },
+  {
+   "file": "core2/core2_gpu.cpp",
+   "bytes": 244780,
+   "sha256": "b14952b3950435491b87a393af88988b7364f598aa1bce6e47c074a8484b6305",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [
+    "Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   ],
+   "mit_head": true,
+   "apache_head": false
+  },
+  {
+   "file": "core2/core2_gpu.hpp",
+   "bytes": 20340,
+   "sha256": "7a540cd358b320eb81140b6de5e08508888f0b41cfc0e50c54574d99a5163a23",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [
+    "Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   ],
+   "mit_head": true,
+   "apache_head": false
+  },
+  {
+   "file": "core2/core2_known_variants.inc",
+   "bytes": 94984,
+   "sha256": "4541444490f25feb46ca008590fb721d5c8d6736cd3ffdf8520a322c0862c877",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "core2/core2_renderer.cpp",
+   "bytes": 325055,
+   "sha256": "9c4664f629765653afa3332c3c01694f1cc9b8126beb3482fdb592a463d84410",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [
+    "Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   ],
+   "mit_head": true,
+   "apache_head": false
+  },
+  {
+   "file": "core2/core2_renderer.hpp",
+   "bytes": 11087,
+   "sha256": "f97500870b6fb9a9f4892c6d06b936f9ddcadbe95160d2ac4893616280f308ff",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [
+    "Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   ],
+   "mit_head": true,
+   "apache_head": false
+  },
+  {
+   "file": "core2/core2_replace.cpp",
+   "bytes": 4924,
+   "sha256": "3af79ddba3759f696baca133eed8e90ce26ef9b84fec2f23849fc216a4c684c3",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [
+    "Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   ],
+   "mit_head": true,
+   "apache_head": false
+  },
+  {
+   "file": "core2/core2_replace.hpp",
+   "bytes": 2582,
+   "sha256": "8b20c421915e17db946e8a4515761b08681898bad41843b28440ca9edc8917f9",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [
+    "Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   ],
+   "mit_head": true,
+   "apache_head": false
+  },
+  {
+   "file": "core2/core2_upload.cpp",
+   "bytes": 22469,
+   "sha256": "b64cd3552447de1a212cae3b5ea690067d6363973ee7df2333dee39c58bf1adf",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [
+    "Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   ],
+   "mit_head": true,
+   "apache_head": false
+  },
+  {
+   "file": "core2/core2_upload.hpp",
+   "bytes": 3141,
+   "sha256": "211b2033cd86e8803c446b9b2ac60a02e5237c8a3e47e25d66e3fae4a925ff2d",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [
+    "Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   ],
+   "mit_head": true,
+   "apache_head": false
+  },
+  {
+   "file": "core2/core2_upload_fixture.cpp",
+   "bytes": 14894,
+   "sha256": "562f9d74b804ec2759d6be84728ee6464fab679c1aac973b2ff7c1856424a245",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [
+    "Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   ],
+   "mit_head": true,
+   "apache_head": false
+  },
+  {
+   "file": "cpuref/CMakeLists.txt",
+   "bytes": 5024,
+   "sha256": "5c6ff2f6106fde08be2db077421c5271fe0d72908a2823f748bf7493913be596",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [
+    "Copyright 2026 GT4Recomp contributors. Licensed under the MIT License (see LICENSE)."
+   ],
+   "mit_head": true,
+   "apache_head": false
+  },
+  {
+   "file": "cpuref/cpuref_draw.cpp",
+   "bytes": 27569,
+   "sha256": "77420c115c71c53fd440eaf8c6cb6461c9282880f120883193ae0d5c304c770c",
+   "binary": false,
+   "spdx": [
+    "MIT"
+   ],
+   "copyright_head": [
+    "Copyright 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "cpuref/cpuref_draw.hpp",
+   "bytes": 2613,
+   "sha256": "db13cddc256bf54902eb29c48c7f1e5d2d5ce59785bc470cba01b4d363c26811",
+   "binary": false,
+   "spdx": [
+    "MIT"
+   ],
+   "copyright_head": [
+    "Copyright 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "cpuref/cpuref_memory.cpp",
+   "bytes": 3222,
+   "sha256": "85c620b9af5f69a171e6f75d9370afaf18d073feb43010b7fa9f8dc37e1bda05",
+   "binary": false,
+   "spdx": [
+    "MIT"
+   ],
+   "copyright_head": [
+    "Copyright 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "cpuref/cpuref_memory.hpp",
+   "bytes": 1955,
+   "sha256": "9d5ad7cc524da8dc6b370d8f4cf38c039b98eac20e2c600924ca63ceb448aa41",
+   "binary": false,
+   "spdx": [
+    "MIT"
+   ],
+   "copyright_head": [
+    "Copyright 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "cpuref/cpuref_renderer.cpp",
+   "bytes": 8713,
+   "sha256": "66b50f80cfaf5a97d859f70f7af98e04bf89162aa676b0a4bfff7d9699132d4f",
+   "binary": false,
+   "spdx": [
+    "MIT"
+   ],
+   "copyright_head": [
+    "Copyright 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "cpuref/cpuref_renderer.hpp",
+   "bytes": 5451,
+   "sha256": "a9dc29ffeb7f64a87b0085512fd1d1006b5be11315311851741eee73b1b74d0b",
+   "binary": false,
+   "spdx": [
+    "MIT"
+   ],
+   "copyright_head": [
+    "Copyright 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "cpuref/cpuref_replay.cpp",
+   "bytes": 9490,
+   "sha256": "d0ed215b438baccfaabca2fdd0a911ad7a75bfe6ada58290ce3e6c0d0780bc88",
+   "binary": false,
+   "spdx": [
+    "MIT"
+   ],
+   "copyright_head": [
+    "Copyright 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "cpuref/cpuref_replay.hpp",
+   "bytes": 4458,
+   "sha256": "10ff02ee9920116b5a3b00ea303401e382c3e13871ef1a2fa113a5eb4ae3fb13",
+   "binary": false,
+   "spdx": [
+    "MIT"
+   ],
+   "copyright_head": [
+    "Copyright 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "cpuref/cpuref_replay_v2.cpp",
+   "bytes": 10080,
+   "sha256": "e59502f35e1be9e917a565932036e97694d311a5f3846c8e02ebbd0b550b978c",
+   "binary": false,
+   "spdx": [
+    "MIT"
+   ],
+   "copyright_head": [
+    "Copyright 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "cpuref/cpuref_vram_dump.cpp",
+   "bytes": 5613,
+   "sha256": "c0d2653ae16babd82dadfd280e56cd8ac69c8535eebd6a35741e212dc43bff01",
+   "binary": false,
+   "spdx": [
+    "MIT"
+   ],
+   "copyright_head": [
+    "Copyright 2026 GT4Recomp contributors.",
+    "Copyright 2026 Samir Nuri). Circuit selection, geometry and line doubling follow that"
+   ],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "cpuref/hw_cpuref_replay.cpp",
+   "bytes": 8775,
+   "sha256": "5b8148a647f994f197136a7d101034209485119aef48830072b19577c7e9911e",
+   "binary": false,
+   "spdx": [
+    "MIT"
+   ],
+   "copyright_head": [
+    "Copyright 2026 GT4Recomp contributors. Licensed under the MIT License (see LICENSE)."
+   ],
+   "mit_head": true,
+   "apache_head": false
+  },
+  {
+   "file": "cpuref/tests/cpuref_replay_v2_tests.cpp",
+   "bytes": 13933,
+   "sha256": "ffc26076b0e904602986806f7da553968e2945502ef9056849e1bfe7f84f63c6",
+   "binary": false,
+   "spdx": [
+    "MIT"
+   ],
+   "copyright_head": [
+    "Copyright 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "cpuref/tests/cpuref_tests.cpp",
+   "bytes": 28306,
+   "sha256": "e109a3ff1cf1881a41fedb006abcbf2910474f1666717970736bec8d101bac12",
+   "binary": false,
+   "spdx": [
+    "MIT"
+   ],
+   "copyright_head": [
+    "Copyright 2026 GT4Recomp contributors. Licensed under the MIT License (see LICENSE)."
+   ],
+   "mit_head": true,
+   "apache_head": false
+  },
+  {
+   "file": "cpuref/tests/cpuref_vram_dump_tests.cpp",
+   "bytes": 10654,
+   "sha256": "1712bb2a1f73c277737b795b019ac510e74b0840b3ad907722fc1cee87aadf01",
+   "binary": false,
+   "spdx": [
+    "MIT"
+   ],
+   "copyright_head": [
+    "Copyright 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "decide/CMakeLists.txt",
+   "bytes": 1821,
+   "sha256": "4162b230ac228e326874d34d9f45c7bf767b0d001ccd75a209a4ba5e258df283",
+   "binary": false,
+   "spdx": [
+    "MIT"
+   ],
+   "copyright_head": [],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "decide/hw_gs_decide.cpp",
+   "bytes": 43960,
+   "sha256": "560299e8034e2673321c9e68a4222756659faa8fd76621684e84937b04e5a92a",
+   "binary": false,
+   "spdx": [
+    "MIT"
+   ],
+   "copyright_head": [],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "decide/hw_gs_decide.hpp",
+   "bytes": 25124,
+   "sha256": "620cf0d9e045e1fcc144b544b97da2b293ca1cb9e9b8ca7e179b330529badb00",
+   "binary": false,
+   "spdx": [
+    "MIT"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "decide/hw_gs_decide_extra.cpp",
+   "bytes": 18304,
+   "sha256": "6f184e905041d548662802c819ce0b14dc2809f07051b3504b6ad04e336d408d",
+   "binary": false,
+   "spdx": [
+    "MIT"
+   ],
+   "copyright_head": [],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "decide/hw_gs_decide_fixture.cpp",
+   "bytes": 48432,
+   "sha256": "0c9fef3e7b2b76aa1b6278cbae27157838ec2637f6b80b5f151660860772eb97",
+   "binary": false,
+   "spdx": [
+    "MIT"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026"
+   ],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "display/CMakeLists.txt",
+   "bytes": 1146,
+   "sha256": "e9317cebce3da67eb6e04fbbaa80f755fc27bce6b09929a3f448e7b272c68379",
+   "binary": false,
+   "spdx": [
+    "MIT"
+   ],
+   "copyright_head": [],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "display/hw_gs_display.cpp",
+   "bytes": 38713,
+   "sha256": "64230aa388d6a2004e4a28186c4a4484291c8d89e2b890515b15847568327574",
+   "binary": false,
+   "spdx": [
+    "MIT"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "display/hw_gs_display.hpp",
+   "bytes": 13855,
+   "sha256": "d79289c4d0c2f698edd4101af9d432134c79e3188d2bbd673055d986d6bace18",
+   "binary": false,
+   "spdx": [
+    "MIT"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "display/hw_gs_display_fixture.cpp",
+   "bytes": 36533,
+   "sha256": "79fc979caec6045f74b939becdd48be51c9f0d9c90d800dd90b78a6810b062f0",
+   "binary": false,
+   "spdx": [
+    "MIT"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "frontend/CMakeLists.txt",
+   "bytes": 1706,
+   "sha256": "b93f960e497a3ad7dc42e88322f58f67e829a93408f113adf5257953d5e87807",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [
+    "Copyright 2026 GT4Recomp contributors. Licensed under the MIT License (see LICENSE)."
+   ],
+   "mit_head": true,
+   "apache_head": false
+  },
+  {
+   "file": "frontend/hw_batch.cpp",
+   "bytes": 18534,
+   "sha256": "812cc67f550d84cef36077e6bb45d0105cfa65d615f1f36e0003cdeac2d6645c",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [
+    "Copyright 2026 GT4Recomp contributors. Licensed under the MIT License (see LICENSE)."
+   ],
+   "mit_head": true,
+   "apache_head": false
+  },
+  {
+   "file": "frontend/hw_batch.hpp",
+   "bytes": 5144,
+   "sha256": "b7fe6b0ac468725e0d4681221575481c627a15a8f732bc66216db42e6a8d7654",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [
+    "Copyright 2026 GT4Recomp contributors. Licensed under the MIT License (see LICENSE)."
+   ],
+   "mit_head": true,
+   "apache_head": false
+  },
+  {
+   "file": "frontend/hw_front_end.cpp",
+   "bytes": 43579,
+   "sha256": "359a55aa3784bc9861b009a4ba5417599ff67a6fe3578cb157a50c0a1087ada3",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [
+    "Copyright 2026 GT4Recomp contributors. Licensed under the MIT License (see LICENSE)."
+   ],
+   "mit_head": true,
+   "apache_head": false
+  },
+  {
+   "file": "frontend/hw_front_end.hpp",
+   "bytes": 9676,
+   "sha256": "80b70efb88c1ebc3ac038f9e7cf0eeb491f3c9fb13f631f4cd05d657910c55f6",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [
+    "Copyright 2026 GT4Recomp contributors. Licensed under the MIT License (see LICENSE)."
+   ],
+   "mit_head": true,
+   "apache_head": false
+  },
+  {
+   "file": "frontend/hw_gif_parser.cpp",
+   "bytes": 13966,
+   "sha256": "7262c83d126867a752795dda679806ae2c8a97d9a503bc428fe97b9c66d5cfc1",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [
+    "Copyright 2026 GT4Recomp contributors. Licensed under the MIT License (see LICENSE)."
+   ],
+   "mit_head": true,
+   "apache_head": false
+  },
+  {
+   "file": "frontend/hw_gif_parser.hpp",
+   "bytes": 4552,
+   "sha256": "3441d5d97b4e1ddd3f89050372db7a04f7b092b145d02371459ab78373ac462b",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [
+    "Copyright 2026 GT4Recomp contributors. Licensed under the MIT License (see LICENSE)."
+   ],
+   "mit_head": true,
+   "apache_head": false
+  },
+  {
+   "file": "frontend/hw_gs_counters.hpp",
+   "bytes": 2399,
+   "sha256": "c98047d103813a9e12e4d061e417405579c2d5982a01d059cb01ec014eb64b80",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [
+    "Copyright 2026 GT4Recomp contributors. Licensed under the MIT License (see LICENSE)."
+   ],
+   "mit_head": true,
+   "apache_head": false
+  },
+  {
+   "file": "frontend/hw_gs_registers.cpp",
+   "bytes": 8221,
+   "sha256": "517288c7cfda9f64dab687e60c75efe3bd87650db332ed379d2cd9ecc7226556",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [
+    "Copyright 2026 GT4Recomp contributors. Licensed under the MIT License (see LICENSE)."
+   ],
+   "mit_head": true,
+   "apache_head": false
+  },
+  {
+   "file": "frontend/hw_gs_registers.hpp",
+   "bytes": 7367,
+   "sha256": "ef078739bfebafef4eed18c6759a4bec3f6c3cc61a2f9bdbbfec6ce2c77c1e28",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [
+    "Copyright 2026 GT4Recomp contributors. Licensed under the MIT License (see LICENSE)."
+   ],
+   "mit_head": true,
+   "apache_head": false
+  },
+  {
+   "file": "frontend/hw_gs_types.hpp",
+   "bytes": 7346,
+   "sha256": "3711575d91171b29aaef3e3863caa78b4d3078f49e2ddc89fb9ef665ddeef325",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [
+    "Copyright 2026 GT4Recomp contributors. Licensed under the MIT License (see LICENSE)."
+   ],
+   "mit_head": true,
+   "apache_head": false
+  },
+  {
+   "file": "frontend/hw_transfers.cpp",
+   "bytes": 7933,
+   "sha256": "715f2303517b77e64f3b7ad7d10631e80372425ccd1346cbd613d75fb6f1f6bc",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [
+    "Copyright 2026 GT4Recomp contributors. Licensed under the MIT License (see LICENSE)."
+   ],
+   "mit_head": true,
+   "apache_head": false
+  },
+  {
+   "file": "frontend/hw_transfers.hpp",
+   "bytes": 5679,
+   "sha256": "8d051dbd520fc669d90c16cd0fb61c3dd4c0e94d7923598720d8d24469ab2266",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [
+    "Copyright 2026 GT4Recomp contributors. Licensed under the MIT License (see LICENSE)."
+   ],
+   "mit_head": true,
+   "apache_head": false
+  },
+  {
+   "file": "frontend/tests/hw_m3_tests.cpp",
+   "bytes": 74123,
+   "sha256": "9495a2932de46941af976b66de50ef070923729a078ba7b23c8158c5aa4855c4",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [
+    "Copyright 2026 GT4Recomp contributors. Licensed under the MIT License (see LICENSE)."
+   ],
+   "mit_head": true,
+   "apache_head": false
+  },
+  {
+   "file": "hud/hw_hud.cpp",
+   "bytes": 10002,
+   "sha256": "12b556153d1d1b873077ca11397819b31f8e7fd762f54235563ee4057154ec1f",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [
+    "Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   ],
+   "mit_head": true,
+   "apache_head": false
+  },
+  {
+   "file": "hud/hw_hud.hpp",
+   "bytes": 5189,
+   "sha256": "27e85a46c2750b1de766a87a68bbdf72aae65361a3bfb90ed8f87dac14d431f0",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [
+    "Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   ],
+   "mit_head": true,
+   "apache_head": false
+  },
+  {
+   "file": "hud/hw_hud_fixture.cpp",
+   "bytes": 10464,
+   "sha256": "09b3e23208508d89337536915aaf783520ac42a86b03d6025ef55dbc21c0a455",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [
+    "Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   ],
+   "mit_head": true,
+   "apache_head": false
+  },
+  {
+   "file": "hud/hw_hud_layer.cpp",
+   "bytes": 23051,
+   "sha256": "ba8e6093fd91c719f00d4adca532606abb94624c6486a835d1bb0dc18a3581ce",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [
+    "Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   ],
+   "mit_head": true,
+   "apache_head": false
+  },
+  {
+   "file": "hud/hw_hud_layer.hpp",
+   "bytes": 3670,
+   "sha256": "1d2fa2129793d31786e252e324794444397ca6a57dc32ccc03b2aa0f03f15a48",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [
+    "Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   ],
+   "mit_head": true,
+   "apache_head": false
+  },
+  {
+   "file": "hud/hw_hud_system.cpp",
+   "bytes": 10806,
+   "sha256": "0588c4bed62522d3e1456250a00debd44ec6ae7d9c1a79f1ff4d1e53a4e85749",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [
+    "Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   ],
+   "mit_head": true,
+   "apache_head": false
+  },
+  {
+   "file": "hud/hw_hud_system.hpp",
+   "bytes": 1295,
+   "sha256": "8528eea1e449d4a9b0a31b40ca6bfda6cc5922c9525c03dfb39fcf7ffb11e155",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [
+    "Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   ],
+   "mit_head": true,
+   "apache_head": false
+  },
+  {
+   "file": "lod/CMakeLists.txt",
+   "bytes": 998,
+   "sha256": "8c57219ba784d5da7ec5a9eaba3dfef7ffae499154b0248c69b0bf14a333c59c",
+   "binary": false,
+   "spdx": [
+    "MIT"
+   ],
+   "copyright_head": [],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "lod/hw_gs_lod.cpp",
+   "bytes": 8866,
+   "sha256": "e53ab0785b33267eae5bbb3964a785e1411630fba5b34691360311625e75f71d",
+   "binary": false,
+   "spdx": [
+    "MIT"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "lod/hw_gs_lod.hpp",
+   "bytes": 5399,
+   "sha256": "10cf1b7bca8a5184c1a6e0238ac40525c123ec6aaed404a5498fa8b9c82bbf3b",
+   "binary": false,
+   "spdx": [
+    "MIT"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "lod/hw_gs_lod_fixture.cpp",
+   "bytes": 12915,
+   "sha256": "7b63de7f7c9b7d783986754d917072e2106974e7584975a3dc7d725435171768",
+   "binary": false,
+   "spdx": [
+    "MIT"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "memory/CMakeLists.txt",
+   "bytes": 1105,
+   "sha256": "d8d72ade27986feabe6ee7879e2182726a0b0c5092b814be0cbb44e34d00ca21",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "memory/hw_memory.cpp",
+   "bytes": 32930,
+   "sha256": "73303d7d7cd6e78d0c597c8f945c1c2a48369418292563d904462c4971644041",
+   "binary": false,
+   "spdx": [
+    "MIT"
+   ],
+   "copyright_head": [
+    "Copyright 2026 GT4Recomp contributors"
+   ],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "memory/hw_memory.hpp",
+   "bytes": 13728,
+   "sha256": "ce1641f0a7d1b127661a1e50ba7684c76bd30c30bdfe6ad4d794dc67b2506553",
+   "binary": false,
+   "spdx": [
+    "MIT"
+   ],
+   "copyright_head": [
+    "Copyright 2026 GT4Recomp contributors"
+   ],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "memory/hw_memory_tests.cpp",
+   "bytes": 30388,
+   "sha256": "27bf67f500b798d4b5145a68a253515133e97d4cff52b1e1306c72e49f4dfc0d",
+   "binary": false,
+   "spdx": [
+    "MIT"
+   ],
+   "copyright_head": [
+    "Copyright 2026 GT4Recomp contributors"
+   ],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "pixel/CMakeLists.txt",
+   "bytes": 1298,
+   "sha256": "0bd700efbf9ec6085e87612c57c19382195d14f98b922eebd2615a0afc6cb723",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "pixel/hw_gs_pixel.cpp",
+   "bytes": 21426,
+   "sha256": "5102e408025ea582a8df63578e4a7bb17880891d7acf1d5b131a9558ff26e914",
+   "binary": false,
+   "spdx": [
+    "MIT"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "pixel/hw_gs_pixel.hpp",
+   "bytes": 12308,
+   "sha256": "eb41c9b0d146b8cf8b89ff07565f9483310f3518bb01b99ff7971438f562cd1f",
+   "binary": false,
+   "spdx": [
+    "MIT"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "pixel/hw_gs_pixel_fixture.cpp",
+   "bytes": 39582,
+   "sha256": "ead0bf618089a3f274bcdb79442c7262611cec4c1b1130ad434433d6402e2b7d",
+   "binary": false,
+   "spdx": [
+    "MIT"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "replace/CMakeLists.txt",
+   "bytes": 1490,
+   "sha256": "6fc2744b5df648f8c771641825b008ec016dce7454eedbdaf410e6a7a9602c4b",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "replace/include/hw_gs_replace/clut.hpp",
+   "bytes": 1882,
+   "sha256": "8b8e5fc39f8de6f3061534579e8e8d8e4d2a5a3c6097a7210db9ddbd7e351828",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [
+    "Copyright (c) 2026 GT4Recomp contributors, MIT."
+   ],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "replace/include/hw_gs_replace/gs_types.hpp",
+   "bytes": 4864,
+   "sha256": "2ac31312ccf0640632fe7fd95ae1aa0afdf652726fd481a2544df5caa0d4d96d",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [
+    "Copyright (c) 2026 GT4Recomp contributors, MIT."
+   ],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "replace/include/hw_gs_replace/images.hpp",
+   "bytes": 2312,
+   "sha256": "ce0705c0872fc5efe839792df70a21f8e5ee9586f287249a5947b307b91c5c6e",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [
+    "Copyright (c) 2026 GT4Recomp contributors, MIT."
+   ],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "replace/include/hw_gs_replace/keys.hpp",
+   "bytes": 2776,
+   "sha256": "c418b29f9d4a2ea206c268c0c7edeb25f4393ebf3cc8c4b35a8d29ebb2042225",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [
+    "Copyright (c) 2026 GT4Recomp contributors, MIT."
+   ],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "replace/include/hw_gs_replace/names.hpp",
+   "bytes": 2747,
+   "sha256": "5b8292afd0c6d8574aed6a4a714d3e78189f72cb1a744b44bd6931e77082c0ad",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [
+    "Copyright (c) 2026 GT4Recomp contributors, MIT."
+   ],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "replace/include/hw_gs_replace/packs.hpp",
+   "bytes": 4535,
+   "sha256": "c024bff81458a1a97ed1651f9f0714b5a06638b65e9d57943b87f299134ab600",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [
+    "Copyright (c) 2026 GT4Recomp contributors, MIT."
+   ],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "replace/include/hw_gs_replace/xxh3.hpp",
+   "bytes": 837,
+   "sha256": "9a5271ebad4adb97144d172d37b7c9ceda89683a65fd717bf0cedd9752995beb",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [
+    "Copyright (c) 2026 GT4Recomp contributors, MIT. Hash implementation: xxHash 0.8.3 (BSD-2)."
+   ],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "replace/src/clut.cpp",
+   "bytes": 3636,
+   "sha256": "3cdd6c3aa90e32d90c6f55b218dbbcbe38e3f1e9744360d3c1474eccf7b3ee88",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [
+    "Copyright (c) 2026 GT4Recomp contributors, MIT."
+   ],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "replace/src/gs_types.cpp",
+   "bytes": 4126,
+   "sha256": "38b37294495cf2768d87bde6b29b5b338ccd945afc89b279a3a68fdbdc9e3f3c",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [
+    "Copyright (c) 2026 GT4Recomp contributors, MIT."
+   ],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "replace/src/images.cpp",
+   "bytes": 12414,
+   "sha256": "e82b4260762c807661e87ee3b2b788b133f550e3eedd394bb73d2ea8529184a8",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [
+    "Copyright (c) 2026 GT4Recomp contributors, MIT."
+   ],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "replace/src/keys.cpp",
+   "bytes": 13261,
+   "sha256": "2a070aef5abdf6bfb91ebadc6a8265fff09365ec11d4404f1753e510c7ccfb6c",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [
+    "Copyright (c) 2026 GT4Recomp contributors, MIT."
+   ],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "replace/src/names.cpp",
+   "bytes": 9251,
+   "sha256": "6ed4ee9b8b59d2774f0c75f80fbef518668ede4a5ff78f7a64c0299b5b550f1d",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [
+    "Copyright (c) 2026 GT4Recomp contributors, MIT."
+   ],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "replace/src/packs.cpp",
+   "bytes": 8431,
+   "sha256": "8624676c5d5f941c784f9af23ba4eca805c2187fdb1ba58d353163df853be6da",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [
+    "Copyright (c) 2026 GT4Recomp contributors, MIT."
+   ],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "replace/src/stb_image_impl.cpp",
+   "bytes": 389,
+   "sha256": "a26a2f9527afbe52661cccf80d2f47854e3187879588e9d8b723ab0f277512ff",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "replace/src/xxh3.cpp",
+   "bytes": 1307,
+   "sha256": "c794ccc1dda8ddf71ec190e65ae7eb3d541777eddf02793f4801844b0b00a22d",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [
+    "Copyright (c) 2026 GT4Recomp contributors, MIT."
+   ],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "replace/src/xxh3_impl.cpp",
+   "bytes": 465,
+   "sha256": "c1b6815a57112a3ea0abc564bc88c2c60b005ff13a0aa0c14e600f7e59acdeee",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "replace/tests/hw_gs_replace_tests.cpp",
+   "bytes": 34712,
+   "sha256": "c4bc68720d3863f24f3a508d324de90579b7837a1fb95abd70121787bdbf6530",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [
+    "Copyright (c) 2026 GT4Recomp contributors, MIT."
+   ],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "replace/tests/png_encode.cpp",
+   "bytes": 3706,
+   "sha256": "67c82ab393c1aecb962b7782010fb51e986e236f7286f81f03b887382db16a1a",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [
+    "Copyright (c) 2026 GT4Recomp contributors, MIT."
+   ],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "replace/tests/png_encode.hpp",
+   "bytes": 937,
+   "sha256": "7361cdb1958078ac19d80bb3ad6894c1cd91f5d18a53607ab09d6811594c2f1d",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [
+    "Copyright (c) 2026 GT4Recomp contributors, MIT."
+   ],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "replace/tests/reference_gs_memory.cpp",
+   "bytes": 7594,
+   "sha256": "876a45ebc73be789096efeacfbf7c90b272fe40a9fbbc5db305de0f96f00d709",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [
+    "Copyright (c) 2026 GT4Recomp contributors, MIT."
+   ],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "replace/tests/reference_gs_memory.hpp",
+   "bytes": 1655,
+   "sha256": "4fcf9b2012be5af162948df6727c6224aba6cf76ab868f469fd0297437358d05",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [
+    "Copyright (c) 2026 GT4Recomp, MIT."
+   ],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "replace/third_party/stb_image.h",
+   "bytes": 290998,
+   "sha256": "1f8c1b6b408f26e3b20cbfbbd4758afb3dc9b837ff1e17c258928f406148a87c",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "replace/third_party/xxhash.h",
+   "bytes": 275557,
+   "sha256": "da96ca610ee67a648aeaf7ef409c4fd0cd71c3421eb9865b407f002af31917b8",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [
+    "Copyright (C) 2012-2023 Yann Collet"
+   ],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "shaders/CMakeLists.txt",
+   "bytes": 9333,
+   "sha256": "6e2b16978f99959cb68ce6ed4dfc581a43c553cbe6d108790412642b90e2368e",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [
+    "Copyright (c) 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "shaders/core2_clut_target.comp",
+   "bytes": 4221,
+   "sha256": "b609aeb707cdf6b895ec841efe4c13281e9e9c19f177112fbec139ff20002053",
+   "binary": false,
+   "spdx": [
+    "MIT"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "shaders/core2_compose.comp",
+   "bytes": 4964,
+   "sha256": "3e3e22e51bfbc3f7db353c8bf0cebe2758b9018319ad868c7165bf0d40f50e52",
+   "binary": false,
+   "spdx": [
+    "MIT"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "shaders/core2_fill.comp",
+   "bytes": 5246,
+   "sha256": "8c8b84b237247b3fa3b223896db5699f4ad0433a2b23a7bdd47e822812265686",
+   "binary": false,
+   "spdx": [
+    "MIT"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "shaders/core2_materialize.comp",
+   "bytes": 2226,
+   "sha256": "a864afb6cbf978866a541d48e796a7b809762d7441e7d2847f9da620fb29b40e",
+   "binary": false,
+   "spdx": [
+    "MIT"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "shaders/core2_patch.comp",
+   "bytes": 2022,
+   "sha256": "81c446be50b8de323df3b8be8a13f86c263e75584abb3ec3c4490c6390534cfe",
+   "binary": false,
+   "spdx": [
+    "MIT"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "shaders/core2_patch_glm.comp",
+   "bytes": 1762,
+   "sha256": "1cdd8e057de9dcc88b65aa0fb61d9a980f79e86bedd132db4e6d45fc1e4f3fc9",
+   "binary": false,
+   "spdx": [
+    "MIT"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "shaders/core2_present_scale.comp",
+   "bytes": 11084,
+   "sha256": "48f880e9790ca078c531357096855dfc95d01b5b2d44e70d0dc8d7e2d8e97626",
+   "binary": false,
+   "spdx": [
+    "MIT"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 GT4Recomp contributors.",
+    "Copyright (c) 2021 Advanced Micro Devices, Inc. All rights reserved."
+   ],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "shaders/core2_reduce.comp",
+   "bytes": 1257,
+   "sha256": "71714ac6878876790aaf15929440d27b2f095b009f6908ae3fdba8175aa5ae82",
+   "binary": false,
+   "spdx": [
+    "MIT"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "shaders/core2_tone.comp",
+   "bytes": 1530,
+   "sha256": "7d902d71a4142c57071637e746669c54e0102af75e87bf11e38156644646fac9",
+   "binary": false,
+   "spdx": [
+    "MIT"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026"
+   ],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "shaders/embed_spirv.cmake",
+   "bytes": 1425,
+   "sha256": "03ff5dba3c9f8f60ed4bb9ad40f11b263afe02c9b29cfb677e87b44ecbf5d127",
+   "binary": false,
+   "spdx": [
+    "MIT",
+    "MIT\\n\""
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "shaders/hw_blend_exact.comp",
+   "bytes": 1795,
+   "sha256": "6d12ce3c804f827012f106fa428676df8f5e48579964ad07141498e0b77b6ee2",
+   "binary": false,
+   "spdx": [
+    "MIT"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "shaders/hw_deinterlace_scaled.comp",
+   "bytes": 8494,
+   "sha256": "e16c7bf4d0ab7abc15e0ddcd3a0734d433f397d9f0ce82a1feaf5811b99d903b",
+   "binary": false,
+   "spdx": [
+    "MIT"
+   ],
+   "copyright_head": [
+    "Copyright"
+   ],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "shaders/hw_display_compose.comp",
+   "bytes": 4565,
+   "sha256": "36db3aeca88061901b4f8fecb6fc4334446db1ac0842bb5af02f39bc5afffb64",
+   "binary": false,
+   "spdx": [
+    "MIT"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "shaders/hw_display_compose_scaled.comp",
+   "bytes": 7303,
+   "sha256": "d1cc9cadf33bf6c84ec33be99892db75d55663906adf6bc2c73862bdbc5a300f",
+   "binary": false,
+   "spdx": [
+    "MIT"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 GT4Recomp"
+   ],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "shaders/hw_glm_clut.comp",
+   "bytes": 2435,
+   "sha256": "faac4817588a59fb5a249833b84421ffcbc939a72e90940760a403cec2f139ae",
+   "binary": false,
+   "spdx": [
+    "MIT"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "shaders/hw_glm_common.glsl",
+   "bytes": 3212,
+   "sha256": "e3a5c9abd715324c110bf002b406e3004bc6d94da0f2cd77e9430b91b62e7272",
+   "binary": false,
+   "spdx": [
+    "MIT"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "shaders/hw_glm_decode.comp",
+   "bytes": 6346,
+   "sha256": "497242400af1628a0d3bca9c13b01b66ad53d33d179410c0bf3de27029eeaaa4",
+   "binary": false,
+   "spdx": [
+    "MIT"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "shaders/hw_glm_host_upload.comp",
+   "bytes": 2120,
+   "sha256": "be1bad6af2f5516d9609eb1d113d513ee10bffcb34e3ff32e84fda54cba02215",
+   "binary": false,
+   "spdx": [
+    "MIT"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026"
+   ],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "shaders/hw_glm_merge.comp",
+   "bytes": 1328,
+   "sha256": "6e78169ed89a4e754888ab83022351ebc50ef755e25f1e1bb41577a051aaaf72",
+   "binary": false,
+   "spdx": [
+    "MIT"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "shaders/hw_glm_swizzle.comp",
+   "bytes": 1383,
+   "sha256": "d6c591238c5c5bd0a1278b9878cdcdbaeb2f7da4349cba29b3f1b4637b99b48d",
+   "binary": false,
+   "spdx": [
+    "MIT"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "shaders/hw_glm_unswizzle.comp",
+   "bytes": 1434,
+   "sha256": "7d4f9e9af04e1d57ec25518ee834d819136ea29fc1a2eabe4e3b8245e413e98f",
+   "binary": false,
+   "spdx": [
+    "MIT"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 GT4Recomp"
+   ],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "shaders/hw_hud.frag",
+   "bytes": 385,
+   "sha256": "0fa22c95245e6ccc558c6c6d7409da9a2cf3726497b98268b97ef952228f9c4e",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [
+    "Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   ],
+   "mit_head": true,
+   "apache_head": false
+  },
+  {
+   "file": "shaders/hw_hud.vert",
+   "bytes": 513,
+   "sha256": "43b1b960f474e31aa5dd76a4928dddf9670bece674cd249392ec853b1ddac5c2",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [
+    "Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   ],
+   "mit_head": true,
+   "apache_head": false
+  },
+  {
+   "file": "shaders/hw_pixel_core.glsl",
+   "bytes": 16696,
+   "sha256": "1cdc363e51f2b2d5bc8e361c212c765932cfa93740f06cc278970f70bcf1b9bf",
+   "binary": false,
+   "spdx": [
+    "MIT"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "shaders/hw_pixel_exact.comp",
+   "bytes": 3197,
+   "sha256": "69c3de339d23b49e4bd8d9f0e116f387fff20b790c3003503e61ed5ecede57c0",
+   "binary": false,
+   "spdx": [
+    "MIT"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "shaders/hw_pixel_gpu_fixture.cpp",
+   "bytes": 34286,
+   "sha256": "d90238a5a1b99ae58b613e8be4cc127d944582c19bc0de4eb67a32ce8c20ede9",
+   "binary": false,
+   "spdx": [
+    "MIT"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "shaders/hw_pixel_uber.frag",
+   "bytes": 38825,
+   "sha256": "841acf294e620a07a7c1a1cf371fface20d49e2e7caeeb7211ca90ec9136b91d",
+   "binary": false,
+   "spdx": [
+    "MIT"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "shaders/hw_postfx_fxaa.comp",
+   "bytes": 6446,
+   "sha256": "5109b4cd1b287433bba1d4be9f61328f7c083c797cce081af5ab7e0051a78879",
+   "binary": false,
+   "spdx": [
+    "MIT"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 GT4Recomp contributors. Written from docs/hw-renderer-spec chapter 13.5, clean room"
+   ],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "shaders/hw_scale_tone_carry.comp",
+   "bytes": 5943,
+   "sha256": "ea25b2d66ac9a092b764443c0f8864b68fc0ae97128e71fa162b347c6cfa2cb9",
+   "binary": false,
+   "spdx": [
+    "MIT"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "shaders/hw_scale_upsample.comp",
+   "bytes": 4971,
+   "sha256": "2507f4ca074e0b258a6e420739c47fb94083f11fd0f8ed6c8c23da1cfd8f132c",
+   "binary": false,
+   "spdx": [
+    "MIT"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "shaders/hw_shader_blobs.hpp",
+   "bytes": 4860,
+   "sha256": "6f2f0afe5b344a62f61ec51adf327f12802753766b9592e2c44f94819c4bb93b",
+   "binary": false,
+   "spdx": [
+    "MIT"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "shaders/hw_tone_strips.comp",
+   "bytes": 3370,
+   "sha256": "616801aa2faab42170b22cab87074977f4efa193031d0af315958db85b85da79",
+   "binary": false,
+   "spdx": [
+    "MIT"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 GT4Recomp contributors. Written from docs/hw-renderer-spec (clean room, decision 0070)."
+   ],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "shaders/hw_vertex.vert",
+   "bytes": 3805,
+   "sha256": "6d8f8b4539ce53ad8e7e7ea304aa6d86e7433ef814f737bbd46365e1b617fba8",
+   "binary": false,
+   "spdx": [
+    "MIT"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "writeback/hw_gs_present_scheduler.cpp",
+   "bytes": 1495,
+   "sha256": "9c963ff7fd85ba59c23eed3fcdd832a4e2c71418b02b64f848a706e7acbc8ca9",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [
+    "Copyright (c) 2026 Joao Alano and GT4Recomp contributors."
+   ],
+   "mit_head": true,
+   "apache_head": false
+  },
+  {
+   "file": "writeback/hw_gs_present_scheduler.hpp",
+   "bytes": 3804,
+   "sha256": "9bc07bca9f9b707d75ed12a2d401d64a2648f38e0f222f76635ce1c68ff3a2f4",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [
+    "Copyright (c) 2026 Joao Alano and GT4Recomp contributors."
+   ],
+   "mit_head": true,
+   "apache_head": false
+  },
+  {
+   "file": "writeback/hw_gs_vulkan_device_table.cpp",
+   "bytes": 6534,
+   "sha256": "c1156a4b218ebdf25ce8be80002659236bf5df02db5c3aadb565a501e24e9774",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [
+    "Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   ],
+   "mit_head": true,
+   "apache_head": false
+  },
+  {
+   "file": "writeback/hw_gs_vulkan_device_table.hpp",
+   "bytes": 8885,
+   "sha256": "888dd87039b344fbf6e719b081acab14459bf90b8bd7d3e7c3b9ba6a9a42d174",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [
+    "Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   ],
+   "mit_head": true,
+   "apache_head": false
+  },
+  {
+   "file": "writeback/hw_gs_writeback.cpp",
+   "bytes": 202070,
+   "sha256": "56ad0c0bfd56b31fd4cb356f95910661660b096f190de43b83046d463260f108",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [
+    "Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   ],
+   "mit_head": true,
+   "apache_head": false
+  },
+  {
+   "file": "writeback/hw_gs_writeback.hpp",
+   "bytes": 25179,
+   "sha256": "a11d939d46091ed83be8835101e616a991575d6967f9928c5fe9fac57dec2491",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [
+    "Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   ],
+   "mit_head": true,
+   "apache_head": false
+  },
+  {
+   "file": "writeback/hw_gs_writeback_gpu.cpp",
+   "bytes": 219679,
+   "sha256": "519d1f0863ec19d687e1d4a905d6419a4a16597f08058f6b48d8520c4f2e987f",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [
+    "Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   ],
+   "mit_head": true,
+   "apache_head": false
+  },
+  {
+   "file": "writeback/hw_gs_writeback_gpu.hpp",
+   "bytes": 28396,
+   "sha256": "d4137c61dc49ed0d888ffd9d7dd33397b6c9ed629ba06cf1338b8fdbd9ae4dee",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [
+    "Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   ],
+   "mit_head": true,
+   "apache_head": false
+  },
+  {
+   "file": "writeback/hw_writeback_replay.cpp",
+   "bytes": 41583,
+   "sha256": "8dcf19f4f2846fdb61e5f3cbb259d54fb02230cf3dfba9ddb4d827cf9dd5a739",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [
+    "Copyright (c) 2026 Joao Alano and GT4Recomp contributors."
+   ],
+   "mit_head": true,
+   "apache_head": false
+  },
+  {
+   "file": "writeback/hw_writeback_replay_target.hpp",
+   "bytes": 4724,
+   "sha256": "ac3cdce531670b9d6cc2f12192ed58a0d127d697438a5bf08114c7c5c4cede64",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [
+    "Copyright (c) 2026 Joao Alano and GT4Recomp contributors."
+   ],
+   "mit_head": true,
+   "apache_head": false
+  },
+  {
+   "file": "writeback/tests/hw_writeback_tests.cpp",
+   "bytes": 412686,
+   "sha256": "2e644e4fc67dd16c3c21f680f7b132d19dd10a7424c664858353e2e1533311b5",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [
+    "Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   ],
+   "mit_head": true,
+   "apache_head": false
+  }
+ ],
+ "keywords": {
+  "Copyright": [
+   {
+    "file": "hw_cpu_sampler.cpp",
+    "line": 1,
+    "text": "// MIT License. Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   },
+   {
+    "file": "hw_cpu_sampler.hpp",
+    "line": 1,
+    "text": "// MIT License. Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   },
+   {
+    "file": "hw_cpu_sampler_fixture.cpp",
+    "line": 1,
+    "text": "// MIT License. Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   },
+   {
+    "file": "hw_gs_backend.cpp",
+    "line": 1,
+    "text": "// MIT License. Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   },
+   {
+    "file": "hw_gs_backend.hpp",
+    "line": 1,
+    "text": "// MIT License. Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   },
+   {
+    "file": "hw_gs_dispatch.cpp",
+    "line": 1,
+    "text": "// MIT License. Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   },
+   {
+    "file": "hw_gs_dispatch.hpp",
+    "line": 1,
+    "text": "// MIT License. Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   },
+   {
+    "file": "hw_gs_options.cpp",
+    "line": 1,
+    "text": "// MIT License. Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   },
+   {
+    "file": "hw_gs_options.hpp",
+    "line": 1,
+    "text": "// MIT License. Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   },
+   {
+    "file": "hw_gs_prepare.cpp",
+    "line": 1,
+    "text": "// MIT License. Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   },
+   {
+    "file": "hw_gs_present_rect.hpp",
+    "line": 1,
+    "text": "// MIT License. Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   },
+   {
+    "file": "hw_gs_smoke.cpp",
+    "line": 1,
+    "text": "// MIT License. Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   },
+   {
+    "file": "hw_gs_stream_sink.cpp",
+    "line": 1,
+    "text": "// MIT License. Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   },
+   {
+    "file": "hw_gs_vulkan_loader.cpp",
+    "line": 1,
+    "text": "// MIT License. Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   },
+   {
+    "file": "hw_gs_vulkan_loader.hpp",
+    "line": 1,
+    "text": "// MIT License. Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   },
+   {
+    "file": "hw_options_fixture.cpp",
+    "line": 1,
+    "text": "// MIT License. Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   },
+   {
+    "file": "hw_present_rect_fixture.cpp",
+    "line": 1,
+    "text": "// MIT License. Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   },
+   {
+    "file": "hw_stream_sink_fixture.cpp",
+    "line": 1,
+    "text": "// MIT License. Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   },
+   {
+    "file": "cache/hw_cache.cpp",
+    "line": 2,
+    "text": "// Copyright 2026 GT4Recomp contributors"
+   },
+   {
+    "file": "cache/hw_cache.hpp",
+    "line": 2,
+    "text": "// Copyright 2026 GT4Recomp contributors"
+   },
+   {
+    "file": "cache/hw_cache_dirty.cpp",
+    "line": 2,
+    "text": "// Copyright 2026 GT4Recomp contributors"
+   },
+   {
+    "file": "cache/hw_cache_dirty.hpp",
+    "line": 2,
+    "text": "// Copyright 2026 GT4Recomp contributors"
+   },
+   {
+    "file": "cache/hw_cache_fake_gpu.cpp",
+    "line": 2,
+    "text": "// Copyright 2026 GT4Recomp contributors"
+   },
+   {
+    "file": "cache/hw_cache_fake_gpu.hpp",
+    "line": 2,
+    "text": "// Copyright 2026 GT4Recomp contributors"
+   },
+   {
+    "file": "cache/hw_cache_geometry.cpp",
+    "line": 2,
+    "text": "// Copyright 2026 GT4Recomp contributors"
+   },
+   {
+    "file": "cache/hw_cache_geometry.hpp",
+    "line": 2,
+    "text": "// Copyright 2026 GT4Recomp contributors"
+   },
+   {
+    "file": "cache/hw_cache_tests.cpp",
+    "line": 2,
+    "text": "// Copyright 2026 GT4Recomp contributors"
+   },
+   {
+    "file": "clut/hw_clut.cpp",
+    "line": 1,
+    "text": "// Copyright 2026 GT4Recomp contributors. Licensed under the MIT License (see LICENSE)."
+   },
+   {
+    "file": "clut/hw_clut.hpp",
+    "line": 3,
+    "text": "// Copyright 2026 GT4Recomp contributors. Licensed under the MIT License (see LICENSE)."
+   },
+   {
+    "file": "core2/core2_depth_alias.cpp",
+    "line": 1,
+    "text": "// MIT License. Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   },
+   {
+    "file": "core2/core2_depth_alias.hpp",
+    "line": 1,
+    "text": "// MIT License. Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   },
+   {
+    "file": "core2/core2_depth_alias_fixture.cpp",
+    "line": 1,
+    "text": "// MIT License. Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   },
+   {
+    "file": "core2/core2_gpu.cpp",
+    "line": 1,
+    "text": "// MIT License. Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   },
+   {
+    "file": "core2/core2_gpu.hpp",
+    "line": 1,
+    "text": "// MIT License. Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   },
+   {
+    "file": "core2/core2_renderer.cpp",
+    "line": 1,
+    "text": "// MIT License. Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   },
+   {
+    "file": "core2/core2_renderer.hpp",
+    "line": 1,
+    "text": "// MIT License. Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   },
+   {
+    "file": "core2/core2_replace.cpp",
+    "line": 1,
+    "text": "// MIT License. Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   },
+   {
+    "file": "core2/core2_replace.hpp",
+    "line": 1,
+    "text": "// MIT License. Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   },
+   {
+    "file": "core2/core2_upload.cpp",
+    "line": 1,
+    "text": "// MIT License. Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   },
+   {
+    "file": "core2/core2_upload.hpp",
+    "line": 1,
+    "text": "// MIT License. Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   },
+   {
+    "file": "core2/core2_upload_fixture.cpp",
+    "line": 1,
+    "text": "// MIT License. Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   },
+   {
+    "file": "cpuref/CMakeLists.txt",
+    "line": 5,
+    "text": "# Copyright 2026 GT4Recomp contributors. Licensed under the MIT License (see LICENSE)."
+   },
+   {
+    "file": "cpuref/cpuref_draw.cpp",
+    "line": 2,
+    "text": "// Copyright 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "cpuref/cpuref_draw.hpp",
+    "line": 6,
+    "text": "// Copyright 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "cpuref/cpuref_memory.cpp",
+    "line": 2,
+    "text": "// Copyright 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "cpuref/cpuref_memory.hpp",
+    "line": 6,
+    "text": "// Copyright 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "cpuref/cpuref_renderer.cpp",
+    "line": 2,
+    "text": "// Copyright 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "cpuref/cpuref_renderer.hpp",
+    "line": 6,
+    "text": "// Copyright 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "cpuref/cpuref_replay.cpp",
+    "line": 2,
+    "text": "// Copyright 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "cpuref/cpuref_replay.hpp",
+    "line": 5,
+    "text": "// Copyright 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "cpuref/cpuref_replay_v2.cpp",
+    "line": 2,
+    "text": "// Copyright 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "cpuref/cpuref_vram_dump.cpp",
+    "line": 2,
+    "text": "// Copyright 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "cpuref/cpuref_vram_dump.cpp",
+    "line": 5,
+    "text": "// (Copyright 2026 Samir Nuri). Circuit selection, geometry and line doubling follow that"
+   },
+   {
+    "file": "cpuref/hw_cpuref_replay.cpp",
+    "line": 11,
+    "text": "// Copyright 2026 GT4Recomp contributors. Licensed under the MIT License (see LICENSE)."
+   },
+   {
+    "file": "cpuref/tests/cpuref_replay_v2_tests.cpp",
+    "line": 2,
+    "text": "// Copyright 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "cpuref/tests/cpuref_tests.cpp",
+    "line": 4,
+    "text": "// Copyright 2026 GT4Recomp contributors. Licensed under the MIT License (see LICENSE)."
+   },
+   {
+    "file": "cpuref/tests/cpuref_vram_dump_tests.cpp",
+    "line": 2,
+    "text": "// Copyright 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "decide/hw_gs_decide.hpp",
+    "line": 4,
+    "text": "// Copyright (c) 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "decide/hw_gs_decide_fixture.cpp",
+    "line": 3,
+    "text": "// CTest fixtures for the HWR per-draw decisions (hw_gs_decide.hpp). Copyright (c) 2026"
+   },
+   {
+    "file": "display/hw_gs_display.cpp",
+    "line": 4,
+    "text": "// Copyright (c) 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "display/hw_gs_display.hpp",
+    "line": 4,
+    "text": "// Copyright (c) 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "display/hw_gs_display_fixture.cpp",
+    "line": 4,
+    "text": "// Copyright (c) 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "frontend/CMakeLists.txt",
+    "line": 4,
+    "text": "# Copyright 2026 GT4Recomp contributors. Licensed under the MIT License (see LICENSE)."
+   },
+   {
+    "file": "frontend/hw_batch.cpp",
+    "line": 1,
+    "text": "// Copyright 2026 GT4Recomp contributors. Licensed under the MIT License (see LICENSE)."
+   },
+   {
+    "file": "frontend/hw_batch.hpp",
+    "line": 3,
+    "text": "// Copyright 2026 GT4Recomp contributors. Licensed under the MIT License (see LICENSE)."
+   },
+   {
+    "file": "frontend/hw_front_end.cpp",
+    "line": 1,
+    "text": "// Copyright 2026 GT4Recomp contributors. Licensed under the MIT License (see LICENSE)."
+   },
+   {
+    "file": "frontend/hw_front_end.hpp",
+    "line": 4,
+    "text": "// Copyright 2026 GT4Recomp contributors. Licensed under the MIT License (see LICENSE)."
+   },
+   {
+    "file": "frontend/hw_gif_parser.cpp",
+    "line": 1,
+    "text": "// Copyright 2026 GT4Recomp contributors. Licensed under the MIT License (see LICENSE)."
+   },
+   {
+    "file": "frontend/hw_gif_parser.hpp",
+    "line": 4,
+    "text": "// Copyright 2026 GT4Recomp contributors. Licensed under the MIT License (see LICENSE)."
+   },
+   {
+    "file": "frontend/hw_gs_counters.hpp",
+    "line": 2,
+    "text": "// Copyright 2026 GT4Recomp contributors. Licensed under the MIT License (see LICENSE)."
+   },
+   {
+    "file": "frontend/hw_gs_registers.cpp",
+    "line": 1,
+    "text": "// Copyright 2026 GT4Recomp contributors. Licensed under the MIT License (see LICENSE)."
+   },
+   {
+    "file": "frontend/hw_gs_registers.hpp",
+    "line": 3,
+    "text": "// Copyright 2026 GT4Recomp contributors. Licensed under the MIT License (see LICENSE)."
+   },
+   {
+    "file": "frontend/hw_gs_types.hpp",
+    "line": 2,
+    "text": "// Copyright 2026 GT4Recomp contributors. Licensed under the MIT License (see LICENSE)."
+   },
+   {
+    "file": "frontend/hw_transfers.cpp",
+    "line": 1,
+    "text": "// Copyright 2026 GT4Recomp contributors. Licensed under the MIT License (see LICENSE)."
+   },
+   {
+    "file": "frontend/hw_transfers.hpp",
+    "line": 3,
+    "text": "// Copyright 2026 GT4Recomp contributors. Licensed under the MIT License (see LICENSE)."
+   },
+   {
+    "file": "frontend/tests/hw_m3_tests.cpp",
+    "line": 3,
+    "text": "// Copyright 2026 GT4Recomp contributors. Licensed under the MIT License (see LICENSE)."
+   },
+   {
+    "file": "hud/hw_hud.cpp",
+    "line": 1,
+    "text": "// MIT License. Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   },
+   {
+    "file": "hud/hw_hud.hpp",
+    "line": 1,
+    "text": "// MIT License. Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   },
+   {
+    "file": "hud/hw_hud_fixture.cpp",
+    "line": 1,
+    "text": "// MIT License. Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   },
+   {
+    "file": "hud/hw_hud_layer.cpp",
+    "line": 1,
+    "text": "// MIT License. Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   },
+   {
+    "file": "hud/hw_hud_layer.hpp",
+    "line": 1,
+    "text": "// MIT License. Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   },
+   {
+    "file": "hud/hw_hud_system.cpp",
+    "line": 1,
+    "text": "// MIT License. Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   },
+   {
+    "file": "hud/hw_hud_system.hpp",
+    "line": 1,
+    "text": "// MIT License. Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   },
+   {
+    "file": "lod/hw_gs_lod.cpp",
+    "line": 4,
+    "text": "// Copyright (c) 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "lod/hw_gs_lod.hpp",
+    "line": 4,
+    "text": "// Copyright (c) 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "lod/hw_gs_lod_fixture.cpp",
+    "line": 4,
+    "text": "// Copyright (c) 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "memory/hw_memory.cpp",
+    "line": 2,
+    "text": "// Copyright 2026 GT4Recomp contributors"
+   },
+   {
+    "file": "memory/hw_memory.hpp",
+    "line": 2,
+    "text": "// Copyright 2026 GT4Recomp contributors"
+   },
+   {
+    "file": "memory/hw_memory_tests.cpp",
+    "line": 2,
+    "text": "// Copyright 2026 GT4Recomp contributors"
+   },
+   {
+    "file": "pixel/hw_gs_pixel.cpp",
+    "line": 4,
+    "text": "// Copyright (c) 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "pixel/hw_gs_pixel.hpp",
+    "line": 4,
+    "text": "// Copyright (c) 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "pixel/hw_gs_pixel_fixture.cpp",
+    "line": 4,
+    "text": "// Copyright (c) 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "replace/include/hw_gs_replace/clut.hpp",
+    "line": 3,
+    "text": "// Copyright (c) 2026 GT4Recomp contributors, MIT."
+   },
+   {
+    "file": "replace/include/hw_gs_replace/gs_types.hpp",
+    "line": 3,
+    "text": "// 07.5 and 11 (clean room, decision 0069). Copyright (c) 2026 GT4Recomp contributors, MIT."
+   },
+   {
+    "file": "replace/include/hw_gs_replace/images.hpp",
+    "line": 3,
+    "text": "// (docs/hw-renderer-spec). Clean room (decision 0069). Copyright (c) 2026 GT4Recomp contributors, MIT."
+   },
+   {
+    "file": "replace/include/hw_gs_replace/keys.hpp",
+    "line": 3,
+    "text": "// (docs/hw-renderer-spec). Clean room (decision 0069). Copyright (c) 2026 GT4Recomp contributors, MIT."
+   },
+   {
+    "file": "replace/include/hw_gs_replace/names.hpp",
+    "line": 3,
+    "text": "// Clean room (decision 0069). Copyright (c) 2026 GT4Recomp contributors, MIT."
+   },
+   {
+    "file": "replace/include/hw_gs_replace/packs.hpp",
+    "line": 3,
+    "text": "// Clean room (decision 0069). Copyright (c) 2026 GT4Recomp contributors, MIT."
+   },
+   {
+    "file": "replace/include/hw_gs_replace/xxh3.hpp",
+    "line": 3,
+    "text": "// Copyright (c) 2026 GT4Recomp contributors, MIT. Hash implementation: xxHash 0.8.3 (BSD-2)."
+   },
+   {
+    "file": "replace/src/clut.cpp",
+    "line": 2,
+    "text": "// 11.3.2 and 11.3.3. Clean room (decision 0069). Copyright (c) 2026 GT4Recomp contributors, MIT."
+   },
+   {
+    "file": "replace/src/gs_types.cpp",
+    "line": 2,
+    "text": "// Clean room (decision 0069). Copyright (c) 2026 GT4Recomp contributors, MIT."
+   },
+   {
+    "file": "replace/src/images.cpp",
+    "line": 2,
+    "text": "// Clean room (decision 0069). Copyright (c) 2026 GT4Recomp contributors, MIT."
+   },
+   {
+    "file": "replace/src/keys.cpp",
+    "line": 3,
+    "text": "// Copyright (c) 2026 GT4Recomp contributors, MIT."
+   },
+   {
+    "file": "replace/src/names.cpp",
+    "line": 2,
+    "text": "// Clean room (decision 0069). Copyright (c) 2026 GT4Recomp contributors, MIT."
+   },
+   {
+    "file": "replace/src/packs.cpp",
+    "line": 2,
+    "text": "// Clean room (decision 0069). Copyright (c) 2026 GT4Recomp contributors, MIT."
+   },
+   {
+    "file": "replace/src/xxh3.cpp",
+    "line": 2,
+    "text": "// Clean room (decision 0069). Copyright (c) 2026 GT4Recomp contributors, MIT."
+   },
+   {
+    "file": "replace/tests/hw_gs_replace_tests.cpp",
+    "line": 4,
+    "text": "// Clean room (decision 0069). Copyright (c) 2026 GT4Recomp contributors, MIT."
+   },
+   {
+    "file": "replace/tests/png_encode.cpp",
+    "line": 3,
+    "text": "// Copyright (c) 2026 GT4Recomp contributors, MIT."
+   },
+   {
+    "file": "replace/tests/png_encode.hpp",
+    "line": 3,
+    "text": "// Clean room (decision 0069). Copyright (c) 2026 GT4Recomp contributors, MIT."
+   },
+   {
+    "file": "replace/tests/reference_gs_memory.cpp",
+    "line": 3,
+    "text": "// Clean room (decision 0069). Copyright (c) 2026 GT4Recomp contributors, MIT."
+   },
+   {
+    "file": "replace/tests/reference_gs_memory.hpp",
+    "line": 3,
+    "text": "// library in these tests only. Clean room (decision 0069). Copyright (c) 2026 GT4Recomp, MIT."
+   },
+   {
+    "file": "replace/third_party/stb_image.h",
+    "line": 7953,
+    "text": "Copyright (c) 2017 Sean Barrett"
+   },
+   {
+    "file": "replace/third_party/xxhash.h",
+    "line": 4,
+    "text": "* Copyright (C) 2012-2023 Yann Collet"
+   },
+   {
+    "file": "shaders/CMakeLists.txt",
+    "line": 1,
+    "text": "# HWR shader toolchain (TASK-027, M4). Copyright (c) 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "shaders/core2_clut_target.comp",
+    "line": 3,
+    "text": "// CORE2 CLUT load from a drawn target (TASK-027 core rewrite, IN-408). Copyright (c) 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "shaders/core2_compose.comp",
+    "line": 3,
+    "text": "// CORE2 display merge (TASK-027 core rewrite, CORE2-SPEC 5.3). Copyright (c) 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "shaders/core2_fill.comp",
+    "line": 3,
+    "text": "// CORE2 constant fill (TASK-027 IN-442). Copyright (c) 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "shaders/core2_materialize.comp",
+    "line": 3,
+    "text": "// CORE2 target to GLM (TASK-027 core rewrite, IN-408). Copyright (c) 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "shaders/core2_patch.comp",
+    "line": 3,
+    "text": "// CORE2 patch (TASK-027 core rewrite, CORE2-SPEC 4.1 and 2.4b). Copyright (c) 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "shaders/core2_patch_glm.comp",
+    "line": 3,
+    "text": "// CORE2 patch from the GLM (TASK-027 core rewrite, CORE2-SPEC 4.1). Copyright (c) 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "shaders/core2_present_scale.comp",
+    "line": 4,
+    "text": "// Copyright (c) 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "shaders/core2_present_scale.comp",
+    "line": 8,
+    "text": "//   Copyright (c) 2021 Advanced Micro Devices, Inc. All rights reserved."
+   },
+   {
+    "file": "shaders/core2_reduce.comp",
+    "line": 3,
+    "text": "// CORE2 reduction (TASK-027 core rewrite, CORE2-SPEC 4.2 and 8.7). Copyright (c) 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "shaders/core2_tone.comp",
+    "line": 3,
+    "text": "// CORE2 GT4 channel-shuffle hook (TASK-027 core rewrite, CORE2-SPEC 7.2 and its addendum). Copyright (c) 2026"
+   },
+   {
+    "file": "shaders/embed_spirv.cmake",
+    "line": 5,
+    "text": "# Copyright (c) 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "shaders/hw_blend_exact.comp",
+    "line": 3,
+    "text": "// HWR exactness entry point: blend equation sweep (TASK-027, M4). Copyright (c) 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "shaders/hw_deinterlace_scaled.comp",
+    "line": 3,
+    "text": "// Deinterlace of the scaled presentation frame (TASK-027 M12, chapter 13.4 at an internal scale, IN-381). Copyright"
+   },
+   {
+    "file": "shaders/hw_display_compose.comp",
+    "line": 3,
+    "text": "// Display compose on the GPU (TASK-027 M6/M17, chapter 13.3, IN-364). Copyright (c) 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "shaders/hw_display_compose_scaled.comp",
+    "line": 3,
+    "text": "// Display compose at the internal scale (TASK-027 M12, chapters 06 and 13.3, IN-372). Copyright (c) 2026 GT4Recomp"
+   },
+   {
+    "file": "shaders/hw_glm_clut.comp",
+    "line": 3,
+    "text": "// GPU CLUT load from the GLM (TASK-027 chapter 07.7, IN-349). Copyright (c) 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "shaders/hw_glm_common.glsl",
+    "line": 3,
+    "text": "// GS local memory addressing on the GPU (TASK-027 M10 GLM, IN-347). Copyright (c) 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "shaders/hw_glm_decode.comp",
+    "line": 3,
+    "text": "// GLM texture decode (TASK-027 M10, chapter 04.9 step 3, IN-347). Copyright (c) 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "shaders/hw_glm_host_upload.comp",
+    "line": 3,
+    "text": "// EE->GS upload into the GLM (TASK-027 M7/M10, chapters 01.4, 02.7 and 04.9, IN-351). Copyright (c) 2026"
+   },
+   {
+    "file": "shaders/hw_glm_merge.comp",
+    "line": 3,
+    "text": "// GLM word merge (TASK-027 M7/M10, chapters 04.9 and 05.6, IN-350). Copyright (c) 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "shaders/hw_glm_swizzle.comp",
+    "line": 3,
+    "text": "// GLM target swizzle (TASK-027 M10, chapter 04.9 step 2, IN-347). Copyright (c) 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "shaders/hw_glm_unswizzle.comp",
+    "line": 3,
+    "text": "// GLM target load (TASK-027 M7/M10, chapters 04.9 step 3 and 05.3, IN-350). Copyright (c) 2026 GT4Recomp"
+   },
+   {
+    "file": "shaders/hw_hud.frag",
+    "line": 1,
+    "text": "// MIT License. Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   },
+   {
+    "file": "shaders/hw_hud.vert",
+    "line": 1,
+    "text": "// MIT License. Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   },
+   {
+    "file": "shaders/hw_pixel_core.glsl",
+    "line": 3,
+    "text": "// HWR uber pixel core (TASK-027, M4). Copyright (c) 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "shaders/hw_pixel_exact.comp",
+    "line": 4,
+    "text": "// Copyright (c) 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "shaders/hw_pixel_gpu_fixture.cpp",
+    "line": 3,
+    "text": "// Bit-exactness fixture for the HWR GPU pixel path (TASK-027, M4). Copyright (c) 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "shaders/hw_pixel_uber.frag",
+    "line": 3,
+    "text": "// HWR uber pixel shader (TASK-027, M4). Copyright (c) 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "shaders/hw_postfx_fxaa.comp",
+    "line": 4,
+    "text": "// Copyright (c) 2026 GT4Recomp contributors. Written from docs/hw-renderer-spec chapter 13.5, clean room"
+   },
+   {
+    "file": "shaders/hw_scale_tone_carry.comp",
+    "line": 3,
+    "text": "// Scaled tone-curve carry (TASK-027 M12, chapter 09.4 policy 2, IN-379). Copyright (c) 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "shaders/hw_scale_upsample.comp",
+    "line": 3,
+    "text": "// Scaled target refresh (TASK-027 M12, chapter 06.8, IN-371). Copyright (c) 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "shaders/hw_shader_blobs.hpp",
+    "line": 5,
+    "text": "// (implementation notes IN-201). Copyright (c) 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "shaders/hw_tone_strips.comp",
+    "line": 4,
+    "text": "// Copyright (c) 2026 GT4Recomp contributors. Written from docs/hw-renderer-spec (clean room, decision 0070)."
+   },
+   {
+    "file": "shaders/hw_vertex.vert",
+    "line": 3,
+    "text": "// HWR vertex stage (TASK-027, M4). Copyright (c) 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "writeback/hw_gs_present_scheduler.cpp",
+    "line": 1,
+    "text": "// MIT License. Copyright (c) 2026 Joao Alano and GT4Recomp contributors."
+   },
+   {
+    "file": "writeback/hw_gs_present_scheduler.hpp",
+    "line": 1,
+    "text": "// MIT License. Copyright (c) 2026 Joao Alano and GT4Recomp contributors."
+   },
+   {
+    "file": "writeback/hw_gs_vulkan_device_table.cpp",
+    "line": 1,
+    "text": "// MIT License. Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   },
+   {
+    "file": "writeback/hw_gs_vulkan_device_table.hpp",
+    "line": 1,
+    "text": "// MIT License. Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   },
+   {
+    "file": "writeback/hw_gs_writeback.cpp",
+    "line": 1,
+    "text": "// MIT License. Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   },
+   {
+    "file": "writeback/hw_gs_writeback.hpp",
+    "line": 1,
+    "text": "// MIT License. Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   },
+   {
+    "file": "writeback/hw_gs_writeback_gpu.cpp",
+    "line": 1,
+    "text": "// MIT License. Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   },
+   {
+    "file": "writeback/hw_gs_writeback_gpu.hpp",
+    "line": 1,
+    "text": "// MIT License. Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   },
+   {
+    "file": "writeback/hw_writeback_replay.cpp",
+    "line": 1,
+    "text": "// MIT License. Copyright (c) 2026 Joao Alano and GT4Recomp contributors."
+   },
+   {
+    "file": "writeback/hw_writeback_replay_target.hpp",
+    "line": 1,
+    "text": "// MIT License. Copyright (c) 2026 Joao Alano and GT4Recomp contributors."
+   },
+   {
+    "file": "writeback/tests/hw_writeback_tests.cpp",
+    "line": 1,
+    "text": "// MIT License. Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   }
+  ],
+  "gt4-gs": [
+   {
+    "file": "hw_gs_backend.cpp",
+    "line": 1032,
+    "text": "// Chapter 13.6 (fixed 16:9, the presentation contract of the default renderer and gt4-gs): the composed"
+   },
+   {
+    "file": "hw_gs_backend.cpp",
+    "line": 1037,
+    "text": "// largest centred rectangle of that ratio instead, as the default renderer and gt4-gs do (owner test 6 showed"
+   }
+  ],
+  "paraLLEl": [
+   {
+    "file": "hw_gs_dispatch.cpp",
+    "line": 19,
+    "text": "error = \"GT4_RENDERER=parallel: the paraLLEl-GS backend is not part of this build\";"
+   },
+   {
+    "file": "hw_gs_dispatch.hpp",
+    "line": 31,
+    "text": "// donor: no-op. parallel: refused, because the paraLLEl-GS backend is not part of this"
+   },
+   {
+    "file": "hw_gs_stream_sink.cpp",
+    "line": 5,
+    "text": "// (native/hw_gs_frontend.inc and the paraLLEl-GS dispatch, dropped with paraLLEl-GS by decision 0070)."
+   },
+   {
+    "file": "hw_gs_vulkan_loader.hpp",
+    "line": 7,
+    "text": "// gt4vulkan.exe also links granite-volk.lib (paraLLEl-GS). That library defines vkCreateInstance and"
+   },
+   {
+    "file": "hw_present_rect_fixture.cpp",
+    "line": 4,
+    "text": "// gt4::vulkan::presentation_rect used by the paraLLEl/donor host (chapter 12.5)."
+   },
+   {
+    "file": "writeback/hw_gs_vulkan_device_table.hpp",
+    "line": 5,
+    "text": "// Same discipline as hw_gs_vulkan_loader.hpp: granite-volk.lib (linked for paraLLEl-GS) defines these"
+   }
+  ],
+  "parallel-gs": [
+   {
+    "file": "hw_gs_dispatch.cpp",
+    "line": 19,
+    "text": "error = \"GT4_RENDERER=parallel: the paraLLEl-GS backend is not part of this build\";"
+   },
+   {
+    "file": "hw_gs_dispatch.hpp",
+    "line": 31,
+    "text": "// donor: no-op. parallel: refused, because the paraLLEl-GS backend is not part of this"
+   },
+   {
+    "file": "hw_gs_stream_sink.cpp",
+    "line": 5,
+    "text": "// (native/hw_gs_frontend.inc and the paraLLEl-GS dispatch, dropped with paraLLEl-GS by decision 0070)."
+   },
+   {
+    "file": "hw_gs_vulkan_loader.hpp",
+    "line": 7,
+    "text": "// gt4vulkan.exe also links granite-volk.lib (paraLLEl-GS). That library defines vkCreateInstance and"
+   },
+   {
+    "file": "writeback/hw_gs_vulkan_device_table.hpp",
+    "line": 5,
+    "text": "// Same discipline as hw_gs_vulkan_loader.hpp: granite-volk.lib (linked for paraLLEl-GS) defines these"
+   }
+  ],
+  "Q-GSDX": [
+   {
+    "file": "hw_gs_present_rect.hpp",
+    "line": 59,
+    "text": "// (Q-GSDX-COMPARISON section 6). IN-390 halved down to HALF the destination instead, so a 3x frame in a 1080p window"
+   },
+   {
+    "file": "frontend/hw_front_end.hpp",
+    "line": 40,
+    "text": "// geometry), so a renderer at scale keeps it (the reference culls it only at 1x, Q-GSDX-COMPARISON 23)."
+   },
+   {
+    "file": "shaders/hw_pixel_uber.frag",
+    "line": 210,
+    "text": "// IN-384 follow-up (Q-GSDX-COMPARISON section 2): the reference indexes the dither matrix with the raw fragment"
+   },
+   {
+    "file": "shaders/hw_scale_upsample.comp",
+    "line": 12,
+    "text": "// IN-384 follow-up (Q-GSDX-COMPARISON section 6): the reference blits a 1x upload into a scaled target with"
+   },
+   {
+    "file": "writeback/hw_gs_writeback.cpp",
+    "line": 526,
+    "text": "// with it (Q-GSDX-COMPARISON section 15). Ours used the per-primitive rectangle of chapter 03.1 step 9 as the"
+   },
+   {
+    "file": "writeback/hw_gs_writeback_gpu.cpp",
+    "line": 235,
+    "text": "// IN-384 follow-up (Q-GSDX-COMPARISON section 2): the reference dithers per OUTPUT pixel by default at scale; the"
+   },
+   {
+    "file": "writeback/hw_gs_writeback_gpu.cpp",
+    "line": 316,
+    "text": "// native pixel N, so the scaled scissor is the native one times s (the reference's rule, Q-GSDX-COMPARISON 17)."
+   }
+  ],
+  "GSdx": [
+   {
+    "file": "hw_gs_stream_sink.cpp",
+    "line": 809,
+    "text": "// blocked for most of the GS work of every frame (10-16 ms per VBlank on the i5-7200U). The same rule as the GSdx path's"
+   }
+  ],
+  "PCSX2": [
+   {
+    "file": "hw_gs_vulkan_loader.cpp",
+    "line": 3,
+    "text": "// Clean room: no PCSX2 sources were read. See hw_gs_vulkan_loader.hpp for why the names are renamed."
+   },
+   {
+    "file": "hw_gs_vulkan_loader.hpp",
+    "line": 3,
+    "text": "// loader code (native/native_vulkan.cpp). Clean room: no PCSX2 sources were read."
+   },
+   {
+    "file": "core2/core2_renderer.cpp",
+    "line": 580,
+    "text": "// IN-441 (performance mode, as rc7's TASK-117 does for the PCSX2 GS): GT4's night race reads back its light flare"
+   },
+   {
+    "file": "replace/include/hw_gs_replace/keys.hpp",
+    "line": 2,
+    "text": "// (PCSX2-pack compatible, chapter 11.3). Written from the TASK-026 specification"
+   },
+   {
+    "file": "replace/tests/hw_gs_replace_tests.cpp",
+    "line": 3,
+    "text": "// the reference memory of this directory (not PCSX2 ground truth: see the Q-07 pending test)."
+   },
+   {
+    "file": "replace/tests/hw_gs_replace_tests.cpp",
+    "line": 778,
+    "text": "\"PENDING Q-07: Format P end-to-end names need owner-generated PCSX2 dumps of a GT4 GS \""
+   }
+  ],
+  "SPDX-License-Identifier": [
+   {
+    "file": "cache/hw_cache.cpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: MIT"
+   },
+   {
+    "file": "cache/hw_cache.hpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: MIT"
+   },
+   {
+    "file": "cache/hw_cache_dirty.cpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: MIT"
+   },
+   {
+    "file": "cache/hw_cache_dirty.hpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: MIT"
+   },
+   {
+    "file": "cache/hw_cache_fake_gpu.cpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: MIT"
+   },
+   {
+    "file": "cache/hw_cache_fake_gpu.hpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: MIT"
+   },
+   {
+    "file": "cache/hw_cache_geometry.cpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: MIT"
+   },
+   {
+    "file": "cache/hw_cache_geometry.hpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: MIT"
+   },
+   {
+    "file": "cache/hw_cache_tests.cpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: MIT"
+   },
+   {
+    "file": "cpuref/cpuref_draw.cpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: MIT"
+   },
+   {
+    "file": "cpuref/cpuref_draw.hpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: MIT"
+   },
+   {
+    "file": "cpuref/cpuref_memory.cpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: MIT"
+   },
+   {
+    "file": "cpuref/cpuref_memory.hpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: MIT"
+   },
+   {
+    "file": "cpuref/cpuref_renderer.cpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: MIT"
+   },
+   {
+    "file": "cpuref/cpuref_renderer.hpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: MIT"
+   },
+   {
+    "file": "cpuref/cpuref_replay.cpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: MIT"
+   },
+   {
+    "file": "cpuref/cpuref_replay.hpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: MIT"
+   },
+   {
+    "file": "cpuref/cpuref_replay_v2.cpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: MIT"
+   },
+   {
+    "file": "cpuref/cpuref_vram_dump.cpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: MIT"
+   },
+   {
+    "file": "cpuref/hw_cpuref_replay.cpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: MIT"
+   },
+   {
+    "file": "cpuref/tests/cpuref_replay_v2_tests.cpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: MIT"
+   },
+   {
+    "file": "cpuref/tests/cpuref_tests.cpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: MIT"
+   },
+   {
+    "file": "cpuref/tests/cpuref_vram_dump_tests.cpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: MIT"
+   },
+   {
+    "file": "decide/CMakeLists.txt",
+    "line": 1,
+    "text": "# SPDX-License-Identifier: MIT"
+   },
+   {
+    "file": "decide/hw_gs_decide.cpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: MIT"
+   },
+   {
+    "file": "decide/hw_gs_decide.hpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: MIT"
+   },
+   {
+    "file": "decide/hw_gs_decide_extra.cpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: MIT"
+   },
+   {
+    "file": "decide/hw_gs_decide_fixture.cpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: MIT"
+   },
+   {
+    "file": "display/CMakeLists.txt",
+    "line": 1,
+    "text": "# SPDX-License-Identifier: MIT"
+   },
+   {
+    "file": "display/hw_gs_display.cpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: MIT"
+   },
+   {
+    "file": "display/hw_gs_display.hpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: MIT"
+   },
+   {
+    "file": "display/hw_gs_display_fixture.cpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: MIT"
+   },
+   {
+    "file": "lod/CMakeLists.txt",
+    "line": 1,
+    "text": "# SPDX-License-Identifier: MIT"
+   },
+   {
+    "file": "lod/hw_gs_lod.cpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: MIT"
+   },
+   {
+    "file": "lod/hw_gs_lod.hpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: MIT"
+   },
+   {
+    "file": "lod/hw_gs_lod_fixture.cpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: MIT"
+   },
+   {
+    "file": "memory/hw_memory.cpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: MIT"
+   },
+   {
+    "file": "memory/hw_memory.hpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: MIT"
+   },
+   {
+    "file": "memory/hw_memory_tests.cpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: MIT"
+   },
+   {
+    "file": "pixel/hw_gs_pixel.cpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: MIT"
+   },
+   {
+    "file": "pixel/hw_gs_pixel.hpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: MIT"
+   },
+   {
+    "file": "pixel/hw_gs_pixel_fixture.cpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: MIT"
+   },
+   {
+    "file": "shaders/core2_clut_target.comp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: MIT"
+   },
+   {
+    "file": "shaders/core2_compose.comp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: MIT"
+   },
+   {
+    "file": "shaders/core2_fill.comp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: MIT"
+   },
+   {
+    "file": "shaders/core2_materialize.comp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: MIT"
+   },
+   {
+    "file": "shaders/core2_patch.comp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: MIT"
+   },
+   {
+    "file": "shaders/core2_patch_glm.comp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: MIT"
+   },
+   {
+    "file": "shaders/core2_present_scale.comp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: MIT"
+   },
+   {
+    "file": "shaders/core2_reduce.comp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: MIT"
+   },
+   {
+    "file": "shaders/core2_tone.comp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: MIT"
+   },
+   {
+    "file": "shaders/embed_spirv.cmake",
+    "line": 1,
+    "text": "# SPDX-License-Identifier: MIT"
+   },
+   {
+    "file": "shaders/embed_spirv.cmake",
+    "line": 27,
+    "text": "\"// SPDX-License-Identifier: MIT\\n\""
+   },
+   {
+    "file": "shaders/hw_blend_exact.comp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: MIT"
+   },
+   {
+    "file": "shaders/hw_deinterlace_scaled.comp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: MIT"
+   },
+   {
+    "file": "shaders/hw_display_compose.comp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: MIT"
+   },
+   {
+    "file": "shaders/hw_display_compose_scaled.comp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: MIT"
+   },
+   {
+    "file": "shaders/hw_glm_clut.comp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: MIT"
+   },
+   {
+    "file": "shaders/hw_glm_common.glsl",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: MIT"
+   },
+   {
+    "file": "shaders/hw_glm_decode.comp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: MIT"
+   },
+   {
+    "file": "shaders/hw_glm_host_upload.comp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: MIT"
+   },
+   {
+    "file": "shaders/hw_glm_merge.comp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: MIT"
+   },
+   {
+    "file": "shaders/hw_glm_swizzle.comp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: MIT"
+   },
+   {
+    "file": "shaders/hw_glm_unswizzle.comp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: MIT"
+   },
+   {
+    "file": "shaders/hw_pixel_core.glsl",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: MIT"
+   },
+   {
+    "file": "shaders/hw_pixel_exact.comp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: MIT"
+   },
+   {
+    "file": "shaders/hw_pixel_gpu_fixture.cpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: MIT"
+   },
+   {
+    "file": "shaders/hw_pixel_uber.frag",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: MIT"
+   },
+   {
+    "file": "shaders/hw_postfx_fxaa.comp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: MIT"
+   },
+   {
+    "file": "shaders/hw_scale_tone_carry.comp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: MIT"
+   },
+   {
+    "file": "shaders/hw_scale_upsample.comp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: MIT"
+   },
+   {
+    "file": "shaders/hw_shader_blobs.hpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: MIT"
+   },
+   {
+    "file": "shaders/hw_tone_strips.comp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: MIT"
+   },
+   {
+    "file": "shaders/hw_vertex.vert",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: MIT"
+   }
+  ],
+  "derived from": [
+   {
+    "file": "cache/hw_cache_tests.cpp",
+    "line": 158,
+    "text": "// REGION_REPEAT (derived from the table): starts at MAXU and wraps via the mask."
+   },
+   {
+    "file": "decide/hw_gs_decide.hpp",
+    "line": 188,
+    "text": "// Facts from the clear pipeline (chapter 05.8) that cannot be derived from one batch."
+   },
+   {
+    "file": "replace/third_party/stb_image.h",
+    "line": 1927,
+    "text": "//      - quality integer IDCT derived from IJG's 'slow'"
+   },
+   {
+    "file": "replace/third_party/stb_image.h",
+    "line": 2429,
+    "text": "// derived from jidctint -- DCT_ISLOW"
+   },
+   {
+    "file": "replace/third_party/xxhash.h",
+    "line": 1216,
+    "text": "* It will generate a proper high entropy secret derived from the blob of bytes."
+   },
+   {
+    "file": "replace/third_party/xxhash.h",
+    "line": 1444,
+    "text": "* It will generate a proper high entropy secret derived from the blob of bytes."
+   }
+  ],
+  "taken from": [
+   {
+    "file": "core2/core2_gpu.cpp",
+    "line": 546,
+    "text": "// S2: device memory for images taken from 64 MiB blocks instead of one allocation per image. vkAllocateMemory is a"
+   },
+   {
+    "file": "core2/core2_gpu.cpp",
+    "line": 1951,
+    "text": "// A texture taken from a target reads pixels other than its own (no interlock order). Without pixel interlock a"
+   },
+   {
+    "file": "core2/core2_gpu.cpp",
+    "line": 2038,
+    "text": "// IN-481: a new pass when the way of writing or the attachments change; a texture taken from a target must see what"
+   },
+   {
+    "file": "core2/core2_gpu.cpp",
+    "line": 3461,
+    "text": "// only) and after a texture taken from a target, each batch starts over with a wait. GT4_CORE2_GROUP_DISJOINT=0 waits"
+   },
+   {
+    "file": "core2/core2_renderer.cpp",
+    "line": 1584,
+    "text": "// IN-422: a texture over no drawn target reads a copy of its pages taken from CPU memory (current for them)"
+   },
+   {
+    "file": "writeback/hw_gs_vulkan_device_table.hpp",
+    "line": 141,
+    "text": "// Resolves every pointer above through vkGetInstanceProcAddr (taken from the loaded vulkan-1.dll),"
+   },
+   {
+    "file": "writeback/hw_gs_writeback.cpp",
+    "line": 236,
+    "text": "// texture. A texture taken from a resident target only needs this rectangle loaded, not the whole power-of-two"
+   },
+   {
+    "file": "writeback/hw_gs_writeback.cpp",
+    "line": 404,
+    "text": "// IN-384: the scaled copy of a texture taken from a slot only needs the texels the batch can sample (IN-380),"
+   },
+   {
+    "file": "writeback/hw_gs_writeback.hpp",
+    "line": 192,
+    "text": "// IN-384: the texels a texture taken from a resident slot can be sampled at (IN-380 footprint, 0 = whole extent);"
+   },
+   {
+    "file": "writeback/hw_gs_writeback_gpu.hpp",
+    "line": 115,
+    "text": "// IN-384: the sampled footprint of a texture taken from a resident slot (IN-380), 0 = the whole extent. Only the"
+   },
+   {
+    "file": "writeback/tests/hw_writeback_tests.cpp",
+    "line": 447,
+    "text": "std::printf(\"hw_sprite_corners: colour not taken from the second vertex\\n\");"
+   },
+   {
+    "file": "writeback/tests/hw_writeback_tests.cpp",
+    "line": 4030,
+    "text": "// a texture taken from a target) by a sprite into page 0, as GT4 copies its 3D scene through its tone pass. At 1x the"
+   },
+   {
+    "file": "writeback/tests/hw_writeback_tests.cpp",
+    "line": 5975,
+    "text": "// IN-427: a texture taken from a target at 1x gives the CPU reference's memory exactly (at 2x the scaled raster is not"
+   }
+  ],
+  "\\btfx\\b": [
+   {
+    "file": "core2/core2_gpu.cpp",
+    "line": 1008,
+    "text": "gpu::gpufield::Tfx,     gpu::gpufield::Tcc,   gpu::gpufield::TexelKind, gpu::gpufield::Aem,"
+   },
+   {
+    "file": "core2/core2_gpu.cpp",
+    "line": 1023,
+    "text": "f[g::Tfx] = f[g::Tcc] = f[g::TexelKind] = f[g::Aem] = f[g::TexFst] = f[g::TexLinear] = f[g::WrapS] = f[g::WrapT] = 0;"
+   },
+   {
+    "file": "core2/core2_renderer.cpp",
+    "line": 4146,
+    "text": "\"fix=%u pabe=%u fba=%u tfx=%u tcc=%u fbmsk=%08x zbuf=%u/%02x tex0=%u/%u/%02x\\n\","
+   },
+   {
+    "file": "core2/core2_renderer.cpp",
+    "line": 4148,
+    "text": "f[gf::BlendB], f[gf::BlendC], f[gf::BlendD], f[gf::Fix], f[gf::Pabe], f[gf::Fba], f[gf::Tfx], f[gf::Tcc],"
+   },
+   {
+    "file": "cpuref/cpuref_draw.cpp",
+    "line": 66,
+    "text": "pixel::Tfx tfx = pixel::Tfx::Modulate;"
+   },
+   {
+    "file": "cpuref/cpuref_draw.cpp",
+    "line": 272,
+    "text": "colour = pixel::texture_function(d.texture.tfx, d.texture.tcc, texel, fragment);"
+   },
+   {
+    "file": "cpuref/cpuref_draw.cpp",
+    "line": 529,
+    "text": "out.tfx = static_cast<pixel::Tfx>(tex0::Tfx(tex0Register) & 3u);"
+   },
+   {
+    "file": "cpuref/tests/cpuref_tests.cpp",
+    "line": 77,
+    "text": "uint64_t Tex0Reg(uint32_t tbp, uint32_t tbw, uint32_t psm, uint32_t tw, uint32_t th, uint32_t tfx, uint32_t tcc,"
+   },
+   {
+    "file": "cpuref/tests/cpuref_tests.cpp",
+    "line": 80,
+    "text": "(uint64_t{th} << 30) | (uint64_t{tcc} << 34) | (uint64_t{tfx} << 35) | (uint64_t{cbp} << 37) |"
+   },
+   {
+    "file": "cpuref/tests/cpuref_tests.cpp",
+    "line": 340,
+    "text": "ctx.tex0 = Tex0Reg(0, 1, 0, 2, 2, 1, 1, 0, 0, 0);  // TW = TH = 2, DECAL (tfx 1)"
+   },
+   {
+    "file": "decide/hw_gs_decide.cpp",
+    "line": 822,
+    "text": "(r.tfx == Tfx::Decal || vertex_colour_nonzero);"
+   },
+   {
+    "file": "decide/hw_gs_decide.cpp",
+    "line": 927,
+    "text": "const bool cs_zero = vertex_rgb_zero && !r.fge && r.tfx != Tfx::Decal &&"
+   },
+   {
+    "file": "decide/hw_gs_decide.cpp",
+    "line": 928,
+    "text": "(!r.tme || r.tfx == Tfx::Modulate || plan.trace.rgba_max[3] == 0);"
+   },
+   {
+    "file": "decide/hw_gs_decide.hpp",
+    "line": 30,
+    "text": "enum class Tfx : std::uint8_t { Modulate, Decal, Highlight, Highlight2 };"
+   },
+   {
+    "file": "decide/hw_gs_decide.hpp",
+    "line": 112,
+    "text": "Tfx tfx = Tfx::Modulate;"
+   },
+   {
+    "file": "decide/hw_gs_decide.hpp",
+    "line": 204,
+    "text": "std::uint8_t fragment_alpha_min = 0;    // vertex alpha combined with texture alpha (TFX)"
+   },
+   {
+    "file": "decide/hw_gs_decide.hpp",
+    "line": 392,
+    "text": "std::uint8_t tfx = 0;"
+   },
+   {
+    "file": "decide/hw_gs_decide_extra.cpp",
+    "line": 392,
+    "text": "k.tfx = static_cast<std::uint8_t>(regs.tfx);"
+   },
+   {
+    "file": "decide/hw_gs_decide_fixture.cpp",
+    "line": 881,
+    "text": "// Texture off: texture fields are zeroed, so different TFX and wrap values give the same key."
+   },
+   {
+    "file": "decide/hw_gs_decide_fixture.cpp",
+    "line": 884,
+    "text": "a.tfx = Tfx::Modulate;"
+   },
+   {
+    "file": "decide/hw_gs_decide_fixture.cpp",
+    "line": 885,
+    "text": "b.tfx = Tfx::Highlight2;"
+   },
+   {
+    "file": "decide/hw_gs_decide_fixture.cpp",
+    "line": 902,
+    "text": "e.tfx = Tfx::Decal;"
+   },
+   {
+    "file": "decide/hw_gs_decide_fixture.cpp",
+    "line": 904,
+    "text": "f.tfx = Tfx::Modulate;"
+   },
+   {
+    "file": "frontend/hw_batch.cpp",
+    "line": 153,
+    "text": "const uint32_t tfx = tex0::Tfx(ctx.tex0);"
+   },
+   {
+    "file": "frontend/hw_batch.cpp",
+    "line": 157,
+    "text": "const bool rgbaZeroed = textured && tfx == 1u && tcc == 1u;  // DECAL with TCC = 1"
+   },
+   {
+    "file": "frontend/hw_batch.cpp",
+    "line": 274,
+    "text": "// Fragment alpha: vertex alpha combined with the texture alpha through TFX."
+   },
+   {
+    "file": "frontend/hw_batch.cpp",
+    "line": 280,
+    "text": "switch (tfx) {"
+   },
+   {
+    "file": "frontend/hw_gs_registers.hpp",
+    "line": 60,
+    "text": "inline uint32_t Tfx(uint64_t v) { return static_cast<uint32_t>(BitRange(v, 35, 36)); }"
+   },
+   {
+    "file": "pixel/hw_gs_pixel.cpp",
+    "line": 106,
+    "text": "Colour texture_function(Tfx tfx, bool tcc, Colour texel, Colour fragment) {"
+   },
+   {
+    "file": "pixel/hw_gs_pixel.cpp",
+    "line": 108,
+    "text": "switch (tfx) {"
+   },
+   {
+    "file": "pixel/hw_gs_pixel.cpp",
+    "line": 109,
+    "text": "case Tfx::Modulate:"
+   },
+   {
+    "file": "pixel/hw_gs_pixel.cpp",
+    "line": 115,
+    "text": "case Tfx::Decal:"
+   },
+   {
+    "file": "pixel/hw_gs_pixel.cpp",
+    "line": 121,
+    "text": "case Tfx::Highlight:"
+   },
+   {
+    "file": "pixel/hw_gs_pixel.cpp",
+    "line": 127,
+    "text": "case Tfx::Highlight2:"
+   },
+   {
+    "file": "pixel/hw_gs_pixel.hpp",
+    "line": 56,
+    "text": "enum class Tfx : std::uint8_t { Modulate, Decal, Highlight, Highlight2 };"
+   },
+   {
+    "file": "pixel/hw_gs_pixel.hpp",
+    "line": 59,
+    "text": "Colour texture_function(Tfx tfx, bool tcc, Colour texel, Colour fragment);"
+   },
+   {
+    "file": "pixel/hw_gs_pixel_fixture.cpp",
+    "line": 102,
+    "text": "Colour out = texture_function(Tfx::Modulate, true, t1, make(255, 255, 255, 255));"
+   },
+   {
+    "file": "pixel/hw_gs_pixel_fixture.cpp",
+    "line": 106,
+    "text": "out = texture_function(Tfx::Modulate, true, grey(0x80, 0x80), grey(0x80, 0x80));"
+   },
+   {
+    "file": "pixel/hw_gs_pixel_fixture.cpp",
+    "line": 110,
+    "text": "out = texture_function(Tfx::Modulate, true, white, white);"
+   },
+   {
+    "file": "pixel/hw_gs_pixel_fixture.cpp",
+    "line": 114,
+    "text": "out = texture_function(Tfx::Modulate, false, make(9, 9, 9, 7), make(255, 255, 255, 33));"
+   },
+   {
+    "file": "pixel/hw_gs_pixel_fixture.cpp",
+    "line": 117,
+    "text": "out = texture_function(Tfx::Decal, true, make(10, 20, 30, 40), make(200, 200, 200, 50));"
+   },
+   {
+    "file": "pixel/hw_gs_pixel_fixture.cpp",
+    "line": 119,
+    "text": "out = texture_function(Tfx::Decal, false, make(10, 20, 30, 40), make(200, 200, 200, 50));"
+   },
+   {
+    "file": "pixel/hw_gs_pixel_fixture.cpp",
+    "line": 122,
+    "text": "out = texture_function(Tfx::Highlight, true, make(100, 100, 100, 10), make(128, 128, 128, 50));"
+   },
+   {
+    "file": "pixel/hw_gs_pixel_fixture.cpp",
+    "line": 126,
+    "text": "out = texture_function(Tfx::Highlight, false, make(100, 100, 100, 10), make(128, 128, 128, 50));"
+   },
+   {
+    "file": "pixel/hw_gs_pixel_fixture.cpp",
+    "line": 129,
+    "text": "out = texture_function(Tfx::Highlight, true, white, make(255, 255, 255, 255));"
+   },
+   {
+    "file": "pixel/hw_gs_pixel_fixture.cpp",
+    "line": 132,
+    "text": "out = texture_function(Tfx::Highlight2, true, make(100, 100, 100, 10), make(128, 128, 128, 50));"
+   },
+   {
+    "file": "pixel/hw_gs_pixel_fixture.cpp",
+    "line": 135,
+    "text": "out = texture_function(Tfx::Highlight2, false, make(100, 100, 100, 10), make(128, 128, 128, 50));"
+   },
+   {
+    "file": "pixel/hw_gs_pixel_fixture.cpp",
+    "line": 145,
+    "text": "const Colour out = texture_function(Tfx::Modulate, true, grey(t, t), grey(c, c));"
+   },
+   {
+    "file": "shaders/hw_pixel_core.glsl",
+    "line": 17,
+    "text": "//   tfx      0 MODULATE, 1 DECAL, 2 HIGHLIGHT, 3 HIGHLIGHT2"
+   },
+   {
+    "file": "shaders/hw_pixel_core.glsl",
+    "line": 195,
+    "text": "ivec4 hw_texture_function(uint tfx, bool tcc, ivec4 texel, ivec4 frag) {"
+   },
+   {
+    "file": "shaders/hw_pixel_core.glsl",
+    "line": 197,
+    "text": "if (tfx == HW_TFX_MODULATE) {"
+   },
+   {
+    "file": "shaders/hw_pixel_core.glsl",
+    "line": 202,
+    "text": "} else if (tfx == HW_TFX_DECAL) {"
+   },
+   {
+    "file": "shaders/hw_pixel_core.glsl",
+    "line": 205,
+    "text": "} else if (tfx == HW_TFX_HIGHLIGHT) {"
+   },
+   {
+    "file": "shaders/hw_pixel_core.glsl",
+    "line": 261,
+    "text": "ivec4 hw_shade_fragment(bool tex_on, uint tfx, bool tcc, uint texel_kind, uint texel_raw, uint ta0, uint ta1,"
+   },
+   {
+    "file": "shaders/hw_pixel_core.glsl",
+    "line": 265,
+    "text": "colour = hw_texture_function(tfx, tcc, hw_texel_colour(texel_kind, texel_raw, ta0, ta1, aem), frag);"
+   },
+   {
+    "file": "shaders/hw_pixel_exact.comp",
+    "line": 43,
+    "text": "uint tfx;"
+   },
+   {
+    "file": "shaders/hw_pixel_exact.comp",
+    "line": 112,
+    "text": "ivec4 shaded = hw_shade_fragment(c.tex_on != 0u, c.tfx, c.tcc != 0u, c.texel_kind, c.texel_raw,"
+   },
+   {
+    "file": "shaders/hw_pixel_gpu_fixture.cpp",
+    "line": 11,
+    "text": "// As x Ad), TFX and TEXA sweeps, fog, the alpha-test outcome sweep, and a seeded random sweep over"
+   },
+   {
+    "file": "shaders/hw_pixel_gpu_fixture.cpp",
+    "line": 51,
+    "text": "std::uint32_t tex_on, tfx, tcc, texel_kind, texel_raw, ta0, ta1, aem;"
+   },
+   {
+    "file": "shaders/hw_pixel_gpu_fixture.cpp",
+    "line": 430,
+    "text": "// The CPU composition of the GPU path: texel, TFX, fog, then process_pixel. Mirrors hw_shade_fragment and"
+   },
+   {
+    "file": "shaders/hw_pixel_gpu_fixture.cpp",
+    "line": 448,
+    "text": "shaded = texture_function(static_cast<Tfx>(c.tfx), c.tcc != 0, texel, frag);"
+   },
+   {
+    "file": "shaders/hw_pixel_gpu_fixture.cpp",
+    "line": 540,
+    "text": "\"(format %u blend %u/%u/%u/%u/%u fix %u clamp %u tex %u tfx %u ate %u atst %u afail %u)\\n\","
+   },
+   {
+    "file": "shaders/hw_pixel_gpu_fixture.cpp",
+    "line": 545,
+    "text": "input.blend_c, input.blend_d, input.fix, input.colclamp, input.tex_on, input.tfx,"
+   },
+   {
+    "file": "shaders/hw_pixel_gpu_fixture.cpp",
+    "line": 557,
+    "text": "// Directed sweeps: TFX (4 functions x TCC x texel x fragment), TEXA (16-bit texel expansion), fog, and the"
+   },
+   {
+    "file": "shaders/hw_pixel_gpu_fixture.cpp",
+    "line": 571,
+    "text": "const std::uint32_t tfx = static_cast<std::uint32_t>(i / (2 * 256 * 256));"
+   },
+   {
+    "file": "shaders/hw_pixel_gpu_fixture.cpp",
+    "line": 576,
+    "text": "c.tfx = tfx;"
+   },
+   {
+    "file": "shaders/hw_pixel_gpu_fixture.cpp",
+    "line": 589,
+    "text": "c.tfx = 1;  // DECAL: the output is the expanded texel"
+   },
+   {
+    "file": "shaders/hw_pixel_gpu_fixture.cpp",
+    "line": 670,
+    "text": "c.tfx = rng.below(4);"
+   },
+   {
+    "file": "shaders/hw_pixel_uber.frag",
+    "line": 16,
+    "text": "// integer 4-bit weights of the CPU reference (IN-305), then the TFX and fog stages of 03.4."
+   },
+   {
+    "file": "shaders/hw_pixel_uber.frag",
+    "line": 66,
+    "text": "uint tfx;"
+   },
+   {
+    "file": "shaders/hw_pixel_uber.frag",
+    "line": 152,
+    "text": "#define ST_TFX (SPEC_TFX != kDynamic ? SPEC_TFX : state.tfx)"
+   },
+   {
+    "file": "writeback/hw_gs_writeback.cpp",
+    "line": 154,
+    "text": "pixel::Tfx tfx = pixel::Tfx::Modulate;"
+   },
+   {
+    "file": "writeback/hw_gs_writeback.cpp",
+    "line": 183,
+    "text": "out.tfx = static_cast<pixel::Tfx>(tex0::Tfx(tex0Register) & 3u);"
+   },
+   {
+    "file": "writeback/hw_gs_writeback.cpp",
+    "line": 492,
+    "text": "st.fields[gpu::gpufield::Tfx] = static_cast<uint32_t>(texture.tfx);"
+   },
+   {
+    "file": "writeback/hw_gs_writeback.cpp",
+    "line": 2533,
+    "text": "if (tex0::Tfx(state.ctx.tex0) != 1 || tex0::Tcc(state.ctx.tex0) != 1) return false;  // decal"
+   },
+   {
+    "file": "writeback/hw_gs_writeback_gpu.hpp",
+    "line": 74,
+    "text": "Zformat, BlendOn, Pabe, BlendA, BlendB, BlendC, BlendD, Fix, Colclamp, TexOn, Tfx, Tcc, TexelKind,"
+   },
+   {
+    "file": "writeback/tests/hw_writeback_tests.cpp",
+    "line": 167,
+    "text": "uint32_t tfx = 0;"
+   },
+   {
+    "file": "writeback/tests/hw_writeback_tests.cpp",
+    "line": 202,
+    "text": "Pack(s.tcc ? 1 : 0, 34) | Pack(s.tfx, 35);"
+   },
+   {
+    "file": "writeback/tests/hw_writeback_tests.cpp",
+    "line": 524,
+    "text": "for (uint32_t tfx = 0; tfx < 2; ++tfx) {"
+   },
+   {
+    "file": "writeback/tests/hw_writeback_tests.cpp",
+    "line": 531,
+    "text": "s.tfx = tfx;"
+   },
+   {
+    "file": "writeback/tests/hw_writeback_tests.cpp",
+    "line": 540,
+    "text": "failures += Report(tfx == 0 ? \"hw_gpu_equivalence_texture_modulate\" : \"hw_gpu_equivalence_texture_decal\","
+   },
+   {
+    "file": "writeback/tests/hw_writeback_tests.cpp",
+    "line": 541,
+    "text": "RunCase(drawer, s, batch, 2 + tfx));"
+   },
+   {
+    "file": "writeback/tests/hw_writeback_tests.cpp",
+    "line": 592,
+    "text": "s.tfx = 1;  // decal"
+   },
+   {
+    "file": "writeback/tests/hw_writeback_tests.cpp",
+    "line": 1387,
+    "text": "(cbpBlocks << 37) | (uint64_t{load ? 1u : 0u} << 61);  // TBW 1, TCC, TFX modulate, CPSM CT32, CSM1"
+   },
+   {
+    "file": "writeback/tests/hw_writeback_tests.cpp",
+    "line": 1866,
+    "text": "0x06,  // TEX0: A, TBW 1, CT32, 64 x 64, TCC, TFX decal"
+   },
+   {
+    "file": "writeback/tests/hw_writeback_tests.cpp",
+    "line": 2417,
+    "text": "(uint64_t{1} << 35) | (cbpBlocks << 37) | (cld << 61);  // TCC, TFX decal, CPSM CT32, CSM 0"
+   },
+   {
+    "file": "writeback/tests/hw_writeback_tests.cpp",
+    "line": 3492,
+    "text": "// TEX0: base, TBW 1, PSM, TW/TH log2, TCC, TFX (0 modulate, 1 decal), CBP, CPSM CT32, CSM1, CSA, CLD."
+   },
+   {
+    "file": "writeback/tests/hw_writeback_tests.cpp",
+    "line": 3493,
+    "text": "auto tex0 = [](uint64_t blocks, uint64_t psm, uint64_t log2, uint64_t tfx, uint64_t cbpBlocks, uint64_t csa,"
+   },
+   {
+    "file": "writeback/tests/hw_writeback_tests.cpp",
+    "line": 3496,
+    "text": "(tfx << 35) | (cbpBlocks << 37) | (csa << 56) | (uint64_t{load ? 1u : 0u} << 61);"
+   },
+   {
+    "file": "writeback/tests/hw_writeback_tests.cpp",
+    "line": 3595,
+    "text": "auto tex0 = [](uint64_t blocks, uint64_t psm, uint64_t log2, uint64_t tfx) {"
+   },
+   {
+    "file": "writeback/tests/hw_writeback_tests.cpp",
+    "line": 3597,
+    "text": "(tfx << 35);"
+   },
+   {
+    "file": "writeback/tests/hw_writeback_tests.cpp",
+    "line": 3670,
+    "text": "auto tex0 = [](uint64_t blocks, uint64_t psm, uint64_t log2, uint64_t tfx) {"
+   },
+   {
+    "file": "writeback/tests/hw_writeback_tests.cpp",
+    "line": 3672,
+    "text": "(tfx << 35);"
+   },
+   {
+    "file": "writeback/tests/hw_writeback_tests.cpp",
+    "line": 3761,
+    "text": "auto tex0 = [](uint64_t blocks, uint64_t tbw, uint64_t psm, uint64_t log2, uint64_t tfx) {"
+   },
+   {
+    "file": "writeback/tests/hw_writeback_tests.cpp",
+    "line": 3762,
+    "text": "return blocks | (tbw << 14) | (psm << 20) | (log2 << 26) | (log2 << 30) | (uint64_t{1} << 34) | (tfx << 35);"
+   },
+   {
+    "file": "writeback/tests/hw_writeback_tests.cpp",
+    "line": 3775,
+    "text": "// A grey ramp palette at page 14, and a source texture of one colour (TFX modulate then gives the vertex colour)."
+   },
+   {
+    "file": "writeback/tests/hw_writeback_tests.cpp",
+    "line": 3831,
+    "text": "auto tex0 = [](uint64_t blocks, uint64_t tbw, uint64_t psm, uint64_t log2, uint64_t tfx) {"
+   },
+   {
+    "file": "writeback/tests/hw_writeback_tests.cpp",
+    "line": 3832,
+    "text": "return blocks | (tbw << 14) | (psm << 20) | (log2 << 26) | (log2 << 30) | (uint64_t{1} << 34) | (tfx << 35);"
+   },
+   {
+    "file": "writeback/tests/hw_writeback_tests.cpp",
+    "line": 3892,
+    "text": "auto tex0 = [](uint64_t blocks, uint64_t psm, uint64_t log2, uint64_t tfx) {"
+   },
+   {
+    "file": "writeback/tests/hw_writeback_tests.cpp",
+    "line": 3893,
+    "text": "return blocks | (uint64_t{1} << 14) | (psm << 20) | (log2 << 26) | (log2 << 30) | (uint64_t{1} << 34) | (tfx << 35);"
+   },
+   {
+    "file": "writeback/tests/hw_writeback_tests.cpp",
+    "line": 5573,
+    "text": "auto tex0 = [](uint64_t blocks, uint64_t tbw, uint64_t psm, uint64_t log2, uint64_t tfx) {"
+   },
+   {
+    "file": "writeback/tests/hw_writeback_tests.cpp",
+    "line": 5574,
+    "text": "return blocks | (tbw << 14) | (psm << 20) | (log2 << 26) | (log2 << 30) | (uint64_t{1} << 34) | (tfx << 35);"
+   },
+   {
+    "file": "writeback/tests/hw_writeback_tests.cpp",
+    "line": 5587,
+    "text": "// A grey ramp palette at page 14 and a one-colour source texture at page 16 (TFX modulate gives the vertex colour)."
+   }
+  ],
+  "\\bAMD\\b": [
+   {
+    "file": "hud/hw_hud_fixture.cpp",
+    "line": 85,
+    "text": "facts.gpu_name = \"AMD Radeon RX 9060 XT\";"
+   },
+   {
+    "file": "hud/hw_hud_fixture.cpp",
+    "line": 105,
+    "text": "check(text_of(lines[0]) == \"AMD Radeon RX 9060 XT\" && lines[0].right.text == \"[3440x1440]\", \"the card and the output\");"
+   },
+   {
+    "file": "replace/third_party/xxhash.h",
+    "line": 4746,
+    "text": "* FIXME: Clang's output is still _much_ faster -- On an AMD Ryzen 3600,"
+   },
+   {
+    "file": "shaders/core2_present_scale.comp",
+    "line": 6,
+    "text": "// The EASU and RCAS passes follow the published design of AMD FidelityFX Super Resolution 1.0 (FSR1), which AMD"
+   }
+  ],
+  "based on": [
+   {
+    "file": "replace/third_party/stb_image.h",
+    "line": 267,
+    "text": "// On x86, SSE2 will automatically be used when available based on a run-time"
+   },
+   {
+    "file": "replace/third_party/stb_image.h",
+    "line": 3557,
+    "text": "// horizontal filter works the same based on shifted vers of current"
+   },
+   {
+    "file": "replace/third_party/stb_image.h",
+    "line": 3597,
+    "text": "// horizontal filter works the same based on shifted vers of current"
+   },
+   {
+    "file": "replace/third_party/xxhash.h",
+    "line": 1175,
+    "text": "* This variant generates a custom secret on the fly based on default secret"
+   },
+   {
+    "file": "replace/third_party/xxhash.h",
+    "line": 1417,
+    "text": "* This variant generates a custom secret on the fly based on default secret"
+   },
+   {
+    "file": "replace/third_party/xxhash.h",
+    "line": 6114,
+    "text": "* Generate a custom key based on alteration of default XXH3_kSecret with the seed,"
+   }
+  ],
+  "adapted from": [
+   {
+    "file": "replace/third_party/xxhash.h",
+    "line": 4306,
+    "text": "/* Adapted from https://github.com/google/highwayhash/blob/master/highwayhash/hh_vsx.h. */"
+   }
+  ],
+  "FidelityFX": [
+   {
+    "file": "shaders/core2_present_scale.comp",
+    "line": 6,
+    "text": "// The EASU and RCAS passes follow the published design of AMD FidelityFX Super Resolution 1.0 (FSR1), which AMD"
+   }
+  ],
+  "All rights reserved": [
+   {
+    "file": "shaders/core2_present_scale.comp",
+    "line": 8,
+    "text": "//   Copyright (c) 2021 Advanced Micro Devices, Inc. All rights reserved."
+   }
+  ],
+  "\\bGPL": [
+   {
+    "file": "shaders/core2_present_scale.comp",
+    "line": 15,
+    "text": "// Written here in plain GLSL from that design (32-bit float only); no GPL source was used (decision 0070)."
+   }
+  ],
+  "copied from": [
+   {
+    "file": "shaders/hw_glm_decode.comp",
+    "line": 49,
+    "text": "// window_words) (modulo the 4 MiB), copied from the CPU for this decode: a texture that lies over no drawn target"
+   },
+   {
+    "file": "shaders/hw_pixel_uber.frag",
+    "line": 68,
+    "text": "uint texel_kind;   // HW_TEXEL_RGBA8 (CPU-expanded) or raw CT16/CT24 copied from a target (IN-346), or"
+   },
+   {
+    "file": "shaders/hw_pixel_uber.frag",
+    "line": 228,
+    "text": "// IN-374 (06.8): a texture copied from a resident target's scaled image, s x s texels per native texel."
+   },
+   {
+    "file": "shaders/hw_pixel_uber.frag",
+    "line": 264,
+    "text": "// Texel colour: RGBA8 words decoded on the CPU, or (IN-346) raw CT16/CT24 words copied from a resident target"
+   },
+   {
+    "file": "writeback/hw_gs_writeback.cpp",
+    "line": 494,
+    "text": "// RGBA8 words expanded on the CPU, or raw words copied from a resident target and expanded in the shader"
+   },
+   {
+    "file": "writeback/hw_gs_writeback.hpp",
+    "line": 71,
+    "text": "std::uint64_t texturesFromTargets = 0;    // batches whose texels were copied from a resident target (IN-346)"
+   },
+   {
+    "file": "writeback/hw_gs_writeback.hpp",
+    "line": 180,
+    "text": "int32_t textureSlot = -1;  // IN-346: GPU colour slot the texels are copied from (-1: decoded texels)"
+   },
+   {
+    "file": "writeback/hw_gs_writeback_gpu.cpp",
+    "line": 172,
+    "text": "Image scaledTexels;  // IN-374: a texture copied from a slot's scaled image (graphics binding 4 of scaled sets)"
+   },
+   {
+    "file": "writeback/hw_gs_writeback_gpu.cpp",
+    "line": 221,
+    "text": "bool scaledTexture = false;  // IN-374: sample the scaled texel image (a texture copied from a slot at scale)"
+   },
+   {
+    "file": "writeback/hw_gs_writeback_gpu.cpp",
+    "line": 2526,
+    "text": "// IN-371: frame set 1's scaled graphics sets (images copied from set 0's, own uniform ring) and compose set."
+   },
+   {
+    "file": "writeback/hw_gs_writeback_gpu.cpp",
+    "line": 2684,
+    "text": "// IN-374/IN-384: a texture copied from a resident slot copies the texels the batch can sample (IN-380 footprint),"
+   },
+   {
+    "file": "writeback/hw_gs_writeback_gpu.hpp",
+    "line": 191,
+    "text": "std::uint64_t scaledTextureCopies = 0;  // IN-374: textures copied from a slot's scaled image"
+   }
+  ]
+ }
+}

@@ -1,0 +1,747 @@
+{
+ "summary": {
+  "mode": "raw",
+  "k": 12,
+  "w": 8,
+  "min_tokens": 25,
+  "candidate_files": 166,
+  "candidate_tokens": 675181,
+  "reference_files": 332,
+  "reference_tokens": 1214790,
+  "fragments": 34,
+  "covered_tokens": 2140,
+  "covered_pct": 0.317,
+  "max_fragment_tokens": 130,
+  "comment_shingle_hits": 9,
+  "seconds": 4.8
+ },
+ "fragments": [
+  {
+   "candidate": "src/replace/third_party/stb_image.h",
+   "c_lines": [
+    2194,
+    2203
+   ],
+   "reference": "pcsx2/Mdec.cpp",
+   "r_lines": [
+    310,
+    318
+   ],
+   "tokens": 130,
+   "distinct_tokens": 68,
+   "sha256_norm": "96d34f557ded6729"
+  },
+  {
+   "candidate": "src/clut/hw_clut.cpp",
+   "c_lines": [
+    34,
+    42
+   ],
+   "reference": "pcsx2/GS/GSTables.cpp",
+   "r_lines": [
+    29,
+    38
+   ],
+   "tokens": 87,
+   "distinct_tokens": 38,
+   "sha256_norm": "38f86b2e0455c902"
+  },
+  {
+   "candidate": "src/clut/hw_clut.cpp",
+   "c_lines": [
+    45,
+    53
+   ],
+   "reference": "pcsx2/GS/GSTables.cpp",
+   "r_lines": [
+    41,
+    50
+   ],
+   "tokens": 87,
+   "distinct_tokens": 38,
+   "sha256_norm": "9c5f84ddbaadc4fc"
+  },
+  {
+   "candidate": "src/memory/hw_memory.cpp",
+   "c_lines": [
+    34,
+    42
+   ],
+   "reference": "pcsx2/GS/GSTables.cpp",
+   "r_lines": [
+    29,
+    38
+   ],
+   "tokens": 87,
+   "distinct_tokens": 38,
+   "sha256_norm": "38f86b2e0455c902"
+  },
+  {
+   "candidate": "src/memory/hw_memory.cpp",
+   "c_lines": [
+    46,
+    54
+   ],
+   "reference": "pcsx2/GS/GSTables.cpp",
+   "r_lines": [
+    41,
+    50
+   ],
+   "tokens": 87,
+   "distinct_tokens": 38,
+   "sha256_norm": "9c5f84ddbaadc4fc"
+  },
+  {
+   "candidate": "src/replace/src/keys.cpp",
+   "c_lines": [
+    25,
+    33
+   ],
+   "reference": "pcsx2/GS/GSTables.cpp",
+   "r_lines": [
+    29,
+    38
+   ],
+   "tokens": 87,
+   "distinct_tokens": 38,
+   "sha256_norm": "38f86b2e0455c902"
+  },
+  {
+   "candidate": "src/replace/src/keys.cpp",
+   "c_lines": [
+    35,
+    43
+   ],
+   "reference": "pcsx2/GS/GSTables.cpp",
+   "r_lines": [
+    41,
+    50
+   ],
+   "tokens": 87,
+   "distinct_tokens": 38,
+   "sha256_norm": "9c5f84ddbaadc4fc"
+  },
+  {
+   "candidate": "src/replace/tests/reference_gs_memory.cpp",
+   "c_lines": [
+    18,
+    26
+   ],
+   "reference": "pcsx2/GS/GSTables.cpp",
+   "r_lines": [
+    29,
+    38
+   ],
+   "tokens": 87,
+   "distinct_tokens": 38,
+   "sha256_norm": "38f86b2e0455c902"
+  },
+  {
+   "candidate": "src/replace/tests/reference_gs_memory.cpp",
+   "c_lines": [
+    29,
+    37
+   ],
+   "reference": "pcsx2/GS/GSTables.cpp",
+   "r_lines": [
+    41,
+    50
+   ],
+   "tokens": 87,
+   "distinct_tokens": 38,
+   "sha256_norm": "9c5f84ddbaadc4fc"
+  },
+  {
+   "candidate": "src/replace/tests/hw_gs_replace_tests.cpp",
+   "c_lines": [
+    350,
+    353
+   ],
+   "reference": "pcsx2/GS/GSTables.cpp",
+   "r_lines": [
+    53,
+    59
+   ],
+   "tokens": 81,
+   "distinct_tokens": 39,
+   "sha256_norm": "8d9c104bdbf1c891"
+  },
+  {
+   "candidate": "src/replace/tests/hw_gs_replace_tests.cpp",
+   "c_lines": [
+    393,
+    396
+   ],
+   "reference": "pcsx2/GS/GSTables.cpp",
+   "r_lines": [
+    53,
+    59
+   ],
+   "tokens": 81,
+   "distinct_tokens": 39,
+   "sha256_norm": "8d9c104bdbf1c891"
+  },
+  {
+   "candidate": "src/clut/hw_clut.cpp",
+   "c_lines": [
+    27,
+    31
+   ],
+   "reference": "pcsx2/GS/GSTables.cpp",
+   "r_lines": [
+    53,
+    58
+   ],
+   "tokens": 79,
+   "distinct_tokens": 38,
+   "sha256_norm": "6b8379f2592bb7ec"
+  },
+  {
+   "candidate": "src/memory/hw_memory.cpp",
+   "c_lines": [
+    26,
+    30
+   ],
+   "reference": "pcsx2/GS/GSTables.cpp",
+   "r_lines": [
+    53,
+    58
+   ],
+   "tokens": 79,
+   "distinct_tokens": 38,
+   "sha256_norm": "6b8379f2592bb7ec"
+  },
+  {
+   "candidate": "src/replace/src/keys.cpp",
+   "c_lines": [
+    19,
+    23
+   ],
+   "reference": "pcsx2/GS/GSTables.cpp",
+   "r_lines": [
+    53,
+    58
+   ],
+   "tokens": 79,
+   "distinct_tokens": 38,
+   "sha256_norm": "6b8379f2592bb7ec"
+  },
+  {
+   "candidate": "src/replace/tests/reference_gs_memory.cpp",
+   "c_lines": [
+    11,
+    15
+   ],
+   "reference": "pcsx2/GS/GSTables.cpp",
+   "r_lines": [
+    53,
+    58
+   ],
+   "tokens": 79,
+   "distinct_tokens": 38,
+   "sha256_norm": "6b8379f2592bb7ec"
+  },
+  {
+   "candidate": "src/clut/hw_clut.cpp",
+   "c_lines": [
+    21,
+    23
+   ],
+   "reference": "pcsx2/GS/GSTables.cpp",
+   "r_lines": [
+    91,
+    96
+   ],
+   "tokens": 74,
+   "distinct_tokens": 38,
+   "sha256_norm": "92820aced3e4f05e"
+  },
+  {
+   "candidate": "src/memory/hw_memory.cpp",
+   "c_lines": [
+    72,
+    74
+   ],
+   "reference": "pcsx2/GS/GSTables.cpp",
+   "r_lines": [
+    91,
+    96
+   ],
+   "tokens": 74,
+   "distinct_tokens": 38,
+   "sha256_norm": "92820aced3e4f05e"
+  },
+  {
+   "candidate": "src/replace/tests/reference_gs_memory.cpp",
+   "c_lines": [
+    45,
+    47
+   ],
+   "reference": "pcsx2/GS/GSTables.cpp",
+   "r_lines": [
+    91,
+    96
+   ],
+   "tokens": 74,
+   "distinct_tokens": 38,
+   "sha256_norm": "92820aced3e4f05e"
+  },
+  {
+   "candidate": "src/hw_gs_options.cpp",
+   "c_lines": [
+    194,
+    206
+   ],
+   "reference": "pcsx2/GameDatabase.cpp",
+   "r_lines": [
+    361,
+    395
+   ],
+   "tokens": 70,
+   "distinct_tokens": 4,
+   "sha256_norm": "409b13fff81b3d75"
+  },
+  {
+   "candidate": "src/core2/core2_gpu.cpp",
+   "c_lines": [
+    1392,
+    1396
+   ],
+   "reference": "pcsx2/GameDatabase.cpp",
+   "r_lines": [
+    361,
+    394
+   ],
+   "tokens": 69,
+   "distinct_tokens": 6,
+   "sha256_norm": "1acc512918b00a41"
+  },
+  {
+   "candidate": "src/core2/core2_renderer.cpp",
+   "c_lines": [
+    24,
+    40
+   ],
+   "reference": "pcsx2/Counters.cpp",
+   "r_lines": [
+    5,
+    22
+   ],
+   "tokens": 46,
+   "distinct_tokens": 4,
+   "sha256_norm": "2ea9b69493a6fd58"
+  },
+  {
+   "candidate": "src/writeback/tests/hw_writeback_tests.cpp",
+   "c_lines": [
+    25,
+    41
+   ],
+   "reference": "pcsx2/Counters.cpp",
+   "r_lines": [
+    5,
+    22
+   ],
+   "tokens": 46,
+   "distinct_tokens": 4,
+   "sha256_norm": "2ea9b69493a6fd58"
+  },
+  {
+   "candidate": "src/clut/hw_clut.cpp",
+   "c_lines": [
+    16,
+    18
+   ],
+   "reference": "pcsx2/GS/GSTables.cpp",
+   "r_lines": [
+    79,
+    82
+   ],
+   "tokens": 42,
+   "distinct_tokens": 22,
+   "sha256_norm": "b234ba065c239b89"
+  },
+  {
+   "candidate": "src/memory/hw_memory.cpp",
+   "c_lines": [
+    59,
+    61
+   ],
+   "reference": "pcsx2/GS/GSTables.cpp",
+   "r_lines": [
+    79,
+    82
+   ],
+   "tokens": 42,
+   "distinct_tokens": 22,
+   "sha256_norm": "b234ba065c239b89"
+  },
+  {
+   "candidate": "src/replace/tests/reference_gs_memory.cpp",
+   "c_lines": [
+    40,
+    42
+   ],
+   "reference": "pcsx2/GS/GSTables.cpp",
+   "r_lines": [
+    79,
+    82
+   ],
+   "tokens": 42,
+   "distinct_tokens": 22,
+   "sha256_norm": "b234ba065c239b89"
+  },
+  {
+   "candidate": "src/hw_gs_backend.cpp",
+   "c_lines": [
+    12,
+    26
+   ],
+   "reference": "pcsx2/Counters.cpp",
+   "r_lines": [
+    7,
+    20
+   ],
+   "tokens": 38,
+   "distinct_tokens": 3,
+   "sha256_norm": "9052c662dfa107f2"
+  },
+  {
+   "candidate": "src/cpuref/tests/cpuref_tests.cpp",
+   "c_lines": [
+    13,
+    25
+   ],
+   "reference": "pcsx2/Counters.cpp",
+   "r_lines": [
+    5,
+    18
+   ],
+   "tokens": 34,
+   "distinct_tokens": 4,
+   "sha256_norm": "e8c526192843cb14"
+  },
+  {
+   "candidate": "src/core2/core2_renderer.cpp",
+   "c_lines": [
+    5590,
+    5592
+   ],
+   "reference": "pcsx2/GameDatabase.cpp",
+   "r_lines": [
+    361,
+    376
+   ],
+   "tokens": 33,
+   "distinct_tokens": 6,
+   "sha256_norm": "fd7ea093546b3fd2"
+  },
+  {
+   "candidate": "src/writeback/hw_gs_writeback.cpp",
+   "c_lines": [
+    23,
+    34
+   ],
+   "reference": "pcsx2/Counters.cpp",
+   "r_lines": [
+    5,
+    17
+   ],
+   "tokens": 31,
+   "distinct_tokens": 4,
+   "sha256_norm": "1410de8afac7406c"
+  },
+  {
+   "candidate": "src/core2/core2_renderer.cpp",
+   "c_lines": [
+    35,
+    44
+   ],
+   "reference": "pcsx2/GS/GSState.h",
+   "r_lines": [
+    6,
+    15
+   ],
+   "tokens": 30,
+   "distinct_tokens": 3,
+   "sha256_norm": "1f1c4231b17ee485"
+  },
+  {
+   "candidate": "src/memory/hw_memory.cpp",
+   "c_lines": [
+    657,
+    660
+   ],
+   "reference": "pcsx2/Gif_Unit.cpp",
+   "r_lines": [
+    31,
+    40
+   ],
+   "tokens": 29,
+   "distinct_tokens": 13,
+   "sha256_norm": "bceb4c09852eaee6"
+  },
+  {
+   "candidate": "src/writeback/hw_gs_writeback_gpu.cpp",
+   "c_lines": [
+    12,
+    23
+   ],
+   "reference": "pcsx2/Achievements.cpp",
+   "r_lines": [
+    30,
+    40
+   ],
+   "tokens": 29,
+   "distinct_tokens": 7,
+   "sha256_norm": "356ff9da8e7820c8"
+  },
+  {
+   "candidate": "src/cpuref/tests/cpuref_vram_dump_tests.cpp",
+   "c_lines": [
+    177,
+    180
+   ],
+   "reference": "pcsx2/GameDatabase.cpp",
+   "r_lines": [
+    361,
+    374
+   ],
+   "tokens": 26,
+   "distinct_tokens": 3,
+   "sha256_norm": "be232fa9bf649e2f"
+  },
+  {
+   "candidate": "src/replace/tests/hw_gs_replace_tests.cpp",
+   "c_lines": [
+    14,
+    23
+   ],
+   "reference": "pcsx2/Counters.cpp",
+   "r_lines": [
+    5,
+    15
+   ],
+   "tokens": 25,
+   "distinct_tokens": 4,
+   "sha256_norm": "b0599eac48895742"
+  }
+ ],
+ "comment_hits": [
+  {
+   "candidate": "src/replace/third_party/stb_image.h",
+   "c_line": 2379,
+   "reference": "bin/resources/shaders/dx11/tfx.fx",
+   "r_line": 1896,
+   "candidate_words": "so we don t have to ..."
+  },
+  {
+   "candidate": "src/replace/third_party/stb_image.h",
+   "c_line": 7948,
+   "reference": "bin/resources/shaders/common/ffx_a.h",
+   "r_line": 12,
+   "candidate_words": "permission is hereby granted free of ..."
+  },
+  {
+   "candidate": "src/replace/third_party/xxhash.h",
+   "c_line": 2630,
+   "reference": "pcsx2/PrecompiledHeader.h",
+   "r_line": 45,
+   "candidate_words": "https gcc gnu org bugzilla show_bug ..."
+  },
+  {
+   "candidate": "src/shaders/core2_present_scale.comp",
+   "c_line": 9,
+   "reference": "bin/resources/shaders/common/ffx_a.h",
+   "r_line": 12,
+   "candidate_words": "permission is hereby granted free of ..."
+  },
+  {
+   "candidate": "src/shaders/core2_present_scale.comp",
+   "c_line": 10,
+   "reference": "bin/resources/shaders/common/ffx_a.h",
+   "r_line": 13,
+   "candidate_words": "files the software to deal in ..."
+  },
+  {
+   "candidate": "src/shaders/core2_present_scale.comp",
+   "c_line": 11,
+   "reference": "bin/resources/shaders/dx11/cas.hlsl",
+   "r_line": 7,
+   "candidate_words": "to use copy modify merge publish ..."
+  },
+  {
+   "candidate": "src/shaders/core2_present_scale.comp",
+   "c_line": 12,
+   "reference": "bin/resources/shaders/dx11/cas.hlsl",
+   "r_line": 8,
+   "candidate_words": "to permit persons to whom the ..."
+  },
+  {
+   "candidate": "src/shaders/core2_present_scale.comp",
+   "c_line": 13,
+   "reference": "bin/resources/shaders/common/ffx_a.h",
+   "r_line": 17,
+   "candidate_words": "copyright notice and this permission notice ..."
+  },
+  {
+   "candidate": "src/shaders/core2_present_scale.comp",
+   "c_line": 14,
+   "reference": "bin/resources/shaders/common/ffx_a.h",
+   "r_line": 20,
+   "candidate_words": "the software is provided as is ..."
+  }
+ ],
+ "top_files": [
+  {
+   "file": "src/replace/tests/reference_gs_memory.cpp",
+   "tokens": 1808,
+   "covered": 369,
+   "pct": 20.41
+  },
+  {
+   "file": "src/replace/src/keys.cpp",
+   "tokens": 2669,
+   "covered": 253,
+   "pct": 9.48
+  },
+  {
+   "file": "src/clut/hw_clut.cpp",
+   "tokens": 4240,
+   "covered": 369,
+   "pct": 8.7
+  },
+  {
+   "file": "src/memory/hw_memory.cpp",
+   "tokens": 6667,
+   "covered": 398,
+   "pct": 5.97
+  },
+  {
+   "file": "src/replace/tests/hw_gs_replace_tests.cpp",
+   "tokens": 7732,
+   "covered": 187,
+   "pct": 2.42
+  },
+  {
+   "file": "src/hw_gs_options.cpp",
+   "tokens": 3343,
+   "covered": 70,
+   "pct": 2.09
+  },
+  {
+   "file": "src/cpuref/tests/cpuref_vram_dump_tests.cpp",
+   "tokens": 2896,
+   "covered": 26,
+   "pct": 0.9
+  },
+  {
+   "file": "src/cpuref/tests/cpuref_tests.cpp",
+   "tokens": 5816,
+   "covered": 34,
+   "pct": 0.58
+  },
+  {
+   "file": "src/replace/third_party/stb_image.h",
+   "tokens": 50974,
+   "covered": 130,
+   "pct": 0.26
+  },
+  {
+   "file": "src/hw_gs_backend.cpp",
+   "tokens": 16682,
+   "covered": 38,
+   "pct": 0.23
+  },
+  {
+   "file": "src/core2/core2_renderer.cpp",
+   "tokens": 57715,
+   "covered": 91,
+   "pct": 0.16
+  },
+  {
+   "file": "src/core2/core2_gpu.cpp",
+   "tokens": 47363,
+   "covered": 69,
+   "pct": 0.15
+  },
+  {
+   "file": "src/writeback/hw_gs_writeback.cpp",
+   "tokens": 32726,
+   "covered": 31,
+   "pct": 0.09
+  },
+  {
+   "file": "src/writeback/hw_gs_writeback_gpu.cpp",
+   "tokens": 37257,
+   "covered": 29,
+   "pct": 0.08
+  },
+  {
+   "file": "src/writeback/tests/hw_writeback_tests.cpp",
+   "tokens": 84707,
+   "covered": 46,
+   "pct": 0.05
+  },
+  {
+   "file": "examples/host/main.cpp",
+   "tokens": 1823,
+   "covered": 0,
+   "pct": 0.0
+  },
+  {
+   "file": "include/coregs/coregs.h",
+   "tokens": 1218,
+   "covered": 0,
+   "pct": 0.0
+  },
+  {
+   "file": "include/coregs/options.h",
+   "tokens": 608,
+   "covered": 0,
+   "pct": 0.0
+  },
+  {
+   "file": "include/coregs/profile.h",
+   "tokens": 241,
+   "covered": 0,
+   "pct": 0.0
+  },
+  {
+   "file": "profiles/gt4/flare_table.hpp",
+   "tokens": 702,
+   "covered": 0,
+   "pct": 0.0
+  },
+  {
+   "file": "profiles/gt4/flare_table_tests.cpp",
+   "tokens": 1170,
+   "covered": 0,
+   "pct": 0.0
+  },
+  {
+   "file": "profiles/gt4/gt4_profile.cpp",
+   "tokens": 370,
+   "covered": 0,
+   "pct": 0.0
+  },
+  {
+   "file": "profiles/gt4/gt4_profile.h",
+   "tokens": 112,
+   "covered": 0,
+   "pct": 0.0
+  },
+  {
+   "file": "profiles/gt4/known_shader_variants.inc",
+   "tokens": 35904,
+   "covered": 0,
+   "pct": 0.0
+  },
+  {
+   "file": "profiles/gt4/patterns.cpp",
+   "tokens": 173,
+   "covered": 0,
+   "pct": 0.0
+  }
+ ]
+}

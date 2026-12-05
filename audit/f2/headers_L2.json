@@ -1,0 +1,4993 @@
+{
+ "summary": {
+  "files": 185,
+  "licence_headers": {
+   "no licence header": 27,
+   "Apache header (no SPDX)": 4,
+   "spdx:Apache-2.0": 153,
+   "spdx:Apache-2.0+Apache-2.0\\n\"": 1
+  },
+  "keyword_counts": {
+   "PCSX2": 1,
+   "GSdx": 1,
+   "paraLLEl": 1,
+   "parallel-gs": 1,
+   "ARMSX2": 1,
+   "derived from": 8,
+   "based on": 7,
+   "Copyright": 161,
+   "\\bGPL": 3,
+   "All rights reserved": 3,
+   "FidelityFX": 3,
+   "\\bAMD\\b": 9,
+   "\\btfx\\b": 111,
+   "taken from": 14,
+   "SPDX-License-Identifier": 155,
+   "adapted from": 1,
+   "copied from": 12
+  }
+ },
+ "files": [
+  {
+   "file": ".gitattributes",
+   "bytes": 135,
+   "sha256": "3d27e6e3d38a9b936fb2edd96c06cb5ad9d0f5d0a6ab77de4f01b547ab346b2a",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": ".gitignore",
+   "bytes": 183,
+   "sha256": "01f9012b7c533524c371b28379ba191c43f4faed60d0ea1c882d56626d7fbad2",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "CMakeLists.txt",
+   "bytes": 761,
+   "sha256": "15955cdde4b1690a151d855db2defc7f7ebb49890dc7494923b58bc7addf24d9",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "CONTRIBUTING.md",
+   "bytes": 4935,
+   "sha256": "262d5719826d44e3c9eda593bda9d90f0f9b1f914159ce99b2e31c2450293e28",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "LICENSE",
+   "bytes": 10860,
+   "sha256": "8ada45cd9f843acf64e4722ae262c622a2b3b3007c7310ef36ac1061a30f6adb",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "NOTICE",
+   "bytes": 6700,
+   "sha256": "ac402c2fc0b639b9c2456a06fcf9e9fd0529117f6965bc1e3d2a60b55db307f6",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [
+    "Copyright 2026 Jo\u00e3o Alano and GT4Recomp contributors"
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "README.md",
+   "bytes": 10088,
+   "sha256": "97c4e053b8ac088ebd06334f94eb6ba0f7461a5d5877d394b7d393729c8837b2",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": ".github/workflows/build.yml",
+   "bytes": 3763,
+   "sha256": "c9aee3edd8208aaff78bd4e679ba74517a5d621715af6f34dd80057aa1975265",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "docs/ARCHITECTURE.md",
+   "bytes": 12304,
+   "sha256": "02bc5470de0c2432d07fde1306afdb11e12246887a9f0d8d6b0a7d03ffc48967",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "docs/FEATURES.md",
+   "bytes": 10254,
+   "sha256": "c22ec9463e260b9901e4636b05931768506422c3eb6dcce9d0ee53433a5fe410",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "docs/INTEGRATION.md",
+   "bytes": 12708,
+   "sha256": "49e449a7b207712a18726baf7675a8d3d9645b18c3bab5ed1e8c780373b07407",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "docs/PROFILES.md",
+   "bytes": 7657,
+   "sha256": "7b25bc03723fa9a8724501442104493377f37d9cc50c9147dcd4f87b9fd4dbd8",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "examples/host/CMakeLists.txt",
+   "bytes": 377,
+   "sha256": "4dff4555b4b21975ba1749f8ee0d8b723f207843be22ed44a03a542671ce313a",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "examples/host/main.cpp",
+   "bytes": 9974,
+   "sha256": "94a8089ab9d449f476770de617e99e9eccfdd0ebc14a4f08e3714a84ce1963c4",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "include/coregs/coregs.h",
+   "bytes": 13114,
+   "sha256": "d73965c6031ab9921c5de1ca5cb1ad01b77f3376b093a8a9458d38c914aea665",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "include/coregs/options.h",
+   "bytes": 4955,
+   "sha256": "343181c57da87a57bfd02c9758d9bffe27598d1f25bc51ff6bb0ad52f05cf99b",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "include/coregs/profile.h",
+   "bytes": 4792,
+   "sha256": "94422f910f11d71dddd991cc0f64138ef2b17632928efde84f0d8c9514427040",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "profiles/gt4/CMakeLists.txt",
+   "bytes": 812,
+   "sha256": "f61e9b102ccaf70c408da118528bda3a6d76a3682f5e665608267ac30ef078af",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "profiles/gt4/flare_table.hpp",
+   "bytes": 5009,
+   "sha256": "e0d637d8ac5dcae4044c1bdf414c285b0221335c7e300fca2f32a81f0c9cde42",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "profiles/gt4/flare_table_tests.cpp",
+   "bytes": 5493,
+   "sha256": "7b74047c91645009db087e693ed6a9d8972c1bd852ad4fa58aca9fc1c901f941",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "profiles/gt4/gt4_profile.cpp",
+   "bytes": 2726,
+   "sha256": "92d166d0e83aab1f408a203b5bc36b5916a210c340194134c2ffa8342633ec38",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "profiles/gt4/gt4_profile.h",
+   "bytes": 2380,
+   "sha256": "00c89439f4b1dec0508b68134b76e9f6c29b063f6d9498e9abd6fb3d6091524c",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "profiles/gt4/known_shader_variants.inc",
+   "bytes": 94439,
+   "sha256": "008d8da7c40a777cd5dcbd4a856ae1c87bc9636a9aa335d7f065ce0a68a1c053",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "profiles/gt4/patterns.cpp",
+   "bytes": 917,
+   "sha256": "525d139c96d5e5fe06961edfb6ac2d391dbcb1ee4f5569a32ac9f12a1ef0ecfd",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "profiles/gt4/patterns.h",
+   "bytes": 1123,
+   "sha256": "9b760a54cc96cbeeb5d11e5af444a5c42a9832b55409e82f45607f249a437436",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "profiles/gt4/patterns_tests.cpp",
+   "bytes": 1731,
+   "sha256": "faeb8d3e96323ebf58295a1d9d382a573279c7aec83202131568e46ebc9d44a4",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/CMakeLists.txt",
+   "bytes": 5410,
+   "sha256": "82ba0a8240dfa4a2504ec4f9af787fc153201db0219e4bc91111796a473350fe",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "src/hw_device_profile.hpp",
+   "bytes": 12470,
+   "sha256": "d09d124351ffc444871fe01fc7821f6c6ec417a1445ba77f85d955736f50fe71",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/hw_device_profile_fixture.cpp",
+   "bytes": 8219,
+   "sha256": "28209d63733cdc1c3bae3f653bfdc3fbb89c2e80dba1c1476704ffc99c75a568",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "src/hw_gs_backend.cpp",
+   "bytes": 118197,
+   "sha256": "b5eb9a69bce6e742e4ff9b63faad365db4b55ab0794141b02b066e9180cfcc41",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/hw_gs_options.cpp",
+   "bytes": 16242,
+   "sha256": "fffd462c03fd778772a34c926b611ea13c8ce0e04242400eac261c7abb60b5e1",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/hw_gs_present_rect.hpp",
+   "bytes": 4690,
+   "sha256": "2ecc11ba19704ad990d522e7dd8105e20f371bf89a6aae214f403aaed9b1c3e6",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/hw_gs_vulkan_loader.cpp",
+   "bytes": 12230,
+   "sha256": "b810618b9b27f0c3c72807234d6a25ab1ba9fdef025d40faad7cb09c0ad9d9b5",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/hw_gs_vulkan_loader.hpp",
+   "bytes": 8663,
+   "sha256": "1d10da7113ea4aa8abf0e4ab39f4f260c0a483b9906f7231467546bb7b658a50",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/hw_options_fixture.cpp",
+   "bytes": 8912,
+   "sha256": "246d1bdc8ccd1317ea51cf4819b5d7857db4c8cb6298c0db3d10a29d0c8738f9",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/hw_present_latency.hpp",
+   "bytes": 5235,
+   "sha256": "1f594ee4e79f8069e56d19e523232face3a5893ab81a6589697e41c1e4c82650",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "src/hw_present_latency_fixture.cpp",
+   "bytes": 6525,
+   "sha256": "c223cbc0ab6cb59dda8b29e5721252bf6e04b72ce1a0b9a6e6815b8b44528e6f",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "src/hw_present_mode.cpp",
+   "bytes": 1459,
+   "sha256": "e5285a5ce3774657d8657da3187954fb886074ef87691faeb23eb1353de1bfb6",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/hw_present_mode.hpp",
+   "bytes": 1399,
+   "sha256": "2bcedc27dd8455b307c6a7ffb8af8de98f543e0c35f079a923720ffdcfd47953",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/hw_present_spacing.hpp",
+   "bytes": 2543,
+   "sha256": "5b28bde69ed7736c17e9ca54ebe5b7a0951df69005487ce11cdda1be7bcbbd4f",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "src/hw_present_spacing_fixture.cpp",
+   "bytes": 3241,
+   "sha256": "8b4e756cf6796727681ad119b1dd530471fc13c078c7ed5e2e17c5b8f328a9d2",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "src/hw_present_transform.hpp",
+   "bytes": 6458,
+   "sha256": "6a22ae439de78ba1c05b13ae354c81564a3b94a77d0472ccb438794181e471a5",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/hw_present_transform_fixture.cpp",
+   "bytes": 7196,
+   "sha256": "180ff4333c883401b18f729ab027a501f962f14ece5f8297fa64a292464820aa",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "src/hw_queue_lock.hpp",
+   "bytes": 4369,
+   "sha256": "1d363137f633beff1fe218a8b677122717006fd68837f07c7a060416ade8fc14",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/hw_queue_lock_fixture.cpp",
+   "bytes": 19531,
+   "sha256": "a93ee3f2f344aa8572408fe37f8761f5a6616e4a22b417820dddb8dfb8125ac5",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/hw_shared_present.hpp",
+   "bytes": 3810,
+   "sha256": "25a6b82edc349f095cf8b26ae50dfc050adfefb450d28698ab2d8827e9c3c3a0",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/cache/hw_cache.cpp",
+   "bytes": 28175,
+   "sha256": "2a1ada433629644616ccf177b8482669014d5f8fe50a238300c3a556e2298f46",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright 2026 GT4Recomp contributors"
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/cache/hw_cache.hpp",
+   "bytes": 11067,
+   "sha256": "513bf2dd12c55cb657fc04fe736c6c8c52658761ea7db6c7de4c52000db21df4",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright 2026 GT4Recomp contributors"
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/cache/hw_cache_dirty.cpp",
+   "bytes": 2457,
+   "sha256": "fe31bf72c62a6d59a907d40676a3cdeb876c7cab560dc7c3836f743be1ba05a8",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright 2026 GT4Recomp contributors"
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/cache/hw_cache_dirty.hpp",
+   "bytes": 1921,
+   "sha256": "f208abf13f5d6b1cf1d6a92af198e1644d643aa720d7de2b24c47db65eda6aa0",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright 2026 GT4Recomp contributors"
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/cache/hw_cache_fake_gpu.cpp",
+   "bytes": 8425,
+   "sha256": "be8414984401a4a1ed8195fead239a88c142b25b5c1f16587e4b5287bd78a742",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright 2026 GT4Recomp contributors"
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/cache/hw_cache_fake_gpu.hpp",
+   "bytes": 2580,
+   "sha256": "660da8f590619dbed6c941da3dcbbdf0b0e9301c2d4c3732c73c17b4f3e96761",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright 2026 GT4Recomp contributors"
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/cache/hw_cache_geometry.cpp",
+   "bytes": 13045,
+   "sha256": "8d32472c0d38ebe40f42ad3c8d036fa2797a7eefa0efdf1a8a44753915797e7c",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright 2026 GT4Recomp contributors"
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/cache/hw_cache_geometry.hpp",
+   "bytes": 6209,
+   "sha256": "a4d608cc454135f538612d67e269690fa22adf8f8dcafbfe4daacabd6da9cbcf",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright 2026 GT4Recomp contributors"
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/cache/hw_cache_tests.cpp",
+   "bytes": 33814,
+   "sha256": "ad1b2507245aa259931a01ada0f3dcf6b30f81a1d124329122b4f5662f3991bc",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright 2026 GT4Recomp contributors"
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/clut/hw_clut.cpp",
+   "bytes": 20694,
+   "sha256": "408bc7b1a6804bea24ded040eadc1b48e598503808020ea3d9f56dbbabd986d9",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/clut/hw_clut.hpp",
+   "bytes": 7766,
+   "sha256": "0428839b99b0537a25cfd134d154cd145d740392fd6675d4b6714e8902fb4338",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/core2/core2_depth_alias.cpp",
+   "bytes": 7013,
+   "sha256": "5a8cfdb5f409e36a6286554361c001258e4a2dcf0d8c959bd03cfa4a783b041f",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/core2/core2_depth_alias.hpp",
+   "bytes": 2495,
+   "sha256": "f0969d32fb52246fcc7a819c20c66e9450710aa215ff2d4ad9e75847e626ee40",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/core2/core2_depth_alias_fixture.cpp",
+   "bytes": 8588,
+   "sha256": "7a9705526dd63083f30f2e1497eb0c998a3af059bd8bbd7f7766196663d2f2c7",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/core2/core2_gpu.cpp",
+   "bytes": 257932,
+   "sha256": "fa70360c9ce15609f4c3ab43eed5bb1cb11cc747f27aee6532a314a4a558fb6c",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/core2/core2_gpu.hpp",
+   "bytes": 21850,
+   "sha256": "53f95d35b346786806da3f8b514a4bafd3b57b70b36b93a0db3852fceba22f02",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/core2/core2_renderer.cpp",
+   "bytes": 343765,
+   "sha256": "7b5635e89c7a78cec80dbf7f187b9b855a771eb7de9ab642fa5c0daf6f32ede2",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/core2/core2_renderer.hpp",
+   "bytes": 12540,
+   "sha256": "1ab899358d2a643cc58ece8cf0ebe04ec14ba88e68c86b64c40915455ae88b01",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/core2/core2_replace.cpp",
+   "bytes": 4823,
+   "sha256": "92c247895ab44d906cdbae0a3d02c2b728988960e4342025e863c27696b8a83b",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/core2/core2_replace.hpp",
+   "bytes": 2542,
+   "sha256": "8ecdd4817d38a24929b88b4ec07df99c9efca3de6bc116cb1e032f57e3ddd18f",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/core2/core2_upload.cpp",
+   "bytes": 22136,
+   "sha256": "0122b13ce1e66193957f00c7d5e7bcef86ba2269faf9e37ca7b774629ad28e99",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/core2/core2_upload.hpp",
+   "bytes": 3128,
+   "sha256": "45b54015eb1f1f2ab324741a8f80f7ad42567632a6609321b41fca1d069235ff",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/core2/core2_upload_fixture.cpp",
+   "bytes": 14706,
+   "sha256": "42eeb20a314371a5222bab3d6a9f4a78114982723c22cc5540721ae03532a346",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/cpuref/cpuref_draw.cpp",
+   "bytes": 27698,
+   "sha256": "932feb4e70433bc61ae2fbd00b5c954500d285d4be87bda3bb52c20e492b6932",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/cpuref/cpuref_draw.hpp",
+   "bytes": 2566,
+   "sha256": "974210881d8a180973bc564756abc4a8245ea322e8185bc6e7dbfe53fb6c51ab",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/cpuref/cpuref_memory.cpp",
+   "bytes": 3141,
+   "sha256": "f1083886a6ec964b70d379469cc32b795b4a630f4dd2bfdcce74182ed42ee1b4",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/cpuref/cpuref_memory.hpp",
+   "bytes": 1912,
+   "sha256": "c5214dd3a9fe0dcbb22152356d612635e2ff177ca62930f3defa7eab5d48249a",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/cpuref/cpuref_renderer.cpp",
+   "bytes": 8503,
+   "sha256": "18a5702da4b4d7d0f7fecc5d18de80ce66ad479226b807855fcf708aa460329f",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/cpuref/cpuref_renderer.hpp",
+   "bytes": 5328,
+   "sha256": "da55f1cd50acc45b6cc7f64d47401309a1d15659855cc9b22b75bb5b0425c215",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/cpuref/cpuref_replay.cpp",
+   "bytes": 9246,
+   "sha256": "fc9cc285c871f40fe27db28f6a7eb427e779c1f1ba40f83adfa341e8b5dd0abe",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/cpuref/cpuref_replay.hpp",
+   "bytes": 4387,
+   "sha256": "6a463ec831d8d3f4e1cf820d917eb62b267690360e4b17bafdf66a0d6f066a91",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/cpuref/cpuref_replay_v2.cpp",
+   "bytes": 9920,
+   "sha256": "5f25db3871e471a6e9b09080def392e59107fe5472ae9e13c1e7668cd3688a12",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/cpuref/cpuref_vram_dump.cpp",
+   "bytes": 5525,
+   "sha256": "21e01219bdd4d7188f525d13c26e2d6c7a9e0ad9a455f4ebd44a00cabb45b274",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright 2026 GT4Recomp contributors.",
+    "Copyright 2026 Samir Nuri). Circuit selection, geometry and line doubling follow that"
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/cpuref/hw_cpuref_replay.cpp",
+   "bytes": 8464,
+   "sha256": "37a2ad7a0983a4d00f5052f6687123d6d44465525c285a1502299eb15b1f5a9a",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/cpuref/tests/cpuref_replay_v2_tests.cpp",
+   "bytes": 13684,
+   "sha256": "eeddcc07a7b076f295cd38292814ffc46cc98c6135e839f04f904ac238ebee71",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/cpuref/tests/cpuref_tests.cpp",
+   "bytes": 27663,
+   "sha256": "c7c92e6ef1466e32864ced3047c96a579642bc47dc6ad113a26040696066f211",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/cpuref/tests/cpuref_vram_dump_tests.cpp",
+   "bytes": 10469,
+   "sha256": "cf9ed3edd3cb5ad33c630f14b4599f461bdc9322892a970308b21b9d2852ed2d",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/decide/hw_gs_decide.cpp",
+   "bytes": 43005,
+   "sha256": "731f85907d6c5555e848ce91393a7f5eff46dfef34a53f5f4bc10921f07cebe9",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/decide/hw_gs_decide.hpp",
+   "bytes": 23988,
+   "sha256": "dc62ac7d33934679745c57da77546397a75e1d63688ef9253b3fdd50b3bb45df",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/decide/hw_gs_decide_extra.cpp",
+   "bytes": 17064,
+   "sha256": "6e5477b40bfd4c004c435335ca936c8a80c574cde9c987f222b813fad8dfd8ea",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/decide/hw_gs_decide_fixture.cpp",
+   "bytes": 46524,
+   "sha256": "738130f35856cacdfaa535a0fb3ed47e7bdf107d095b09fd46c342b7171b7fcf",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026"
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/display/hw_gs_display.cpp",
+   "bytes": 37869,
+   "sha256": "f27c28c80a70cacab7b7c60dea042fe75052325acb3b4d44a6ac0f32390e0b9e",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/display/hw_gs_display.hpp",
+   "bytes": 13529,
+   "sha256": "6dd569fc72a6b45d6837fa3474d447cd53fa3fc072e9ba4f3c15516aed41ef50",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/display/hw_gs_display_fixture.cpp",
+   "bytes": 35787,
+   "sha256": "5d26fda40c2ca86885465604264ac17c6f8650c1871c22f22c4256cdc3a76f5c",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/frontend/hw_batch.cpp",
+   "bytes": 20633,
+   "sha256": "e4e8a8d35fc1e07ec7760f851a0efa44874acc01edc978a0602df860a9e8b354",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/frontend/hw_batch.hpp",
+   "bytes": 7729,
+   "sha256": "bccd9bd8874ac379a58365910bf05fc9f0d3b3d44eb6283f4b29a833773f21c4",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/frontend/hw_front_end.cpp",
+   "bytes": 55321,
+   "sha256": "c78509f3bd444dd2ca64229f97481d4ea444a46260f6f27ca2a9245ee8b50457",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/frontend/hw_front_end.hpp",
+   "bytes": 12995,
+   "sha256": "e6fcdd4e9f7567403c294a0b4770002ef4287f40e574dc5dc5fd1840ee50b6b9",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/frontend/hw_gif_parser.cpp",
+   "bytes": 13617,
+   "sha256": "ec67d24bb3f73bac5823d9572a63657fdf94937fa67b11c45881550ef5244490",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/frontend/hw_gif_parser.hpp",
+   "bytes": 4433,
+   "sha256": "e8f5ce45f9985cd6b2331fa07cd9b7ed7df8c1dfb528e2a9e3d12c48a22bb2d0",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/frontend/hw_gs_counters.hpp",
+   "bytes": 2318,
+   "sha256": "2729d8b408ebcb4ecb046b52d28a643bd9e1689cbc48785f22be989994bcc675",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/frontend/hw_gs_registers.cpp",
+   "bytes": 8006,
+   "sha256": "32e84e8cbbfaa2a840e990c64c4843a1111f7bc3df0428d013a834a2aacd8726",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/frontend/hw_gs_registers.hpp",
+   "bytes": 7206,
+   "sha256": "986658cb5573f474aa8b18c7f4627dbf662004c26c2c38d876b9926a727909cb",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/frontend/hw_gs_types.hpp",
+   "bytes": 7089,
+   "sha256": "de039a59caa723b884c96001d7b3aaa5a9d5a06f98888b82e80bf9d2420ec394",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/frontend/hw_transfers.cpp",
+   "bytes": 7702,
+   "sha256": "66690935a5caca1ce30c989d109b64b84c803170daab018fda7cc36566c43cff",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/frontend/hw_transfers.hpp",
+   "bytes": 5542,
+   "sha256": "e26d1eb7b476d3e17c1299918fb3875d7f5f8755e710a93eeca278ce29efdb8b",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/frontend/tests/hw_m3_tests.cpp",
+   "bytes": 102887,
+   "sha256": "0ab3afed05eeb0a258badc601c3c05c0d82ecb3bcd32b32f5f7873c9c0b9473a",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/gs_stream/gs_stream_protocol.h",
+   "bytes": 22681,
+   "sha256": "59a13c9adec6a131589364a39446fac715e7bef2e766d26241f4f89f83a085d6",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/lod/hw_gs_lod.cpp",
+   "bytes": 8644,
+   "sha256": "33adef01c27bdece4142e38b5fa77b14aa1b7c3dbaa1cbcbdd416c09a1a548fc",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/lod/hw_gs_lod.hpp",
+   "bytes": 5282,
+   "sha256": "549d41d842d6efffae1eba3206ea4ff7b9ce2298188f42cabfed0aaa831419d6",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/lod/hw_gs_lod_fixture.cpp",
+   "bytes": 12641,
+   "sha256": "2f9693f05c40ea50158cf58db327280ee53261b17fb3d69050b727099de47bb2",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/memory/hw_memory.cpp",
+   "bytes": 32186,
+   "sha256": "119423563a75b9aaa4a8acf1330d1954deca457ebbe3c1d52643810dcd6ed078",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright 2026 GT4Recomp contributors"
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/memory/hw_memory.hpp",
+   "bytes": 13456,
+   "sha256": "55dbebd91214b9f45ff67afd0a85c000ad056d354a225168bf37bfb570dfa3b5",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright 2026 GT4Recomp contributors"
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/memory/hw_memory_tests.cpp",
+   "bytes": 29826,
+   "sha256": "323f56419d61fccb75948a2ea1822ab4a9736000d3761ebff771dbe97f7146c4",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright 2026 GT4Recomp contributors"
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/pixel/hw_gs_pixel.cpp",
+   "bytes": 20869,
+   "sha256": "82d096c2e6028553624a82483cd9f25b96c5e0818ebf8c37cd1b89f36c229488",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/pixel/hw_gs_pixel.hpp",
+   "bytes": 12049,
+   "sha256": "be4533e465518827b0810842d6d02e8d05f35f534314ec95a0cebf79e2b291d5",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/pixel/hw_gs_pixel_fixture.cpp",
+   "bytes": 38729,
+   "sha256": "bbb330dc384f11c4f7a6d551e9c0bb43e6adcca6efc88168bc3a23c60ca31ba5",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/platform/hw_platform.hpp",
+   "bytes": 2988,
+   "sha256": "7ddb6f5e23ba48a22aa882d4fc153154ad88c4a6861cea12d4121146e7824c76",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/replace/include/hw_gs_replace/clut.hpp",
+   "bytes": 1877,
+   "sha256": "eb4253829d191a114f50d91cdb2630f3fff0481f68bfe3c4d3cae41e618196cd",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/replace/include/hw_gs_replace/gs_types.hpp",
+   "bytes": 4766,
+   "sha256": "64605d12d80175776f552c59ab4dd98ab5e69af1e14f95cfccb525f77671242d",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/replace/include/hw_gs_replace/images.hpp",
+   "bytes": 2288,
+   "sha256": "c6a20ac684d20a171efbbf6a472d24f72b1a599a2fd7723b8065d9587de7ccdf",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/replace/include/hw_gs_replace/keys.hpp",
+   "bytes": 2750,
+   "sha256": "4ad6f335b6786ff64ea36f6f91f73fea912375136f4cc054fb11664d98a79476",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/replace/include/hw_gs_replace/names.hpp",
+   "bytes": 2723,
+   "sha256": "cb641c8e12110287e7aa23763045f222fa3cf9798e2458e92a13a5af4669f214",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/replace/include/hw_gs_replace/packs.hpp",
+   "bytes": 4472,
+   "sha256": "3f8975ba776b6db5574df7d4b3c9dfbe4e1c4b700f1563ab77e58efc95f28eca",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/replace/include/hw_gs_replace/xxh3.hpp",
+   "bytes": 842,
+   "sha256": "be398e0fbf9cccc0a9f4244b14a1bace72f0005bf9d0f688894e73c4e5065b95",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 GT4Recomp contributors. Hash implementation: xxHash 0.8.3 (BSD-2)."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/replace/src/clut.cpp",
+   "bytes": 3569,
+   "sha256": "2534bcb6b0fd74fbdf000deade99429d8a3041b961305f948a884841762e0cc5",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/replace/src/gs_types.cpp",
+   "bytes": 4004,
+   "sha256": "f2ab0a597ebbc0717abda05e422bfabba139870def8f238496ccfbdb966518d8",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/replace/src/images.cpp",
+   "bytes": 12100,
+   "sha256": "57217d8c5608218bffec5735f9f4bee6feecbd8faa3e400a1144c0cbf8caa55b",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/replace/src/keys.cpp",
+   "bytes": 12961,
+   "sha256": "ac580caa18061d2db504bd0dcdf337d3e233fa8adb8da9c8d9be1a64090f346f",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/replace/src/names.cpp",
+   "bytes": 9005,
+   "sha256": "238bb95391c9c0e8757934b39c03dde3ebd415b7121d8b3b0ad7facbd2c14fbf",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/replace/src/packs.cpp",
+   "bytes": 8234,
+   "sha256": "bb984ac6ab3075d64f626b68084d56f68952e97d455451b7e387224d8d3f5c5c",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/replace/src/png_encode.cpp",
+   "bytes": 3638,
+   "sha256": "d736f7b47dc5ef850dbcadcf869470246be1e71f046c60c610c7b9f190da1870",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/replace/src/png_encode.hpp",
+   "bytes": 953,
+   "sha256": "affd2ae828cbc58ac96f04dfb02100ab3ba1e59677d1d189b49e1de604a80e20",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/replace/src/stb_image_impl.cpp",
+   "bytes": 382,
+   "sha256": "18a6adfb488ff9dc5dfe0792bdbd25874de5eff8ee5a67d911629dd8f682ab28",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "src/replace/src/xxh3.cpp",
+   "bytes": 1300,
+   "sha256": "2890afece127570379d232e83b07b7f4643eb50ee9def287c2357f764abd45c4",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/replace/src/xxh3_impl.cpp",
+   "bytes": 458,
+   "sha256": "a25d184eb005f3ebf0407793bfb4f4eb9e4c9872db457e527ecb40b9bb55d962",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "src/replace/tests/hw_gs_replace_tests.cpp",
+   "bytes": 36255,
+   "sha256": "01078371afb09fa28f339735895a6af71a9788cf0a989cb1bc60857f28cfbbfc",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/replace/tests/reference_gs_memory.cpp",
+   "bytes": 7413,
+   "sha256": "9ec069e1f4c101cc5da9e5bd7d5455be3a66525bd5534bd7d70a89bf2c357009",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/replace/tests/reference_gs_memory.hpp",
+   "bytes": 1645,
+   "sha256": "e08cbd8d66a86cad4009d09b2fc8e612c1241feddc99f750915d657939886f03",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 GT4Recomp."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/replace/third_party/stb_image.h",
+   "bytes": 283010,
+   "sha256": "594c2fe35d49488b4382dbfaec8f98366defca819d916ac95becf3e75f4200b3",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "src/replace/third_party/xxhash.h",
+   "bytes": 268319,
+   "sha256": "17973c0dc49d9854ca26caa191f0e12f7a424b68858d9a78de3860d959d85e4b",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [
+    "Copyright (C) 2012-2023 Yann Collet"
+   ],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "src/shaders/CMakeLists.txt",
+   "bytes": 8038,
+   "sha256": "e161d0a5397e0bc866c135fcb28f3954111e6e97e5f557155f8030f5a45843a3",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "src/shaders/core2_clut_target.comp",
+   "bytes": 4132,
+   "sha256": "a8be6f55f16e95973b126ec126113001fb1c10b885e33292cc732aad3830e480",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/shaders/core2_compose.comp",
+   "bytes": 4850,
+   "sha256": "73319be07d26c31e7b0ae06c354c3fb03d2cee5d291b9ae14e5f29413b43fcdf",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/shaders/core2_fill.comp",
+   "bytes": 5152,
+   "sha256": "f9ebbbe3106a8492827bb70e3c208fe872955416b6deddb6b2195a4661312814",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/shaders/core2_materialize.comp",
+   "bytes": 2184,
+   "sha256": "86c0b2299de5d2d4a0fb50e31e4f3a0b2b0a5f6449a3915588285734d86752c6",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/shaders/core2_patch.comp",
+   "bytes": 1983,
+   "sha256": "45d88fe836016bdcd144a7f725126e012232ec8fba834a4d728d5ca8f1d20e53",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/shaders/core2_patch_glm.comp",
+   "bytes": 1726,
+   "sha256": "744be8ac73dc8e8f09deabe027316c420fe23c3dc820407d57b0687fe8fa0fc9",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/shaders/core2_present_scale.comp",
+   "bytes": 10866,
+   "sha256": "31d1ae6aaa5cec84f8aa9a0fa365d631c194d27c12ee382ff31cc06d457f343c",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 GT4Recomp contributors.",
+    "Copyright (c) 2021 Advanced Micro Devices, Inc. All rights reserved."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/shaders/core2_reduce.comp",
+   "bytes": 1229,
+   "sha256": "563c87033d5dc79cb5f3710a28ff39cd0169d98815da835c2e7373a89f71e249",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/shaders/core2_tone.comp",
+   "bytes": 1502,
+   "sha256": "28aaf26fb75f66bb18815141722c4b08276758a71bc1928170d0457dec746baa",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026"
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/shaders/embed_spirv.cmake",
+   "bytes": 1341,
+   "sha256": "9c59ec5fc18b5ac5e70e054fffc5bcd96474fec0d9a37a796ba8a0086584568e",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0",
+    "Apache-2.0\\n\""
+   ],
+   "copyright_head": [],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/shaders/hw_blend_exact.comp",
+   "bytes": 1753,
+   "sha256": "a1f600c9ce24e015c2fae88438aed7a877a73ac8d202e64836de2c5b2bc6d31b",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/shaders/hw_deinterlace_scaled.comp",
+   "bytes": 9043,
+   "sha256": "8bdaee977437eb273a23db86d628d0ee8fbc40a5a0a6e16252e5432937960c39",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright"
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/shaders/hw_display_compose.comp",
+   "bytes": 4462,
+   "sha256": "a27cd915b7b2582968b88eecf2c78c941867f3954b1bf833d2376563404a4000",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/shaders/hw_display_compose_scaled.comp",
+   "bytes": 7158,
+   "sha256": "e7c57312a47856b22dd879e237bfeb10f2a33e15c15b1a565e42971239258218",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 GT4Recomp"
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/shaders/hw_glm_clut.comp",
+   "bytes": 2374,
+   "sha256": "b7ce823314d3b8d2f2ddf1b4c0e7d12486b59a0dedd9aec66513d3d4fb912e47",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/shaders/hw_glm_common.glsl",
+   "bytes": 3149,
+   "sha256": "418dc3679a2da34279ae6eb413891abc031fb2414c7268e3dfd7ac6464a34627",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/shaders/hw_glm_decode.comp",
+   "bytes": 6209,
+   "sha256": "b7236b28ad1da2449770841bb69da93fec1a5d19eda8f6d819f5bde5526fa7a5",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/shaders/hw_glm_host_upload.comp",
+   "bytes": 2073,
+   "sha256": "959429deb7e944167703f551bbe1f95149fbfce9c033f0b62e173b332a09abea",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026"
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/shaders/hw_glm_merge.comp",
+   "bytes": 1301,
+   "sha256": "ff8bca5239dbc1fa7f42966998604aa9135dda2b07e8bcd58f8cad7fd0616c64",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/shaders/hw_glm_swizzle.comp",
+   "bytes": 1352,
+   "sha256": "13c3244baa61c5046ac774593f65a415a0ad2a1d434066c57e18912aee1e0634",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/shaders/hw_glm_unswizzle.comp",
+   "bytes": 1409,
+   "sha256": "01829d4143cc1bbc87de471e22f7fdbf1d624b39a260b1311ec503053a1ac95e",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 GT4Recomp"
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/shaders/hw_hud.frag",
+   "bytes": 399,
+   "sha256": "77d0e4fe0bde0fc24cfe627bc5e8a49e7f4a47f3fd1fb4052fc77f860261fbd4",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/shaders/hw_hud.vert",
+   "bytes": 523,
+   "sha256": "b774bc20ad18f9c2514da37d53b1fbf92848b500a4e5d2ff0b4987855527e39d",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/shaders/hw_pixel_core.glsl",
+   "bytes": 16203,
+   "sha256": "9308231023fa3bca2c8d097cf0ca029b6d12dba82c93d59e25d6fe7f5c01fbf1",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/shaders/hw_pixel_exact.comp",
+   "bytes": 3077,
+   "sha256": "2c14af0e8fd6e0a2444eecaed6e7f51c02619fdd25f1fda06e0f35e4b2f51545",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/shaders/hw_pixel_gpu_fixture.cpp",
+   "bytes": 34151,
+   "sha256": "04a05910d0a83617c1553745346b8d884310b219e4fad98da730c21889ccaf70",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/shaders/hw_pixel_uber.frag",
+   "bytes": 38780,
+   "sha256": "0a295e62be9517daf53a93faa355b1a73f724fa3cccf22fd4a5b87bba49c84ad",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/shaders/hw_postfx_fxaa.comp",
+   "bytes": 6317,
+   "sha256": "1fa9137a8551f99205e17f1cc0486b9b989ff68a990cc1144bc8845d7a3cb9ca",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 GT4Recomp contributors. Written from docs/hw-renderer-spec chapter 13.5, clean room"
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/shaders/hw_scale_tone_carry.comp",
+   "bytes": 5825,
+   "sha256": "559d8da7f0d6b0a66c5ac6bedd6ea147433e6201d13bf4dc9e4246698bf424d9",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/shaders/hw_scale_upsample.comp",
+   "bytes": 4850,
+   "sha256": "6fe1e658f1e7e4d9bfad811bea1a51b4c6e74ce6b6d7e40379aa1873149ea489",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/shaders/hw_shader_blobs.hpp",
+   "bytes": 5377,
+   "sha256": "738cf61fc76d3ecce731241f5a3cde081aca5a35cd89c5c582260febc6c81a8d",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/shaders/hw_tone_strips.comp",
+   "bytes": 3321,
+   "sha256": "4d35165e45b0bbf42b6c39d21599c3d520a919773895346dac6a72cef868fe58",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 GT4Recomp contributors. Written from docs/hw-renderer-spec (clean room, decision 0070)."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/shaders/hw_vertex.vert",
+   "bytes": 5333,
+   "sha256": "4ec589778b3b874ba9e001cd6ec947676cb275f8de1d9aadea034db9ba02129f",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/writeback/hw_gs_present_scheduler.cpp",
+   "bytes": 1470,
+   "sha256": "7c536a7bcb75e5a8185fb7b4513f6939f974f6a2756f6e3c3ea6ff112d9a8452",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 Joao Alano and GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/writeback/hw_gs_present_scheduler.hpp",
+   "bytes": 3747,
+   "sha256": "aa0c63191a166b506a68002c5a5660878fcaffffec2f553a05bec9920c03ecb0",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 Joao Alano and GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/writeback/hw_gs_vulkan_device_table.cpp",
+   "bytes": 6990,
+   "sha256": "83ebe8e81bbfdecade68cd179179a10c09573461c93ad7e3539ff802b417f5bf",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/writeback/hw_gs_vulkan_device_table.hpp",
+   "bytes": 9016,
+   "sha256": "7e282f88e728ea16ebbc49eb4bbac11094dcd324d7a43057c778c5424e82b3f7",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/writeback/hw_gs_writeback.cpp",
+   "bytes": 200280,
+   "sha256": "0dcca1d745c6a39f88d1fd9855ef4593144911ca513bc9b057f5daf1c5bb2fa8",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/writeback/hw_gs_writeback.hpp",
+   "bytes": 26102,
+   "sha256": "f7018dec37367c8259a3c2cc8f18c9f526d315995b4d10df7e669ff9c4952932",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/writeback/hw_gs_writeback_gpu.cpp",
+   "bytes": 217933,
+   "sha256": "044c45bd7c603c2795386cc1e90f33f3a92dcdfc0f92887e83cf3aa6dab11640",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/writeback/hw_gs_writeback_gpu.hpp",
+   "bytes": 29286,
+   "sha256": "3c13828169729e1aedf08d68e7ba78b38d8a5d18dfc5ad209d5e867bd0bcabdc",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/writeback/hw_writeback_replay.cpp",
+   "bytes": 41519,
+   "sha256": "1e0957ae25f7465e07de810ade9fb4a966c41d94b94a2109e70e05e2fa1236f0",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 Joao Alano and GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/writeback/hw_writeback_replay_target.hpp",
+   "bytes": 4650,
+   "sha256": "e0315f0a94740bfd3e9a3993d3e01feeb87e2bf2aea75912a341694cb2763692",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 Joao Alano and GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "src/writeback/tests/hw_writeback_tests.cpp",
+   "bytes": 461517,
+   "sha256": "3d34a2a17ea8b7d39f7b6cb97902e91937e04cdcb4559778e04bd3b4fe67b53c",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "tests/CMakeLists.txt",
+   "bytes": 10400,
+   "sha256": "544b6781e7df0b95cc6fe600f8cdefbefda3a7d3bdc6ddb7b0b6d3cc10575b60",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [],
+   "mit_head": false,
+   "apache_head": false
+  },
+  {
+   "file": "tests/present_rect_tests.cpp",
+   "bytes": 7566,
+   "sha256": "a7d19b0a19dac89cf1f4de6b13257bbfa6938decc4767d7d72788c983764e251",
+   "binary": false,
+   "spdx": [
+    "Apache-2.0"
+   ],
+   "copyright_head": [
+    "Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   ],
+   "mit_head": false,
+   "apache_head": true
+  },
+  {
+   "file": "tools/CMakeLists.txt",
+   "bytes": 792,
+   "sha256": "2bbdb6d15df92093fb5bb163e39ec5d93dc09e685309f408a59350e1fa49d204",
+   "binary": false,
+   "spdx": [],
+   "copyright_head": [],
+   "mit_head": false,
+   "apache_head": false
+  }
+ ],
+ "keywords": {
+  "PCSX2": [
+   {
+    "file": "CONTRIBUTING.md",
+    "line": 8,
+    "text": "- Do **not** read, copy, paraphrase or \"translate\" the source of PCSX2, GSdx, ARMSX2, paraLLEl-GS or"
+   }
+  ],
+  "GSdx": [
+   {
+    "file": "CONTRIBUTING.md",
+    "line": 8,
+    "text": "- Do **not** read, copy, paraphrase or \"translate\" the source of PCSX2, GSdx, ARMSX2, paraLLEl-GS or"
+   }
+  ],
+  "paraLLEl": [
+   {
+    "file": "CONTRIBUTING.md",
+    "line": 8,
+    "text": "- Do **not** read, copy, paraphrase or \"translate\" the source of PCSX2, GSdx, ARMSX2, paraLLEl-GS or"
+   }
+  ],
+  "parallel-gs": [
+   {
+    "file": "CONTRIBUTING.md",
+    "line": 8,
+    "text": "- Do **not** read, copy, paraphrase or \"translate\" the source of PCSX2, GSdx, ARMSX2, paraLLEl-GS or"
+   }
+  ],
+  "ARMSX2": [
+   {
+    "file": "CONTRIBUTING.md",
+    "line": 8,
+    "text": "- Do **not** read, copy, paraphrase or \"translate\" the source of PCSX2, GSdx, ARMSX2, paraLLEl-GS or"
+   }
+  ],
+  "derived from": [
+   {
+    "file": "LICENSE",
+    "line": 41,
+    "text": "form, that is based on (or derived from) the Work and for which the"
+   },
+   {
+    "file": "NOTICE",
+    "line": 49,
+    "text": "No GPL code and no code or text derived from another emulator is included. See CONTRIBUTING.md for"
+   },
+   {
+    "file": "src/cache/hw_cache_tests.cpp",
+    "line": 158,
+    "text": "// REGION_REPEAT (derived from the table): starts at MAXU and wraps via the mask."
+   },
+   {
+    "file": "src/decide/hw_gs_decide.hpp",
+    "line": 188,
+    "text": "// Facts from the clear pipeline (chapter 05.8) that cannot be derived from one batch."
+   },
+   {
+    "file": "src/replace/third_party/stb_image.h",
+    "line": 1927,
+    "text": "//      - quality integer IDCT derived from IJG's 'slow'"
+   },
+   {
+    "file": "src/replace/third_party/stb_image.h",
+    "line": 2429,
+    "text": "// derived from jidctint -- DCT_ISLOW"
+   },
+   {
+    "file": "src/replace/third_party/xxhash.h",
+    "line": 1216,
+    "text": "* It will generate a proper high entropy secret derived from the blob of bytes."
+   },
+   {
+    "file": "src/replace/third_party/xxhash.h",
+    "line": 1444,
+    "text": "* It will generate a proper high entropy secret derived from the blob of bytes."
+   }
+  ],
+  "based on": [
+   {
+    "file": "LICENSE",
+    "line": 41,
+    "text": "form, that is based on (or derived from) the Work and for which the"
+   },
+   {
+    "file": "src/replace/third_party/stb_image.h",
+    "line": 267,
+    "text": "// On x86, SSE2 will automatically be used when available based on a run-time"
+   },
+   {
+    "file": "src/replace/third_party/stb_image.h",
+    "line": 3557,
+    "text": "// horizontal filter works the same based on shifted vers of current"
+   },
+   {
+    "file": "src/replace/third_party/stb_image.h",
+    "line": 3597,
+    "text": "// horizontal filter works the same based on shifted vers of current"
+   },
+   {
+    "file": "src/replace/third_party/xxhash.h",
+    "line": 1175,
+    "text": "* This variant generates a custom secret on the fly based on default secret"
+   },
+   {
+    "file": "src/replace/third_party/xxhash.h",
+    "line": 1417,
+    "text": "* This variant generates a custom secret on the fly based on default secret"
+   },
+   {
+    "file": "src/replace/third_party/xxhash.h",
+    "line": 6114,
+    "text": "* Generate a custom key based on alteration of default XXH3_kSecret with the seed,"
+   }
+  ],
+  "Copyright": [
+   {
+    "file": "LICENSE",
+    "line": 66,
+    "text": "2. Grant of Copyright License. Subject to the terms and conditions of"
+   },
+   {
+    "file": "LICENSE",
+    "line": 189,
+    "text": "Copyright [yyyy] [name of copyright owner]"
+   },
+   {
+    "file": "NOTICE",
+    "line": 3,
+    "text": "Copyright 2026 Jo\u00e3o Alano and GT4Recomp contributors"
+   },
+   {
+    "file": "NOTICE",
+    "line": 62,
+    "text": "Copyright (c) 2017 Sean Barrett"
+   },
+   {
+    "file": "NOTICE",
+    "line": 84,
+    "text": "Copyright (C) 2012-2023 Yann Collet"
+   },
+   {
+    "file": "NOTICE",
+    "line": 107,
+    "text": "Copyright (c) 2021 Advanced Micro Devices, Inc. All rights reserved."
+   },
+   {
+    "file": "NOTICE",
+    "line": 119,
+    "text": "Copyright 2026 Jo\u00e3o Alano and GT4Recomp contributors, licensed under the Apache License 2.0."
+   },
+   {
+    "file": "examples/host/main.cpp",
+    "line": 2,
+    "text": "// Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   },
+   {
+    "file": "include/coregs/coregs.h",
+    "line": 2,
+    "text": "// Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   },
+   {
+    "file": "include/coregs/options.h",
+    "line": 2,
+    "text": "// Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   },
+   {
+    "file": "include/coregs/profile.h",
+    "line": 2,
+    "text": "// Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   },
+   {
+    "file": "profiles/gt4/gt4_profile.cpp",
+    "line": 2,
+    "text": "// Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   },
+   {
+    "file": "profiles/gt4/gt4_profile.h",
+    "line": 2,
+    "text": "// Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   },
+   {
+    "file": "profiles/gt4/patterns.cpp",
+    "line": 2,
+    "text": "// Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   },
+   {
+    "file": "profiles/gt4/patterns.h",
+    "line": 2,
+    "text": "// Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   },
+   {
+    "file": "profiles/gt4/patterns_tests.cpp",
+    "line": 2,
+    "text": "// Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   },
+   {
+    "file": "src/hw_device_profile.hpp",
+    "line": 2,
+    "text": "// Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   },
+   {
+    "file": "src/hw_gs_backend.cpp",
+    "line": 2,
+    "text": "// Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   },
+   {
+    "file": "src/hw_gs_options.cpp",
+    "line": 2,
+    "text": "// Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   },
+   {
+    "file": "src/hw_gs_present_rect.hpp",
+    "line": 2,
+    "text": "// Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   },
+   {
+    "file": "src/hw_gs_vulkan_loader.cpp",
+    "line": 2,
+    "text": "// Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   },
+   {
+    "file": "src/hw_gs_vulkan_loader.hpp",
+    "line": 2,
+    "text": "// Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   },
+   {
+    "file": "src/hw_options_fixture.cpp",
+    "line": 2,
+    "text": "// Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   },
+   {
+    "file": "src/hw_present_mode.cpp",
+    "line": 2,
+    "text": "// Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   },
+   {
+    "file": "src/hw_present_mode.hpp",
+    "line": 2,
+    "text": "// Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   },
+   {
+    "file": "src/hw_present_transform.hpp",
+    "line": 2,
+    "text": "// Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   },
+   {
+    "file": "src/hw_queue_lock.hpp",
+    "line": 2,
+    "text": "// Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   },
+   {
+    "file": "src/hw_queue_lock_fixture.cpp",
+    "line": 2,
+    "text": "// Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   },
+   {
+    "file": "src/hw_shared_present.hpp",
+    "line": 2,
+    "text": "// Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   },
+   {
+    "file": "src/cache/hw_cache.cpp",
+    "line": 2,
+    "text": "// Copyright 2026 GT4Recomp contributors"
+   },
+   {
+    "file": "src/cache/hw_cache.hpp",
+    "line": 2,
+    "text": "// Copyright 2026 GT4Recomp contributors"
+   },
+   {
+    "file": "src/cache/hw_cache_dirty.cpp",
+    "line": 2,
+    "text": "// Copyright 2026 GT4Recomp contributors"
+   },
+   {
+    "file": "src/cache/hw_cache_dirty.hpp",
+    "line": 2,
+    "text": "// Copyright 2026 GT4Recomp contributors"
+   },
+   {
+    "file": "src/cache/hw_cache_fake_gpu.cpp",
+    "line": 2,
+    "text": "// Copyright 2026 GT4Recomp contributors"
+   },
+   {
+    "file": "src/cache/hw_cache_fake_gpu.hpp",
+    "line": 2,
+    "text": "// Copyright 2026 GT4Recomp contributors"
+   },
+   {
+    "file": "src/cache/hw_cache_geometry.cpp",
+    "line": 2,
+    "text": "// Copyright 2026 GT4Recomp contributors"
+   },
+   {
+    "file": "src/cache/hw_cache_geometry.hpp",
+    "line": 2,
+    "text": "// Copyright 2026 GT4Recomp contributors"
+   },
+   {
+    "file": "src/cache/hw_cache_tests.cpp",
+    "line": 2,
+    "text": "// Copyright 2026 GT4Recomp contributors"
+   },
+   {
+    "file": "src/clut/hw_clut.cpp",
+    "line": 2,
+    "text": "// Copyright 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "src/clut/hw_clut.hpp",
+    "line": 2,
+    "text": "// Copyright 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "src/core2/core2_depth_alias.cpp",
+    "line": 2,
+    "text": "// Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   },
+   {
+    "file": "src/core2/core2_depth_alias.hpp",
+    "line": 2,
+    "text": "// Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   },
+   {
+    "file": "src/core2/core2_depth_alias_fixture.cpp",
+    "line": 2,
+    "text": "// Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   },
+   {
+    "file": "src/core2/core2_gpu.cpp",
+    "line": 2,
+    "text": "// Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   },
+   {
+    "file": "src/core2/core2_gpu.hpp",
+    "line": 2,
+    "text": "// Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   },
+   {
+    "file": "src/core2/core2_renderer.cpp",
+    "line": 2,
+    "text": "// Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   },
+   {
+    "file": "src/core2/core2_renderer.hpp",
+    "line": 2,
+    "text": "// Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   },
+   {
+    "file": "src/core2/core2_replace.cpp",
+    "line": 2,
+    "text": "// Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   },
+   {
+    "file": "src/core2/core2_replace.hpp",
+    "line": 2,
+    "text": "// Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   },
+   {
+    "file": "src/core2/core2_upload.cpp",
+    "line": 2,
+    "text": "// Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   },
+   {
+    "file": "src/core2/core2_upload.hpp",
+    "line": 2,
+    "text": "// Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   },
+   {
+    "file": "src/core2/core2_upload_fixture.cpp",
+    "line": 2,
+    "text": "// Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   },
+   {
+    "file": "src/cpuref/cpuref_draw.cpp",
+    "line": 2,
+    "text": "// Copyright 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "src/cpuref/cpuref_draw.hpp",
+    "line": 6,
+    "text": "// Copyright 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "src/cpuref/cpuref_memory.cpp",
+    "line": 2,
+    "text": "// Copyright 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "src/cpuref/cpuref_memory.hpp",
+    "line": 6,
+    "text": "// Copyright 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "src/cpuref/cpuref_renderer.cpp",
+    "line": 2,
+    "text": "// Copyright 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "src/cpuref/cpuref_renderer.hpp",
+    "line": 6,
+    "text": "// Copyright 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "src/cpuref/cpuref_replay.cpp",
+    "line": 2,
+    "text": "// Copyright 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "src/cpuref/cpuref_replay.hpp",
+    "line": 5,
+    "text": "// Copyright 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "src/cpuref/cpuref_replay_v2.cpp",
+    "line": 2,
+    "text": "// Copyright 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "src/cpuref/cpuref_vram_dump.cpp",
+    "line": 2,
+    "text": "// Copyright 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "src/cpuref/cpuref_vram_dump.cpp",
+    "line": 5,
+    "text": "// (Copyright 2026 Samir Nuri). Circuit selection, geometry and line doubling follow that"
+   },
+   {
+    "file": "src/cpuref/hw_cpuref_replay.cpp",
+    "line": 2,
+    "text": "// Copyright 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "src/cpuref/tests/cpuref_replay_v2_tests.cpp",
+    "line": 2,
+    "text": "// Copyright 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "src/cpuref/tests/cpuref_tests.cpp",
+    "line": 2,
+    "text": "// Copyright 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "src/cpuref/tests/cpuref_vram_dump_tests.cpp",
+    "line": 2,
+    "text": "// Copyright 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "src/decide/hw_gs_decide.hpp",
+    "line": 4,
+    "text": "// Copyright (c) 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "src/decide/hw_gs_decide_fixture.cpp",
+    "line": 3,
+    "text": "// CTest fixtures for the HWR per-draw decisions (hw_gs_decide.hpp). Copyright (c) 2026"
+   },
+   {
+    "file": "src/display/hw_gs_display.cpp",
+    "line": 4,
+    "text": "// Copyright (c) 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "src/display/hw_gs_display.hpp",
+    "line": 4,
+    "text": "// Copyright (c) 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "src/display/hw_gs_display_fixture.cpp",
+    "line": 4,
+    "text": "// Copyright (c) 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "src/frontend/hw_batch.cpp",
+    "line": 2,
+    "text": "// Copyright 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "src/frontend/hw_batch.hpp",
+    "line": 2,
+    "text": "// Copyright 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "src/frontend/hw_front_end.cpp",
+    "line": 2,
+    "text": "// Copyright 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "src/frontend/hw_front_end.hpp",
+    "line": 2,
+    "text": "// Copyright 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "src/frontend/hw_gif_parser.cpp",
+    "line": 2,
+    "text": "// Copyright 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "src/frontend/hw_gif_parser.hpp",
+    "line": 2,
+    "text": "// Copyright 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "src/frontend/hw_gs_counters.hpp",
+    "line": 2,
+    "text": "// Copyright 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "src/frontend/hw_gs_registers.cpp",
+    "line": 2,
+    "text": "// Copyright 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "src/frontend/hw_gs_registers.hpp",
+    "line": 2,
+    "text": "// Copyright 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "src/frontend/hw_gs_types.hpp",
+    "line": 2,
+    "text": "// Copyright 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "src/frontend/hw_transfers.cpp",
+    "line": 2,
+    "text": "// Copyright 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "src/frontend/hw_transfers.hpp",
+    "line": 2,
+    "text": "// Copyright 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "src/frontend/tests/hw_m3_tests.cpp",
+    "line": 2,
+    "text": "// Copyright 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "src/lod/hw_gs_lod.cpp",
+    "line": 4,
+    "text": "// Copyright (c) 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "src/lod/hw_gs_lod.hpp",
+    "line": 4,
+    "text": "// Copyright (c) 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "src/lod/hw_gs_lod_fixture.cpp",
+    "line": 4,
+    "text": "// Copyright (c) 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "src/memory/hw_memory.cpp",
+    "line": 2,
+    "text": "// Copyright 2026 GT4Recomp contributors"
+   },
+   {
+    "file": "src/memory/hw_memory.hpp",
+    "line": 2,
+    "text": "// Copyright 2026 GT4Recomp contributors"
+   },
+   {
+    "file": "src/memory/hw_memory_tests.cpp",
+    "line": 2,
+    "text": "// Copyright 2026 GT4Recomp contributors"
+   },
+   {
+    "file": "src/pixel/hw_gs_pixel.cpp",
+    "line": 4,
+    "text": "// Copyright (c) 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "src/pixel/hw_gs_pixel.hpp",
+    "line": 4,
+    "text": "// Copyright (c) 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "src/pixel/hw_gs_pixel_fixture.cpp",
+    "line": 4,
+    "text": "// Copyright (c) 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "src/platform/hw_platform.hpp",
+    "line": 2,
+    "text": "// Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   },
+   {
+    "file": "src/replace/include/hw_gs_replace/clut.hpp",
+    "line": 4,
+    "text": "// Copyright (c) 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "src/replace/include/hw_gs_replace/gs_types.hpp",
+    "line": 4,
+    "text": "// 07.5 and 11 (clean room, decision 0069). Copyright (c) 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "src/replace/include/hw_gs_replace/images.hpp",
+    "line": 4,
+    "text": "// (docs/hw-renderer-spec). Clean room (decision 0069). Copyright (c) 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "src/replace/include/hw_gs_replace/keys.hpp",
+    "line": 4,
+    "text": "// (docs/hw-renderer-spec). Clean room (decision 0069). Copyright (c) 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "src/replace/include/hw_gs_replace/names.hpp",
+    "line": 4,
+    "text": "// Clean room (decision 0069). Copyright (c) 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "src/replace/include/hw_gs_replace/packs.hpp",
+    "line": 4,
+    "text": "// Clean room (decision 0069). Copyright (c) 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "src/replace/include/hw_gs_replace/xxh3.hpp",
+    "line": 4,
+    "text": "// Copyright (c) 2026 GT4Recomp contributors. Hash implementation: xxHash 0.8.3 (BSD-2)."
+   },
+   {
+    "file": "src/replace/src/clut.cpp",
+    "line": 3,
+    "text": "// 11.3.2 and 11.3.3. Clean room (decision 0069). Copyright (c) 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "src/replace/src/gs_types.cpp",
+    "line": 3,
+    "text": "// Clean room (decision 0069). Copyright (c) 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "src/replace/src/images.cpp",
+    "line": 3,
+    "text": "// Clean room (decision 0069). Copyright (c) 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "src/replace/src/keys.cpp",
+    "line": 4,
+    "text": "// Copyright (c) 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "src/replace/src/names.cpp",
+    "line": 3,
+    "text": "// Clean room (decision 0069). Copyright (c) 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "src/replace/src/packs.cpp",
+    "line": 3,
+    "text": "// Clean room (decision 0069). Copyright (c) 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "src/replace/src/png_encode.cpp",
+    "line": 4,
+    "text": "// Copyright (c) 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "src/replace/src/png_encode.hpp",
+    "line": 4,
+    "text": "// Clean room (decision 0069). Copyright (c) 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "src/replace/src/xxh3.cpp",
+    "line": 3,
+    "text": "// Clean room (decision 0069). Copyright (c) 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "src/replace/tests/hw_gs_replace_tests.cpp",
+    "line": 5,
+    "text": "// Clean room (decision 0069). Copyright (c) 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "src/replace/tests/reference_gs_memory.cpp",
+    "line": 4,
+    "text": "// Clean room (decision 0069). Copyright (c) 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "src/replace/tests/reference_gs_memory.hpp",
+    "line": 4,
+    "text": "// library in these tests only. Clean room (decision 0069). Copyright (c) 2026 GT4Recomp."
+   },
+   {
+    "file": "src/replace/third_party/stb_image.h",
+    "line": 7953,
+    "text": "Copyright (c) 2017 Sean Barrett"
+   },
+   {
+    "file": "src/replace/third_party/xxhash.h",
+    "line": 4,
+    "text": "* Copyright (C) 2012-2023 Yann Collet"
+   },
+   {
+    "file": "src/shaders/core2_clut_target.comp",
+    "line": 3,
+    "text": "// CORE2 CLUT load from a drawn target (TASK-027 core rewrite, IN-408). Copyright (c) 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "src/shaders/core2_compose.comp",
+    "line": 3,
+    "text": "// CORE2 display merge (TASK-027 core rewrite, CORE2-SPEC 5.3). Copyright (c) 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "src/shaders/core2_fill.comp",
+    "line": 3,
+    "text": "// CORE2 constant fill (TASK-027 IN-442). Copyright (c) 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "src/shaders/core2_materialize.comp",
+    "line": 3,
+    "text": "// CORE2 target to GLM (TASK-027 core rewrite, IN-408). Copyright (c) 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "src/shaders/core2_patch.comp",
+    "line": 3,
+    "text": "// CORE2 patch (TASK-027 core rewrite, CORE2-SPEC 4.1 and 2.4b). Copyright (c) 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "src/shaders/core2_patch_glm.comp",
+    "line": 3,
+    "text": "// CORE2 patch from the GLM (TASK-027 core rewrite, CORE2-SPEC 4.1). Copyright (c) 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "src/shaders/core2_present_scale.comp",
+    "line": 4,
+    "text": "// Copyright (c) 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "src/shaders/core2_present_scale.comp",
+    "line": 8,
+    "text": "//   Copyright (c) 2021 Advanced Micro Devices, Inc. All rights reserved."
+   },
+   {
+    "file": "src/shaders/core2_reduce.comp",
+    "line": 3,
+    "text": "// CORE2 reduction (TASK-027 core rewrite, CORE2-SPEC 4.2 and 8.7). Copyright (c) 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "src/shaders/core2_tone.comp",
+    "line": 3,
+    "text": "// CORE2 channel-shuffle hook (TASK-027 core rewrite, CORE2-SPEC 7.2 and its addendum). Copyright (c) 2026"
+   },
+   {
+    "file": "src/shaders/hw_blend_exact.comp",
+    "line": 3,
+    "text": "// HWR exactness entry point: blend equation sweep (TASK-027, M4). Copyright (c) 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "src/shaders/hw_deinterlace_scaled.comp",
+    "line": 3,
+    "text": "// Deinterlace of the scaled presentation frame (TASK-027 M12, chapter 13.4 at an internal scale, IN-381). Copyright"
+   },
+   {
+    "file": "src/shaders/hw_display_compose.comp",
+    "line": 3,
+    "text": "// Display compose on the GPU (TASK-027 M6/M17, chapter 13.3, IN-364). Copyright (c) 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "src/shaders/hw_display_compose_scaled.comp",
+    "line": 3,
+    "text": "// Display compose at the internal scale (TASK-027 M12, chapters 06 and 13.3, IN-372). Copyright (c) 2026 GT4Recomp"
+   },
+   {
+    "file": "src/shaders/hw_glm_clut.comp",
+    "line": 3,
+    "text": "// GPU CLUT load from the GLM (TASK-027 chapter 07.7, IN-349). Copyright (c) 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "src/shaders/hw_glm_common.glsl",
+    "line": 3,
+    "text": "// GS local memory addressing on the GPU (TASK-027 M10 GLM, IN-347). Copyright (c) 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "src/shaders/hw_glm_decode.comp",
+    "line": 3,
+    "text": "// GLM texture decode (TASK-027 M10, chapter 04.9 step 3, IN-347). Copyright (c) 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "src/shaders/hw_glm_host_upload.comp",
+    "line": 3,
+    "text": "// EE->GS upload into the GLM (TASK-027 M7/M10, chapters 01.4, 02.7 and 04.9, IN-351). Copyright (c) 2026"
+   },
+   {
+    "file": "src/shaders/hw_glm_merge.comp",
+    "line": 3,
+    "text": "// GLM word merge (TASK-027 M7/M10, chapters 04.9 and 05.6, IN-350). Copyright (c) 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "src/shaders/hw_glm_swizzle.comp",
+    "line": 3,
+    "text": "// GLM target swizzle (TASK-027 M10, chapter 04.9 step 2, IN-347). Copyright (c) 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "src/shaders/hw_glm_unswizzle.comp",
+    "line": 3,
+    "text": "// GLM target load (TASK-027 M7/M10, chapters 04.9 step 3 and 05.3, IN-350). Copyright (c) 2026 GT4Recomp"
+   },
+   {
+    "file": "src/shaders/hw_hud.frag",
+    "line": 2,
+    "text": "// Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   },
+   {
+    "file": "src/shaders/hw_hud.vert",
+    "line": 2,
+    "text": "// Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   },
+   {
+    "file": "src/shaders/hw_pixel_core.glsl",
+    "line": 3,
+    "text": "// HWR uber pixel core (TASK-027, M4). Copyright (c) 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "src/shaders/hw_pixel_exact.comp",
+    "line": 4,
+    "text": "// Copyright (c) 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "src/shaders/hw_pixel_gpu_fixture.cpp",
+    "line": 3,
+    "text": "// Bit-exactness fixture for the HWR GPU pixel path (TASK-027, M4). Copyright (c) 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "src/shaders/hw_pixel_uber.frag",
+    "line": 3,
+    "text": "// HWR uber pixel shader (TASK-027, M4). Copyright (c) 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "src/shaders/hw_postfx_fxaa.comp",
+    "line": 4,
+    "text": "// Copyright (c) 2026 GT4Recomp contributors. Written from docs/hw-renderer-spec chapter 13.5, clean room"
+   },
+   {
+    "file": "src/shaders/hw_scale_tone_carry.comp",
+    "line": 3,
+    "text": "// Scaled tone-curve carry (TASK-027 M12, chapter 09.4 policy 2, IN-379). Copyright (c) 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "src/shaders/hw_scale_upsample.comp",
+    "line": 3,
+    "text": "// Scaled target refresh (TASK-027 M12, chapter 06.8, IN-371). Copyright (c) 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "src/shaders/hw_shader_blobs.hpp",
+    "line": 5,
+    "text": "// (implementation notes IN-201). Copyright (c) 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "src/shaders/hw_tone_strips.comp",
+    "line": 4,
+    "text": "// Copyright (c) 2026 GT4Recomp contributors. Written from docs/hw-renderer-spec (clean room, decision 0070)."
+   },
+   {
+    "file": "src/shaders/hw_vertex.vert",
+    "line": 3,
+    "text": "// HWR vertex stage (TASK-027, M4). Copyright (c) 2026 GT4Recomp contributors."
+   },
+   {
+    "file": "src/writeback/hw_gs_present_scheduler.cpp",
+    "line": 2,
+    "text": "// Copyright (c) 2026 Joao Alano and GT4Recomp contributors."
+   },
+   {
+    "file": "src/writeback/hw_gs_present_scheduler.hpp",
+    "line": 2,
+    "text": "// Copyright (c) 2026 Joao Alano and GT4Recomp contributors."
+   },
+   {
+    "file": "src/writeback/hw_gs_vulkan_device_table.cpp",
+    "line": 2,
+    "text": "// Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   },
+   {
+    "file": "src/writeback/hw_gs_vulkan_device_table.hpp",
+    "line": 2,
+    "text": "// Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   },
+   {
+    "file": "src/writeback/hw_gs_writeback.cpp",
+    "line": 2,
+    "text": "// Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   },
+   {
+    "file": "src/writeback/hw_gs_writeback.hpp",
+    "line": 2,
+    "text": "// Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   },
+   {
+    "file": "src/writeback/hw_gs_writeback_gpu.cpp",
+    "line": 2,
+    "text": "// Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   },
+   {
+    "file": "src/writeback/hw_gs_writeback_gpu.hpp",
+    "line": 2,
+    "text": "// Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   },
+   {
+    "file": "src/writeback/hw_writeback_replay.cpp",
+    "line": 2,
+    "text": "// Copyright (c) 2026 Joao Alano and GT4Recomp contributors."
+   },
+   {
+    "file": "src/writeback/hw_writeback_replay_target.hpp",
+    "line": 2,
+    "text": "// Copyright (c) 2026 Joao Alano and GT4Recomp contributors."
+   },
+   {
+    "file": "src/writeback/tests/hw_writeback_tests.cpp",
+    "line": 2,
+    "text": "// Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   },
+   {
+    "file": "tests/present_rect_tests.cpp",
+    "line": 2,
+    "text": "// Copyright (c) 2026 Jo\u00e3o Alano and GT4Recomp contributors."
+   }
+  ],
+  "\\bGPL": [
+   {
+    "file": "NOTICE",
+    "line": 49,
+    "text": "No GPL code and no code or text derived from another emulator is included. See CONTRIBUTING.md for"
+   },
+   {
+    "file": "README.md",
+    "line": 18,
+    "text": "produced. Reusing an emulator's renderer is often impossible (licence, GPL, another emulator's"
+   },
+   {
+    "file": "src/shaders/core2_present_scale.comp",
+    "line": 15,
+    "text": "// Written here in plain GLSL from that design (32-bit float only); no GPL source was used (decision 0070)."
+   }
+  ],
+  "All rights reserved": [
+   {
+    "file": "NOTICE",
+    "line": 85,
+    "text": "All rights reserved."
+   },
+   {
+    "file": "NOTICE",
+    "line": 107,
+    "text": "Copyright (c) 2021 Advanced Micro Devices, Inc. All rights reserved."
+   },
+   {
+    "file": "src/shaders/core2_present_scale.comp",
+    "line": 8,
+    "text": "//   Copyright (c) 2021 Advanced Micro Devices, Inc. All rights reserved."
+   }
+  ],
+  "FidelityFX": [
+   {
+    "file": "NOTICE",
+    "line": 105,
+    "text": "design of AMD FidelityFX Super Resolution 1.0 (FSR1), which AMD released under the MIT licence:"
+   },
+   {
+    "file": "README.md",
+    "line": 184,
+    "text": "presentation resampling shader follows AMD FidelityFX Super Resolution 1.0 (MIT). Their notices are"
+   },
+   {
+    "file": "src/shaders/core2_present_scale.comp",
+    "line": 6,
+    "text": "// The EASU and RCAS passes follow the published design of AMD FidelityFX Super Resolution 1.0 (FSR1), which AMD"
+   }
+  ],
+  "\\bAMD\\b": [
+   {
+    "file": "NOTICE",
+    "line": 105,
+    "text": "design of AMD FidelityFX Super Resolution 1.0 (FSR1), which AMD released under the MIT licence:"
+   },
+   {
+    "file": "README.md",
+    "line": 184,
+    "text": "presentation resampling shader follows AMD FidelityFX Super Resolution 1.0 (MIT). Their notices are"
+   },
+   {
+    "file": "src/hw_device_profile.hpp",
+    "line": 44,
+    "text": "case kVendorAmd: return \"AMD\";"
+   },
+   {
+    "file": "src/hw_device_profile.hpp",
+    "line": 59,
+    "text": "//   integrated: an immediate-mode GPU sharing the system memory, from a desktop vendor (AMD, Intel, NVIDIA): the class"
+   },
+   {
+    "file": "src/hw_device_profile_fixture.cpp",
+    "line": 41,
+    "text": "check(classify_device(kVendorAmd, kDeviceTypeDiscrete) == DeviceClass::discrete, \"AMD discrete\");"
+   },
+   {
+    "file": "src/hw_device_profile_fixture.cpp",
+    "line": 44,
+    "text": "check(classify_device(kVendorAmd, kDeviceTypeIntegrated) == DeviceClass::integrated, \"AMD APU\");"
+   },
+   {
+    "file": "src/hw_device_profile_fixture.cpp",
+    "line": 75,
+    "text": "check(line.find(\"Test GPU, vendor AMD (0x1002)\") == 0, \"the line starts with the name and vendor\");"
+   },
+   {
+    "file": "src/replace/third_party/xxhash.h",
+    "line": 4746,
+    "text": "* FIXME: Clang's output is still _much_ faster -- On an AMD Ryzen 3600,"
+   },
+   {
+    "file": "src/shaders/core2_present_scale.comp",
+    "line": 6,
+    "text": "// The EASU and RCAS passes follow the published design of AMD FidelityFX Super Resolution 1.0 (FSR1), which AMD"
+   }
+  ],
+  "\\btfx\\b": [
+   {
+    "file": "README.md",
+    "line": 36,
+    "text": "alpha test, DATE, fog, dithering, TFX, channel write masks, SCANMSK."
+   },
+   {
+    "file": "docs/ARCHITECTURE.md",
+    "line": 107,
+    "text": "alpha test, DATE, fog, dithering, TFX and the frame-buffer mask against the storage images. Variants"
+   },
+   {
+    "file": "docs/ARCHITECTURE.md",
+    "line": 160,
+    "text": "- `src/pixel/` evaluates one pixel exactly: TFX, TEXA, fog, alpha test, blending, colour clamp,"
+   },
+   {
+    "file": "docs/FEATURES.md",
+    "line": 33,
+    "text": "| TFX (modulate, decal, highlight, highlight2) | Supported | All four. |"
+   },
+   {
+    "file": "src/core2/core2_gpu.cpp",
+    "line": 1100,
+    "text": "gpu::gpufield::Tfx,     gpu::gpufield::Tcc,   gpu::gpufield::TexelKind, gpu::gpufield::Aem,"
+   },
+   {
+    "file": "src/core2/core2_gpu.cpp",
+    "line": 1115,
+    "text": "f[g::Tfx] = f[g::Tcc] = f[g::TexelKind] = f[g::Aem] = f[g::TexFst] = f[g::TexLinear] = f[g::WrapS] = f[g::WrapT] = 0;"
+   },
+   {
+    "file": "src/core2/core2_gpu.cpp",
+    "line": 1395,
+    "text": "\"Tfx\",     \"Tcc\",      \"TexelKind\", \"Aem\",  \"FogOn\",     \"TexFst\", \"TexLinear\", \"WrapS\", \"WrapT\",   \"KeepTopByte\","
+   },
+   {
+    "file": "src/core2/core2_renderer.cpp",
+    "line": 4423,
+    "text": "\"fix=%u pabe=%u fba=%u tfx=%u tcc=%u fbmsk=%08x zbuf=%u/%02x tex0=%u/%u/%02x\\n\","
+   },
+   {
+    "file": "src/core2/core2_renderer.cpp",
+    "line": 4425,
+    "text": "f[gf::BlendB], f[gf::BlendC], f[gf::BlendD], f[gf::Fix], f[gf::Pabe], f[gf::Fba], f[gf::Tfx], f[gf::Tcc],"
+   },
+   {
+    "file": "src/cpuref/cpuref_draw.cpp",
+    "line": 66,
+    "text": "pixel::Tfx tfx = pixel::Tfx::Modulate;"
+   },
+   {
+    "file": "src/cpuref/cpuref_draw.cpp",
+    "line": 272,
+    "text": "colour = pixel::texture_function(d.texture.tfx, d.texture.tcc, texel, fragment);"
+   },
+   {
+    "file": "src/cpuref/cpuref_draw.cpp",
+    "line": 530,
+    "text": "out.tfx = static_cast<pixel::Tfx>(tex0::Tfx(tex0Register) & 3u);"
+   },
+   {
+    "file": "src/cpuref/tests/cpuref_tests.cpp",
+    "line": 78,
+    "text": "uint64_t Tex0Reg(uint32_t tbp, uint32_t tbw, uint32_t psm, uint32_t tw, uint32_t th, uint32_t tfx, uint32_t tcc,"
+   },
+   {
+    "file": "src/cpuref/tests/cpuref_tests.cpp",
+    "line": 81,
+    "text": "(uint64_t{th} << 30) | (uint64_t{tcc} << 34) | (uint64_t{tfx} << 35) | (uint64_t{cbp} << 37) |"
+   },
+   {
+    "file": "src/cpuref/tests/cpuref_tests.cpp",
+    "line": 341,
+    "text": "ctx.tex0 = Tex0Reg(0, 1, 0, 2, 2, 1, 1, 0, 0, 0);  // TW = TH = 2, DECAL (tfx 1)"
+   },
+   {
+    "file": "src/decide/hw_gs_decide.cpp",
+    "line": 822,
+    "text": "(r.tfx == Tfx::Decal || vertex_colour_nonzero);"
+   },
+   {
+    "file": "src/decide/hw_gs_decide.cpp",
+    "line": 927,
+    "text": "const bool cs_zero = vertex_rgb_zero && !r.fge && r.tfx != Tfx::Decal &&"
+   },
+   {
+    "file": "src/decide/hw_gs_decide.cpp",
+    "line": 928,
+    "text": "(!r.tme || r.tfx == Tfx::Modulate || plan.trace.rgba_max[3] == 0);"
+   },
+   {
+    "file": "src/decide/hw_gs_decide.hpp",
+    "line": 30,
+    "text": "enum class Tfx : std::uint8_t { Modulate, Decal, Highlight, Highlight2 };"
+   },
+   {
+    "file": "src/decide/hw_gs_decide.hpp",
+    "line": 112,
+    "text": "Tfx tfx = Tfx::Modulate;"
+   },
+   {
+    "file": "src/decide/hw_gs_decide.hpp",
+    "line": 204,
+    "text": "std::uint8_t fragment_alpha_min = 0;    // vertex alpha combined with texture alpha (TFX)"
+   },
+   {
+    "file": "src/decide/hw_gs_decide.hpp",
+    "line": 391,
+    "text": "std::uint8_t tfx = 0;"
+   },
+   {
+    "file": "src/decide/hw_gs_decide_extra.cpp",
+    "line": 366,
+    "text": "k.tfx = static_cast<std::uint8_t>(regs.tfx);"
+   },
+   {
+    "file": "src/decide/hw_gs_decide_fixture.cpp",
+    "line": 858,
+    "text": "// Texture off: texture fields are zeroed, so different TFX and wrap values give the same key."
+   },
+   {
+    "file": "src/decide/hw_gs_decide_fixture.cpp",
+    "line": 861,
+    "text": "a.tfx = Tfx::Modulate;"
+   },
+   {
+    "file": "src/decide/hw_gs_decide_fixture.cpp",
+    "line": 862,
+    "text": "b.tfx = Tfx::Highlight2;"
+   },
+   {
+    "file": "src/decide/hw_gs_decide_fixture.cpp",
+    "line": 879,
+    "text": "e.tfx = Tfx::Decal;"
+   },
+   {
+    "file": "src/decide/hw_gs_decide_fixture.cpp",
+    "line": 881,
+    "text": "f.tfx = Tfx::Modulate;"
+   },
+   {
+    "file": "src/frontend/hw_batch.cpp",
+    "line": 213,
+    "text": "const uint32_t tfx = tex0::Tfx(ctx.tex0);"
+   },
+   {
+    "file": "src/frontend/hw_batch.cpp",
+    "line": 217,
+    "text": "const bool rgbaZeroed = textured && tfx == 1u && tcc == 1u;  // DECAL with TCC = 1"
+   },
+   {
+    "file": "src/frontend/hw_batch.cpp",
+    "line": 334,
+    "text": "// Fragment alpha: vertex alpha combined with the texture alpha through TFX."
+   },
+   {
+    "file": "src/frontend/hw_batch.cpp",
+    "line": 340,
+    "text": "switch (tfx) {"
+   },
+   {
+    "file": "src/frontend/hw_gs_registers.hpp",
+    "line": 61,
+    "text": "inline uint32_t Tfx(uint64_t v) { return static_cast<uint32_t>(BitRange(v, 35, 36)); }"
+   },
+   {
+    "file": "src/pixel/hw_gs_pixel.cpp",
+    "line": 106,
+    "text": "Colour texture_function(Tfx tfx, bool tcc, Colour texel, Colour fragment) {"
+   },
+   {
+    "file": "src/pixel/hw_gs_pixel.cpp",
+    "line": 108,
+    "text": "switch (tfx) {"
+   },
+   {
+    "file": "src/pixel/hw_gs_pixel.cpp",
+    "line": 109,
+    "text": "case Tfx::Modulate:"
+   },
+   {
+    "file": "src/pixel/hw_gs_pixel.cpp",
+    "line": 115,
+    "text": "case Tfx::Decal:"
+   },
+   {
+    "file": "src/pixel/hw_gs_pixel.cpp",
+    "line": 121,
+    "text": "case Tfx::Highlight:"
+   },
+   {
+    "file": "src/pixel/hw_gs_pixel.cpp",
+    "line": 127,
+    "text": "case Tfx::Highlight2:"
+   },
+   {
+    "file": "src/pixel/hw_gs_pixel.hpp",
+    "line": 56,
+    "text": "enum class Tfx : std::uint8_t { Modulate, Decal, Highlight, Highlight2 };"
+   },
+   {
+    "file": "src/pixel/hw_gs_pixel.hpp",
+    "line": 59,
+    "text": "Colour texture_function(Tfx tfx, bool tcc, Colour texel, Colour fragment);"
+   },
+   {
+    "file": "src/pixel/hw_gs_pixel_fixture.cpp",
+    "line": 102,
+    "text": "Colour out = texture_function(Tfx::Modulate, true, t1, make(255, 255, 255, 255));"
+   },
+   {
+    "file": "src/pixel/hw_gs_pixel_fixture.cpp",
+    "line": 106,
+    "text": "out = texture_function(Tfx::Modulate, true, grey(0x80, 0x80), grey(0x80, 0x80));"
+   },
+   {
+    "file": "src/pixel/hw_gs_pixel_fixture.cpp",
+    "line": 110,
+    "text": "out = texture_function(Tfx::Modulate, true, white, white);"
+   },
+   {
+    "file": "src/pixel/hw_gs_pixel_fixture.cpp",
+    "line": 114,
+    "text": "out = texture_function(Tfx::Modulate, false, make(9, 9, 9, 7), make(255, 255, 255, 33));"
+   },
+   {
+    "file": "src/pixel/hw_gs_pixel_fixture.cpp",
+    "line": 117,
+    "text": "out = texture_function(Tfx::Decal, true, make(10, 20, 30, 40), make(200, 200, 200, 50));"
+   },
+   {
+    "file": "src/pixel/hw_gs_pixel_fixture.cpp",
+    "line": 119,
+    "text": "out = texture_function(Tfx::Decal, false, make(10, 20, 30, 40), make(200, 200, 200, 50));"
+   },
+   {
+    "file": "src/pixel/hw_gs_pixel_fixture.cpp",
+    "line": 122,
+    "text": "out = texture_function(Tfx::Highlight, true, make(100, 100, 100, 10), make(128, 128, 128, 50));"
+   },
+   {
+    "file": "src/pixel/hw_gs_pixel_fixture.cpp",
+    "line": 126,
+    "text": "out = texture_function(Tfx::Highlight, false, make(100, 100, 100, 10), make(128, 128, 128, 50));"
+   },
+   {
+    "file": "src/pixel/hw_gs_pixel_fixture.cpp",
+    "line": 129,
+    "text": "out = texture_function(Tfx::Highlight, true, white, make(255, 255, 255, 255));"
+   },
+   {
+    "file": "src/pixel/hw_gs_pixel_fixture.cpp",
+    "line": 132,
+    "text": "out = texture_function(Tfx::Highlight2, true, make(100, 100, 100, 10), make(128, 128, 128, 50));"
+   },
+   {
+    "file": "src/pixel/hw_gs_pixel_fixture.cpp",
+    "line": 135,
+    "text": "out = texture_function(Tfx::Highlight2, false, make(100, 100, 100, 10), make(128, 128, 128, 50));"
+   },
+   {
+    "file": "src/pixel/hw_gs_pixel_fixture.cpp",
+    "line": 145,
+    "text": "const Colour out = texture_function(Tfx::Modulate, true, grey(t, t), grey(c, c));"
+   },
+   {
+    "file": "src/shaders/hw_pixel_core.glsl",
+    "line": 17,
+    "text": "//   tfx      0 MODULATE, 1 DECAL, 2 HIGHLIGHT, 3 HIGHLIGHT2"
+   },
+   {
+    "file": "src/shaders/hw_pixel_core.glsl",
+    "line": 195,
+    "text": "ivec4 hw_texture_function(uint tfx, bool tcc, ivec4 texel, ivec4 frag) {"
+   },
+   {
+    "file": "src/shaders/hw_pixel_core.glsl",
+    "line": 197,
+    "text": "if (tfx == HW_TFX_MODULATE) {"
+   },
+   {
+    "file": "src/shaders/hw_pixel_core.glsl",
+    "line": 202,
+    "text": "} else if (tfx == HW_TFX_DECAL) {"
+   },
+   {
+    "file": "src/shaders/hw_pixel_core.glsl",
+    "line": 205,
+    "text": "} else if (tfx == HW_TFX_HIGHLIGHT) {"
+   },
+   {
+    "file": "src/shaders/hw_pixel_core.glsl",
+    "line": 261,
+    "text": "ivec4 hw_shade_fragment(bool tex_on, uint tfx, bool tcc, uint texel_kind, uint texel_raw, uint ta0, uint ta1,"
+   },
+   {
+    "file": "src/shaders/hw_pixel_core.glsl",
+    "line": 265,
+    "text": "colour = hw_texture_function(tfx, tcc, hw_texel_colour(texel_kind, texel_raw, ta0, ta1, aem), frag);"
+   },
+   {
+    "file": "src/shaders/hw_pixel_exact.comp",
+    "line": 43,
+    "text": "uint tfx;"
+   },
+   {
+    "file": "src/shaders/hw_pixel_exact.comp",
+    "line": 112,
+    "text": "ivec4 shaded = hw_shade_fragment(c.tex_on != 0u, c.tfx, c.tcc != 0u, c.texel_kind, c.texel_raw,"
+   },
+   {
+    "file": "src/shaders/hw_pixel_gpu_fixture.cpp",
+    "line": 11,
+    "text": "// As x Ad), TFX and TEXA sweeps, fog, the alpha-test outcome sweep, and a seeded random sweep over"
+   },
+   {
+    "file": "src/shaders/hw_pixel_gpu_fixture.cpp",
+    "line": 51,
+    "text": "std::uint32_t tex_on, tfx, tcc, texel_kind, texel_raw, ta0, ta1, aem;"
+   },
+   {
+    "file": "src/shaders/hw_pixel_gpu_fixture.cpp",
+    "line": 438,
+    "text": "// The CPU composition of the GPU path: texel, TFX, fog, then process_pixel. Mirrors hw_shade_fragment and"
+   },
+   {
+    "file": "src/shaders/hw_pixel_gpu_fixture.cpp",
+    "line": 456,
+    "text": "shaded = texture_function(static_cast<Tfx>(c.tfx), c.tcc != 0, texel, frag);"
+   },
+   {
+    "file": "src/shaders/hw_pixel_gpu_fixture.cpp",
+    "line": 548,
+    "text": "\"(format %u blend %u/%u/%u/%u/%u fix %u clamp %u tex %u tfx %u ate %u atst %u afail %u)\\n\","
+   },
+   {
+    "file": "src/shaders/hw_pixel_gpu_fixture.cpp",
+    "line": 553,
+    "text": "input.blend_c, input.blend_d, input.fix, input.colclamp, input.tex_on, input.tfx,"
+   },
+   {
+    "file": "src/shaders/hw_pixel_gpu_fixture.cpp",
+    "line": 565,
+    "text": "// Directed sweeps: TFX (4 functions x TCC x texel x fragment), TEXA (16-bit texel expansion), fog, and the"
+   },
+   {
+    "file": "src/shaders/hw_pixel_gpu_fixture.cpp",
+    "line": 579,
+    "text": "const std::uint32_t tfx = static_cast<std::uint32_t>(i / (2 * 256 * 256));"
+   },
+   {
+    "file": "src/shaders/hw_pixel_gpu_fixture.cpp",
+    "line": 584,
+    "text": "c.tfx = tfx;"
+   },
+   {
+    "file": "src/shaders/hw_pixel_gpu_fixture.cpp",
+    "line": 597,
+    "text": "c.tfx = 1;  // DECAL: the output is the expanded texel"
+   },
+   {
+    "file": "src/shaders/hw_pixel_gpu_fixture.cpp",
+    "line": 678,
+    "text": "c.tfx = rng.below(4);"
+   },
+   {
+    "file": "src/shaders/hw_pixel_uber.frag",
+    "line": 16,
+    "text": "// integer 4-bit weights of the CPU reference (IN-305), then the TFX and fog stages of 03.4."
+   },
+   {
+    "file": "src/shaders/hw_pixel_uber.frag",
+    "line": 73,
+    "text": "uint tfx;"
+   },
+   {
+    "file": "src/shaders/hw_pixel_uber.frag",
+    "line": 159,
+    "text": "#define ST_TFX (SPEC_TFX != kDynamic ? SPEC_TFX : state.tfx)"
+   },
+   {
+    "file": "src/writeback/hw_gs_writeback.cpp",
+    "line": 155,
+    "text": "pixel::Tfx tfx = pixel::Tfx::Modulate;"
+   },
+   {
+    "file": "src/writeback/hw_gs_writeback.cpp",
+    "line": 184,
+    "text": "out.tfx = static_cast<pixel::Tfx>(tex0::Tfx(tex0Register) & 3u);"
+   },
+   {
+    "file": "src/writeback/hw_gs_writeback.cpp",
+    "line": 508,
+    "text": "st.fields[gpu::gpufield::Tfx] = static_cast<uint32_t>(texture.tfx);"
+   },
+   {
+    "file": "src/writeback/hw_gs_writeback.cpp",
+    "line": 2559,
+    "text": "if (tex0::Tfx(state.ctx.tex0) != 1 || tex0::Tcc(state.ctx.tex0) != 1) return false;  // decal"
+   },
+   {
+    "file": "src/writeback/hw_gs_writeback_gpu.hpp",
+    "line": 94,
+    "text": "Zformat, BlendOn, Pabe, BlendA, BlendB, BlendC, BlendD, Fix, Colclamp, TexOn, Tfx, Tcc, TexelKind,"
+   },
+   {
+    "file": "src/writeback/tests/hw_writeback_tests.cpp",
+    "line": 173,
+    "text": "uint32_t tfx = 0;"
+   },
+   {
+    "file": "src/writeback/tests/hw_writeback_tests.cpp",
+    "line": 208,
+    "text": "Pack(s.tcc ? 1 : 0, 34) | Pack(s.tfx, 35);"
+   },
+   {
+    "file": "src/writeback/tests/hw_writeback_tests.cpp",
+    "line": 530,
+    "text": "for (uint32_t tfx = 0; tfx < 2; ++tfx) {"
+   },
+   {
+    "file": "src/writeback/tests/hw_writeback_tests.cpp",
+    "line": 537,
+    "text": "s.tfx = tfx;"
+   },
+   {
+    "file": "src/writeback/tests/hw_writeback_tests.cpp",
+    "line": 546,
+    "text": "failures += Report(tfx == 0 ? \"hw_gpu_equivalence_texture_modulate\" : \"hw_gpu_equivalence_texture_decal\","
+   },
+   {
+    "file": "src/writeback/tests/hw_writeback_tests.cpp",
+    "line": 547,
+    "text": "RunCase(drawer, s, batch, 2 + tfx));"
+   },
+   {
+    "file": "src/writeback/tests/hw_writeback_tests.cpp",
+    "line": 598,
+    "text": "s.tfx = 1;  // decal"
+   },
+   {
+    "file": "src/writeback/tests/hw_writeback_tests.cpp",
+    "line": 1393,
+    "text": "(cbpBlocks << 37) | (uint64_t{load ? 1u : 0u} << 61);  // TBW 1, TCC, TFX modulate, CPSM CT32, CSM1"
+   },
+   {
+    "file": "src/writeback/tests/hw_writeback_tests.cpp",
+    "line": 1872,
+    "text": "0x06,  // TEX0: A, TBW 1, CT32, 64 x 64, TCC, TFX decal"
+   },
+   {
+    "file": "src/writeback/tests/hw_writeback_tests.cpp",
+    "line": 2423,
+    "text": "(uint64_t{1} << 35) | (cbpBlocks << 37) | (cld << 61);  // TCC, TFX decal, CPSM CT32, CSM 0"
+   },
+   {
+    "file": "src/writeback/tests/hw_writeback_tests.cpp",
+    "line": 3498,
+    "text": "// TEX0: base, TBW 1, PSM, TW/TH log2, TCC, TFX (0 modulate, 1 decal), CBP, CPSM CT32, CSM1, CSA, CLD."
+   },
+   {
+    "file": "src/writeback/tests/hw_writeback_tests.cpp",
+    "line": 3499,
+    "text": "auto tex0 = [](uint64_t blocks, uint64_t psm, uint64_t log2, uint64_t tfx, uint64_t cbpBlocks, uint64_t csa,"
+   },
+   {
+    "file": "src/writeback/tests/hw_writeback_tests.cpp",
+    "line": 3502,
+    "text": "(tfx << 35) | (cbpBlocks << 37) | (csa << 56) | (uint64_t{load ? 1u : 0u} << 61);"
+   },
+   {
+    "file": "src/writeback/tests/hw_writeback_tests.cpp",
+    "line": 3601,
+    "text": "auto tex0 = [](uint64_t blocks, uint64_t psm, uint64_t log2, uint64_t tfx) {"
+   },
+   {
+    "file": "src/writeback/tests/hw_writeback_tests.cpp",
+    "line": 3603,
+    "text": "(tfx << 35);"
+   },
+   {
+    "file": "src/writeback/tests/hw_writeback_tests.cpp",
+    "line": 3676,
+    "text": "auto tex0 = [](uint64_t blocks, uint64_t psm, uint64_t log2, uint64_t tfx) {"
+   },
+   {
+    "file": "src/writeback/tests/hw_writeback_tests.cpp",
+    "line": 3678,
+    "text": "(tfx << 35);"
+   },
+   {
+    "file": "src/writeback/tests/hw_writeback_tests.cpp",
+    "line": 3767,
+    "text": "auto tex0 = [](uint64_t blocks, uint64_t tbw, uint64_t psm, uint64_t log2, uint64_t tfx) {"
+   },
+   {
+    "file": "src/writeback/tests/hw_writeback_tests.cpp",
+    "line": 3768,
+    "text": "return blocks | (tbw << 14) | (psm << 20) | (log2 << 26) | (log2 << 30) | (uint64_t{1} << 34) | (tfx << 35);"
+   },
+   {
+    "file": "src/writeback/tests/hw_writeback_tests.cpp",
+    "line": 3781,
+    "text": "// A grey ramp palette at page 14, and a source texture of one colour (TFX modulate then gives the vertex colour)."
+   },
+   {
+    "file": "src/writeback/tests/hw_writeback_tests.cpp",
+    "line": 3837,
+    "text": "auto tex0 = [](uint64_t blocks, uint64_t tbw, uint64_t psm, uint64_t log2, uint64_t tfx) {"
+   },
+   {
+    "file": "src/writeback/tests/hw_writeback_tests.cpp",
+    "line": 3838,
+    "text": "return blocks | (tbw << 14) | (psm << 20) | (log2 << 26) | (log2 << 30) | (uint64_t{1} << 34) | (tfx << 35);"
+   },
+   {
+    "file": "src/writeback/tests/hw_writeback_tests.cpp",
+    "line": 3898,
+    "text": "auto tex0 = [](uint64_t blocks, uint64_t psm, uint64_t log2, uint64_t tfx) {"
+   },
+   {
+    "file": "src/writeback/tests/hw_writeback_tests.cpp",
+    "line": 3899,
+    "text": "return blocks | (uint64_t{1} << 14) | (psm << 20) | (log2 << 26) | (log2 << 30) | (uint64_t{1} << 34) | (tfx << 35);"
+   },
+   {
+    "file": "src/writeback/tests/hw_writeback_tests.cpp",
+    "line": 4255,
+    "text": "// TEX0: base (blocks), TBW 1, PSM, TW = TH = log2, TCC, TFX, CBP (blocks), CPSM CT32, CSM1, CSA 0, CLD 1 when `load`."
+   },
+   {
+    "file": "src/writeback/tests/hw_writeback_tests.cpp",
+    "line": 4256,
+    "text": "static uint64_t Tex0(uint64_t blocks, uint64_t psm, uint64_t log2, uint64_t tfx, uint64_t cbpBlocks, bool load) {"
+   },
+   {
+    "file": "src/writeback/tests/hw_writeback_tests.cpp",
+    "line": 4257,
+    "text": "return blocks | (uint64_t{1} << 14) | (psm << 20) | (log2 << 26) | (log2 << 30) | (uint64_t{1} << 34) | (tfx << 35) |"
+   },
+   {
+    "file": "src/writeback/tests/hw_writeback_tests.cpp",
+    "line": 6208,
+    "text": "auto tex0 = [](uint64_t blocks, uint64_t tbw, uint64_t psm, uint64_t log2, uint64_t tfx) {"
+   },
+   {
+    "file": "src/writeback/tests/hw_writeback_tests.cpp",
+    "line": 6209,
+    "text": "return blocks | (tbw << 14) | (psm << 20) | (log2 << 26) | (log2 << 30) | (uint64_t{1} << 34) | (tfx << 35);"
+   },
+   {
+    "file": "src/writeback/tests/hw_writeback_tests.cpp",
+    "line": 6222,
+    "text": "// A grey ramp palette at page 14 and a one-colour source texture at page 16 (TFX modulate gives the vertex colour)."
+   }
+  ],
+  "taken from": [
+   {
+    "file": ".github/workflows/build.yml",
+    "line": 17,
+    "text": "# The SDK the glslang pin was taken from. The version in the download URL is the version pin;"
+   },
+   {
+    "file": "src/core2/core2_gpu.cpp",
+    "line": 632,
+    "text": "// S2: device memory for images taken from 64 MiB blocks instead of one allocation per image. vkAllocateMemory is a"
+   },
+   {
+    "file": "src/core2/core2_gpu.cpp",
+    "line": 2099,
+    "text": "// A texture taken from a target reads pixels other than its own (no interlock order). Without pixel interlock a"
+   },
+   {
+    "file": "src/core2/core2_gpu.cpp",
+    "line": 2193,
+    "text": "// IN-481: a new pass when the way of writing or the attachments change; a texture taken from a target must see what"
+   },
+   {
+    "file": "src/core2/core2_gpu.cpp",
+    "line": 3709,
+    "text": "// only) and after a texture taken from a target, each batch starts over with a wait. COREGS_CORE2_GROUP_DISJOINT=0 waits"
+   },
+   {
+    "file": "src/core2/core2_renderer.cpp",
+    "line": 1763,
+    "text": "// IN-422: a texture over no drawn target reads a copy of its pages taken from CPU memory (current for them)"
+   },
+   {
+    "file": "src/writeback/hw_gs_vulkan_device_table.hpp",
+    "line": 142,
+    "text": "// Resolves every pointer above through vkGetInstanceProcAddr (taken from the loaded vulkan-1.dll),"
+   },
+   {
+    "file": "src/writeback/hw_gs_writeback.cpp",
+    "line": 236,
+    "text": "// texture. A texture taken from a resident target only needs this rectangle loaded, not the whole power-of-two"
+   },
+   {
+    "file": "src/writeback/hw_gs_writeback.cpp",
+    "line": 404,
+    "text": "// IN-384: the scaled copy of a texture taken from a slot only needs the texels the batch can sample (IN-380),"
+   },
+   {
+    "file": "src/writeback/hw_gs_writeback.hpp",
+    "line": 202,
+    "text": "// IN-384: the texels a texture taken from a resident slot can be sampled at (IN-380 footprint, 0 = whole extent);"
+   },
+   {
+    "file": "src/writeback/hw_gs_writeback_gpu.hpp",
+    "line": 135,
+    "text": "// IN-384: the sampled footprint of a texture taken from a resident slot (IN-380), 0 = the whole extent. Only the"
+   },
+   {
+    "file": "src/writeback/tests/hw_writeback_tests.cpp",
+    "line": 453,
+    "text": "std::printf(\"hw_sprite_corners: colour not taken from the second vertex\\n\");"
+   },
+   {
+    "file": "src/writeback/tests/hw_writeback_tests.cpp",
+    "line": 4036,
+    "text": "// a texture taken from a target) by a sprite into page 0, as the game copies its 3D scene through its tone pass. At 1x the"
+   },
+   {
+    "file": "src/writeback/tests/hw_writeback_tests.cpp",
+    "line": 6626,
+    "text": "// IN-427: a texture taken from a target at 1x gives the CPU reference's memory exactly (at 2x the scaled raster is not"
+   }
+  ],
+  "SPDX-License-Identifier": [
+   {
+    "file": "examples/host/main.cpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "include/coregs/coregs.h",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "include/coregs/options.h",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "include/coregs/profile.h",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "profiles/gt4/gt4_profile.cpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "profiles/gt4/gt4_profile.h",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "profiles/gt4/patterns.cpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "profiles/gt4/patterns.h",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "profiles/gt4/patterns_tests.cpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/hw_device_profile.hpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/hw_gs_backend.cpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/hw_gs_options.cpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/hw_gs_present_rect.hpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/hw_gs_vulkan_loader.cpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/hw_gs_vulkan_loader.hpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/hw_options_fixture.cpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/hw_present_mode.cpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/hw_present_mode.hpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/hw_present_transform.hpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/hw_queue_lock.hpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/hw_queue_lock_fixture.cpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/hw_shared_present.hpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/cache/hw_cache.cpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/cache/hw_cache.hpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/cache/hw_cache_dirty.cpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/cache/hw_cache_dirty.hpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/cache/hw_cache_fake_gpu.cpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/cache/hw_cache_fake_gpu.hpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/cache/hw_cache_geometry.cpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/cache/hw_cache_geometry.hpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/cache/hw_cache_tests.cpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/clut/hw_clut.cpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/clut/hw_clut.hpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/core2/core2_depth_alias.cpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/core2/core2_depth_alias.hpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/core2/core2_depth_alias_fixture.cpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/core2/core2_gpu.cpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/core2/core2_gpu.hpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/core2/core2_renderer.cpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/core2/core2_renderer.hpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/core2/core2_replace.cpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/core2/core2_replace.hpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/core2/core2_upload.cpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/core2/core2_upload.hpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/core2/core2_upload_fixture.cpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/cpuref/cpuref_draw.cpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/cpuref/cpuref_draw.hpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/cpuref/cpuref_memory.cpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/cpuref/cpuref_memory.hpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/cpuref/cpuref_renderer.cpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/cpuref/cpuref_renderer.hpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/cpuref/cpuref_replay.cpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/cpuref/cpuref_replay.hpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/cpuref/cpuref_replay_v2.cpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/cpuref/cpuref_vram_dump.cpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/cpuref/hw_cpuref_replay.cpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/cpuref/tests/cpuref_replay_v2_tests.cpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/cpuref/tests/cpuref_tests.cpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/cpuref/tests/cpuref_vram_dump_tests.cpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/decide/hw_gs_decide.cpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/decide/hw_gs_decide.hpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/decide/hw_gs_decide_extra.cpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/decide/hw_gs_decide_fixture.cpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/display/hw_gs_display.cpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/display/hw_gs_display.hpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/display/hw_gs_display_fixture.cpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/frontend/hw_batch.cpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/frontend/hw_batch.hpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/frontend/hw_front_end.cpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/frontend/hw_front_end.hpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/frontend/hw_gif_parser.cpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/frontend/hw_gif_parser.hpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/frontend/hw_gs_counters.hpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/frontend/hw_gs_registers.cpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/frontend/hw_gs_registers.hpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/frontend/hw_gs_types.hpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/frontend/hw_transfers.cpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/frontend/hw_transfers.hpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/frontend/tests/hw_m3_tests.cpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/gs_stream/gs_stream_protocol.h",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/lod/hw_gs_lod.cpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/lod/hw_gs_lod.hpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/lod/hw_gs_lod_fixture.cpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/memory/hw_memory.cpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/memory/hw_memory.hpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/memory/hw_memory_tests.cpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/pixel/hw_gs_pixel.cpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/pixel/hw_gs_pixel.hpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/pixel/hw_gs_pixel_fixture.cpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/platform/hw_platform.hpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/replace/include/hw_gs_replace/clut.hpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/replace/include/hw_gs_replace/gs_types.hpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/replace/include/hw_gs_replace/images.hpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/replace/include/hw_gs_replace/keys.hpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/replace/include/hw_gs_replace/names.hpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/replace/include/hw_gs_replace/packs.hpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/replace/include/hw_gs_replace/xxh3.hpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/replace/src/clut.cpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/replace/src/gs_types.cpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/replace/src/images.cpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/replace/src/keys.cpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/replace/src/names.cpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/replace/src/packs.cpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/replace/src/png_encode.cpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/replace/src/png_encode.hpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/replace/src/xxh3.cpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/replace/tests/hw_gs_replace_tests.cpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/replace/tests/reference_gs_memory.cpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/replace/tests/reference_gs_memory.hpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/shaders/core2_clut_target.comp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/shaders/core2_compose.comp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/shaders/core2_fill.comp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/shaders/core2_materialize.comp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/shaders/core2_patch.comp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/shaders/core2_patch_glm.comp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/shaders/core2_present_scale.comp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/shaders/core2_reduce.comp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/shaders/core2_tone.comp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/shaders/embed_spirv.cmake",
+    "line": 1,
+    "text": "# SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/shaders/embed_spirv.cmake",
+    "line": 26,
+    "text": "\"// SPDX-License-Identifier: Apache-2.0\\n\""
+   },
+   {
+    "file": "src/shaders/hw_blend_exact.comp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/shaders/hw_deinterlace_scaled.comp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/shaders/hw_display_compose.comp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/shaders/hw_display_compose_scaled.comp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/shaders/hw_glm_clut.comp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/shaders/hw_glm_common.glsl",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/shaders/hw_glm_decode.comp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/shaders/hw_glm_host_upload.comp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/shaders/hw_glm_merge.comp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/shaders/hw_glm_swizzle.comp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/shaders/hw_glm_unswizzle.comp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/shaders/hw_hud.frag",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/shaders/hw_hud.vert",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/shaders/hw_pixel_core.glsl",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/shaders/hw_pixel_exact.comp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/shaders/hw_pixel_gpu_fixture.cpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/shaders/hw_pixel_uber.frag",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/shaders/hw_postfx_fxaa.comp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/shaders/hw_scale_tone_carry.comp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/shaders/hw_scale_upsample.comp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/shaders/hw_shader_blobs.hpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/shaders/hw_tone_strips.comp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/shaders/hw_vertex.vert",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/writeback/hw_gs_present_scheduler.cpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/writeback/hw_gs_present_scheduler.hpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/writeback/hw_gs_vulkan_device_table.cpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/writeback/hw_gs_vulkan_device_table.hpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/writeback/hw_gs_writeback.cpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/writeback/hw_gs_writeback.hpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/writeback/hw_gs_writeback_gpu.cpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/writeback/hw_gs_writeback_gpu.hpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/writeback/hw_writeback_replay.cpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/writeback/hw_writeback_replay_target.hpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "src/writeback/tests/hw_writeback_tests.cpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   },
+   {
+    "file": "tests/present_rect_tests.cpp",
+    "line": 1,
+    "text": "// SPDX-License-Identifier: Apache-2.0"
+   }
+  ],
+  "adapted from": [
+   {
+    "file": "src/replace/third_party/xxhash.h",
+    "line": 4306,
+    "text": "/* Adapted from https://github.com/google/highwayhash/blob/master/highwayhash/hh_vsx.h. */"
+   }
+  ],
+  "copied from": [
+   {
+    "file": "src/shaders/hw_glm_decode.comp",
+    "line": 49,
+    "text": "// window_words) (modulo the 4 MiB), copied from the CPU for this decode: a texture that lies over no drawn target"
+   },
+   {
+    "file": "src/shaders/hw_pixel_uber.frag",
+    "line": 75,
+    "text": "uint texel_kind;   // HW_TEXEL_RGBA8 (CPU-expanded) or raw CT16/CT24 copied from a target (IN-346), or"
+   },
+   {
+    "file": "src/shaders/hw_pixel_uber.frag",
+    "line": 235,
+    "text": "// IN-374 (06.8): a texture copied from a resident target's scaled image, s x s texels per native texel."
+   },
+   {
+    "file": "src/shaders/hw_pixel_uber.frag",
+    "line": 271,
+    "text": "// Texel colour: RGBA8 words decoded on the CPU, or (IN-346) raw CT16/CT24 words copied from a resident target"
+   },
+   {
+    "file": "src/writeback/hw_gs_writeback.cpp",
+    "line": 510,
+    "text": "// RGBA8 words expanded on the CPU, or raw words copied from a resident target and expanded in the shader"
+   },
+   {
+    "file": "src/writeback/hw_gs_writeback.hpp",
+    "line": 73,
+    "text": "std::uint64_t texturesFromTargets = 0;    // batches whose texels were copied from a resident target (IN-346)"
+   },
+   {
+    "file": "src/writeback/hw_gs_writeback.hpp",
+    "line": 182,
+    "text": "int32_t textureSlot = -1;  // IN-346: GPU colour slot the texels are copied from (-1: decoded texels)"
+   },
+   {
+    "file": "src/writeback/hw_gs_writeback_gpu.cpp",
+    "line": 189,
+    "text": "Image scaledTexels;  // IN-374: a texture copied from a slot's scaled image (graphics binding 4 of scaled sets)"
+   },
+   {
+    "file": "src/writeback/hw_gs_writeback_gpu.cpp",
+    "line": 241,
+    "text": "bool scaledTexture = false;  // IN-374: sample the scaled texel image (a texture copied from a slot at scale)"
+   },
+   {
+    "file": "src/writeback/hw_gs_writeback_gpu.cpp",
+    "line": 2551,
+    "text": "// IN-371: frame set 1's scaled graphics sets (images copied from set 0's, own uniform ring) and compose set."
+   },
+   {
+    "file": "src/writeback/hw_gs_writeback_gpu.cpp",
+    "line": 2709,
+    "text": "// IN-374/IN-384: a texture copied from a resident slot copies the texels the batch can sample (IN-380 footprint),"
+   },
+   {
+    "file": "src/writeback/hw_gs_writeback_gpu.hpp",
+    "line": 211,
+    "text": "std::uint64_t scaledTextureCopies = 0;  // IN-374: textures copied from a slot's scaled image"
+   }
+  ]
+ }
+}

@@ -1,0 +1,37 @@
+# Datos protegidos del juego: nunca versionar
+*.iso
+*.ISO
+*.bin
+*.BIN
+*.img
+*.IMG
+*.elf
+*.ELF
+SCES_*
+SLUS_*
+*.7z
+*.chd
+*.cso
+*.url
+Tekken 4*/
+# Código traducido del juego, estados, tarjetas, capturas
+/generated/
+/build*/
+/out/
+/private/
+*.state
+*.ps2
+*.gifcap
+*.irvd
+# Regenerables (tools/clean.py) y descargas fijadas (tools/fetch_deps.py)
+/deps/
+/cache/
+/logs/
+.vkcache/
+__pycache__/
+*.pyc
+# Credenciales
+.env
+*.pem
+*.key
+credentials*.json

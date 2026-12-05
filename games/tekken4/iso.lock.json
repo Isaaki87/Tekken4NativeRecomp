@@ -1,0 +1,22 @@
+{
+  "_comment": "Identity of the only supported disc image. Hashes and offsets only: no game data. The image itself is never copied, versioned or published; tools read it by path.",
+  "title": "Tekken 4 (PAL, Es/Fr/De/En/It)",
+  "serial": "SCES-50878",
+  "version": "1.00",
+  "image": {
+    "size": 4476272640,
+    "sha256": "826121dcb5a85a8f085c267bcd385114e2d9c160b921291bce9d95a3376f3e6a"
+  },
+  "system_cnf": {
+    "BOOT2": "cdrom0:\\SCES_508.78;1",
+    "VER": "1.00",
+    "VMODE": "PAL"
+  },
+  "boot_elf": {
+    "name": "SCES_508.78",
+    "lba": 1112,
+    "size": 1966528,
+    "sha256": "30caf994ee029144a95c7dfa96fd5527b2d7a447f7951e054f4eaae79158e5f4",
+    "extract_to": "cache/tekken4/SCES_508.78"
+  }
+}

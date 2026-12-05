@@ -1,0 +1,1872 @@
+{
+ "summary": {
+  "mode": "norm",
+  "k": 20,
+  "w": 8,
+  "min_tokens": 60,
+  "candidate_files": 166,
+  "candidate_tokens": 675181,
+  "reference_files": 332,
+  "reference_tokens": 1214790,
+  "fragments": 109,
+  "covered_tokens": 42133,
+  "covered_pct": 6.24,
+  "max_fragment_tokens": 1023,
+  "comment_shingle_hits": 9,
+  "seconds": 5.5
+ },
+ "fragments": [
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    17,
+    32
+   ],
+   "reference": "bin/resources/shaders/common/ffx_a.h",
+   "r_lines": [
+    477,
+    508
+   ],
+   "tokens": 1023,
+   "distinct_tokens": 2,
+   "sha256_norm": "78ea0af56f172078"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    32,
+    48
+   ],
+   "reference": "bin/resources/shaders/common/ffx_a.h",
+   "r_lines": [
+    477,
+    508
+   ],
+   "tokens": 1023,
+   "distinct_tokens": 2,
+   "sha256_norm": "78ea0af56f172078"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    48,
+    63
+   ],
+   "reference": "bin/resources/shaders/common/ffx_a.h",
+   "r_lines": [
+    477,
+    508
+   ],
+   "tokens": 1023,
+   "distinct_tokens": 2,
+   "sha256_norm": "78ea0af56f172078"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    63,
+    78
+   ],
+   "reference": "bin/resources/shaders/common/ffx_a.h",
+   "r_lines": [
+    477,
+    508
+   ],
+   "tokens": 1023,
+   "distinct_tokens": 2,
+   "sha256_norm": "78ea0af56f172078"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    78,
+    94
+   ],
+   "reference": "bin/resources/shaders/common/ffx_a.h",
+   "r_lines": [
+    477,
+    508
+   ],
+   "tokens": 1023,
+   "distinct_tokens": 2,
+   "sha256_norm": "78ea0af56f172078"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    94,
+    109
+   ],
+   "reference": "bin/resources/shaders/common/ffx_a.h",
+   "r_lines": [
+    477,
+    508
+   ],
+   "tokens": 1023,
+   "distinct_tokens": 2,
+   "sha256_norm": "78ea0af56f172078"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    109,
+    125
+   ],
+   "reference": "bin/resources/shaders/common/ffx_a.h",
+   "r_lines": [
+    477,
+    508
+   ],
+   "tokens": 1023,
+   "distinct_tokens": 2,
+   "sha256_norm": "78ea0af56f172078"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    125,
+    140
+   ],
+   "reference": "bin/resources/shaders/common/ffx_a.h",
+   "r_lines": [
+    477,
+    508
+   ],
+   "tokens": 1023,
+   "distinct_tokens": 2,
+   "sha256_norm": "78ea0af56f172078"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    140,
+    155
+   ],
+   "reference": "bin/resources/shaders/common/ffx_a.h",
+   "r_lines": [
+    477,
+    508
+   ],
+   "tokens": 1023,
+   "distinct_tokens": 2,
+   "sha256_norm": "78ea0af56f172078"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    155,
+    171
+   ],
+   "reference": "bin/resources/shaders/common/ffx_a.h",
+   "r_lines": [
+    477,
+    508
+   ],
+   "tokens": 1023,
+   "distinct_tokens": 2,
+   "sha256_norm": "78ea0af56f172078"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    171,
+    186
+   ],
+   "reference": "bin/resources/shaders/common/ffx_a.h",
+   "r_lines": [
+    477,
+    508
+   ],
+   "tokens": 1023,
+   "distinct_tokens": 2,
+   "sha256_norm": "78ea0af56f172078"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    186,
+    202
+   ],
+   "reference": "bin/resources/shaders/common/ffx_a.h",
+   "r_lines": [
+    477,
+    508
+   ],
+   "tokens": 1023,
+   "distinct_tokens": 2,
+   "sha256_norm": "78ea0af56f172078"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    202,
+    217
+   ],
+   "reference": "bin/resources/shaders/common/ffx_a.h",
+   "r_lines": [
+    477,
+    508
+   ],
+   "tokens": 1023,
+   "distinct_tokens": 2,
+   "sha256_norm": "78ea0af56f172078"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    217,
+    232
+   ],
+   "reference": "bin/resources/shaders/common/ffx_a.h",
+   "r_lines": [
+    477,
+    508
+   ],
+   "tokens": 1023,
+   "distinct_tokens": 2,
+   "sha256_norm": "78ea0af56f172078"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    232,
+    248
+   ],
+   "reference": "bin/resources/shaders/common/ffx_a.h",
+   "r_lines": [
+    477,
+    508
+   ],
+   "tokens": 1023,
+   "distinct_tokens": 2,
+   "sha256_norm": "78ea0af56f172078"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    248,
+    263
+   ],
+   "reference": "bin/resources/shaders/common/ffx_a.h",
+   "r_lines": [
+    477,
+    508
+   ],
+   "tokens": 1023,
+   "distinct_tokens": 2,
+   "sha256_norm": "78ea0af56f172078"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    263,
+    279
+   ],
+   "reference": "bin/resources/shaders/common/ffx_a.h",
+   "r_lines": [
+    477,
+    508
+   ],
+   "tokens": 1023,
+   "distinct_tokens": 2,
+   "sha256_norm": "78ea0af56f172078"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    279,
+    294
+   ],
+   "reference": "bin/resources/shaders/common/ffx_a.h",
+   "r_lines": [
+    477,
+    508
+   ],
+   "tokens": 1023,
+   "distinct_tokens": 2,
+   "sha256_norm": "78ea0af56f172078"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    294,
+    309
+   ],
+   "reference": "bin/resources/shaders/common/ffx_a.h",
+   "r_lines": [
+    477,
+    508
+   ],
+   "tokens": 1023,
+   "distinct_tokens": 2,
+   "sha256_norm": "78ea0af56f172078"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    309,
+    325
+   ],
+   "reference": "bin/resources/shaders/common/ffx_a.h",
+   "r_lines": [
+    477,
+    508
+   ],
+   "tokens": 1023,
+   "distinct_tokens": 2,
+   "sha256_norm": "78ea0af56f172078"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    325,
+    340
+   ],
+   "reference": "bin/resources/shaders/common/ffx_a.h",
+   "r_lines": [
+    477,
+    508
+   ],
+   "tokens": 1023,
+   "distinct_tokens": 2,
+   "sha256_norm": "78ea0af56f172078"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    340,
+    356
+   ],
+   "reference": "bin/resources/shaders/common/ffx_a.h",
+   "r_lines": [
+    477,
+    508
+   ],
+   "tokens": 1023,
+   "distinct_tokens": 2,
+   "sha256_norm": "78ea0af56f172078"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    355,
+    371
+   ],
+   "reference": "bin/resources/shaders/common/ffx_a.h",
+   "r_lines": [
+    477,
+    508
+   ],
+   "tokens": 1023,
+   "distinct_tokens": 2,
+   "sha256_norm": "78ea0af56f172078"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    371,
+    386
+   ],
+   "reference": "bin/resources/shaders/common/ffx_a.h",
+   "r_lines": [
+    477,
+    508
+   ],
+   "tokens": 1023,
+   "distinct_tokens": 2,
+   "sha256_norm": "78ea0af56f172078"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    386,
+    402
+   ],
+   "reference": "bin/resources/shaders/common/ffx_a.h",
+   "r_lines": [
+    477,
+    508
+   ],
+   "tokens": 1023,
+   "distinct_tokens": 2,
+   "sha256_norm": "78ea0af56f172078"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    402,
+    417
+   ],
+   "reference": "bin/resources/shaders/common/ffx_a.h",
+   "r_lines": [
+    477,
+    508
+   ],
+   "tokens": 1023,
+   "distinct_tokens": 2,
+   "sha256_norm": "78ea0af56f172078"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    417,
+    433
+   ],
+   "reference": "bin/resources/shaders/common/ffx_a.h",
+   "r_lines": [
+    477,
+    508
+   ],
+   "tokens": 1023,
+   "distinct_tokens": 2,
+   "sha256_norm": "78ea0af56f172078"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    432,
+    448
+   ],
+   "reference": "bin/resources/shaders/common/ffx_a.h",
+   "r_lines": [
+    477,
+    508
+   ],
+   "tokens": 1023,
+   "distinct_tokens": 2,
+   "sha256_norm": "78ea0af56f172078"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    448,
+    463
+   ],
+   "reference": "bin/resources/shaders/common/ffx_a.h",
+   "r_lines": [
+    477,
+    508
+   ],
+   "tokens": 1023,
+   "distinct_tokens": 2,
+   "sha256_norm": "78ea0af56f172078"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    463,
+    479
+   ],
+   "reference": "bin/resources/shaders/common/ffx_a.h",
+   "r_lines": [
+    477,
+    508
+   ],
+   "tokens": 1023,
+   "distinct_tokens": 2,
+   "sha256_norm": "78ea0af56f172078"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    479,
+    494
+   ],
+   "reference": "bin/resources/shaders/common/ffx_a.h",
+   "r_lines": [
+    477,
+    508
+   ],
+   "tokens": 1023,
+   "distinct_tokens": 2,
+   "sha256_norm": "78ea0af56f172078"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    494,
+    510
+   ],
+   "reference": "bin/resources/shaders/common/ffx_a.h",
+   "r_lines": [
+    477,
+    508
+   ],
+   "tokens": 1023,
+   "distinct_tokens": 2,
+   "sha256_norm": "78ea0af56f172078"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    509,
+    525
+   ],
+   "reference": "bin/resources/shaders/common/ffx_a.h",
+   "r_lines": [
+    477,
+    508
+   ],
+   "tokens": 1023,
+   "distinct_tokens": 2,
+   "sha256_norm": "78ea0af56f172078"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    525,
+    540
+   ],
+   "reference": "bin/resources/shaders/common/ffx_a.h",
+   "r_lines": [
+    477,
+    508
+   ],
+   "tokens": 1023,
+   "distinct_tokens": 2,
+   "sha256_norm": "78ea0af56f172078"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    2,
+    17
+   ],
+   "reference": "bin/resources/shaders/common/ffx_a.h",
+   "r_lines": [
+    477,
+    508
+   ],
+   "tokens": 1017,
+   "distinct_tokens": 2,
+   "sha256_norm": "a6af55114e40a268"
+  },
+  {
+   "candidate": "src/replace/third_party/stb_image.h",
+   "c_lines": [
+    4452,
+    4462
+   ],
+   "reference": "bin/resources/shaders/common/ffx_a.h",
+   "r_lines": [
+    476,
+    494
+   ],
+   "tokens": 578,
+   "distinct_tokens": 5,
+   "sha256_norm": "679da38530079ae4"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    539,
+    545
+   ],
+   "reference": "bin/resources/shaders/common/ffx_a.h",
+   "r_lines": [
+    477,
+    490
+   ],
+   "tokens": 448,
+   "distinct_tokens": 2,
+   "sha256_norm": "f4edbf8e5301c61a"
+  },
+  {
+   "candidate": "src/replace/third_party/xxhash.h",
+   "c_lines": [
+    4365,
+    4377
+   ],
+   "reference": "bin/resources/shaders/common/ffx_a.h",
+   "r_lines": [
+    476,
+    488
+   ],
+   "tokens": 387,
+   "distinct_tokens": 5,
+   "sha256_norm": "7b09f9de9f9ee100"
+  },
+  {
+   "candidate": "src/replace/third_party/stb_image.h",
+   "c_lines": [
+    2194,
+    2206
+   ],
+   "reference": "bin/resources/shaders/common/ffx_a.h",
+   "r_lines": [
+    476,
+    481
+   ],
+   "tokens": 161,
+   "distinct_tokens": 5,
+   "sha256_norm": "4b5bf6190460f9b7"
+  },
+  {
+   "candidate": "src/decide/hw_gs_decide.cpp",
+   "c_lines": [
+    281,
+    290
+   ],
+   "reference": "pcsx2/GS/GSState.cpp",
+   "r_lines": [
+    5545,
+    5555
+   ],
+   "tokens": 138,
+   "distinct_tokens": 9,
+   "sha256_norm": "bb7f11f0e1cf2d69"
+  },
+  {
+   "candidate": "src/shaders/core2_fill.comp",
+   "c_lines": [
+    38,
+    41
+   ],
+   "reference": "pcsx2/Hw.h",
+   "r_lines": [
+    91,
+    120
+   ],
+   "tokens": 99,
+   "distinct_tokens": 4,
+   "sha256_norm": "8abdb02c37742e52"
+  },
+  {
+   "candidate": "src/clut/hw_clut.cpp",
+   "c_lines": [
+    34,
+    43
+   ],
+   "reference": "pcsx2/GS/Renderers/SW/GSRasterizer.cpp",
+   "r_lines": [
+    669,
+    679
+   ],
+   "tokens": 91,
+   "distinct_tokens": 9,
+   "sha256_norm": "b6e7b0831593bb97"
+  },
+  {
+   "candidate": "src/clut/hw_clut.cpp",
+   "c_lines": [
+    45,
+    54
+   ],
+   "reference": "pcsx2/GS/Renderers/SW/GSRasterizer.cpp",
+   "r_lines": [
+    669,
+    679
+   ],
+   "tokens": 91,
+   "distinct_tokens": 9,
+   "sha256_norm": "b6e7b0831593bb97"
+  },
+  {
+   "candidate": "src/memory/hw_memory.cpp",
+   "c_lines": [
+    34,
+    43
+   ],
+   "reference": "pcsx2/GS/Renderers/SW/GSRasterizer.cpp",
+   "r_lines": [
+    669,
+    679
+   ],
+   "tokens": 91,
+   "distinct_tokens": 9,
+   "sha256_norm": "b6e7b0831593bb97"
+  },
+  {
+   "candidate": "src/memory/hw_memory.cpp",
+   "c_lines": [
+    46,
+    55
+   ],
+   "reference": "pcsx2/GS/Renderers/SW/GSRasterizer.cpp",
+   "r_lines": [
+    669,
+    679
+   ],
+   "tokens": 91,
+   "distinct_tokens": 9,
+   "sha256_norm": "b6e7b0831593bb97"
+  },
+  {
+   "candidate": "src/replace/src/keys.cpp",
+   "c_lines": [
+    25,
+    34
+   ],
+   "reference": "pcsx2/GS/Renderers/SW/GSRasterizer.cpp",
+   "r_lines": [
+    669,
+    679
+   ],
+   "tokens": 91,
+   "distinct_tokens": 9,
+   "sha256_norm": "b6e7b0831593bb97"
+  },
+  {
+   "candidate": "src/replace/src/keys.cpp",
+   "c_lines": [
+    35,
+    44
+   ],
+   "reference": "pcsx2/GS/Renderers/SW/GSRasterizer.cpp",
+   "r_lines": [
+    669,
+    679
+   ],
+   "tokens": 91,
+   "distinct_tokens": 9,
+   "sha256_norm": "b6e7b0831593bb97"
+  },
+  {
+   "candidate": "src/replace/tests/reference_gs_memory.cpp",
+   "c_lines": [
+    18,
+    27
+   ],
+   "reference": "pcsx2/GS/Renderers/SW/GSRasterizer.cpp",
+   "r_lines": [
+    669,
+    679
+   ],
+   "tokens": 91,
+   "distinct_tokens": 9,
+   "sha256_norm": "b6e7b0831593bb97"
+  },
+  {
+   "candidate": "src/replace/tests/reference_gs_memory.cpp",
+   "c_lines": [
+    29,
+    38
+   ],
+   "reference": "pcsx2/GS/Renderers/SW/GSRasterizer.cpp",
+   "r_lines": [
+    669,
+    679
+   ],
+   "tokens": 91,
+   "distinct_tokens": 9,
+   "sha256_norm": "b6e7b0831593bb97"
+  },
+  {
+   "candidate": "src/core2/core2_gpu.cpp",
+   "c_lines": [
+    23,
+    40
+   ],
+   "reference": "pcsx2/PrecompiledHeader.h",
+   "r_lines": [
+    18,
+    35
+   ],
+   "tokens": 90,
+   "distinct_tokens": 5,
+   "sha256_norm": "07bc62b11c72e8b2"
+  },
+  {
+   "candidate": "src/core2/core2_renderer.cpp",
+   "c_lines": [
+    6,
+    26
+   ],
+   "reference": "pcsx2/PrecompiledHeader.h",
+   "r_lines": [
+    12,
+    34
+   ],
+   "tokens": 90,
+   "distinct_tokens": 6,
+   "sha256_norm": "07b107ab89dfb258"
+  },
+  {
+   "candidate": "src/hw_gs_backend.cpp",
+   "c_lines": [
+    10,
+    36
+   ],
+   "reference": "pcsx2/Achievements.cpp",
+   "r_lines": [
+    23,
+    49
+   ],
+   "tokens": 88,
+   "distinct_tokens": 6,
+   "sha256_norm": "92c1837d294f4925"
+  },
+  {
+   "candidate": "src/replace/tests/hw_gs_replace_tests.cpp",
+   "c_lines": [
+    350,
+    353
+   ],
+   "reference": "pcsx2/GS/GSTables.cpp",
+   "r_lines": [
+    21,
+    27
+   ],
+   "tokens": 82,
+   "distinct_tokens": 9,
+   "sha256_norm": "8e704b059a1e6691"
+  },
+  {
+   "candidate": "src/replace/tests/hw_gs_replace_tests.cpp",
+   "c_lines": [
+    393,
+    396
+   ],
+   "reference": "pcsx2/GS/GSTables.cpp",
+   "r_lines": [
+    21,
+    27
+   ],
+   "tokens": 82,
+   "distinct_tokens": 9,
+   "sha256_norm": "8e704b059a1e6691"
+  },
+  {
+   "candidate": "src/clut/hw_clut.cpp",
+   "c_lines": [
+    27,
+    31
+   ],
+   "reference": "pcsx2/GS/GSTables.cpp",
+   "r_lines": [
+    79,
+    84
+   ],
+   "tokens": 81,
+   "distinct_tokens": 8,
+   "sha256_norm": "f52d0e23dc449071"
+  },
+  {
+   "candidate": "src/memory/hw_memory.cpp",
+   "c_lines": [
+    26,
+    30
+   ],
+   "reference": "pcsx2/GS/GSTables.cpp",
+   "r_lines": [
+    79,
+    84
+   ],
+   "tokens": 81,
+   "distinct_tokens": 8,
+   "sha256_norm": "f52d0e23dc449071"
+  },
+  {
+   "candidate": "src/replace/src/keys.cpp",
+   "c_lines": [
+    19,
+    23
+   ],
+   "reference": "pcsx2/GS/GSTables.cpp",
+   "r_lines": [
+    79,
+    84
+   ],
+   "tokens": 81,
+   "distinct_tokens": 8,
+   "sha256_norm": "f52d0e23dc449071"
+  },
+  {
+   "candidate": "src/replace/tests/reference_gs_memory.cpp",
+   "c_lines": [
+    11,
+    15
+   ],
+   "reference": "pcsx2/GS/GSTables.cpp",
+   "r_lines": [
+    79,
+    84
+   ],
+   "tokens": 81,
+   "distinct_tokens": 8,
+   "sha256_norm": "f52d0e23dc449071"
+  },
+  {
+   "candidate": "src/replace/third_party/xxhash.h",
+   "c_lines": [
+    359,
+    388
+   ],
+   "reference": "pcsx2/GS/Renderers/SW/GSNewCodeGenerator.h",
+   "r_lines": [
+    341,
+    367
+   ],
+   "tokens": 81,
+   "distinct_tokens": 3,
+   "sha256_norm": "21d1974a4d4da60d"
+  },
+  {
+   "candidate": "src/replace/third_party/xxhash.h",
+   "c_lines": [
+    382,
+    410
+   ],
+   "reference": "pcsx2/GS/Renderers/SW/GSNewCodeGenerator.h",
+   "r_lines": [
+    341,
+    367
+   ],
+   "tokens": 81,
+   "distinct_tokens": 3,
+   "sha256_norm": "21d1974a4d4da60d"
+  },
+  {
+   "candidate": "src/decide/hw_gs_decide.cpp",
+   "c_lines": [
+    233,
+    244
+   ],
+   "reference": "pcsx2/GS/Renderers/Common/GSDevice.cpp",
+   "r_lines": [
+    63,
+    77
+   ],
+   "tokens": 79,
+   "distinct_tokens": 15,
+   "sha256_norm": "7882823f58a7a575"
+  },
+  {
+   "candidate": "src/writeback/hw_gs_writeback_gpu.hpp",
+   "c_lines": [
+    93,
+    95
+   ],
+   "reference": "pcsx2/GameDatabase.h",
+   "r_lines": [
+    48,
+    90
+   ],
+   "tokens": 79,
+   "distinct_tokens": 2,
+   "sha256_norm": "fbc156dd62cf1751"
+  },
+  {
+   "candidate": "src/clut/hw_clut.cpp",
+   "c_lines": [
+    21,
+    23
+   ],
+   "reference": "pcsx2/GS/GSTables.cpp",
+   "r_lines": [
+    91,
+    96
+   ],
+   "tokens": 77,
+   "distinct_tokens": 8,
+   "sha256_norm": "99c3bd44cc7d1e04"
+  },
+  {
+   "candidate": "src/memory/hw_memory.cpp",
+   "c_lines": [
+    72,
+    74
+   ],
+   "reference": "pcsx2/GS/GSTables.cpp",
+   "r_lines": [
+    91,
+    96
+   ],
+   "tokens": 77,
+   "distinct_tokens": 8,
+   "sha256_norm": "99c3bd44cc7d1e04"
+  },
+  {
+   "candidate": "src/replace/tests/reference_gs_memory.cpp",
+   "c_lines": [
+    45,
+    47
+   ],
+   "reference": "pcsx2/GS/GSTables.cpp",
+   "r_lines": [
+    91,
+    96
+   ],
+   "tokens": 77,
+   "distinct_tokens": 8,
+   "sha256_norm": "99c3bd44cc7d1e04"
+  },
+  {
+   "candidate": "src/frontend/tests/hw_m3_tests.cpp",
+   "c_lines": [
+    253,
+    255
+   ],
+   "reference": "bin/resources/shaders/common/ffx_a.h",
+   "r_lines": [
+    476,
+    479
+   ],
+   "tokens": 74,
+   "distinct_tokens": 5,
+   "sha256_norm": "8607647c4a18029b"
+  },
+  {
+   "candidate": "src/replace/third_party/stb_image.h",
+   "c_lines": [
+    4463,
+    4466
+   ],
+   "reference": "pcsx2/ShiftJisToUnicode.cpp",
+   "r_lines": [
+    24,
+    28
+   ],
+   "tokens": 74,
+   "distinct_tokens": 11,
+   "sha256_norm": "c1804d08c5d0f0a2"
+  },
+  {
+   "candidate": "src/core2/core2_gpu.cpp",
+   "c_lines": [
+    1392,
+    1396
+   ],
+   "reference": "pcsx2/GameDatabase.cpp",
+   "r_lines": [
+    361,
+    394
+   ],
+   "tokens": 73,
+   "distinct_tokens": 10,
+   "sha256_norm": "2385fe58ad37aa50"
+  },
+  {
+   "candidate": "src/decide/hw_gs_decide.cpp",
+   "c_lines": [
+    295,
+    299
+   ],
+   "reference": "pcsx2/GS/GSState.cpp",
+   "r_lines": [
+    5603,
+    5607
+   ],
+   "tokens": 73,
+   "distinct_tokens": 8,
+   "sha256_norm": "66290d7f7a507084"
+  },
+  {
+   "candidate": "src/shaders/hw_pixel_exact.comp",
+   "c_lines": [
+    85,
+    94
+   ],
+   "reference": "pcsx2/GS/Renderers/OpenGL/GLShaderCache.cpp",
+   "r_lines": [
+    344,
+    353
+   ],
+   "tokens": 73,
+   "distinct_tokens": 4,
+   "sha256_norm": "93cafc07780f0ebf"
+  },
+  {
+   "candidate": "src/shaders/hw_pixel_exact.comp",
+   "c_lines": [
+    94,
+    103
+   ],
+   "reference": "pcsx2/GS/Renderers/OpenGL/GLShaderCache.cpp",
+   "r_lines": [
+    344,
+    353
+   ],
+   "tokens": 73,
+   "distinct_tokens": 4,
+   "sha256_norm": "93cafc07780f0ebf"
+  },
+  {
+   "candidate": "src/writeback/hw_gs_writeback.cpp",
+   "c_lines": [
+    766,
+    775
+   ],
+   "reference": "pcsx2/GS/Renderers/OpenGL/GLShaderCache.cpp",
+   "r_lines": [
+    344,
+    353
+   ],
+   "tokens": 73,
+   "distinct_tokens": 4,
+   "sha256_norm": "93cafc07780f0ebf"
+  },
+  {
+   "candidate": "src/writeback/hw_gs_writeback.cpp",
+   "c_lines": [
+    775,
+    784
+   ],
+   "reference": "pcsx2/GS/Renderers/OpenGL/GLShaderCache.cpp",
+   "r_lines": [
+    344,
+    353
+   ],
+   "tokens": 73,
+   "distinct_tokens": 4,
+   "sha256_norm": "93cafc07780f0ebf"
+  },
+  {
+   "candidate": "src/writeback/hw_gs_writeback.cpp",
+   "c_lines": [
+    2136,
+    2145
+   ],
+   "reference": "pcsx2/GS/Renderers/OpenGL/GLShaderCache.cpp",
+   "r_lines": [
+    344,
+    353
+   ],
+   "tokens": 73,
+   "distinct_tokens": 4,
+   "sha256_norm": "93cafc07780f0ebf"
+  },
+  {
+   "candidate": "src/writeback/hw_gs_writeback.cpp",
+   "c_lines": [
+    2145,
+    2154
+   ],
+   "reference": "pcsx2/GS/Renderers/OpenGL/GLShaderCache.cpp",
+   "r_lines": [
+    344,
+    353
+   ],
+   "tokens": 73,
+   "distinct_tokens": 4,
+   "sha256_norm": "93cafc07780f0ebf"
+  },
+  {
+   "candidate": "src/writeback/hw_writeback_replay.cpp",
+   "c_lines": [
+    316,
+    325
+   ],
+   "reference": "pcsx2/GS/Renderers/OpenGL/GLShaderCache.cpp",
+   "r_lines": [
+    344,
+    353
+   ],
+   "tokens": 73,
+   "distinct_tokens": 4,
+   "sha256_norm": "93cafc07780f0ebf"
+  },
+  {
+   "candidate": "src/writeback/tests/hw_writeback_tests.cpp",
+   "c_lines": [
+    7358,
+    7367
+   ],
+   "reference": "pcsx2/GS/Renderers/OpenGL/GLShaderCache.cpp",
+   "r_lines": [
+    344,
+    353
+   ],
+   "tokens": 73,
+   "distinct_tokens": 4,
+   "sha256_norm": "93cafc07780f0ebf"
+  },
+  {
+   "candidate": "src/core2/core2_renderer.cpp",
+   "c_lines": [
+    640,
+    649
+   ],
+   "reference": "pcsx2/GS/Renderers/OpenGL/GLShaderCache.cpp",
+   "r_lines": [
+    344,
+    353
+   ],
+   "tokens": 72,
+   "distinct_tokens": 4,
+   "sha256_norm": "6c8075f7685c5b49"
+  },
+  {
+   "candidate": "src/decide/hw_gs_decide.cpp",
+   "c_lines": [
+    280,
+    286
+   ],
+   "reference": "pcsx2/GS/GSState.cpp",
+   "r_lines": [
+    2786,
+    2794
+   ],
+   "tokens": 72,
+   "distinct_tokens": 10,
+   "sha256_norm": "2c15583464e0ffee"
+  },
+  {
+   "candidate": "src/gs_stream/gs_stream_protocol.h",
+   "c_lines": [
+    54,
+    77
+   ],
+   "reference": "pcsx2/Hw.h",
+   "r_lines": [
+    91,
+    113
+   ],
+   "tokens": 72,
+   "distinct_tokens": 4,
+   "sha256_norm": "4c0d6ea0bb7cac4d"
+  },
+  {
+   "candidate": "src/cache/hw_cache.cpp",
+   "c_lines": [
+    54,
+    64
+   ],
+   "reference": "pcsx2/GS/Renderers/Common/GSDevice.cpp",
+   "r_lines": [
+    63,
+    76
+   ],
+   "tokens": 71,
+   "distinct_tokens": 15,
+   "sha256_norm": "ee8160d1fd5166ee"
+  },
+  {
+   "candidate": "src/decide/hw_gs_decide.cpp",
+   "c_lines": [
+    371,
+    375
+   ],
+   "reference": "pcsx2/GS/GSState.cpp",
+   "r_lines": [
+    5548,
+    5552
+   ],
+   "tokens": 71,
+   "distinct_tokens": 8,
+   "sha256_norm": "ef12aa91cccc025a"
+  },
+  {
+   "candidate": "src/decide/hw_gs_decide_fixture.cpp",
+   "c_lines": [
+    134,
+    136
+   ],
+   "reference": "pcsx2/GS/Renderers/SW/GSRasterizer.cpp",
+   "r_lines": [
+    672,
+    679
+   ],
+   "tokens": 71,
+   "distinct_tokens": 5,
+   "sha256_norm": "3b2d554555843df9"
+  },
+  {
+   "candidate": "src/replace/third_party/stb_image.h",
+   "c_lines": [
+    2641,
+    2656
+   ],
+   "reference": "pcsx2/R5900.cpp",
+   "r_lines": [
+    288,
+    302
+   ],
+   "tokens": 71,
+   "distinct_tokens": 6,
+   "sha256_norm": "17d856e68cd94e15"
+  },
+  {
+   "candidate": "src/hw_gs_options.cpp",
+   "c_lines": [
+    194,
+    206
+   ],
+   "reference": "pcsx2/GameDatabase.cpp",
+   "r_lines": [
+    361,
+    395
+   ],
+   "tokens": 70,
+   "distinct_tokens": 4,
+   "sha256_norm": "409b13fff81b3d75"
+  },
+  {
+   "candidate": "src/replace/third_party/stb_image.h",
+   "c_lines": [
+    2782,
+    2789
+   ],
+   "reference": "pcsx2/GS/Renderers/SW/GSDrawScanlineCodeGenerator.all.cpp",
+   "r_lines": [
+    1370,
+    1433
+   ],
+   "tokens": 70,
+   "distinct_tokens": 5,
+   "sha256_norm": "c7827d899cd87e9e"
+  },
+  {
+   "candidate": "src/replace/third_party/stb_image.h",
+   "c_lines": [
+    2824,
+    2837
+   ],
+   "reference": "pcsx2/R5900.cpp",
+   "r_lines": [
+    289,
+    302
+   ],
+   "tokens": 70,
+   "distinct_tokens": 5,
+   "sha256_norm": "031d0c3ef0f853f3"
+  },
+  {
+   "candidate": "src/replace/third_party/stb_image.h",
+   "c_lines": [
+    2872,
+    2885
+   ],
+   "reference": "pcsx2/R5900.cpp",
+   "r_lines": [
+    289,
+    302
+   ],
+   "tokens": 70,
+   "distinct_tokens": 5,
+   "sha256_norm": "031d0c3ef0f853f3"
+  },
+  {
+   "candidate": "src/writeback/hw_gs_writeback.cpp",
+   "c_lines": [
+    574,
+    583
+   ],
+   "reference": "pcsx2/GS/Renderers/OpenGL/GLShaderCache.cpp",
+   "r_lines": [
+    344,
+    353
+   ],
+   "tokens": 70,
+   "distinct_tokens": 4,
+   "sha256_norm": "12d78dd0db48e4e8"
+  },
+  {
+   "candidate": "src/hw_gs_vulkan_loader.hpp",
+   "c_lines": [
+    49,
+    66
+   ],
+   "reference": "bin/resources/shaders/common/ffx_a.h",
+   "r_lines": [
+    2116,
+    2135
+   ],
+   "tokens": 69,
+   "distinct_tokens": 3,
+   "sha256_norm": "6c1e550aa96ed2a5"
+  },
+  {
+   "candidate": "src/replace/third_party/stb_image.h",
+   "c_lines": [
+    4303,
+    4304
+   ],
+   "reference": "pcsx2/ShiftJisToUnicode.cpp",
+   "r_lines": [
+    7,
+    9
+   ],
+   "tokens": 69,
+   "distinct_tokens": 7,
+   "sha256_norm": "d0341c858d6ad2c6"
+  },
+  {
+   "candidate": "src/writeback/hw_gs_vulkan_device_table.hpp",
+   "c_lines": [
+    32,
+    49
+   ],
+   "reference": "bin/resources/shaders/common/ffx_a.h",
+   "r_lines": [
+    2116,
+    2135
+   ],
+   "tokens": 69,
+   "distinct_tokens": 3,
+   "sha256_norm": "6c1e550aa96ed2a5"
+  },
+  {
+   "candidate": "src/writeback/hw_gs_vulkan_device_table.hpp",
+   "c_lines": [
+    49,
+    66
+   ],
+   "reference": "bin/resources/shaders/common/ffx_a.h",
+   "r_lines": [
+    2116,
+    2135
+   ],
+   "tokens": 69,
+   "distinct_tokens": 3,
+   "sha256_norm": "6c1e550aa96ed2a5"
+  },
+  {
+   "candidate": "src/writeback/hw_gs_vulkan_device_table.hpp",
+   "c_lines": [
+    59,
+    76
+   ],
+   "reference": "bin/resources/shaders/common/ffx_a.h",
+   "r_lines": [
+    2116,
+    2135
+   ],
+   "tokens": 69,
+   "distinct_tokens": 3,
+   "sha256_norm": "6c1e550aa96ed2a5"
+  },
+  {
+   "candidate": "src/hw_gs_vulkan_loader.hpp",
+   "c_lines": [
+    33,
+    49
+   ],
+   "reference": "bin/resources/shaders/common/ffx_a.h",
+   "r_lines": [
+    2118,
+    2135
+   ],
+   "tokens": 68,
+   "distinct_tokens": 3,
+   "sha256_norm": "1ef2c142a4b5fd4c"
+  },
+  {
+   "candidate": "src/writeback/hw_gs_vulkan_device_table.hpp",
+   "c_lines": [
+    16,
+    32
+   ],
+   "reference": "bin/resources/shaders/common/ffx_a.h",
+   "r_lines": [
+    2118,
+    2135
+   ],
+   "tokens": 68,
+   "distinct_tokens": 3,
+   "sha256_norm": "1ef2c142a4b5fd4c"
+  },
+  {
+   "candidate": "src/replace/third_party/stb_image.h",
+   "c_lines": [
+    4295,
+    4298
+   ],
+   "reference": "pcsx2/ShiftJisToUnicode.cpp",
+   "r_lines": [
+    7,
+    9
+   ],
+   "tokens": 67,
+   "distinct_tokens": 7,
+   "sha256_norm": "82dcd67bd8f47684"
+  },
+  {
+   "candidate": "src/replace/third_party/stb_image.h",
+   "c_lines": [
+    4300,
+    4301
+   ],
+   "reference": "pcsx2/ShiftJisToUnicode.cpp",
+   "r_lines": [
+    7,
+    9
+   ],
+   "tokens": 67,
+   "distinct_tokens": 7,
+   "sha256_norm": "82dcd67bd8f47684"
+  },
+  {
+   "candidate": "src/shaders/hw_vertex.vert",
+   "c_lines": [
+    22,
+    28
+   ],
+   "reference": "bin/resources/shaders/vulkan/tfx.glsl",
+   "r_lines": [
+    47,
+    53
+   ],
+   "tokens": 67,
+   "distinct_tokens": 13,
+   "sha256_norm": "bf8a17477c44216b"
+  },
+  {
+   "candidate": "src/writeback/hw_gs_writeback.cpp",
+   "c_lines": [
+    616,
+    618
+   ],
+   "reference": "pcsx2/GS/Renderers/OpenGL/GLShaderCache.cpp",
+   "r_lines": [
+    345,
+    353
+   ],
+   "tokens": 67,
+   "distinct_tokens": 4,
+   "sha256_norm": "897327fd2b06bb5b"
+  },
+  {
+   "candidate": "src/replace/third_party/stb_image.h",
+   "c_lines": [
+    4306,
+    4307
+   ],
+   "reference": "pcsx2/ShiftJisToUnicode.cpp",
+   "r_lines": [
+    7,
+    9
+   ],
+   "tokens": 65,
+   "distinct_tokens": 7,
+   "sha256_norm": "576007043223c1b0"
+  },
+  {
+   "candidate": "src/shaders/hw_pixel_exact.comp",
+   "c_lines": [
+    98,
+    106
+   ],
+   "reference": "pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp",
+   "r_lines": [
+    455,
+    465
+   ],
+   "tokens": 65,
+   "distinct_tokens": 4,
+   "sha256_norm": "853f732279375621"
+  },
+  {
+   "candidate": "src/shaders/hw_pixel_exact.comp",
+   "c_lines": [
+    101,
+    109
+   ],
+   "reference": "pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp",
+   "r_lines": [
+    455,
+    465
+   ],
+   "tokens": 65,
+   "distinct_tokens": 4,
+   "sha256_norm": "853f732279375621"
+  },
+  {
+   "candidate": "src/writeback/hw_gs_writeback_gpu.cpp",
+   "c_lines": [
+    300,
+    302
+   ],
+   "reference": "pcsx2/Achievements.cpp",
+   "r_lines": [
+    340,
+    342
+   ],
+   "tokens": 63,
+   "distinct_tokens": 7,
+   "sha256_norm": "8ee7f73d3e0d1aa2"
+  },
+  {
+   "candidate": "src/hw_device_profile.hpp",
+   "c_lines": [
+    42,
+    52
+   ],
+   "reference": "pcsx2/Dmac.h",
+   "r_lines": [
+    276,
+    288
+   ],
+   "tokens": 62,
+   "distinct_tokens": 10,
+   "sha256_norm": "bff7423fd438da39"
+  },
+  {
+   "candidate": "src/hw_present_transform.hpp",
+   "c_lines": [
+    47,
+    57
+   ],
+   "reference": "pcsx2/Dmac.h",
+   "r_lines": [
+    276,
+    288
+   ],
+   "tokens": 62,
+   "distinct_tokens": 10,
+   "sha256_norm": "bff7423fd438da39"
+  },
+  {
+   "candidate": "src/hw_queue_lock_fixture.cpp",
+   "c_lines": [
+    15,
+    28
+   ],
+   "reference": "pcsx2/PrecompiledHeader.h",
+   "r_lines": [
+    11,
+    27
+   ],
+   "tokens": 61,
+   "distinct_tokens": 6,
+   "sha256_norm": "f7bd8877676abbeb"
+  },
+  {
+   "candidate": "src/frontend/hw_transfers.cpp",
+   "c_lines": [
+    102,
+    112
+   ],
+   "reference": "pcsx2/GS/Renderers/Vulkan/GSDeviceVK.cpp",
+   "r_lines": [
+    1026,
+    1036
+   ],
+   "tokens": 61,
+   "distinct_tokens": 4,
+   "sha256_norm": "954c477465482968"
+  },
+  {
+   "candidate": "src/core2/core2_renderer.cpp",
+   "c_lines": [
+    26,
+    45
+   ],
+   "reference": "pcsx2/Achievements.cpp",
+   "r_lines": [
+    5,
+    25
+   ],
+   "tokens": 60,
+   "distinct_tokens": 3,
+   "sha256_norm": "c0df36035115c79a"
+  }
+ ],
+ "comment_hits": [
+  {
+   "candidate": "src/replace/third_party/stb_image.h",
+   "c_line": 2379,
+   "reference": "bin/resources/shaders/dx11/tfx.fx",
+   "r_line": 1896,
+   "candidate_words": "so we don t have to ..."
+  },
+  {
+   "candidate": "src/replace/third_party/stb_image.h",
+   "c_line": 7948,
+   "reference": "bin/resources/shaders/common/ffx_a.h",
+   "r_line": 12,
+   "candidate_words": "permission is hereby granted free of ..."
+  },
+  {
+   "candidate": "src/replace/third_party/xxhash.h",
+   "c_line": 2630,
+   "reference": "pcsx2/PrecompiledHeader.h",
+   "r_line": 45,
+   "candidate_words": "https gcc gnu org bugzilla show_bug ..."
+  },
+  {
+   "candidate": "src/shaders/core2_present_scale.comp",
+   "c_line": 9,
+   "reference": "bin/resources/shaders/common/ffx_a.h",
+   "r_line": 12,
+   "candidate_words": "permission is hereby granted free of ..."
+  },
+  {
+   "candidate": "src/shaders/core2_present_scale.comp",
+   "c_line": 10,
+   "reference": "bin/resources/shaders/common/ffx_a.h",
+   "r_line": 13,
+   "candidate_words": "files the software to deal in ..."
+  },
+  {
+   "candidate": "src/shaders/core2_present_scale.comp",
+   "c_line": 11,
+   "reference": "bin/resources/shaders/dx11/cas.hlsl",
+   "r_line": 7,
+   "candidate_words": "to use copy modify merge publish ..."
+  },
+  {
+   "candidate": "src/shaders/core2_present_scale.comp",
+   "c_line": 12,
+   "reference": "bin/resources/shaders/dx11/cas.hlsl",
+   "r_line": 8,
+   "candidate_words": "to permit persons to whom the ..."
+  },
+  {
+   "candidate": "src/shaders/core2_present_scale.comp",
+   "c_line": 13,
+   "reference": "bin/resources/shaders/common/ffx_a.h",
+   "r_line": 17,
+   "candidate_words": "copyright notice and this permission notice ..."
+  },
+  {
+   "candidate": "src/shaders/core2_present_scale.comp",
+   "c_line": 14,
+   "reference": "bin/resources/shaders/common/ffx_a.h",
+   "r_line": 20,
+   "candidate_words": "the software is provided as is ..."
+  }
+ ],
+ "top_files": [
+  {
+   "file": "profiles/gt4/known_shader_variants.inc",
+   "tokens": 35904,
+   "covered": 35904,
+   "pct": 100.0
+  },
+  {
+   "file": "src/writeback/hw_gs_vulkan_device_table.hpp",
+   "tokens": 650,
+   "covered": 244,
+   "pct": 37.54
+  },
+  {
+   "file": "src/shaders/hw_pixel_exact.comp",
+   "tokens": 657,
+   "covered": 193,
+   "pct": 29.38
+  },
+  {
+   "file": "src/hw_gs_vulkan_loader.hpp",
+   "tokens": 560,
+   "covered": 136,
+   "pct": 24.29
+  },
+  {
+   "file": "src/replace/tests/reference_gs_memory.cpp",
+   "tokens": 1808,
+   "covered": 340,
+   "pct": 18.81
+  },
+  {
+   "file": "src/shaders/hw_vertex.vert",
+   "tokens": 536,
+   "covered": 67,
+   "pct": 12.5
+  },
+  {
+   "file": "src/shaders/core2_fill.comp",
+   "tokens": 920,
+   "covered": 99,
+   "pct": 10.76
+  },
+  {
+   "file": "src/replace/src/keys.cpp",
+   "tokens": 2669,
+   "covered": 263,
+   "pct": 9.85
+  },
+  {
+   "file": "src/hw_present_transform.hpp",
+   "tokens": 690,
+   "covered": 62,
+   "pct": 8.99
+  },
+  {
+   "file": "src/clut/hw_clut.cpp",
+   "tokens": 4240,
+   "covered": 340,
+   "pct": 8.02
+  },
+  {
+   "file": "src/memory/hw_memory.cpp",
+   "tokens": 6667,
+   "covered": 340,
+   "pct": 5.1
+  },
+  {
+   "file": "src/decide/hw_gs_decide.cpp",
+   "tokens": 8320,
+   "covered": 363,
+   "pct": 4.36
+  },
+  {
+   "file": "src/gs_stream/gs_stream_protocol.h",
+   "tokens": 1692,
+   "covered": 72,
+   "pct": 4.26
+  },
+  {
+   "file": "src/frontend/hw_transfers.cpp",
+   "tokens": 1537,
+   "covered": 61,
+   "pct": 3.97
+  },
+  {
+   "file": "src/hw_device_profile.hpp",
+   "tokens": 1580,
+   "covered": 62,
+   "pct": 3.92
+  },
+  {
+   "file": "src/writeback/hw_gs_writeback_gpu.hpp",
+   "tokens": 2452,
+   "covered": 79,
+   "pct": 3.22
+  },
+  {
+   "file": "src/replace/third_party/stb_image.h",
+   "tokens": 50974,
+   "covered": 1362,
+   "pct": 2.67
+  },
+  {
+   "file": "src/replace/third_party/xxhash.h",
+   "tokens": 24082,
+   "covered": 528,
+   "pct": 2.19
+  },
+  {
+   "file": "src/replace/tests/hw_gs_replace_tests.cpp",
+   "tokens": 7732,
+   "covered": 164,
+   "pct": 2.12
+  },
+  {
+   "file": "src/hw_gs_options.cpp",
+   "tokens": 3343,
+   "covered": 70,
+   "pct": 2.09
+  },
+  {
+   "file": "src/hw_queue_lock_fixture.cpp",
+   "tokens": 3110,
+   "covered": 61,
+   "pct": 1.96
+  },
+  {
+   "file": "src/cache/hw_cache.cpp",
+   "tokens": 5162,
+   "covered": 71,
+   "pct": 1.38
+  },
+  {
+   "file": "src/writeback/hw_gs_writeback.cpp",
+   "tokens": 32726,
+   "covered": 427,
+   "pct": 1.3
+  },
+  {
+   "file": "src/writeback/hw_writeback_replay.cpp",
+   "tokens": 6612,
+   "covered": 73,
+   "pct": 1.1
+  },
+  {
+   "file": "src/decide/hw_gs_decide_fixture.cpp",
+   "tokens": 8772,
+   "covered": 71,
+   "pct": 0.81
+  }
+ ]
+}

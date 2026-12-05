@@ -1,0 +1,5483 @@
+{
+ "summary": {
+  "mode": "norm",
+  "k": 20,
+  "w": 8,
+  "min_tokens": 60,
+  "candidate_files": 166,
+  "candidate_tokens": 675181,
+  "reference_files": 51,
+  "reference_tokens": 202013,
+  "fragments": 354,
+  "covered_tokens": 41497,
+  "covered_pct": 6.146,
+  "max_fragment_tokens": 132,
+  "comment_shingle_hits": 0,
+  "seconds": 2.3
+ },
+ "fragments": [
+  {
+   "candidate": "src/replace/third_party/stb_image.h",
+   "c_lines": [
+    2194,
+    2203
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    28,
+    30
+   ],
+   "tokens": 132,
+   "distinct_tokens": 5,
+   "sha256_norm": "bbd5113b9e295100"
+  },
+  {
+   "candidate": "src/replace/third_party/stb_image.h",
+   "c_lines": [
+    4452,
+    4455
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    28,
+    30
+   ],
+   "tokens": 131,
+   "distinct_tokens": 5,
+   "sha256_norm": "bcfd9a7ac96aa85a"
+  },
+  {
+   "candidate": "src/replace/third_party/xxhash.h",
+   "c_lines": [
+    4365,
+    4369
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    28,
+    30
+   ],
+   "tokens": 131,
+   "distinct_tokens": 5,
+   "sha256_norm": "bcfd9a7ac96aa85a"
+  },
+  {
+   "candidate": "src/replace/third_party/xxhash.h",
+   "c_lines": [
+    4374,
+    4378
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    31
+   ],
+   "tokens": 130,
+   "distinct_tokens": 4,
+   "sha256_norm": "63cee6bd80a3a2d9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    2,
+    3
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    3,
+    5
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    5,
+    7
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    7,
+    9
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    9,
+    11
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    11,
+    13
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    13,
+    15
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    15,
+    17
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    17,
+    19
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    19,
+    21
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    21,
+    23
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    23,
+    25
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    25,
+    27
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    27,
+    29
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    29,
+    31
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    31,
+    33
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    33,
+    34
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    34,
+    36
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    36,
+    38
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    38,
+    40
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    40,
+    42
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    42,
+    44
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    44,
+    46
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    46,
+    48
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    48,
+    50
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    50,
+    52
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    52,
+    54
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    54,
+    56
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    56,
+    58
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    58,
+    60
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    60,
+    62
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    62,
+    64
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    64,
+    65
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    66,
+    67
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    67,
+    69
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    69,
+    71
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    71,
+    73
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    73,
+    75
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    75,
+    77
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    77,
+    79
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    79,
+    81
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    81,
+    83
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    83,
+    85
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    85,
+    87
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    87,
+    89
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    89,
+    91
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    91,
+    93
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    93,
+    95
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    95,
+    97
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    97,
+    98
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    98,
+    100
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    100,
+    102
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    102,
+    104
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    104,
+    106
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    106,
+    108
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    108,
+    110
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    110,
+    112
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    112,
+    114
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    114,
+    116
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    116,
+    118
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    118,
+    120
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    120,
+    122
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    122,
+    124
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    124,
+    126
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    126,
+    128
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    128,
+    129
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    130,
+    131
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    131,
+    133
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    133,
+    135
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    135,
+    137
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    137,
+    139
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    139,
+    141
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    141,
+    143
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    143,
+    145
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    145,
+    147
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    147,
+    149
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    149,
+    151
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    151,
+    153
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    153,
+    155
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    155,
+    157
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    157,
+    159
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    159,
+    161
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    161,
+    162
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    162,
+    164
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    164,
+    166
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    166,
+    168
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    168,
+    170
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    170,
+    172
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    172,
+    174
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    174,
+    176
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    176,
+    178
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    178,
+    180
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    180,
+    182
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    182,
+    184
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    184,
+    186
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    186,
+    188
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    188,
+    190
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    190,
+    192
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    192,
+    193
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    194,
+    195
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    195,
+    197
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    197,
+    199
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    199,
+    201
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    201,
+    203
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    203,
+    205
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    205,
+    207
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    207,
+    209
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    209,
+    211
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    211,
+    213
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    213,
+    215
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    215,
+    217
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    217,
+    219
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    219,
+    221
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    221,
+    223
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    223,
+    225
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    225,
+    226
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    226,
+    228
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    228,
+    230
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    230,
+    232
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    232,
+    234
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    234,
+    236
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    236,
+    238
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    238,
+    240
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    240,
+    242
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    242,
+    244
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    244,
+    246
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    246,
+    248
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    248,
+    250
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    250,
+    252
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    252,
+    254
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    254,
+    256
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    256,
+    257
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    258,
+    259
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    259,
+    261
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    261,
+    263
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    263,
+    265
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    265,
+    267
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    267,
+    269
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    269,
+    271
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    271,
+    273
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    273,
+    275
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    275,
+    277
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    277,
+    279
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    279,
+    281
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    281,
+    283
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    283,
+    285
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    285,
+    287
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    287,
+    289
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    289,
+    290
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    290,
+    292
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    292,
+    294
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    294,
+    296
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    296,
+    298
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    298,
+    300
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    300,
+    302
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    302,
+    304
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    304,
+    306
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    306,
+    308
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    308,
+    310
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    310,
+    312
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    312,
+    314
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    314,
+    316
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    316,
+    318
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    318,
+    320
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    320,
+    321
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    322,
+    323
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    323,
+    325
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    325,
+    327
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    327,
+    329
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    329,
+    331
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    331,
+    333
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    333,
+    335
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    335,
+    337
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    337,
+    339
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    339,
+    341
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    341,
+    343
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    343,
+    345
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    345,
+    347
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    347,
+    349
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    349,
+    351
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    351,
+    353
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    353,
+    354
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    354,
+    356
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    356,
+    358
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    358,
+    360
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    360,
+    362
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    362,
+    364
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    364,
+    366
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    366,
+    368
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    368,
+    370
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    370,
+    372
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    372,
+    374
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    374,
+    376
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    376,
+    378
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    378,
+    380
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    380,
+    382
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    382,
+    384
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    384,
+    385
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    386,
+    387
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    387,
+    389
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    389,
+    391
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    391,
+    393
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    393,
+    395
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    395,
+    397
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    397,
+    399
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    399,
+    401
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    401,
+    403
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    403,
+    405
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    405,
+    407
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    407,
+    409
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    409,
+    411
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    411,
+    413
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    413,
+    415
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    415,
+    417
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    417,
+    418
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    418,
+    420
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    420,
+    422
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    422,
+    424
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    424,
+    426
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    426,
+    428
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    428,
+    430
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    430,
+    432
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    432,
+    434
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    434,
+    436
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    436,
+    438
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    438,
+    440
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    440,
+    442
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    442,
+    444
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    444,
+    446
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    446,
+    448
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    448,
+    449
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    450,
+    451
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    451,
+    453
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    453,
+    455
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    455,
+    457
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    457,
+    459
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    459,
+    461
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    461,
+    463
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    463,
+    465
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    465,
+    467
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    467,
+    469
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    469,
+    471
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    471,
+    473
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    473,
+    475
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    475,
+    477
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    477,
+    479
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    479,
+    481
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    481,
+    482
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    482,
+    484
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    484,
+    486
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    486,
+    488
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    488,
+    490
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    490,
+    492
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    492,
+    494
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    494,
+    496
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    496,
+    498
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    498,
+    500
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    500,
+    502
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    502,
+    504
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    504,
+    506
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    506,
+    508
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    508,
+    510
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    510,
+    512
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    512,
+    513
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    514,
+    515
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    515,
+    517
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    517,
+    519
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    519,
+    521
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    521,
+    523
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    523,
+    525
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    525,
+    527
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    527,
+    529
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    529,
+    531
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    531,
+    533
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    533,
+    535
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    535,
+    537
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    537,
+    539
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    539,
+    541
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    541,
+    543
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    543,
+    545
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "src/replace/third_party/stb_image.h",
+   "c_lines": [
+    4456,
+    4457
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "src/replace/third_party/stb_image.h",
+   "c_lines": [
+    4458,
+    4459
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "src/replace/third_party/stb_image.h",
+   "c_lines": [
+    4460,
+    4461
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "src/replace/third_party/xxhash.h",
+   "c_lines": [
+    4370,
+    4373
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 128,
+   "distinct_tokens": 2,
+   "sha256_norm": "4c1ca18d58635ea9"
+  },
+  {
+   "candidate": "src/memory/hw_memory_tests.cpp",
+   "c_lines": [
+    55,
+    73
+   ],
+   "reference": "ipu/tables.hpp",
+   "r_lines": [
+    46,
+    51
+   ],
+   "tokens": 113,
+   "distinct_tokens": 10,
+   "sha256_norm": "a61119e51da57d49"
+  },
+  {
+   "candidate": "src/shaders/core2_fill.comp",
+   "c_lines": [
+    38,
+    41
+   ],
+   "reference": "vu_jit.cpp",
+   "r_lines": [
+    194,
+    196
+   ],
+   "tokens": 99,
+   "distinct_tokens": 4,
+   "sha256_norm": "8abdb02c37742e52"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    544,
+    545
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 92,
+   "distinct_tokens": 2,
+   "sha256_norm": "5bf6fc439b708fb5"
+  },
+  {
+   "candidate": "src/replace/third_party/stb_image.h",
+   "c_lines": [
+    4461,
+    4462
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    29,
+    30
+   ],
+   "tokens": 91,
+   "distinct_tokens": 2,
+   "sha256_norm": "40a86e69c8eac098"
+  },
+  {
+   "candidate": "src/writeback/hw_writeback_replay.cpp",
+   "c_lines": [
+    532,
+    539
+   ],
+   "reference": "gs/gs.cpp",
+   "r_lines": [
+    571,
+    573
+   ],
+   "tokens": 89,
+   "distinct_tokens": 10,
+   "sha256_norm": "4a39be5b8a6bc22f"
+  },
+  {
+   "candidate": "src/clut/hw_clut.cpp",
+   "c_lines": [
+    34,
+    42
+   ],
+   "reference": "gs/gs.cpp",
+   "r_lines": [
+    72,
+    72
+   ],
+   "tokens": 88,
+   "distinct_tokens": 8,
+   "sha256_norm": "087dc952acde6cb9"
+  },
+  {
+   "candidate": "src/clut/hw_clut.cpp",
+   "c_lines": [
+    45,
+    53
+   ],
+   "reference": "gs/gs.cpp",
+   "r_lines": [
+    72,
+    72
+   ],
+   "tokens": 88,
+   "distinct_tokens": 8,
+   "sha256_norm": "087dc952acde6cb9"
+  },
+  {
+   "candidate": "src/memory/hw_memory.cpp",
+   "c_lines": [
+    34,
+    42
+   ],
+   "reference": "gs/gs.cpp",
+   "r_lines": [
+    72,
+    72
+   ],
+   "tokens": 88,
+   "distinct_tokens": 8,
+   "sha256_norm": "087dc952acde6cb9"
+  },
+  {
+   "candidate": "src/memory/hw_memory.cpp",
+   "c_lines": [
+    46,
+    54
+   ],
+   "reference": "gs/gs.cpp",
+   "r_lines": [
+    72,
+    72
+   ],
+   "tokens": 88,
+   "distinct_tokens": 8,
+   "sha256_norm": "087dc952acde6cb9"
+  },
+  {
+   "candidate": "src/replace/src/keys.cpp",
+   "c_lines": [
+    25,
+    33
+   ],
+   "reference": "gs/gs.cpp",
+   "r_lines": [
+    72,
+    72
+   ],
+   "tokens": 88,
+   "distinct_tokens": 8,
+   "sha256_norm": "087dc952acde6cb9"
+  },
+  {
+   "candidate": "src/replace/src/keys.cpp",
+   "c_lines": [
+    35,
+    43
+   ],
+   "reference": "gs/gs.cpp",
+   "r_lines": [
+    72,
+    72
+   ],
+   "tokens": 88,
+   "distinct_tokens": 8,
+   "sha256_norm": "087dc952acde6cb9"
+  },
+  {
+   "candidate": "src/replace/tests/reference_gs_memory.cpp",
+   "c_lines": [
+    18,
+    26
+   ],
+   "reference": "gs/gs.cpp",
+   "r_lines": [
+    72,
+    72
+   ],
+   "tokens": 88,
+   "distinct_tokens": 8,
+   "sha256_norm": "087dc952acde6cb9"
+  },
+  {
+   "candidate": "src/replace/tests/reference_gs_memory.cpp",
+   "c_lines": [
+    29,
+    37
+   ],
+   "reference": "gs/gs.cpp",
+   "r_lines": [
+    72,
+    72
+   ],
+   "tokens": 88,
+   "distinct_tokens": 8,
+   "sha256_norm": "087dc952acde6cb9"
+  },
+  {
+   "candidate": "src/writeback/hw_writeback_replay.cpp",
+   "c_lines": [
+    557,
+    564
+   ],
+   "reference": "gs/gs.cpp",
+   "r_lines": [
+    571,
+    573
+   ],
+   "tokens": 86,
+   "distinct_tokens": 10,
+   "sha256_norm": "51dc4d6afc12239a"
+  },
+  {
+   "candidate": "src/writeback/hw_writeback_replay.cpp",
+   "c_lines": [
+    583,
+    590
+   ],
+   "reference": "gs/gs.cpp",
+   "r_lines": [
+    571,
+    573
+   ],
+   "tokens": 86,
+   "distinct_tokens": 10,
+   "sha256_norm": "51dc4d6afc12239a"
+  },
+  {
+   "candidate": "src/writeback/hw_writeback_replay.cpp",
+   "c_lines": [
+    629,
+    635
+   ],
+   "reference": "gs/gs.cpp",
+   "r_lines": [
+    571,
+    573
+   ],
+   "tokens": 86,
+   "distinct_tokens": 10,
+   "sha256_norm": "51dc4d6afc12239a"
+  },
+  {
+   "candidate": "src/writeback/hw_writeback_replay.cpp",
+   "c_lines": [
+    632,
+    639
+   ],
+   "reference": "gs/gs.cpp",
+   "r_lines": [
+    571,
+    573
+   ],
+   "tokens": 86,
+   "distinct_tokens": 10,
+   "sha256_norm": "51dc4d6afc12239a"
+  },
+  {
+   "candidate": "src/writeback/hw_writeback_replay.cpp",
+   "c_lines": [
+    518,
+    525
+   ],
+   "reference": "gs/gs.cpp",
+   "r_lines": [
+    571,
+    573
+   ],
+   "tokens": 85,
+   "distinct_tokens": 10,
+   "sha256_norm": "b0a0b733fc12c8eb"
+  },
+  {
+   "candidate": "src/writeback/hw_writeback_replay.cpp",
+   "c_lines": [
+    520,
+    527
+   ],
+   "reference": "gs/gs.cpp",
+   "r_lines": [
+    571,
+    573
+   ],
+   "tokens": 85,
+   "distinct_tokens": 10,
+   "sha256_norm": "0df2ba5946d5af5b"
+  },
+  {
+   "candidate": "src/writeback/hw_writeback_replay.cpp",
+   "c_lines": [
+    530,
+    537
+   ],
+   "reference": "gs/gs.cpp",
+   "r_lines": [
+    571,
+    573
+   ],
+   "tokens": 85,
+   "distinct_tokens": 10,
+   "sha256_norm": "b0a0b733fc12c8eb"
+  },
+  {
+   "candidate": "src/writeback/hw_writeback_replay.cpp",
+   "c_lines": [
+    553,
+    560
+   ],
+   "reference": "gs/gs.cpp",
+   "r_lines": [
+    571,
+    573
+   ],
+   "tokens": 85,
+   "distinct_tokens": 10,
+   "sha256_norm": "b0a0b733fc12c8eb"
+  },
+  {
+   "candidate": "src/writeback/hw_writeback_replay.cpp",
+   "c_lines": [
+    578,
+    585
+   ],
+   "reference": "gs/gs.cpp",
+   "r_lines": [
+    571,
+    573
+   ],
+   "tokens": 85,
+   "distinct_tokens": 10,
+   "sha256_norm": "b0a0b733fc12c8eb"
+  },
+  {
+   "candidate": "src/cpuref/hw_cpuref_replay.cpp",
+   "c_lines": [
+    143,
+    147
+   ],
+   "reference": "gs/gs.cpp",
+   "r_lines": [
+    571,
+    573
+   ],
+   "tokens": 84,
+   "distinct_tokens": 10,
+   "sha256_norm": "dd60bf500f66f947"
+  },
+  {
+   "candidate": "src/writeback/hw_writeback_replay.cpp",
+   "c_lines": [
+    593,
+    600
+   ],
+   "reference": "gs/gs.cpp",
+   "r_lines": [
+    571,
+    573
+   ],
+   "tokens": 84,
+   "distinct_tokens": 10,
+   "sha256_norm": "dd60bf500f66f947"
+  },
+  {
+   "candidate": "src/replace/tests/hw_gs_replace_tests.cpp",
+   "c_lines": [
+    350,
+    354
+   ],
+   "reference": "gs/gs.cpp",
+   "r_lines": [
+    69,
+    70
+   ],
+   "tokens": 83,
+   "distinct_tokens": 10,
+   "sha256_norm": "f221a515eec56ef0"
+  },
+  {
+   "candidate": "src/replace/tests/hw_gs_replace_tests.cpp",
+   "c_lines": [
+    393,
+    396
+   ],
+   "reference": "gs/gs.cpp",
+   "r_lines": [
+    69,
+    69
+   ],
+   "tokens": 82,
+   "distinct_tokens": 9,
+   "sha256_norm": "8e704b059a1e6691"
+  },
+  {
+   "candidate": "src/hw_gs_backend.cpp",
+   "c_lines": [
+    14,
+    35
+   ],
+   "reference": "vu_micro.cpp",
+   "r_lines": [
+    1,
+    23
+   ],
+   "tokens": 80,
+   "distinct_tokens": 6,
+   "sha256_norm": "4c7816798e745785"
+  },
+  {
+   "candidate": "src/clut/hw_clut.cpp",
+   "c_lines": [
+    27,
+    31
+   ],
+   "reference": "gs/gs.cpp",
+   "r_lines": [
+    69,
+    69
+   ],
+   "tokens": 80,
+   "distinct_tokens": 8,
+   "sha256_norm": "981b8b2b5c65492a"
+  },
+  {
+   "candidate": "src/memory/hw_memory.cpp",
+   "c_lines": [
+    26,
+    30
+   ],
+   "reference": "gs/gs.cpp",
+   "r_lines": [
+    69,
+    69
+   ],
+   "tokens": 80,
+   "distinct_tokens": 8,
+   "sha256_norm": "981b8b2b5c65492a"
+  },
+  {
+   "candidate": "src/replace/src/keys.cpp",
+   "c_lines": [
+    19,
+    23
+   ],
+   "reference": "gs/gs.cpp",
+   "r_lines": [
+    69,
+    69
+   ],
+   "tokens": 80,
+   "distinct_tokens": 8,
+   "sha256_norm": "981b8b2b5c65492a"
+  },
+  {
+   "candidate": "src/replace/tests/reference_gs_memory.cpp",
+   "c_lines": [
+    11,
+    15
+   ],
+   "reference": "gs/gs.cpp",
+   "r_lines": [
+    69,
+    69
+   ],
+   "tokens": 80,
+   "distinct_tokens": 8,
+   "sha256_norm": "981b8b2b5c65492a"
+  },
+  {
+   "candidate": "src/clut/hw_clut.cpp",
+   "c_lines": [
+    21,
+    23
+   ],
+   "reference": "gs/gs.cpp",
+   "r_lines": [
+    76,
+    76
+   ],
+   "tokens": 76,
+   "distinct_tokens": 8,
+   "sha256_norm": "90aee86645931ee8"
+  },
+  {
+   "candidate": "src/memory/hw_memory.cpp",
+   "c_lines": [
+    72,
+    74
+   ],
+   "reference": "gs/gs.cpp",
+   "r_lines": [
+    76,
+    76
+   ],
+   "tokens": 76,
+   "distinct_tokens": 8,
+   "sha256_norm": "90aee86645931ee8"
+  },
+  {
+   "candidate": "src/replace/tests/reference_gs_memory.cpp",
+   "c_lines": [
+    45,
+    47
+   ],
+   "reference": "gs/gs.cpp",
+   "r_lines": [
+    76,
+    76
+   ],
+   "tokens": 76,
+   "distinct_tokens": 8,
+   "sha256_norm": "90aee86645931ee8"
+  },
+  {
+   "candidate": "src/frontend/tests/hw_m3_tests.cpp",
+   "c_lines": [
+    253,
+    255
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    28,
+    30
+   ],
+   "tokens": 74,
+   "distinct_tokens": 5,
+   "sha256_norm": "8607647c4a18029b"
+  },
+  {
+   "candidate": "src/gs_stream/gs_stream_protocol.h",
+   "c_lines": [
+    53,
+    77
+   ],
+   "reference": "vu_jit.cpp",
+   "r_lines": [
+    193,
+    195
+   ],
+   "tokens": 73,
+   "distinct_tokens": 5,
+   "sha256_norm": "00fe968274f7e2c7"
+  },
+  {
+   "candidate": "src/writeback/hw_writeback_replay.cpp",
+   "c_lines": [
+    603,
+    608
+   ],
+   "reference": "gs/gs.cpp",
+   "r_lines": [
+    571,
+    573
+   ],
+   "tokens": 72,
+   "distinct_tokens": 10,
+   "sha256_norm": "ce6b1c3719497117"
+  },
+  {
+   "candidate": "src/replace/third_party/stb_image.h",
+   "c_lines": [
+    4303,
+    4304
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    33,
+    34
+   ],
+   "tokens": 71,
+   "distinct_tokens": 9,
+   "sha256_norm": "75639253259a6b55"
+  },
+  {
+   "candidate": "src/replace/third_party/stb_image.h",
+   "c_lines": [
+    4464,
+    4467
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    33,
+    34
+   ],
+   "tokens": 71,
+   "distinct_tokens": 9,
+   "sha256_norm": "75639253259a6b55"
+  },
+  {
+   "candidate": "src/decide/hw_gs_decide_fixture.cpp",
+   "c_lines": [
+    134,
+    135
+   ],
+   "reference": "gs/gs.cpp",
+   "r_lines": [
+    72,
+    72
+   ],
+   "tokens": 69,
+   "distinct_tokens": 4,
+   "sha256_norm": "558c2ea2e53ca08d"
+  },
+  {
+   "candidate": "src/replace/tests/hw_gs_replace_tests.cpp",
+   "c_lines": [
+    811,
+    827
+   ],
+   "reference": "iop/libs.cpp",
+   "r_lines": [
+    1288,
+    1304
+   ],
+   "tokens": 68,
+   "distinct_tokens": 4,
+   "sha256_norm": "925cd97dd3b86576"
+  },
+  {
+   "candidate": "src/replace/third_party/stb_image.h",
+   "c_lines": [
+    4295,
+    4298
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    28,
+    29
+   ],
+   "tokens": 67,
+   "distinct_tokens": 7,
+   "sha256_norm": "82dcd67bd8f47684"
+  },
+  {
+   "candidate": "src/replace/third_party/stb_image.h",
+   "c_lines": [
+    4300,
+    4301
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    28,
+    29
+   ],
+   "tokens": 67,
+   "distinct_tokens": 7,
+   "sha256_norm": "82dcd67bd8f47684"
+  },
+  {
+   "candidate": "src/core2/core2_gpu.cpp",
+   "c_lines": [
+    19,
+    33
+   ],
+   "reference": "system.cpp",
+   "r_lines": [
+    22,
+    36
+   ],
+   "tokens": 65,
+   "distinct_tokens": 7,
+   "sha256_norm": "e5c6def8acbc5204"
+  },
+  {
+   "candidate": "src/replace/third_party/stb_image.h",
+   "c_lines": [
+    4306,
+    4307
+   ],
+   "reference": "ipu/ipu.cpp",
+   "r_lines": [
+    28,
+    29
+   ],
+   "tokens": 65,
+   "distinct_tokens": 7,
+   "sha256_norm": "576007043223c1b0"
+  },
+  {
+   "candidate": "src/decide/hw_gs_decide.cpp",
+   "c_lines": [
+    293,
+    299
+   ],
+   "reference": "gs/gs.cpp",
+   "r_lines": [
+    624,
+    630
+   ],
+   "tokens": 63,
+   "distinct_tokens": 9,
+   "sha256_norm": "684489be5bb8b2b1"
+  },
+  {
+   "candidate": "src/shaders/hw_pixel_exact.comp",
+   "c_lines": [
+    85,
+    93
+   ],
+   "reference": "gs/gs.cpp",
+   "r_lines": [
+    598,
+    606
+   ],
+   "tokens": 63,
+   "distinct_tokens": 4,
+   "sha256_norm": "4051071c158aa594"
+  },
+  {
+   "candidate": "src/shaders/hw_pixel_exact.comp",
+   "c_lines": [
+    93,
+    101
+   ],
+   "reference": "gs/gs.cpp",
+   "r_lines": [
+    598,
+    606
+   ],
+   "tokens": 63,
+   "distinct_tokens": 4,
+   "sha256_norm": "4051071c158aa594"
+  },
+  {
+   "candidate": "src/shaders/hw_pixel_exact.comp",
+   "c_lines": [
+    101,
+    109
+   ],
+   "reference": "gs/gs.cpp",
+   "r_lines": [
+    598,
+    606
+   ],
+   "tokens": 63,
+   "distinct_tokens": 4,
+   "sha256_norm": "4051071c158aa594"
+  },
+  {
+   "candidate": "src/writeback/hw_gs_writeback.cpp",
+   "c_lines": [
+    574,
+    582
+   ],
+   "reference": "gs/gs.cpp",
+   "r_lines": [
+    598,
+    606
+   ],
+   "tokens": 63,
+   "distinct_tokens": 4,
+   "sha256_norm": "4051071c158aa594"
+  },
+  {
+   "candidate": "src/writeback/hw_gs_writeback.cpp",
+   "c_lines": [
+    766,
+    774
+   ],
+   "reference": "gs/gs.cpp",
+   "r_lines": [
+    598,
+    606
+   ],
+   "tokens": 63,
+   "distinct_tokens": 4,
+   "sha256_norm": "4051071c158aa594"
+  },
+  {
+   "candidate": "src/writeback/hw_gs_writeback.cpp",
+   "c_lines": [
+    774,
+    782
+   ],
+   "reference": "gs/gs.cpp",
+   "r_lines": [
+    598,
+    606
+   ],
+   "tokens": 63,
+   "distinct_tokens": 4,
+   "sha256_norm": "4051071c158aa594"
+  },
+  {
+   "candidate": "src/writeback/hw_gs_writeback.cpp",
+   "c_lines": [
+    778,
+    786
+   ],
+   "reference": "gs/gs.cpp",
+   "r_lines": [
+    598,
+    606
+   ],
+   "tokens": 63,
+   "distinct_tokens": 4,
+   "sha256_norm": "4051071c158aa594"
+  },
+  {
+   "candidate": "src/writeback/hw_gs_writeback.cpp",
+   "c_lines": [
+    2144,
+    2152
+   ],
+   "reference": "gs/gs.cpp",
+   "r_lines": [
+    598,
+    606
+   ],
+   "tokens": 63,
+   "distinct_tokens": 4,
+   "sha256_norm": "4051071c158aa594"
+  },
+  {
+   "candidate": "src/writeback/hw_gs_writeback.cpp",
+   "c_lines": [
+    2148,
+    2156
+   ],
+   "reference": "gs/gs.cpp",
+   "r_lines": [
+    598,
+    606
+   ],
+   "tokens": 63,
+   "distinct_tokens": 4,
+   "sha256_norm": "4051071c158aa594"
+  },
+  {
+   "candidate": "src/writeback/hw_writeback_replay.cpp",
+   "c_lines": [
+    316,
+    324
+   ],
+   "reference": "gs/gs.cpp",
+   "r_lines": [
+    598,
+    606
+   ],
+   "tokens": 63,
+   "distinct_tokens": 4,
+   "sha256_norm": "4051071c158aa594"
+  },
+  {
+   "candidate": "src/writeback/tests/hw_writeback_tests.cpp",
+   "c_lines": [
+    7358,
+    7366
+   ],
+   "reference": "gs/gs.cpp",
+   "r_lines": [
+    598,
+    606
+   ],
+   "tokens": 63,
+   "distinct_tokens": 4,
+   "sha256_norm": "4051071c158aa594"
+  },
+  {
+   "candidate": "src/core2/core2_renderer.cpp",
+   "c_lines": [
+    640,
+    648
+   ],
+   "reference": "gs/gs.cpp",
+   "r_lines": [
+    598,
+    606
+   ],
+   "tokens": 62,
+   "distinct_tokens": 4,
+   "sha256_norm": "2c2d163183f12463"
+  },
+  {
+   "candidate": "src/writeback/hw_gs_writeback.cpp",
+   "c_lines": [
+    2136,
+    2144
+   ],
+   "reference": "gs/gs.cpp",
+   "r_lines": [
+    598,
+    606
+   ],
+   "tokens": 62,
+   "distinct_tokens": 4,
+   "sha256_norm": "2c2d163183f12463"
+  },
+  {
+   "candidate": "src/writeback/tests/hw_writeback_tests.cpp",
+   "c_lines": [
+    1989,
+    1994
+   ],
+   "reference": "gs/gs.cpp",
+   "r_lines": [
+    571,
+    573
+   ],
+   "tokens": 62,
+   "distinct_tokens": 10,
+   "sha256_norm": "8c191611a8e886f8"
+  },
+  {
+   "candidate": "src/hw_queue_lock_fixture.cpp",
+   "c_lines": [
+    15,
+    28
+   ],
+   "reference": "gs/gs.cpp",
+   "r_lines": [
+    11,
+    24
+   ],
+   "tokens": 61,
+   "distinct_tokens": 6,
+   "sha256_norm": "f7bd8877676abbeb"
+  },
+  {
+   "candidate": "src/writeback/hw_gs_writeback.cpp",
+   "c_lines": [
+    616,
+    617
+   ],
+   "reference": "gs/gs.cpp",
+   "r_lines": [
+    599,
+    606
+   ],
+   "tokens": 61,
+   "distinct_tokens": 4,
+   "sha256_norm": "e85e8ada418c855d"
+  },
+  {
+   "candidate": "src/writeback/hw_writeback_replay_target.hpp",
+   "c_lines": [
+    72,
+    75
+   ],
+   "reference": "vu_micro.cpp",
+   "r_lines": [
+    263,
+    266
+   ],
+   "tokens": 61,
+   "distinct_tokens": 14,
+   "sha256_norm": "4f029bb21b309024"
+  },
+  {
+   "candidate": "src/core2/core2_gpu.cpp",
+   "c_lines": [
+    30,
+    42
+   ],
+   "reference": "gs/gs.cpp",
+   "r_lines": [
+    14,
+    26
+   ],
+   "tokens": 60,
+   "distinct_tokens": 8,
+   "sha256_norm": "2d585ba12f0071f9"
+  },
+  {
+   "candidate": "src/core2/core2_renderer.cpp",
+   "c_lines": [
+    26,
+    45
+   ],
+   "reference": "system.cpp",
+   "r_lines": [
+    1,
+    20
+   ],
+   "tokens": 60,
+   "distinct_tokens": 3,
+   "sha256_norm": "c0df36035115c79a"
+  },
+  {
+   "candidate": "src/cpuref/hw_cpuref_replay.cpp",
+   "c_lines": [
+    149,
+    153
+   ],
+   "reference": "gs/gs.cpp",
+   "r_lines": [
+    571,
+    572
+   ],
+   "tokens": 60,
+   "distinct_tokens": 10,
+   "sha256_norm": "d920abc60cc2c22f"
+  }
+ ],
+ "comment_hits": [],
+ "top_files": [
+  {
+   "file": "profiles/gt4/known_shader_variants.inc",
+   "tokens": 35904,
+   "covered": 35904,
+   "pct": 100.0
+  },
+  {
+   "file": "src/shaders/hw_pixel_exact.comp",
+   "tokens": 657,
+   "covered": 189,
+   "pct": 28.77
+  },
+  {
+   "file": "src/replace/tests/reference_gs_memory.cpp",
+   "tokens": 1808,
+   "covered": 332,
+   "pct": 18.36
+  },
+  {
+   "file": "src/writeback/hw_writeback_replay.cpp",
+   "tokens": 6612,
+   "covered": 851,
+   "pct": 12.87
+  },
+  {
+   "file": "src/shaders/core2_fill.comp",
+   "tokens": 920,
+   "covered": 99,
+   "pct": 10.76
+  },
+  {
+   "file": "src/cpuref/hw_cpuref_replay.cpp",
+   "tokens": 1440,
+   "covered": 144,
+   "pct": 10.0
+  },
+  {
+   "file": "src/replace/src/keys.cpp",
+   "tokens": 2669,
+   "covered": 256,
+   "pct": 9.59
+  },
+  {
+   "file": "src/writeback/hw_writeback_replay_target.hpp",
+   "tokens": 735,
+   "covered": 61,
+   "pct": 8.3
+  },
+  {
+   "file": "src/clut/hw_clut.cpp",
+   "tokens": 4240,
+   "covered": 332,
+   "pct": 7.83
+  },
+  {
+   "file": "src/memory/hw_memory.cpp",
+   "tokens": 6667,
+   "covered": 332,
+   "pct": 4.98
+  },
+  {
+   "file": "src/gs_stream/gs_stream_protocol.h",
+   "tokens": 1692,
+   "covered": 73,
+   "pct": 4.31
+  },
+  {
+   "file": "src/replace/tests/hw_gs_replace_tests.cpp",
+   "tokens": 7732,
+   "covered": 233,
+   "pct": 3.01
+  },
+  {
+   "file": "src/replace/third_party/stb_image.h",
+   "tokens": 50974,
+   "covered": 1051,
+   "pct": 2.06
+  },
+  {
+   "file": "src/memory/hw_memory_tests.cpp",
+   "tokens": 5583,
+   "covered": 113,
+   "pct": 2.02
+  },
+  {
+   "file": "src/hw_queue_lock_fixture.cpp",
+   "tokens": 3110,
+   "covered": 61,
+   "pct": 1.96
+  },
+  {
+   "file": "src/replace/third_party/xxhash.h",
+   "tokens": 24082,
+   "covered": 389,
+   "pct": 1.62
+  },
+  {
+   "file": "src/writeback/hw_gs_writeback.cpp",
+   "tokens": 32726,
+   "covered": 439,
+   "pct": 1.34
+  },
+  {
+   "file": "src/decide/hw_gs_decide_fixture.cpp",
+   "tokens": 8772,
+   "covered": 69,
+   "pct": 0.79
+  },
+  {
+   "file": "src/decide/hw_gs_decide.cpp",
+   "tokens": 8320,
+   "covered": 63,
+   "pct": 0.76
+  },
+  {
+   "file": "src/hw_gs_backend.cpp",
+   "tokens": 16682,
+   "covered": 80,
+   "pct": 0.48
+  },
+  {
+   "file": "src/frontend/tests/hw_m3_tests.cpp",
+   "tokens": 22154,
+   "covered": 74,
+   "pct": 0.33
+  },
+  {
+   "file": "src/core2/core2_gpu.cpp",
+   "tokens": 47363,
+   "covered": 105,
+   "pct": 0.22
+  },
+  {
+   "file": "src/core2/core2_renderer.cpp",
+   "tokens": 57715,
+   "covered": 122,
+   "pct": 0.21
+  },
+  {
+   "file": "src/writeback/tests/hw_writeback_tests.cpp",
+   "tokens": 84707,
+   "covered": 125,
+   "pct": 0.15
+  },
+  {
+   "file": "examples/host/main.cpp",
+   "tokens": 1823,
+   "covered": 0,
+   "pct": 0.0
+  }
+ ]
+}

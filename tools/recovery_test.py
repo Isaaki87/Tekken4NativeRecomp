@@ -1,0 +1,97 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2026 Tekken 4 Native Recomp contributors
+"""Recover the whole project from GitHub in a clean temporary directory and prove it rebuilds.
+
+  recovery_test.py --iso PATH [--url URL] [--expect-rev SHA] [--workdir DIR] [--keep] [--quick-tests]
+
+Steps: clone with submodules -> check revisions (main and IronGS) -> bootstrap -> fetch_deps (pinned,
+verified) -> disc verify + extract-elf from the image BY PATH (never copied) -> build and test IronGS
+-> build the recompiler -> regenerate and compare with games/tekken4/generated.lock.json -> look for
+absolute paths of this machine in the clone -> measure disk -> delete the directory (unless --keep).
+Exit 0 only if every step passed. The log of the run is logs/recovery_test-<ts>.log of THIS checkout."""
+import argparse, datetime, os, re, shutil, stat, subprocess, sys, tempfile
+import t4lib as L
+
+
+def rm_tree(p):
+    def onerror(func, path, _):
+        os.chmod(path, stat.S_IWRITE)
+        func(path)
+    shutil.rmtree(p, onerror=onerror)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--iso', required=True)
+    ap.add_argument('--url', default=None, help='default: origin of this checkout')
+    ap.add_argument('--expect-rev', default=None, help='default: HEAD of this checkout')
+    ap.add_argument('--workdir', default=None, help='default: a new directory under the system temp')
+    ap.add_argument('--keep', action='store_true')
+    ap.add_argument('--quick-tests', action='store_true', help='IronGS: CPU tests only (no GPU fixtures)')
+    a = ap.parse_args()
+    L.start('recovery_test')
+    url = a.url or subprocess.run(['git', '-C', L.ROOT, 'remote', 'get-url', 'origin'], capture_output=True, text=True).stdout.strip()
+    rev = a.expect_rev or L.git_rev(L.ROOT)
+    irongs_rev = L.git_rev(L.path('irongs'))
+    if not url:
+        L.fail('no URL and this checkout has no origin')
+    work = a.workdir or os.path.join(tempfile.gettempdir(), 't4-recovery-' + datetime.datetime.now().strftime('%Y%m%d-%H%M%S'))
+    if os.path.exists(work):
+        L.fail('work directory already exists: %s' % work)
+    clone = os.path.join(work, 'Tekken4NativeRecomp')
+    L.log('url %s, expected revision %s, IronGS %s, work %s' % (url, rev, irongs_rev, work))
+    os.makedirs(work)
+    ok = False
+    try:
+        L.run(['git', 'clone', '--recurse-submodules', url, clone])
+        got = L.git_rev(clone)
+        got_irongs = L.git_rev(os.path.join(clone, 'irongs'))
+        L.log('clone HEAD %s (%s), IronGS %s (%s)' % (got, 'OK' if got == rev else 'MISMATCH', got_irongs,
+                                                     'OK' if got_irongs == irongs_rev else 'MISMATCH'))
+        if got != rev or got_irongs != irongs_rev:
+            L.fail('the clone is not at the expected revisions (push first?)')
+        py = sys.executable
+        T = lambda *p: os.path.join(clone, 'tools', *p)
+        L.run([py, T('bootstrap.py')], cwd=clone)
+        L.run([py, T('fetch_deps.py')], cwd=clone)
+        L.run([py, T('disc.py'), 'verify', '--iso', a.iso], cwd=clone)
+        L.run([py, T('disc.py'), 'extract-elf', '--iso', a.iso, '--quick'], cwd=clone)
+        bargs = [py, T('build_irongs.py')]
+        if a.quick_tests:
+            bargs += ['--ctest-args=-E ^(wb_|pixel_gpu)']
+        L.run(bargs, cwd=clone)
+        L.run([py, T('build_recomp.py')], cwd=clone)
+        L.run([py, T('gen_recomp.py'), '--check-determinism'], cwd=clone)
+        # The clone must not need anything of this machine outside itself.
+        pat = re.compile(re.escape(os.path.abspath(L.ROOT)).replace(r'\\', r'[\\/]'), re.I)
+        hits = []
+        for sub in ('tools', 'games', 'irongs', 'deps.lock.json', 'toolchain.lock.json'):
+            base = os.path.join(clone, sub)
+            for dp, dn, fn in (os.walk(base) if os.path.isdir(base) else [(clone, [], [sub])]):
+                dn[:] = [d for d in dn if d != '.git']
+                for n in fn:
+                    p = os.path.join(dp, n)
+                    try:
+                        if pat.search(open(p, encoding='utf-8', errors='ignore').read()):
+                            hits.append(os.path.relpath(p, clone))
+                    except OSError:
+                        pass
+        L.log('references to the original checkout path in versioned files: %d %s' % (len(hits), hits[:10]))
+        if hits:
+            L.fail('the clone refers to this machine\'s checkout')
+        for d in ('deps', 'build', 'generated', 'cache', 'irongs', '.git'):
+            L.log('disk %-10s %12d bytes' % (d, L.dir_size(os.path.join(clone, d))))
+        L.log('disk total      %12d bytes' % L.dir_size(work))
+        ok = True
+    finally:
+        if a.keep:
+            L.log('kept %s' % work)
+        else:
+            rm_tree(work)
+            L.log('removed %s (exists afterwards: %s)' % (work, os.path.exists(work)))
+    L.log('recovery_test %s' % ('OK' if ok else 'FAILED'))
+
+
+if __name__ == '__main__':
+    sys.exit(main())

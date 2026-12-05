@@ -1,0 +1,185 @@
+{
+ "summary": {
+  "mode": "raw",
+  "k": 12,
+  "w": 8,
+  "min_tokens": 25,
+  "candidate_files": 12,
+  "candidate_tokens": 63099,
+  "reference_files": 332,
+  "reference_tokens": 1214790,
+  "fragments": 6,
+  "covered_tokens": 409,
+  "covered_pct": 0.648,
+  "max_fragment_tokens": 89,
+  "comment_shingle_hits": 0,
+  "seconds": 3.5
+ },
+ "fragments": [
+  {
+   "candidate": "gs.cpp",
+   "c_lines": [
+    72,
+    72
+   ],
+   "reference": "pcsx2/GS/GSTables.cpp",
+   "r_lines": [
+    29,
+    39
+   ],
+   "tokens": 89,
+   "distinct_tokens": 39,
+   "sha256_norm": "f6e3eac14e4c2441"
+  },
+  {
+   "candidate": "gs.cpp",
+   "c_lines": [
+    73,
+    73
+   ],
+   "reference": "pcsx2/GS/GSTables.cpp",
+   "r_lines": [
+    41,
+    51
+   ],
+   "tokens": 89,
+   "distinct_tokens": 39,
+   "sha256_norm": "77ad0a445c5b853a"
+  },
+  {
+   "candidate": "gs.cpp",
+   "c_lines": [
+    69,
+    69
+   ],
+   "reference": "pcsx2/GS/GSTables.cpp",
+   "r_lines": [
+    21,
+    27
+   ],
+   "tokens": 81,
+   "distinct_tokens": 39,
+   "sha256_norm": "8d9c104bdbf1c891"
+  },
+  {
+   "candidate": "gs.cpp",
+   "c_lines": [
+    76,
+    76
+   ],
+   "reference": "pcsx2/GS/GSTables.cpp",
+   "r_lines": [
+    91,
+    96
+   ],
+   "tokens": 73,
+   "distinct_tokens": 38,
+   "sha256_norm": "a3c26e8c6f17694e"
+  },
+  {
+   "candidate": "gs.cpp",
+   "c_lines": [
+    71,
+    71
+   ],
+   "reference": "pcsx2/GS/GSTables.cpp",
+   "r_lines": [
+    79,
+    82
+   ],
+   "tokens": 41,
+   "distinct_tokens": 22,
+   "sha256_norm": "79ae1f8b8b427419"
+  },
+  {
+   "candidate": "gs.cpp",
+   "c_lines": [
+    77,
+    77
+   ],
+   "reference": "pcsx2/GS/GSTables.cpp",
+   "r_lines": [
+    80,
+    82
+   ],
+   "tokens": 36,
+   "distinct_tokens": 19,
+   "sha256_norm": "2e2184bb0443a16a"
+  }
+ ],
+ "comment_hits": [],
+ "top_files": [
+  {
+   "file": "gs.cpp",
+   "tokens": 16668,
+   "covered": 409,
+   "pct": 2.45
+  },
+  {
+   "file": "gif.cpp",
+   "tokens": 2933,
+   "covered": 0,
+   "pct": 0.0
+  },
+  {
+   "file": "gif.hpp",
+   "tokens": 156,
+   "covered": 0,
+   "pct": 0.0
+  },
+  {
+   "file": "gs.hpp",
+   "tokens": 801,
+   "covered": 0,
+   "pct": 0.0
+  },
+  {
+   "file": "queue.cpp",
+   "tokens": 1521,
+   "covered": 0,
+   "pct": 0.0
+  },
+  {
+   "file": "queue.hpp",
+   "tokens": 448,
+   "covered": 0,
+   "pct": 0.0
+  },
+  {
+   "file": "raster.cpp",
+   "tokens": 6601,
+   "covered": 0,
+   "pct": 0.0
+  },
+  {
+   "file": "raster.hpp",
+   "tokens": 36,
+   "covered": 0,
+   "pct": 0.0
+  },
+  {
+   "file": "gpu/blit.wgsl",
+   "tokens": 1100,
+   "covered": 0,
+   "pct": 0.0
+  },
+  {
+   "file": "gpu/gpu.cpp",
+   "tokens": 22577,
+   "covered": 0,
+   "pct": 0.0
+  },
+  {
+   "file": "gpu/gpu.hpp",
+   "tokens": 429,
+   "covered": 0,
+   "pct": 0.0
+  },
+  {
+   "file": "gpu/gs.wgsl",
+   "tokens": 9829,
+   "covered": 0,
+   "pct": 0.0
+  }
+ ]
+}

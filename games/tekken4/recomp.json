@@ -1,0 +1,14 @@
+{
+  "_comment": "Reproducible configuration of the static translation of the Tekken 4 PAL boot executable. Addresses and options only: no game data.",
+  "game": "tekken4",
+  "elf": "cache/tekken4/SCES_508.78",
+  "translator": "ps2-web-recomp eerecomp (deps.lock.json)",
+  "entries": "games/tekken4/entries.txt",
+  "entries_note": "extra entry points found later (F2c exploring runs); empty in F2",
+  "modules": null,
+  "modules_note": "the ELF carries no SNR2 modules (no 'SNR2'/'xff2' marker)",
+  "overlays": null,
+  "overlays_note": "windows.py list finds no code windows rewritten by a loader; the 23 DVP overlays are VU microcode, handled by vurecomp from recorded programs (F2c)",
+  "out": "generated/tekken4",
+  "expected": "games/tekken4/generated.lock.json"
+}

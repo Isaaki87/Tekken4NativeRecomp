@@ -1,0 +1,10028 @@
+{
+ "summary": {
+  "mode": "norm",
+  "k": 20,
+  "w": 8,
+  "min_tokens": 60,
+  "candidate_files": 166,
+  "candidate_tokens": 675181,
+  "reference_files": 55,
+  "reference_tokens": 544838,
+  "fragments": 657,
+  "covered_tokens": 37855,
+  "covered_pct": 5.607,
+  "max_fragment_tokens": 578,
+  "comment_shingle_hits": 0,
+  "seconds": 3.2
+ },
+ "fragments": [
+  {
+   "candidate": "src/replace/third_party/stb_image.h",
+   "c_lines": [
+    4452,
+    4462
+   ],
+   "reference": "analog/shaders/slangmosh.hpp",
+   "r_lines": [
+    13,
+    50
+   ],
+   "tokens": 578,
+   "distinct_tokens": 5,
+   "sha256_norm": "679da38530079ae4"
+  },
+  {
+   "candidate": "src/replace/third_party/xxhash.h",
+   "c_lines": [
+    4365,
+    4377
+   ],
+   "reference": "analog/shaders/slangmosh.hpp",
+   "r_lines": [
+    13,
+    38
+   ],
+   "tokens": 387,
+   "distinct_tokens": 5,
+   "sha256_norm": "7b09f9de9f9ee100"
+  },
+  {
+   "candidate": "src/replace/third_party/stb_image.h",
+   "c_lines": [
+    2194,
+    2206
+   ],
+   "reference": "gs/gs_renderer.cpp",
+   "r_lines": [
+    3673,
+    3684
+   ],
+   "tokens": 161,
+   "distinct_tokens": 5,
+   "sha256_norm": "4b5bf6190460f9b7"
+  },
+  {
+   "candidate": "src/frontend/tests/hw_m3_tests.cpp",
+   "c_lines": [
+    253,
+    255
+   ],
+   "reference": "analog/shaders/slangmosh.hpp",
+   "r_lines": [
+    4325,
+    4328
+   ],
+   "tokens": 78,
+   "distinct_tokens": 9,
+   "sha256_norm": "0113696e08307072"
+  },
+  {
+   "candidate": "src/replace/third_party/stb_image.h",
+   "c_lines": [
+    4303,
+    4304
+   ],
+   "reference": "gs/gs_renderer.cpp",
+   "r_lines": [
+    3673,
+    3678
+   ],
+   "tokens": 69,
+   "distinct_tokens": 7,
+   "sha256_norm": "d0341c858d6ad2c6"
+  },
+  {
+   "candidate": "src/replace/third_party/stb_image.h",
+   "c_lines": [
+    4464,
+    4466
+   ],
+   "reference": "gs/gs_renderer.cpp",
+   "r_lines": [
+    3673,
+    3678
+   ],
+   "tokens": 69,
+   "distinct_tokens": 7,
+   "sha256_norm": "d0341c858d6ad2c6"
+  },
+  {
+   "candidate": "src/replace/third_party/stb_image.h",
+   "c_lines": [
+    4295,
+    4298
+   ],
+   "reference": "gs/gs_renderer.cpp",
+   "r_lines": [
+    3673,
+    3678
+   ],
+   "tokens": 67,
+   "distinct_tokens": 7,
+   "sha256_norm": "82dcd67bd8f47684"
+  },
+  {
+   "candidate": "src/replace/third_party/stb_image.h",
+   "c_lines": [
+    4300,
+    4301
+   ],
+   "reference": "gs/gs_renderer.cpp",
+   "r_lines": [
+    3673,
+    3678
+   ],
+   "tokens": 67,
+   "distinct_tokens": 7,
+   "sha256_norm": "82dcd67bd8f47684"
+  },
+  {
+   "candidate": "src/replace/third_party/stb_image.h",
+   "c_lines": [
+    4306,
+    4307
+   ],
+   "reference": "gs/gs_renderer.cpp",
+   "r_lines": [
+    3673,
+    3678
+   ],
+   "tokens": 65,
+   "distinct_tokens": 7,
+   "sha256_norm": "576007043223c1b0"
+  },
+  {
+   "candidate": "src/gs_stream/gs_stream_protocol.h",
+   "c_lines": [
+    53,
+    75
+   ],
+   "reference": "gs/gs_registers.hpp",
+   "r_lines": [
+    535,
+    551
+   ],
+   "tokens": 64,
+   "distinct_tokens": 5,
+   "sha256_norm": "e2032f2bf9d82514"
+  },
+  {
+   "candidate": "src/hw_device_profile.hpp",
+   "c_lines": [
+    42,
+    52
+   ],
+   "reference": "gs/gs_registers_debug.hpp",
+   "r_lines": [
+    12,
+    24
+   ],
+   "tokens": 63,
+   "distinct_tokens": 11,
+   "sha256_norm": "ecc8d390dbe41696"
+  },
+  {
+   "candidate": "src/hw_present_transform.hpp",
+   "c_lines": [
+    47,
+    57
+   ],
+   "reference": "gs/gs_registers_debug.hpp",
+   "r_lines": [
+    12,
+    24
+   ],
+   "tokens": 63,
+   "distinct_tokens": 11,
+   "sha256_norm": "ecc8d390dbe41696"
+  },
+  {
+   "candidate": "src/shaders/core2_fill.comp",
+   "c_lines": [
+    38,
+    40
+   ],
+   "reference": "gs/gs_registers.hpp",
+   "r_lines": [
+    536,
+    551
+   ],
+   "tokens": 63,
+   "distinct_tokens": 4,
+   "sha256_norm": "22d13c5a8aefa4e8"
+  },
+  {
+   "candidate": "src/shaders/core2_fill.comp",
+   "c_lines": [
+    39,
+    41
+   ],
+   "reference": "gs/gs_registers.hpp",
+   "r_lines": [
+    536,
+    551
+   ],
+   "tokens": 63,
+   "distinct_tokens": 4,
+   "sha256_norm": "22d13c5a8aefa4e8"
+  },
+  {
+   "candidate": "src/cache/hw_cache.cpp",
+   "c_lines": [
+    56,
+    63
+   ],
+   "reference": "gs/gs_renderer.cpp",
+   "r_lines": [
+    2922,
+    2937
+   ],
+   "tokens": 62,
+   "distinct_tokens": 14,
+   "sha256_norm": "09b0668925ccb048"
+  },
+  {
+   "candidate": "src/decide/hw_gs_decide.cpp",
+   "c_lines": [
+    235,
+    242
+   ],
+   "reference": "gs/gs_renderer.cpp",
+   "r_lines": [
+    2922,
+    2937
+   ],
+   "tokens": 62,
+   "distinct_tokens": 14,
+   "sha256_norm": "09b0668925ccb048"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    2,
+    2
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    2,
+    3
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    3,
+    4
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    4,
+    5
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    5,
+    6
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    6,
+    7
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    7,
+    8
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    7,
+    8
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    8,
+    9
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    9,
+    10
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    10,
+    11
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    11,
+    12
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    12,
+    13
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    13,
+    13
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    13,
+    14
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    14,
+    15
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    15,
+    16
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    16,
+    17
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    17,
+    18
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    18,
+    19
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    18,
+    19
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    19,
+    20
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    20,
+    21
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    21,
+    22
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    22,
+    23
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    23,
+    24
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    24,
+    24
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    24,
+    25
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    25,
+    26
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    26,
+    27
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    27,
+    28
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    28,
+    29
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    29,
+    30
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    30,
+    30
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    30,
+    31
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    31,
+    32
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    32,
+    33
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    33,
+    34
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    34,
+    35
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    35,
+    36
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    35,
+    36
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    36,
+    37
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    37,
+    38
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    38,
+    39
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    39,
+    40
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    40,
+    41
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    41,
+    41
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    41,
+    42
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    42,
+    43
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    43,
+    44
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    44,
+    45
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    45,
+    46
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    46,
+    47
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    46,
+    47
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    47,
+    48
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    48,
+    49
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    49,
+    50
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    50,
+    51
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    51,
+    52
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    52,
+    52
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    52,
+    53
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    53,
+    54
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    54,
+    55
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    55,
+    56
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    56,
+    57
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    57,
+    58
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    58,
+    58
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    58,
+    59
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    59,
+    60
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    60,
+    61
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    61,
+    62
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    62,
+    63
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    63,
+    64
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    63,
+    64
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    64,
+    65
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    65,
+    66
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    66,
+    67
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    67,
+    68
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    68,
+    69
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    69,
+    69
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    69,
+    70
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    70,
+    71
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    71,
+    72
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    72,
+    73
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    73,
+    74
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    74,
+    75
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    74,
+    75
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    75,
+    76
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    76,
+    77
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    77,
+    78
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    78,
+    79
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    79,
+    80
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    80,
+    80
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    80,
+    81
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    81,
+    82
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    82,
+    83
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    83,
+    84
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    84,
+    85
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    85,
+    86
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    86,
+    86
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    86,
+    87
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    87,
+    88
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    88,
+    89
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    89,
+    90
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    90,
+    91
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    91,
+    92
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    91,
+    92
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    92,
+    93
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    93,
+    94
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    94,
+    95
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    95,
+    96
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    96,
+    97
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    97,
+    97
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    97,
+    98
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    98,
+    99
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    99,
+    100
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    100,
+    101
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    101,
+    102
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    102,
+    103
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    102,
+    103
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    103,
+    104
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    104,
+    105
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    105,
+    106
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    106,
+    107
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    107,
+    108
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    108,
+    108
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    108,
+    109
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    109,
+    110
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    110,
+    111
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    111,
+    112
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    112,
+    113
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    113,
+    114
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    114,
+    114
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    114,
+    115
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    115,
+    116
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    116,
+    117
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    117,
+    118
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    118,
+    119
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    119,
+    120
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    119,
+    120
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    120,
+    121
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    121,
+    122
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    122,
+    123
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    123,
+    124
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    124,
+    125
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    125,
+    125
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    125,
+    126
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    126,
+    127
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    127,
+    128
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    128,
+    129
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    129,
+    130
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    130,
+    131
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    130,
+    131
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    131,
+    132
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    132,
+    133
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    133,
+    134
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    134,
+    135
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    135,
+    136
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    136,
+    136
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    136,
+    137
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    137,
+    138
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    138,
+    139
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    139,
+    140
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    140,
+    141
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    141,
+    142
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    142,
+    142
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    142,
+    143
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    143,
+    144
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    144,
+    145
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    145,
+    146
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    146,
+    147
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    147,
+    148
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    147,
+    148
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    148,
+    149
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    149,
+    150
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    150,
+    151
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    151,
+    152
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    152,
+    153
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    153,
+    153
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    153,
+    154
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    154,
+    155
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    155,
+    156
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    156,
+    157
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    157,
+    158
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    158,
+    159
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    158,
+    159
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    159,
+    160
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    160,
+    161
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    161,
+    162
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    162,
+    163
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    163,
+    164
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    164,
+    164
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    164,
+    165
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    165,
+    166
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    166,
+    167
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    167,
+    168
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    168,
+    169
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    169,
+    170
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    170,
+    170
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    170,
+    171
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    171,
+    172
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    172,
+    173
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    173,
+    174
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    174,
+    175
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    175,
+    176
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    175,
+    176
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    176,
+    177
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    177,
+    178
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    178,
+    179
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    179,
+    180
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    180,
+    181
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    181,
+    181
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    181,
+    182
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    182,
+    183
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    183,
+    184
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    184,
+    185
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    185,
+    186
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    186,
+    187
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    186,
+    187
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    187,
+    188
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    188,
+    189
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    189,
+    190
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    190,
+    191
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    191,
+    192
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    192,
+    192
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    192,
+    193
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    193,
+    194
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    194,
+    195
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    195,
+    196
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    196,
+    197
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    197,
+    198
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    198,
+    198
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    198,
+    199
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    199,
+    200
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    200,
+    201
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    201,
+    202
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    202,
+    203
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    203,
+    204
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    203,
+    204
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    204,
+    205
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    205,
+    206
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    206,
+    207
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    207,
+    208
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    208,
+    209
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    209,
+    209
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    209,
+    210
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    210,
+    211
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    211,
+    212
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    212,
+    213
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    213,
+    214
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    214,
+    215
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    214,
+    215
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    215,
+    216
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    216,
+    217
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    217,
+    218
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    218,
+    219
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    219,
+    220
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    220,
+    220
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    220,
+    221
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    221,
+    222
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    222,
+    223
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    223,
+    224
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    224,
+    225
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    225,
+    226
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    226,
+    226
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    226,
+    227
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    227,
+    228
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    228,
+    229
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    229,
+    230
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    230,
+    231
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    231,
+    232
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    231,
+    232
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    232,
+    233
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    233,
+    234
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    234,
+    235
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    235,
+    236
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    236,
+    237
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    237,
+    237
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    237,
+    238
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    238,
+    239
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    239,
+    240
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    240,
+    241
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    241,
+    242
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    242,
+    243
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    242,
+    243
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    243,
+    244
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    244,
+    245
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    245,
+    246
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    246,
+    247
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    247,
+    248
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    248,
+    248
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    248,
+    249
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    249,
+    250
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    250,
+    251
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    251,
+    252
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    252,
+    253
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    253,
+    254
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    254,
+    254
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    254,
+    255
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    255,
+    256
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    256,
+    257
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    257,
+    258
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    258,
+    259
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    259,
+    260
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    259,
+    260
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    260,
+    261
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    261,
+    262
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    262,
+    263
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    263,
+    264
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    264,
+    265
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    265,
+    265
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    265,
+    266
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    266,
+    267
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    267,
+    268
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    268,
+    269
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    269,
+    270
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    270,
+    271
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    270,
+    271
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    271,
+    272
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    272,
+    273
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    273,
+    274
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    274,
+    275
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    275,
+    276
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    276,
+    276
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    276,
+    277
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    277,
+    278
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    278,
+    279
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    279,
+    280
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    280,
+    281
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    281,
+    282
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    282,
+    282
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    282,
+    283
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    283,
+    284
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    284,
+    285
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    285,
+    286
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    286,
+    287
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    287,
+    288
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    287,
+    288
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    288,
+    289
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    289,
+    290
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    290,
+    291
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    291,
+    292
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    292,
+    293
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    293,
+    293
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    293,
+    294
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    294,
+    295
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    295,
+    296
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    296,
+    297
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    297,
+    298
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    298,
+    299
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    298,
+    299
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    299,
+    300
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    300,
+    301
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    301,
+    302
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    302,
+    303
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    303,
+    304
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    304,
+    304
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    304,
+    305
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    305,
+    306
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    306,
+    307
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    307,
+    308
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    308,
+    309
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    309,
+    310
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    310,
+    310
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    310,
+    311
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    311,
+    312
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    312,
+    313
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    313,
+    314
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    314,
+    315
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    315,
+    316
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    315,
+    316
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    316,
+    317
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    317,
+    318
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    318,
+    319
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    319,
+    320
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    320,
+    321
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    321,
+    321
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    321,
+    322
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    322,
+    323
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    323,
+    324
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    324,
+    325
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    325,
+    326
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    326,
+    327
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    326,
+    327
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    327,
+    328
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    328,
+    329
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    329,
+    330
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    330,
+    331
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    331,
+    332
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    332,
+    332
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    332,
+    333
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    333,
+    334
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    334,
+    335
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    335,
+    336
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    336,
+    337
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    337,
+    338
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    338,
+    338
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    338,
+    339
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    339,
+    340
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    340,
+    341
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    341,
+    342
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    342,
+    343
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    343,
+    344
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    343,
+    344
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    344,
+    345
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    345,
+    346
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    346,
+    347
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    347,
+    348
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    348,
+    349
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    349,
+    349
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    349,
+    350
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    350,
+    351
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    351,
+    352
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    352,
+    353
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    353,
+    354
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    354,
+    355
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    354,
+    355
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    355,
+    356
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    356,
+    357
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    357,
+    358
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    358,
+    359
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    359,
+    360
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    360,
+    360
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    360,
+    361
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    361,
+    362
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    362,
+    363
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    363,
+    364
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    364,
+    365
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    365,
+    366
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    366,
+    366
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    366,
+    367
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    367,
+    368
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    368,
+    369
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    369,
+    370
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    370,
+    371
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    371,
+    372
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    371,
+    372
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    372,
+    373
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    373,
+    374
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    374,
+    375
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    375,
+    376
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    376,
+    377
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    377,
+    377
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    377,
+    378
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    378,
+    379
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    379,
+    380
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    380,
+    381
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    381,
+    382
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    382,
+    383
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    382,
+    383
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    383,
+    384
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    384,
+    385
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    385,
+    386
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    386,
+    387
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    387,
+    388
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    388,
+    388
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    388,
+    389
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    389,
+    390
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    390,
+    391
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    391,
+    392
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    392,
+    393
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    393,
+    394
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    394,
+    394
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    394,
+    395
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    395,
+    396
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    396,
+    397
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    397,
+    398
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    398,
+    399
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    399,
+    400
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    399,
+    400
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    400,
+    401
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    401,
+    402
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    402,
+    403
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    403,
+    404
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    404,
+    405
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    405,
+    405
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    405,
+    406
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    406,
+    407
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    407,
+    408
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    408,
+    409
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    409,
+    410
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    410,
+    411
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    410,
+    411
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    411,
+    412
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    412,
+    413
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    413,
+    414
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    414,
+    415
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    415,
+    416
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    416,
+    416
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    416,
+    417
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    417,
+    418
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    418,
+    419
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    419,
+    420
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    420,
+    421
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    421,
+    422
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    422,
+    422
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    422,
+    423
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    423,
+    424
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    424,
+    425
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    425,
+    426
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    426,
+    427
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    427,
+    428
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    427,
+    428
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    428,
+    429
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    429,
+    430
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    430,
+    431
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    431,
+    432
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    432,
+    433
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    433,
+    433
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    433,
+    434
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    434,
+    435
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    435,
+    436
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    436,
+    437
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    437,
+    438
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    438,
+    439
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    438,
+    439
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    439,
+    440
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    440,
+    441
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    441,
+    442
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    442,
+    443
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    443,
+    444
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    444,
+    444
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    444,
+    445
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    445,
+    446
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    446,
+    447
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    447,
+    448
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    448,
+    449
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    449,
+    450
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    450,
+    450
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    450,
+    451
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    451,
+    452
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    452,
+    453
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    453,
+    454
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    454,
+    455
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    455,
+    456
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    455,
+    456
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    456,
+    457
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    457,
+    458
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    458,
+    459
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    459,
+    460
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    460,
+    461
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    461,
+    461
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    461,
+    462
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    462,
+    463
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    463,
+    464
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    464,
+    465
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    465,
+    466
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    466,
+    467
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    466,
+    467
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    467,
+    468
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    468,
+    469
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    469,
+    470
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    470,
+    471
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    471,
+    472
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    472,
+    472
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    472,
+    473
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    473,
+    474
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    474,
+    475
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    475,
+    476
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    476,
+    477
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    477,
+    478
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    478,
+    478
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    478,
+    479
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    479,
+    480
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    480,
+    481
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    481,
+    482
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    482,
+    483
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    483,
+    484
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    483,
+    484
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    484,
+    485
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    485,
+    486
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    486,
+    487
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    487,
+    488
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    488,
+    489
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    489,
+    489
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    489,
+    490
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    490,
+    491
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    491,
+    492
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    492,
+    493
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    493,
+    494
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    494,
+    495
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    494,
+    495
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    495,
+    496
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    496,
+    497
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    497,
+    498
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    498,
+    499
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    499,
+    500
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    500,
+    500
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    500,
+    501
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    501,
+    502
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    502,
+    503
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    503,
+    504
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    504,
+    505
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    505,
+    506
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    506,
+    506
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    506,
+    507
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    507,
+    508
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    508,
+    509
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    509,
+    510
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    510,
+    511
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    511,
+    512
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    511,
+    512
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    512,
+    513
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    513,
+    514
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    514,
+    515
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    515,
+    516
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    516,
+    517
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    517,
+    517
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    517,
+    518
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    518,
+    519
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    519,
+    520
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    520,
+    521
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    521,
+    522
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    522,
+    523
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    522,
+    523
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    523,
+    524
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    524,
+    525
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    525,
+    526
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    526,
+    527
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    527,
+    528
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    528,
+    528
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    528,
+    529
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    529,
+    530
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    530,
+    531
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    531,
+    532
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    532,
+    533
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    533,
+    534
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    534,
+    534
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    534,
+    535
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    535,
+    536
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    536,
+    537
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    537,
+    538
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    538,
+    539
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    539,
+    540
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    539,
+    540
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    540,
+    541
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    541,
+    542
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    542,
+    543
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    543,
+    544
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    544,
+    545
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  },
+  {
+   "candidate": "profiles/gt4/known_shader_variants.inc",
+   "c_lines": [
+    545,
+    545
+   ],
+   "reference": "analog/shaders/filters.h",
+   "r_lines": [
+    122,
+    152
+   ],
+   "tokens": 61,
+   "distinct_tokens": 2,
+   "sha256_norm": "c6aac80aa977f2b5"
+  }
+ ],
+ "comment_hits": [],
+ "top_files": [
+  {
+   "file": "profiles/gt4/known_shader_variants.inc",
+   "tokens": 35904,
+   "covered": 35901,
+   "pct": 99.99
+  },
+  {
+   "file": "src/shaders/core2_fill.comp",
+   "tokens": 920,
+   "covered": 99,
+   "pct": 10.76
+  },
+  {
+   "file": "src/hw_present_transform.hpp",
+   "tokens": 690,
+   "covered": 63,
+   "pct": 9.13
+  },
+  {
+   "file": "src/hw_device_profile.hpp",
+   "tokens": 1580,
+   "covered": 63,
+   "pct": 3.99
+  },
+  {
+   "file": "src/gs_stream/gs_stream_protocol.h",
+   "tokens": 1692,
+   "covered": 64,
+   "pct": 3.78
+  },
+  {
+   "file": "src/replace/third_party/stb_image.h",
+   "tokens": 50974,
+   "covered": 1076,
+   "pct": 2.11
+  },
+  {
+   "file": "src/replace/third_party/xxhash.h",
+   "tokens": 24082,
+   "covered": 387,
+   "pct": 1.61
+  },
+  {
+   "file": "src/cache/hw_cache.cpp",
+   "tokens": 5162,
+   "covered": 62,
+   "pct": 1.2
+  },
+  {
+   "file": "src/decide/hw_gs_decide.cpp",
+   "tokens": 8320,
+   "covered": 62,
+   "pct": 0.75
+  },
+  {
+   "file": "src/frontend/tests/hw_m3_tests.cpp",
+   "tokens": 22154,
+   "covered": 78,
+   "pct": 0.35
+  },
+  {
+   "file": "examples/host/main.cpp",
+   "tokens": 1823,
+   "covered": 0,
+   "pct": 0.0
+  },
+  {
+   "file": "include/coregs/coregs.h",
+   "tokens": 1218,
+   "covered": 0,
+   "pct": 0.0
+  },
+  {
+   "file": "include/coregs/options.h",
+   "tokens": 608,
+   "covered": 0,
+   "pct": 0.0
+  },
+  {
+   "file": "include/coregs/profile.h",
+   "tokens": 241,
+   "covered": 0,
+   "pct": 0.0
+  },
+  {
+   "file": "profiles/gt4/flare_table.hpp",
+   "tokens": 702,
+   "covered": 0,
+   "pct": 0.0
+  },
+  {
+   "file": "profiles/gt4/flare_table_tests.cpp",
+   "tokens": 1170,
+   "covered": 0,
+   "pct": 0.0
+  },
+  {
+   "file": "profiles/gt4/gt4_profile.cpp",
+   "tokens": 370,
+   "covered": 0,
+   "pct": 0.0
+  },
+  {
+   "file": "profiles/gt4/gt4_profile.h",
+   "tokens": 112,
+   "covered": 0,
+   "pct": 0.0
+  },
+  {
+   "file": "profiles/gt4/patterns.cpp",
+   "tokens": 173,
+   "covered": 0,
+   "pct": 0.0
+  },
+  {
+   "file": "profiles/gt4/patterns.h",
+   "tokens": 77,
+   "covered": 0,
+   "pct": 0.0
+  },
+  {
+   "file": "profiles/gt4/patterns_tests.cpp",
+   "tokens": 326,
+   "covered": 0,
+   "pct": 0.0
+  },
+  {
+   "file": "src/hw_device_profile_fixture.cpp",
+   "tokens": 1448,
+   "covered": 0,
+   "pct": 0.0
+  },
+  {
+   "file": "src/hw_gs_backend.cpp",
+   "tokens": 16682,
+   "covered": 0,
+   "pct": 0.0
+  },
+  {
+   "file": "src/hw_gs_options.cpp",
+   "tokens": 3343,
+   "covered": 0,
+   "pct": 0.0
+  },
+  {
+   "file": "src/hw_gs_present_rect.hpp",
+   "tokens": 613,
+   "covered": 0,
+   "pct": 0.0
+  }
+ ]
+}

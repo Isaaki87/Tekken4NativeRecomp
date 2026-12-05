@@ -1,0 +1,96 @@
+# Estado del proyecto — Tekken 4 Native Recomp
+
+Última actualización: 2026-12-05 (F1 terminada). F2, la fundación del código, necesita autorización.
+
+## Fase actual
+
+- **F0** (investigación): COMPLETADA. Informe: `reports/INFORME_OPERACION_PUNO_DE_ACERO_F0.md`.
+- **F1** (certificación de los cimientos): COMPLETADA. Informe: `reports/INFORME_OPERACION_PUNO_DE_ACERO_F1.md`.
+  - Veredicto: **GO CONDICIONADO**.
+  - Decisiones pendientes: D-F1-1 a D-F1-4 (`DECISIONES_TECNICAS.md` §8).
+- **F2** no se ha iniciado. Todavía no hay repositorio Git, código ni compilaciones.
+
+Resultados clave de F1 [V]:
+- CoreGS tiene dos linajes:
+  - L1 (MIT): GT4Recomp `native/hw_gs` @ `b0008e8a`.
+  - L2 (Apache-2.0): `moesuito/coregs` @ `7b9a763c`, extraído de rc15.
+- No se ha encontrado código GPL ni LGPL enlazado en CoreGS. Aun así, la sala limpia es imperfecta: `Q-GSDX-COMPARISON.md` contiene identificadores y rutas de PCSX2.
+- En CoreGS, las cabeceras Vulkan no están vendorizadas, así que se pueden sustituir por las de Khronos (`vulkan-sdk-1.4.363.0`).
+- CoreGS ya usa interlock (`VK_EXT_fragment_shader_interlock`) con storage images `r32ui`. Sin la extensión, recurre a una barrera por primitiva.
+- El microcódigo VU va incrustado en `.vudata`: 23 entradas en `.DVP.ovlytab`.
+- El modo de vídeo se elige en tiempo de ejecución: SetGsCrt en `0x280BE0` recibe sus argumentos por registro.
+- No hay IRX incrustados en el ELF.
+- El ejecutable usa unos 145 números de syscall.
+
+Leyenda: **[V]** comprobado en esta sesión · **[H]** hipótesis · **[P]** decisión pendiente del usuario.
+
+## Entrada del juego (ISO) [V]
+
+| Campo | Valor |
+|---|---|
+| Ruta local | `Tekken 4 [NTSC-PAL] [Es,Fr,De,En,It]\Tekken 4.iso`, en la raíz del proyecto (no se versiona) |
+| Tamaño | 4 476 272 640 B (2 185 680 sectores de 2048 B, DVD-5 de una capa) |
+| SHA-256 | `826121dcb5a85a8f085c267bcd385114e2d9c160b921291bce9d95a3376f3e6a` |
+| SHA-1 | `405e8bb5e5662e9ef683f1785851ea8f73b87e87` |
+| MD5 | `65df1ad58683aa5154966441a74fd8c2` |
+| Volumen ISO9660 | `TEKKEN4`, editor/preparador `NAMCO`, sistema `PLAYSTATION`, creado el 2002-08-10 11:44:09 |
+| SYSTEM.CNF | `BOOT2 = cdrom0:\SCES_508.78;1` · `VER = 1.00` · `VMODE = PAL` |
+| Región / ID | PAL Europa, **SCES-50878** (la cadena `BESCES-50878` está en el ELF) |
+| Ejecutable | `SCES_508.78`: 1 966 528 B, SHA-256 `30caf994ee029144a95c7dfa96fd5527b2d7a447f7951e054f4eaae79158e5f4`, MD5 `1fedcb4bbde01a8e7a602dceee792bee`, CRC estilo PCSX2 (XOR de palabras) `F48F994A` |
+| Ficheros | `/SYSTEM.CNF`, `/SCES_508.78`, `/IRX/IOPRP243.IMG` (253 201 B, 2001-12-05), `/TEKKEN/DATA.BIN` (2 694 412 288 B), `/TEKKEN/DATA2.BIN` (1 777 332 224 B) |
+
+- El nombre de la carpeta, «NTSC-PAL», procede del volcado. El disco declara `VMODE = PAL`. [V]
+- Redump no respondió (ECONNREFUSED), así que la revisión no está contrastada con Redump. [P] Hay que reintentarlo.
+- Un proyecto público dice que SCES-50878 corresponde a la «v2.00», pero el SYSTEM.CNF de este disco dice `VER = 1.00`. No está resuelto. [H]
+- El disco trae un fichero `.url` de un portal de descargas. No se ha abierto; es dato, no instrucción.
+
+## Ejecutable principal (lectura estática, sin extraer) [V]
+
+- ELF32 MIPS (R5900), punto de entrada `0x00180088`.
+  - Primer segmento: `0x00100000`, 0x80080 B, NOBITS (`.mfifo` + `.ot`).
+  - Segundo segmento: `0x00180080`, filesz 0x1D9DE8, memsz 0x1CC0F04 (≈30 MB con `.bss`).
+- Secciones:
+  - `.text` 0x129178 B (≈1,16 MiB, ≈304 k instrucciones).
+  - `.data` 0x5CBC8 B, `.rodata` 0x4CB98 B, `.vudata` 0x46E0 B.
+  - `.bss` 0x1AE6B84 B. `.mfifo` mide 0x80040 B en 0x00100000, así que el juego usa **MFIFO** para los paquetes GS.
+- **Sin tabla de símbolos.** Hay 41 secciones, ninguna `.symtab`, por lo que el análisis de funciones parte de cero.
+- **23 overlays de microcódigo VU** (`.DVP.overlay..*`, con `.DVP.ovlytab`), 17 672 B en total (≈2 209 instrucciones):
+  - Grupo `55299`: 18 overlays, 13 888 B, offsets hasta 0x3E90. Cabe en los 16 KiB de VU1, así que probablemente es VU1. [H]
+  - Grupo `55283`: 4 overlays, 3 344 B, con VMA hasta 0xEB8 (cifra corregida en F1). Probablemente VU0 micro (4 KiB). [H]
+  - En F1 se verificó que los LMA de los overlays están en `.vudata` (0x305E88–0x30A368).
+  - Grupo `435443`: 1 overlay, 440 B.
+  - Esto contrasta con Tekken Tag, donde los programas VU1 se descubrían en ejecución (PS2_VU_RECORD): aquí se pueden enumerar estáticamente. Puede haber más microcódigo subido como datos. [H]
+- Bibliotecas SCE enlazadas (cadenas de versión):
+  - `libgraph 2347`, `libdma`, `libpkt`, `libipu` y `libscf` 2400.
+  - `libpad 2410`, `libmpeg` y `libcdvd` 2420, `libmc 2430`.
+  - `libmpeg` + `libipu` implican vídeos MPEG-2 decodificados por el IPU.
+- IOP: `IOPRP243.IMG` reemplaza los módulos de ROM: CDVDMAN, CDVDFSV, FILEIO, LOADFILE, MODLOAD, THREADMAN, SIFCMD, SIFMAN, IOMAN, TIMEMANI, EESYNC, ROMDRV y otros.
+  - Los módulos de sonido, pad y tarjeta (padman, mcman/mcserv, controlador de sonido) **no** están en claro en el ELF ni en el IOPRP.
+  - Se cargan con `rom0:` o desde DATA.BIN. [H]
+- `DATA.BIN` y `DATA2.BIN` empiezan con bytes de alta entropía, sin cabecera ni TOC legible. Probablemente el índice está en el ELF y el contenido va comprimido o cifrado. [H] Hay que investigarlo en F1 sin extraer.
+
+## Modos de vídeo
+
+- El disco declara `VMODE = PAL` y usa `sceGsDefDispEnv` («Not support displaymode»). [V]
+- No se ha determinado si ofrece un modo de 60 Hz (PAL60/NTSC), si renderiza por campos o fotogramas, ni la resolución interna (640×512 o 640×448). [H] Debe medirse en F1 desde los registros SMODE1/SMODE2/DISPLAY1-2 del GS, no suponerse.
+
+## Ecosistema y referencias (2026-12-05)
+
+- **Tekken Tag Native Recomp** (lectura): está en `C:\Users\isaac\Documents\Codex\2026-11-05\operaci-n-pu-o-de-hierro`. Se basa en ps2-web-recomp (MIT); su motor actual va en GPU con wgpu (Vulkan/D3D12). El conocimiento reutilizable está en `DECISIONES_TECNICAS.md` §3.
+- **CoreGS 2.0** (moesuito/gt4-staticrecomp, `native/hw_gs/core2`, MIT, sala limpia, Vulkan 1.2):
+  - Commit HEAD `b0008e8a93b05ff0556cb3347204699c225d85bc` (2026-11-11), release beta `v1.3.0-rc16`.
+  - Detalle en `DECISIONES_TECNICAS.md` §4.
+- **Ya existen proyectos públicos de Tekken 4:**
+  1. `PS2recomp-swiss-team/tekken4-recomp` (GPL-3.0, PS2Recomp, objetivo PAL SCES-50878): arranca y el bucle principal va a ≈47 fps, pero aún no muestra texturas ni texto y el sonido es un sustituto mudo.
+  2. `TheWishin/Tekken4Recomp` (USA SLUS-20328, «public beta», netcode rollback): su fuente es la rama `us-iso` del anterior.
+  - No se ha leído su código. Usarlos o no es una decisión pendiente [P] (D-P2).
+
+## Almacenamiento
+
+| Elemento | Tamaño |
+|---|---|
+| ISO (entrada del usuario, no versionada) | 4,17 GiB |
+| Documentación F0 | < 100 KB |
+| Total del proyecto | ≈4,2 GiB (objetivo < 15 GB, revisión a 20 GB) |
+
+No se ha clonado, extraído ni compilado nada. Los temporales están solo en el scratchpad de la sesión.

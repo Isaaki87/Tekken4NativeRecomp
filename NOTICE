@@ -1,0 +1,23 @@
+Tekken 4 Native Recomp
+
+Copyright 2026 Tekken 4 Native Recomp contributors. Own code licensed under the Apache License,
+Version 2.0 (LICENSE).
+
+Tekken 4 is a trademark and copyrighted work of Bandai Namco Entertainment. This project is not
+affiliated with or endorsed by Bandai Namco or Sony Interactive Entertainment. It contains no game
+data: users supply their own disc image.
+
+Components (pinned in deps.lock.json; fetched, not vendored)
+-----------------------------------------------------------
+
+- IronGS (irongs/, submodule): Apache-2.0, fork of CoreGS (moesuito/coregs @ 7b9a763c), with the MIT
+  notice of its GT4Recomp lineage. See irongs/NOTICE and irongs/IRONGS.md.
+- ps2-web-recomp (snuri00/ps2-web-recomp @ d8a0a452): MIT, Copyright (c) 2026 Samir Nuri. Static
+  recompiler and runtime. runtime/src/ipu/tables.hpp is BSD-2-Clause (Play!), with its NOTICE.
+  Any binary that includes the runtime must reproduce both notices.
+- Khronos Vulkan-Headers (vulkan-sdk-1.4.363.0): Apache-2.0 OR MIT. Build only.
+- glslang 16.7.0 (release binaries): BSD-3/BSD-2/MIT/Apache-2.0; build tool, not linked.
+- SDL3 (planned, release-3.4.22): Zlib.
+
+PCSX2 is used only as an external reference (pictures), never as code. No GPL code is part of this
+project.
