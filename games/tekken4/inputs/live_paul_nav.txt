@@ -1,0 +1,11 @@
+# F5: arcade_paul navigation only (the fight presses go through the live-input path, live_paul_fight.txt)
+--press 150:cross    # video-mode selector: PAL50 (default cursor)
+--press 300:cross    # "Starting game under normal display mode" notice
+--press 800:start    # skip the intro video
+--press 880:cross    # "Set game difficulty" (first boot)
+--press 970:down     # Mode Select: Story Battle -> Arcade
+--press 1000:cross
+--press 1130:right   # Choose Your Fighter: two to the right
+--press 1150:right
+--press 1180:cross
+--press 1280:cross

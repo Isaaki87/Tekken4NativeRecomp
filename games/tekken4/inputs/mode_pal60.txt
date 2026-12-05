@@ -1,0 +1,12 @@
+# F5.5: boot selector -> pal60, confirm "Start game? Yes", then the Arcade route to the first fight (Kazuya vs Marduk)
+--press 120:down
+--press 150:cross
+--press 250:left    # Start game? -> Yes
+--press 300:cross
+--press 900:start   # skip the intro video
+--press 1000:cross  # Set game difficulty
+--press 1100:down   # Mode Select -> Arcade
+--press 1140:cross
+--press 1240:cross  # Arcade
+--press 1360:cross  # Kazuya
+--press 1480:cross

@@ -7,7 +7,19 @@ Antes de empezar:
 - Actualiza este archivo después de cada avance significativo.
 - No hagas copias de estos documentos.
 
-## Última entrada — 2026-12-05 (Claude 2, cierre de F4)
+## Última entrada — 2026-12-05 (Claude 2, F5 EN CURSO: integración de IronGS)
+
+**Tarea actual:** F5 «Integración de IronGS Vulkan» (AUTORIZADA por el usuario). Mandato completo: F5.1–F5.9 y 14 criterios GO; informe único `reports/INFORME_OPERACION_PUNO_DE_ACERO_F5.md`.
+
+**Hecho:** F5.1 auditada y documentada (D-F5-1). Parche 0003 (observador GS genérico, D-F5-2) fijado en `deps.lock.json`; SDL3 `release-3.4.22` fijado y descargado (`deps/SDL3`). Host `native/` (`t4native`, D-F5-3). `build_runtime.py` compila `ps2run` + `t4native` desde `native/CMakeLists.txt` (el antiguo `build/runtime` se borró: estaba configurado desde otro árbol). `run_diag.py --gs irongs|both [--window] [--expect-sim lock]`.
+
+**Pendiente (orden):** compilar → arranque con IronGS (ventana) → recorrido completo → modos de vídeo → audio → rendimiento → referencias de software repetidas con el `ps2run` nuevo (debe dar MATCH: el parche 0003 no cambia nada sin observador) → locks Vulkan → recuperación → informe.
+
+**Procesos:** ninguno de larga duración salvo la compilación (`build/build_runtime.out`).
+
+---
+
+## Entrada anterior — 2026-12-05 (Claude 2, cierre de F4)
 
 **Tarea actual:** F4 «Primer combate nativo». **CERRADA, GO para F5.** F5 NO iniciada: necesita autorización del usuario. Vulkan no activado; IronGS (`5aac648`) e IronRender intactos.
 

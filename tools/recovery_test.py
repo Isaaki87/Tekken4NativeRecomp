@@ -7,14 +7,17 @@
 
 Steps: clone with submodules -> check revisions (main and IronGS) -> bootstrap -> fetch_deps (pinned,
 verified) -> disc verify + extract-elf from the image BY PATH (never copied) -> build and test IronGS
--> build the recompiler -> regenerate and compare with games/tekken4/generated.lock.json -> link the
-native diagnostic executable and replay games/tekken4/diag.lock.json from the ELF entry -> look for
+-> build the recompiler -> regenerate and compare with games/tekken4/generated.lock.json -> link ps2run
+and t4native (runtime + IronGS + SDL3, one tree) and replay games/tekken4/diag.lock.json, the F4 combat
+references (software GS) and the F5 IronGS references (Vulkan, headless) from the ELF entry -> look for
 absolute paths of this machine in the clone -> measure disk -> delete the directory (unless --keep).
 Exit 0 only if every step passed. The log of the run is logs/recovery_test-<ts>.log of THIS checkout."""
 import argparse, datetime, os, re, shutil, stat, subprocess, sys, tempfile
 import t4lib as L
 
 
+# F5: IronGS (Vulkan) references replayed with t4native (headless) on a machine with a Vulkan device.
+VULKAN_LOCKS = ('games/tekken4/vulkan/diag.lock.json', 'games/tekken4/vulkan/combat.lock.json')
 COMBAT_LOCKS = ('games/tekken4/combat.lock.json', 'games/tekken4/combat_paul.lock.json', 'games/tekken4/practice.lock.json')
 
 
@@ -34,6 +37,7 @@ def main():
     ap.add_argument('--keep', action='store_true')
     ap.add_argument('--quick-tests', action='store_true', help='IronGS: CPU tests only (no GPU fixtures)')
     ap.add_argument('--no-combat', action='store_true', help='skip the F4 combat references (games/tekken4/combat*.lock.json)')
+    ap.add_argument('--no-vulkan', action='store_true', help='skip the IronGS (Vulkan) references (no Vulkan device)')
     a = ap.parse_args()
     L.start('recovery_test')
     url = a.url or subprocess.run(['git', '-C', L.ROOT, 'remote', 'get-url', 'origin'], capture_output=True, text=True).stdout.strip()
@@ -84,20 +88,23 @@ def main():
         L.run([py, T('build_runtime.py')], cwd=clone)
         L.run([py, T('run_diag.py'), '--iso', a.iso, '--label', 'recovery', '--expect', 'games/tekken4/diag.lock.json'], cwd=clone)
         # F4: replay the combat references from the ELF entry with their input scripts, in parallel.
-        if not a.no_combat:
+        jobs = [] if a.no_combat else [(lock, False) for lock in COMBAT_LOCKS]
+        jobs += [] if a.no_vulkan else [(lock, True) for lock in VULKAN_LOCKS]
+        if jobs:
             procs = []
-            for lock in COMBAT_LOCKS:
+            for lock, vk in jobs:
                 info = L.load_json(lock)
-                cmd = [py, T('run_diag.py'), '--iso', a.iso, '--label', 'recovery_' + os.path.basename(lock).split('.')[0],
-                       '--script', info['script'], '--frames', str(info['frames']), '--frame-every', str(info['frame_every']),
-                       '--expect', lock, '--timeout', '3500']
+                cmd = [py, T('run_diag.py'), '--iso', a.iso, '--label', ('recovery_vk_' if vk else 'recovery_') + os.path.basename(lock).split('.')[0],
+                       '--frames', str(info['frames']), '--frame-every', str(info['frame_every']), '--timeout', '3500']
+                cmd += ['--script', info['script']] if info.get('script') else []
+                cmd += ['--gs', 'irongs', '--expect-vk', lock] if vk else ['--expect', lock]
                 L.log('start: %s' % ' '.join(cmd[1:]))
                 procs.append((lock, subprocess.Popen(cmd, cwd=clone, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                                                      text=True, encoding='utf-8', errors='replace')))
             failed = []
             for lock, p in procs:
                 out = p.communicate()[0]
-                verdict = next((l for l in out.splitlines() if 'compared with' in l), 'no comparison')
+                verdict = next((l for l in out.splitlines() if 'compared with' in l or 'IronGS reference' in l), 'no comparison')
                 L.log('%s: exit %d, %s' % (lock, p.returncode, verdict.split(' ', 1)[-1]))
                 if p.returncode != 0:
                     failed.append(lock)
@@ -122,7 +129,7 @@ def main():
         # The clone must not need anything of this machine outside itself.
         pat = re.compile(re.escape(os.path.abspath(L.ROOT)).replace(r'\\', r'[\\/]'), re.I)
         hits = []
-        for sub in ('tools', 'games', 'irongs', 'deps.lock.json', 'toolchain.lock.json'):
+        for sub in ('tools', 'games', 'irongs', 'native', 'patches', 'deps.lock.json', 'toolchain.lock.json'):
             base = os.path.join(clone, sub)
             for dp, dn, fn in (os.walk(base) if os.path.isdir(base) else [(clone, [], [sub])]):
                 dn[:] = [d for d in dn if d != '.git']

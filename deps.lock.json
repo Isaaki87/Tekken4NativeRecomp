@@ -18,6 +18,11 @@
           "file": "patches/ps2-web-recomp/0002-ipu-idec-start-code-after-mbai.patch",
           "sha256": "3eb82171d4e3792504f459a29e1bd472bd23d25fc584bd4e458781e1de36c4a8",
           "why": "F4: IPU IDEC ends the slice when a start code follows the macroblock address increment (124 'bad code' per menu pass; docs/DECISIONES_TECNICAS.md D-F4-6)"
+        },
+        {
+          "file": "patches/ps2-web-recomp/0003-gs-observer-hook.patch",
+          "sha256": "dc4413761ff2dc3a328fb07c1cb8a74bb74dd9e746e9d1262d4d6ee155a67c28",
+          "why": "F5: generic GS observer (GIF bytes in order, privileged writes, SetGsCrt, VBlank, LOCAL->HOST answer) so a second GS backend such as IronGS can draw; the runtime keeps every guest-visible GS behaviour (docs/DECISIONES_TECNICAS.md D-F5-1)"
         }
       ]
     },
@@ -29,6 +34,15 @@
       "dest": "deps/Vulkan-Headers",
       "license": "Apache-2.0 OR MIT",
       "role": "official Khronos headers for IronGS (build only)"
+    },
+    {
+      "name": "SDL3",
+      "url": "https://github.com/libsdl-org/SDL.git",
+      "ref": "release-3.4.22",
+      "commit": "4efb4a0d95e8187a77f2574d197e6843e483c5bf",
+      "license": "Zlib",
+      "role": "window, Vulkan surface host, keyboard and gamepad of the native host t4native (F5); built from source as a static library",
+      "dest": "deps/SDL3"
     }
   ],
   "archives": [
@@ -65,16 +79,6 @@
       "tool": "bin/glslang.exe",
       "license": "see windows entry",
       "role": "Windows on ARM64 build"
-    }
-  ],
-  "planned_not_fetched_in_f2": [
-    {
-      "name": "SDL3",
-      "url": "https://github.com/libsdl-org/SDL.git",
-      "ref": "release-3.4.22",
-      "commit": "4efb4a0d95e8187a77f2574d197e6843e483c5bf",
-      "license": "Zlib",
-      "role": "window, input and audio of the native host (F3+)"
     }
   ],
   "submodules": [

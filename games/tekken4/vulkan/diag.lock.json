@@ -1,0 +1,28 @@
+{
+  "_comment": "IronGS (Vulkan) reference (tools/run_diag.py --gs irongs): simulation counters exact, per frame a 4x4 grid of RGB means (hex, 48 bytes: statistics, not an image) compared within a tolerance. No game output.",
+  "gs": "irongs",
+  "device": "NVIDIA GeForce RTX 4080 SUPER",
+  "frames": 600,
+  "ee_cycles": 3538947437,
+  "frame_every": 100,
+  "faults": {
+    "unhandled_syscall": 0,
+    "unmapped_access": 0,
+    "iop_unknown_instruction": 0,
+    "ipu_unimplemented": 0,
+    "vu1_cmsar1_unimplemented": 0,
+    "missing_code": 0,
+    "iop_fault": 0,
+    "vif_unknown_command": 0,
+    "ipu_bad_code": 0
+  },
+  "translation_misses": 0,
+  "frame_grid4": {
+    "frame_00100.ppm": "000000000000000000000000481e0a542a15542a15481e09461700512810502810461700000000000000000000000000",
+    "frame_00200.ppm": "000000000000000000000000481e0a542a15542a15481e09461700512810502810461700000000000000000000000000",
+    "frame_00300.ppm": "000000000000000000000000481e0a542a15542a15481e09461700512810502810461700000000000000000000000000",
+    "frame_00400.ppm": "000000000000000000000000481e0a542a15542a15481e09461700512810502810461700000000000000000000000000",
+    "frame_00500.ppm": "000000000000000000000000481e0a542a15542a15481e09461700512810502810461700000000000000000000000000",
+    "frame_00600.ppm": "000000000000000000000000481e0a542a15542a15481e09461700512810502810461700000000000000000000000000"
+  }
+}

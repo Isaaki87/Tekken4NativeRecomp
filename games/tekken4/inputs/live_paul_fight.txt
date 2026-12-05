@@ -1,0 +1,21 @@
+# F5: the Paul fight presses of arcade_paul_attack.txt, fed as virtual keyboard keys through t4native's live-input path (T4_INPUT_TEST)
+--press 1900:square
+--press 1925:triangle
+--press 1950:cross
+--press 1975:circle
+--press 2000:square+triangle
+--press 2025:right
+--press 2050:cross+circle
+--press 2075:left
+--press 2100:square
+--press 2125:triangle
+--press 2150:cross
+--press 2175:circle
+--press 2200:square+triangle
+--press 2225:right
+--press 2250:cross+circle
+--press 2275:left
+--press 2300:square
+--press 2325:triangle
+--press 2350:cross
+--press 2375:circle
