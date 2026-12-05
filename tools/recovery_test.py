@@ -63,6 +63,22 @@ def main():
         L.run(bargs, cwd=clone)
         L.run([py, T('build_recomp.py')], cwd=clone)
         L.run([py, T('gen_recomp.py'), '--check-determinism'], cwd=clone)
+        # Regenerables: the SPIR-V the clone compiled must equal this checkout's (when it has a build).
+        def spv_hash(root):
+            d = os.path.join(root, 'build', 'irongs', 'src', 'shaders')
+            if not os.path.isdir(d):
+                return None
+            import hashlib
+            h = hashlib.sha256()
+            names = sorted(n for n in os.listdir(d) if n.endswith('.spv'))
+            for n in names:
+                h.update(n.encode() + b'\x00' + L.sha256_file(os.path.join(d, n)).encode())
+            return h.hexdigest(), len(names)
+        mine, theirs = spv_hash(L.ROOT), spv_hash(clone)
+        L.log('IronGS SPIR-V clone %s, this checkout %s -> %s' % (theirs, mine, 'n/a' if not mine else
+                                                                ('IDENTICAL' if mine == theirs else 'DIFFERENT')))
+        if mine and mine != theirs:
+            L.fail('the clone compiled different SPIR-V')
         # The clone must not need anything of this machine outside itself.
         pat = re.compile(re.escape(os.path.abspath(L.ROOT)).replace(r'\\', r'[\\/]'), re.I)
         hits = []
