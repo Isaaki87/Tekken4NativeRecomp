@@ -7,7 +7,8 @@ Static recompilation of **Tekken 4 (PAL, SCES-50878, version 1.00)** for PC, wit
 translated code, no saves or captures. You need your own copy of the disc; the tools read it by path
 and check it against `games/tekken4/iso.lock.json`.
 
-Status: foundation (F2). The game does not boot yet. See `docs/ESTADO_PROYECTO.md`.
+Status: F3 (native runtime). The translated game runs headless from the ELF entry to its display-mode menu
+with the runtime's diagnostic software GS; IronGS is not wired in yet. See `docs/ESTADO_PROYECTO.md`.
 
 ## Rebuild from a clean machine
 
@@ -23,6 +24,9 @@ python tools/disc.py extract-elf --iso <Tekken 4.iso>  # only the boot ELF, into
 python tools/build_irongs.py                         # IronGS + CTest (serial)
 python tools/build_recomp.py                         # eerecomp / vurecomp (ps2-web-recomp, pinned)
 python tools/gen_recomp.py --check-determinism       # generated/tekken4, compared with the lock
+python tools/build_runtime.py                        # native diagnostic executable (build/runtime/ps2run)
+python tools/run_diag.py --iso <Tekken 4.iso> --expect games/tekken4/diag.lock.json  # controlled run from the ELF entry
+python tools/vu_overlays.py list                     # VU microcode packets of the ELF
 python tools/clean.py                                # remove build/ and generated/
 python tools/recovery_test.py --iso <Tekken 4.iso>   # all of the above from GitHub in a temp dir
 ```

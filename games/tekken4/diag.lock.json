@@ -1,0 +1,24 @@
+{
+  "_comment": "Reference diagnostic run (tools/run_diag.py): hashes and counters only, no game output.",
+  "frames": 600,
+  "ee_cycles": 3538947437,
+  "frame_every": 100,
+  "frame_sha256": {
+    "frame_00100.ppm": "8f535a2e3c6366d1dadf173a9c4b7f1b9d0003230322ea62379777ae97537006",
+    "frame_00200.ppm": "8f535a2e3c6366d1dadf173a9c4b7f1b9d0003230322ea62379777ae97537006",
+    "frame_00300.ppm": "8f535a2e3c6366d1dadf173a9c4b7f1b9d0003230322ea62379777ae97537006",
+    "frame_00400.ppm": "8f535a2e3c6366d1dadf173a9c4b7f1b9d0003230322ea62379777ae97537006",
+    "frame_00500.ppm": "8f535a2e3c6366d1dadf173a9c4b7f1b9d0003230322ea62379777ae97537006",
+    "frame_00600.ppm": "8f535a2e3c6366d1dadf173a9c4b7f1b9d0003230322ea62379777ae97537006"
+  },
+  "faults": {
+    "unhandled_syscall": 0,
+    "unmapped_access": 0,
+    "iop_unknown_instruction": 0,
+    "ipu_unimplemented": 0,
+    "vu1_cmsar1_unimplemented": 0,
+    "missing_code": 0,
+    "iop_fault": 0
+  },
+  "translation_misses": 0
+}

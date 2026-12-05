@@ -7,7 +7,8 @@
 
 Steps: clone with submodules -> check revisions (main and IronGS) -> bootstrap -> fetch_deps (pinned,
 verified) -> disc verify + extract-elf from the image BY PATH (never copied) -> build and test IronGS
--> build the recompiler -> regenerate and compare with games/tekken4/generated.lock.json -> look for
+-> build the recompiler -> regenerate and compare with games/tekken4/generated.lock.json -> link the
+native diagnostic executable and replay games/tekken4/diag.lock.json from the ELF entry -> look for
 absolute paths of this machine in the clone -> measure disk -> delete the directory (unless --keep).
 Exit 0 only if every step passed. The log of the run is logs/recovery_test-<ts>.log of THIS checkout."""
 import argparse, datetime, os, re, shutil, stat, subprocess, sys, tempfile
@@ -63,6 +64,9 @@ def main():
         L.run(bargs, cwd=clone)
         L.run([py, T('build_recomp.py')], cwd=clone)
         L.run([py, T('gen_recomp.py'), '--check-determinism'], cwd=clone)
+        # F3: link the native diagnostic executable and replay the reference run from the ELF entry.
+        L.run([py, T('build_runtime.py')], cwd=clone)
+        L.run([py, T('run_diag.py'), '--iso', a.iso, '--label', 'recovery', '--expect', 'games/tekken4/diag.lock.json'], cwd=clone)
         # Regenerables: the SPIR-V the clone compiled must equal this checkout's (when it has a build).
         def spv_hash(root):
             d = os.path.join(root, 'build', 'irongs', 'src', 'shaders')
