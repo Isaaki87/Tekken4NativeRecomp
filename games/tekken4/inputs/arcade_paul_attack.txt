@@ -1,0 +1,32 @@
+# F4: deterministic input from boot (PAL50) to an Arcade fight: Paul (cursor right x2 from Kazuya) vs Marduk, Stage 1.
+# Frames are absolute guest frames from the ELF entry. Player 1 punches and kicks during the fight.
+--press 150:cross    # video-mode selector: PAL50 (default cursor)
+--press 300:cross    # "Starting game under normal display mode" notice
+--press 800:start    # skip the intro video
+--press 880:cross    # "Set game difficulty" (first boot)
+--press 970:down     # Mode Select: Story Battle -> Arcade
+--press 1000:cross
+--press 1130:right   # Choose Your Fighter: two to the right
+--press 1150:right
+--press 1180:cross
+--press 1280:cross
+--press 1900:square
+--press 1925:triangle
+--press 1950:cross
+--press 1975:circle
+--press 2000:square+triangle
+--press 2025:right
+--press 2050:cross+circle
+--press 2075:left
+--press 2100:square
+--press 2125:triangle
+--press 2150:cross
+--press 2175:circle
+--press 2200:square+triangle
+--press 2225:right
+--press 2250:cross+circle
+--press 2275:left
+--press 2300:square
+--press 2325:triangle
+--press 2350:cross
+--press 2375:circle

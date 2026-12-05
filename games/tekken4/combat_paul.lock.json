@@ -1,0 +1,43 @@
+{
+  "_comment": "F4 combat reference 2 (tools/run_diag.py --script games/tekken4/inputs/arcade_paul_attack.txt --frames 2400 --frame-every 100): boot PAL50 -> Arcade -> Paul vs Marduk, Stage 1, player 1 attacking. Hashes and counters only, no game output.",
+  "frames": 2400,
+  "ee_cycles": 14155790758,
+  "frame_every": 100,
+  "frame_sha256": {
+    "frame_00100.ppm": "cdbb20b5531c193ad6f0222094564cc6cd57796379ffe1ee42fbe4e8349fa301",
+    "frame_00200.ppm": "e7e7d02a194ba5ca1ea0ec449343140fd7687f6c9d6d1cb02b42007118e12061",
+    "frame_00300.ppm": "e7e7d02a194ba5ca1ea0ec449343140fd7687f6c9d6d1cb02b42007118e12061",
+    "frame_00400.ppm": "2388c1a47badf16f381fd20ecebe50bc02c23c39cc5f3a2f7caab22440a02bfc",
+    "frame_00500.ppm": "2388c1a47badf16f381fd20ecebe50bc02c23c39cc5f3a2f7caab22440a02bfc",
+    "frame_00600.ppm": "0107cd48138a4c5fb346ec77555d5570daa114b67aabf4390242a14fe7b0d28a",
+    "frame_00700.ppm": "2d6a5a5fe8c1670433f2c4190e9d6db98cc8c4d184b67f7ce22b718cf8ac7c9c",
+    "frame_00800.ppm": "055b6a726ac58c9f274375004cc6c1215666a4165dc8de46c2a05e691dac5e3e",
+    "frame_00900.ppm": "081122dfc36bd169377bfc0bbe89fd23dfdb93d0955aeaffc45549c5eac27367",
+    "frame_01000.ppm": "cb73e3050f4851fa2e635478a708f84c4bfa26de3d601ca15f3dd29aa4e73298",
+    "frame_01100.ppm": "aff823b2e3e3feaf065fa4dad1d3115b3b526558a6b394338845886b3552d106",
+    "frame_01200.ppm": "eaadb4d26133541617c9a1e42a55f71dc57bb32f756632e4fcc46dad72bbf585",
+    "frame_01300.ppm": "aa2bcb4976b43385174ce3fa7da444c233fda861a1b2ce6056291bfdac76832a",
+    "frame_01400.ppm": "78efcc3d241e23d0acd0cbbd519bbc2e9adb5b5e17de08e4519281b3df940aac",
+    "frame_01500.ppm": "0e9ed4bdaf4c31b0c627c54f620c78488476d0d47849581fbd3af1a91e4e401b",
+    "frame_01600.ppm": "382e86fa7c7355b1b707667dbc3832c2630fccf0efa52b2ec41d06ba8c329a17",
+    "frame_01700.ppm": "ce2a9f780bcded1ffd849f221bad3b8200bcf648d1d4b8e29c59a3479bf2932c",
+    "frame_01800.ppm": "2dd7f226554b973e9069430e9be99d86205c2c0ad8abee201e7fdf08fde6071a",
+    "frame_01900.ppm": "859c2302d9d296402949bf09561fa2b91e2add07db4542e00900add1de212c3f",
+    "frame_02000.ppm": "4785fa2d8c4926af411f2810bef0fb9bcd8ec371ffe65a86785739114fa85c46",
+    "frame_02100.ppm": "25e1b8f0712c1f18f2f253358aaaf2f20d88375f2fd029b9ea119afa1d15b527",
+    "frame_02200.ppm": "b14222740c741868560b979662e00f9c5b62e50e49aabd57058779d56cc9296d",
+    "frame_02300.ppm": "1e3ecad91940423892b803910de2e4bcafd687af127f2ade2e5498210f7ebefb",
+    "frame_02400.ppm": "3370fb745709f6d97e6babc4ead876c719a939af1209f58757517f7780f952a3"
+  },
+  "faults": {
+    "unhandled_syscall": 0,
+    "unmapped_access": 0,
+    "iop_unknown_instruction": 0,
+    "ipu_unimplemented": 0,
+    "vu1_cmsar1_unimplemented": 0,
+    "missing_code": 0,
+    "iop_fault": 0,
+    "vif_unknown_command": 0
+  },
+  "translation_misses": 0
+}
