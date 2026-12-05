@@ -32,8 +32,7 @@ Antes de empezar:
 **No repetir:**
 - Pensar que IronGS no es repetible: desde `b096d2e` lo es bit a bit (D-F5.1-1).
 - Comparar la imagen con ventana con la de sin ventana (escalada a 1 280×960); comparar la memoria GS.
-- Generar ediciones de C++ con `
-` dentro de heredocs de Bash (se rompen los literales); usar la herramienta de edición.
+- Generar ediciones de C++ con `\n` dentro de heredocs de Bash (se rompen los literales); usar la herramienta de edición.
 
 ---
 
