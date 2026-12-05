@@ -1,8 +1,10 @@
 # Informe — Operación Puño de Acero, F2: fundación tecnológica de Tekken 4 Native Recomp e IronGS
 
-Fecha: 2026-12-05 · Autor: Claude (Opus 5.5) · Estado: **F2 EJECUTADA, CIERRE PENDIENTE de la publicación en GitHub y de la recuperación desde GitHub**
+Fecha: 2026-12-05 · Autor: Claude (Opus 5.5) · Estado: **F2 CERRADA. Publicada en GitHub (privado) y recuperada desde GitHub. Veredicto: GO para la F3**
 
 Leyenda: **[V]** verificado en esta sesión · **[H]** hipótesis · **[P]** pendiente del usuario.
+
+Redactado en dos tiempos. La ejecución de la F2 terminó con la publicación bloqueada porque los repositorios no existían. El cierre definitivo, del mismo día, añade la publicación, la recuperación desde GitHub y este veredicto (§5, §6.1, §9).
 
 ---
 
@@ -11,12 +13,12 @@ Leyenda: **[V]** verificado en esta sesión · **[H]** hipótesis · **[P]** pen
 | Bloque | Resultado |
 |---|---|
 | F2.1 Procedencia, licencias y dependencias | **GO**: no hay riesgo material. Las coincidencias con PCSX2 son tablas del hardware GS, código de terceros (IDCT de stb_image) y modismos triviales. [V] |
-| F2.2 Repositorios | Repositorios locales fundados: el principal (`main`) e IronGS como submódulo, con el historial completo de CoreGS. **No están publicados**: GitHub pide autenticación y los repositorios privados aún no existen. [P] |
+| F2.2 Repositorios | **Publicados (privados)**: `Isaaki87/IronGS` (`main` `737b4d8a`, historial completo de CoreGS, etiqueta base) y `Isaaki87/Tekken4NativeRecomp` (`main` `f10fc461`, submódulo IronGS fijado en `737b4d8a`). Los commits remotos coinciden con los locales. [V] |
 | F2.3 IronGS | Cabeceras de Khronos, carga dinámica, ruta escalar para ARM64 y perfil GT4 opcional. Compila con clang 23.1.4. **CTest: 208/208** en serie, en una RTX 4080 SUPER. Comprobaciones de ARM64 y Linux: 44/44. [V] |
 | F2.4 Recompilación PAL | ISO verificada. Solo se extrae el ELF de arranque. La traducción es determinista: 77 ficheros, árbol `2d115344…`, idéntico en dos ejecuciones y en un clon limpio. [V] |
-| F2.5 Recuperación | Todos los scripts con logs. `recovery_test.py` se ha validado de principio a fin contra un clon local. **La prueba desde GitHub está pendiente.** [P] |
+| F2.5 Recuperación | Todos los scripts con logs. **`recovery_test.py` desde GitHub, en un directorio limpio y sin sustituciones: OK.** 208/208 pruebas en serie; los 77 ficheros generados coinciden con el lock y salen idénticos en dos ejecuciones; 38/38 módulos SPIR-V idénticos. [V] |
 | Almacenamiento | +204 MB en el proyecto (4 680 836 778 B en total, de los que la ISO ocupa 4 476 342 811 B). El directorio temporal de auditoría (61 MB) se ha borrado. [V] |
-| **Veredicto para la F3** | **NO-GO por ahora**: según el mandato, la F2 no se cierra sin recuperación desde GitHub. Técnicamente todo está listo; si la publicación y la prueba salen bien, el veredicto pasa a **GO**. Detalle en §9. |
+| **Veredicto para la F3** | **GO.** La F2 está cerrada; la F3 no se ha iniciado y necesita autorización. Detalle en §9. |
 
 ---
 
@@ -98,7 +100,7 @@ Leyenda: **[V]** verificado en esta sesión · **[H]** hipótesis · **[P]** pen
 
 | Elemento | Revisión |
 |---|---|
-| Repositorio principal (local, `main`) | `e2d212f` (fundación `5f15b532cda39ea07daa456163a188a336158892` + `recovery_test` con SPIR-V). Los cambios de documentación de este informe van en el commit siguiente |
+| Repositorio principal (`main`) | `f10fc4612c6b729e4fb662b887a6063a0d91e7df`: revisión publicada y recuperada. Encima van los commits de documentación del cierre, también publicados (§5) |
 | IronGS (submódulo) | `737b4d8a8568e5f78f57b3727488485572d21998`; base etiquetada `coregs-base-7b9a763c` |
 | CoreGS upstream | `7b9a763c0cddd98ed425ca9c1de51481745834ff` (`moesuito/coregs`, remoto `upstream`) |
 | ps2-web-recomp | `d8a0a452274447b8e1da984bba1a82f7716e3e8f`, comprobado con `rev-parse` en cada compilación |
@@ -161,8 +163,8 @@ Pendiente (no forma parte de la F2): compilación y enlace completos en Linux y 
 
 | Repositorio | Local | Remoto previsto | Estado |
 |---|---|---|---|
-| Tekken4NativeRecomp | `C:\Users\isaac\Documents\Codex\2026-12-05\Tekken4NativeRecomp`, `main`, 41 ficheros versionados | `https://github.com/Isaaki87/Tekken4NativeRecomp.git` (privado) | **No publicado** [P] |
-| IronGS | `irongs/` (submódulo; historial completo de CoreGS + `737b4d8`; etiqueta `coregs-base-7b9a763c`) | `https://github.com/Isaaki87/IronGS.git` (privado) | **No publicado** [P] |
+| Tekken4NativeRecomp | `C:\Users\isaac\Documents\Codex\2026-12-05\Tekken4NativeRecomp`, `main`, 41 ficheros versionados | https://github.com/Isaaki87/Tekken4NativeRecomp (privado) | **Publicado**: `main` = `f10fc4612c6b729e4fb662b887a6063a0d91e7df` [V] |
+| IronGS | `irongs/` (submódulo; historial completo de CoreGS + `737b4d8`; etiqueta `coregs-base-7b9a763c`) | https://github.com/Isaaki87/IronGS (privado) | **Publicado**: `main` = `737b4d8a8568e5f78f57b3727488485572d21998`, etiqueta `coregs-base-7b9a763c` = `7b9a763c…`, 16 commits [V] |
 
 - **Exclusiones** (`.gitignore`): `*.iso`, `*.bin`, `*.img`, `*.elf`, `SCES_*`, `SLUS_*`, `*.url`, la carpeta de la ISO, `generated/`, `build*/`, `deps/`, `cache/`, `logs/`, estados, tarjetas, capturas, `.vkcache/` y ficheros de credenciales. `.gitattributes` fuerza LF.
 - **Escaneo previo al commit** [V]:
@@ -170,13 +172,20 @@ Pendiente (no forma parte de la F2): compilación y enlace completos en Linux y 
   - Ningún fichero supera 500 KB.
   - No hay binarios: el único marcado era `entries.txt`, por estar vacío.
   - Búsqueda de tokens (`ghp_`, `github_pat_`, claves privadas, `password=`, `api_key`, correos): 0 resultados.
-- **Por qué no se ha publicado:**
-  - `git ls-remote` sin interacción pide usuario para ambos repositorios. GitHub responde así a repositorios inexistentes o privados cuando no hay credencial.
-  - Git Credential Manager no tiene credencial guardada, y `gh` no está instalado.
-  - El repositorio público `Isaaki87/TekkenTagNativeRecomp` sí responde.
-  - Crear los repositorios y autenticar son acciones del usuario. **No se ha simulado ninguna publicación.**
-- **URLs y commits remotos:** pendientes. Se rellenarán tras el push, verificado con `git ls-remote`.
-
+- **Autenticación.** Git Credential Manager abrió la sesión sin pedir nada; no hizo falta tu intervención. Antes de crear los repositorios, `ls-remote` pedía usuario porque GitHub contesta así a los repositorios que no existen. [V]
+- **Publicación** [V]:
+  - IronGS primero (`git push -u origin main` + la etiqueta base), con el historial completo de CoreGS, LICENSE, NOTICE (incluido el aviso MIT del linaje) e `IRONGS.md`.
+  - Después el principal (`git push -u origin main`). Su `.gitmodules` apunta a `https://github.com/Isaaki87/IronGS.git` y el gitlink, a `737b4d8a…`.
+- **Verificación de los commits remotos** con `git ls-remote` [V]:
+  - Tekken4NativeRecomp: `HEAD` = `refs/heads/main` = `f10fc4612c6b729e4fb662b887a6063a0d91e7df`, igual que el local.
+  - IronGS: `HEAD` = `refs/heads/main` = `737b4d8a8568e5f78f57b3727488485572d21998` y `refs/tags/coregs-base-7b9a763c` = `7b9a763c0cddd98ed425ca9c1de51481745834ff`, iguales que los locales.
+- **Visibilidad** [V]: la API de GitHub sin autenticar devuelve 404 para los dos repositorios, así que no son públicos.
+- **Escaneo de lo publicado (historial completo)** [V]:
+  - Principal: 3 commits y 63 objetos. IronGS: 16 commits y 576 objetos.
+  - En ninguna ruta de ningún commit hay `.iso`, `.bin`, `.elf`, `.irx`, `.img`, estados, `.ps2`, capturas, `.7z`, `.chd`, `.cso`, `.url`, `.pem`, `.key`, `.env`, `SCES_*`, `SLUS_*`, `DATA*.BIN` ni `credential*`.
+  - Contenido de todos los commits: no hay tokens de GitHub (`ghp_…`, `gho_…`, `github_pat_`), claves privadas, claves AWS ni el correo del usuario. La única coincidencia es la línea de este informe que enumera los patrones buscados (falso positivo).
+  - Ningún objeto del principal supera 500 KB.
+  - Los commits llevan la identidad Git global configurada en el equipo (nombre `Isaaki87`); el repositorio es privado.
 ---
 
 ## 6. F2.5: scripts, recuperación y pruebas
@@ -200,9 +209,25 @@ Ejecuciones de `recovery_test.py` [V]:
 |---|---|---|---|
 | 1 | Clon local del repositorio. La URL del submódulo se sustituye con `url.insteadOf`, porque GitHub aún no existe | **OK** (1 min 39 s) | Revisiones OK (`5f15b53`, `737b4d8`). Bootstrap OK. Dependencias re-descargadas y verificadas. ISO verificada por ruta. IronGS con 134/134 pruebas de CPU (`--quick-tests`). Recompilador OK. Árbol generado **MATCH** + **IDENTICAL**. 0 referencias a la ruta original. Disco del clon: 203 MB. Directorio borrado (comprobado). `logs/recovery_test-20261205-153905.log` |
 | 2 | Igual, con la comparación de SPIR-V añadida (`e2d212f`) | **OK** (1 min 40 s) | Revisiones OK (`e2d212f`, `737b4d8`). 134/134 pruebas de CPU. Árbol generado MATCH + IDENTICAL. **SPIR-V de IronGS idéntico** al del checkout (38 módulos, `a45610fa…`). 0 referencias a la ruta original. 203 MB; directorio borrado. `logs/recovery_test-20261205-154130.log` |
-| 3 | **GitHub** | **PENDIENTE** [P] | Requiere §5 |
+| 3 | **GitHub** (`https://github.com/Isaaki87/Tekken4NativeRecomp.git`), directorio limpio `%TEMP%\t4-recovery-20261205-154758`, **sin `insteadOf` ni sustituciones locales** | **OK** (4 min 0 s) | Ver §6.1. `logs/recovery_test-20261205-154758.log` |
 
 - Los binarios de eerecomp y vurecomp no son idénticos bit a bit entre directorios (rutas incrustadas). Por eso se compara la salida regenerable: árbol generado y SPIR-V (`DECISIONES_TECNICAS.md` D-F2-8).
+### 6.1 Recuperación desde GitHub (cierre definitivo) [V]
+
+| Comprobación | Resultado |
+|---|---|
+| Clon `--recurse-submodules` desde GitHub | Principal `f10fc461…` (OK) e IronGS `737b4d8a…` (OK), clonado de `Isaaki87/IronGS` |
+| Toolchain (`bootstrap.py`) | OK (windows-x86_64) |
+| Dependencias (`fetch_deps.py`) | ps2-web-recomp y Vulkan-Headers en el commit exacto; glslang con SHA-256 verificado. OK |
+| ISO por ruta, sin copiarla | `verify` OK (tamaño, SHA-256, SYSTEM.CNF, ELF). `extract-elf`: solo el ELF |
+| **IronGS: 208 pruebas en serie** | **100 % (208/208)** en 179,06 s, RTX 4080 SUPER |
+| Recompilador | eerecomp y vurecomp compilados desde `d8a0a452` |
+| **77 ficheros generados** | `generated/tekken4`: 77 ficheros, 20 889 514 B, árbol `2d11534453d4a18abe9453c461c4d7862eee4e13ce3b12b95cfb360ffb0bebae`. **MATCH** con `games/tekken4/generated.lock.json` e **IDENTICAL** en una segunda traducción. El hash de árbol encadena la ruta y el SHA-256 de cada fichero, así que los 77 son idénticos uno a uno |
+| **38 módulos SPIR-V** | Clon `a45610fa0195cbf8a9c75405d590fcb17ad2fa180c0f77df2f595034e77f4dfb` (38) = checkout original `a45610fa…` (38): **IDENTICAL** (nombre y SHA-256 de cada `.spv`) |
+| Dependencias locales irreemplazables | 0 referencias a la ruta del checkout original en `tools/`, `games/`, `irongs/` y los locks |
+| Disco del clon | 204 031 652 B: deps 133,8 MB, build 40,6 MB, generado 20,9 MB, irongs 4,0 MB, `.git` 1,4 MB |
+| Limpieza | Directorio borrado; comprobado que ya no existe |
+
 - **Hashes de fotogramas:** pendientes. No hay arranque hasta la F2c, según el mandato.
 
 ---
@@ -215,7 +240,8 @@ Ejecuciones de `recovery_test.py` [V]:
 | Proyecto después de la F2 | 4 680 836 778 B (+204 493 967 B ≈ 195 MiB) |
 | Desglose | `deps/` 133,8 MB · `build/` 40,6 MB · `generated/` 20,9 MB · `irongs/` 5,2 MB · `cache/` 2,0 MB · `logs/` 1,0 MB · `audit/` 0,7 MB · `.git` 0,2 MB |
 | Temporales | `_auditoria_f2_tmp` (61,3 MB) **borrado**. Build escalar (`build/irongs-scalar`) borrado. Clones de recuperación borrados automáticamente |
-| Libre en C: | 323,9 GB |
+| Tras el cierre definitivo | 4 681 897 587 B (+205 MB sobre la línea base). El clon de recuperación de GitHub (204 MB) se borró automáticamente. Se borraron los temporales del scratchpad de la sesión. `build/` y `generated/` se conservan como estado de trabajo regenerable |
+| Libre en C: | 323,95 GB |
 | Presupuesto | < 15 GB, revisión a 20 GB, previsión de unos 6 GB: **muy por debajo** |
 
 `clean.py` libera 61,5 MB (`build/` + `generated/`), y 197 MB si se le añaden `deps/` y `cache/`. Todo eso se regenera.
@@ -226,7 +252,7 @@ Ejecuciones de `recovery_test.py` [V]:
 
 | # | Tipo | Descripción | Mitigación |
 |---|---|---|---|
-| B1 | **Bloqueo** [P] | No existen los repositorios privados de GitHub y no hay credencial | El usuario crea `Isaaki87/Tekken4NativeRecomp` e `Isaaki87/IronGS`, privados y **vacíos**, y autoriza el primer push (Git Credential Manager abre el navegador). Después: push, `ls-remote` y `recovery_test.py` |
+| B1 | ~~Bloqueo~~ **Resuelto** | No existían los repositorios privados de GitHub | Creados por el usuario. Publicados y recuperados desde GitHub (§5, §6.1) |
 | R1 | Jurídico | Salvedad de sala limpia de CoreGS: el autor original tenía a la vista una especificación derivada de PCSX2 | Auditoría automatizada sin riesgo material. Regla de sala limpia en IronGS. PCSX2 queda solo como oráculo de imágenes |
 | R2 | Jurídico | No hay garantía jurídica de la relicencia MIT→Apache (`4b11f0a7`) | El aviso MIT del linaje se conserva. El código coincidente sigue cubierto por la versión MIT |
 | R3 | Técnico | CTest en paralelo inestable en GPU | Serie por defecto (D-F2-7) |
@@ -238,15 +264,14 @@ Ejecuciones de `recovery_test.py` [V]:
 
 ## 9. Veredicto GO/NO-GO para la F3
 
-- **Técnicamente: GO.**
-  - Procedencia sin riesgo material.
-  - IronGS portable y con 208/208 pruebas.
-  - Recompilación PAL determinista.
-  - Recuperación completa demostrada desde un clon limpio.
-- **Formalmente: NO-GO hasta cerrar la F2.** El mandato exige recuperación desde GitHub, y depende de B1.
-- **Condición de cambio a GO:**
-  1. Push de ambos repositorios, verificado con `git ls-remote` (mismos commits que en local).
-  2. `python tools/recovery_test.py --iso "<ruta de la ISO>"` con resultado OK desde GitHub, con las pruebas completas de GPU.
-  3. Anotar las URLs, los commits y el log en §5 y §6.
+**GO.** La F2 queda cerrada:
 
-No se ha iniciado la F3.
+- Procedencia sin riesgo material (§1). Que no haya coincidencias no es una garantía jurídica, y la salvedad de sala limpia de CoreGS sigue vigente.
+- IronGS publicado con su historial, licencias y atribuciones; 208/208 pruebas.
+- Tekken4NativeRecomp publicado con IronGS como submódulo remoto fijado.
+- Recompilación PAL determinista.
+- **Recuperación total desde GitHub** en un directorio limpio, solo con la ISO por ruta: 77 ficheros generados y 38 SPIR-V idénticos.
+- Sin datos protegidos ni credenciales en lo publicado.
+- Almacenamiento: +205 MB.
+
+No se ha modificado el renderizador en el cierre, no se ha iniciado la F3 y el proyecto original está intacto.

@@ -1,17 +1,17 @@
 # Estado del proyecto — Tekken 4 Native Recomp
 
-Última actualización: 2026-12-05 (F2 ejecutada; su cierre espera la publicación en GitHub y la prueba de recuperación desde GitHub).
+Última actualización: 2026-12-05 (F2 CERRADA: publicada en GitHub y recuperada desde GitHub). F3 no iniciada.
 
 ## Fase actual
 
 - **F0** (investigación): COMPLETADA. Informe: `reports/INFORME_OPERACION_PUNO_DE_ACERO_F0.md`.
 - **F1** (certificación de los cimientos): COMPLETADA, GO CONDICIONADO. Informe: `reports/INFORME_OPERACION_PUNO_DE_ACERO_F1.md`. Las decisiones D-F1-1 a D-F1-4 quedaron resueltas en el mandato de la F2.
-- **F2** (fundación): EJECUTADA, **no cerrada**. Informe: `reports/INFORME_OPERACION_PUNO_DE_ACERO_F2.md`.
-  - F2.1 auditoría de procedencia: **sin riesgo material** (GO). Evidencia en `audit/f2/`.
-  - F2.2 repositorios locales: principal `5f15b53`+ (rama `main`) e IronGS `737b4d8` (submódulo). **Falta publicarlos**: los repositorios privados de GitHub no existen todavía o no son accesibles sin autenticación (no hay credencial guardada ni `gh`).
-  - F2.3 IronGS: compila con clang 23.1.4, cabeceras de Khronos y glslang 16.7.0; CTest 208/208 en serie (RTX 4080 SUPER); ruta escalar y comprobaciones ARM64 y Linux superadas.
+- **F2** (fundación): **COMPLETADA, GO para F3**. Informe: `reports/INFORME_OPERACION_PUNO_DE_ACERO_F2.md`.
+  - F2.1 auditoría de procedencia: sin riesgo material. Evidencia en `audit/f2/`.
+  - F2.2 publicados (privados): `https://github.com/Isaaki87/Tekken4NativeRecomp` (`main` = `f10fc46` verificado en la prueba; los commits de documentación posteriores también publicados) e `https://github.com/Isaaki87/IronGS` (`main` = `737b4d8`, etiqueta `coregs-base-7b9a763c`), verificados con `git ls-remote`.
+  - F2.3 IronGS: clang 23.1.4, cabeceras de Khronos, glslang 16.7.0; CTest 208/208 en serie; ruta escalar y comprobaciones ARM64 y Linux superadas.
   - F2.4 recompilación PAL: ISO verificada, solo el ELF extraído, traducción determinista (77 ficheros, árbol `2d115344…`).
-  - F2.5 scripts con logs y prueba de recuperación validada contra un clon local; **la prueba desde GitHub está pendiente**.
+  - F2.5 recuperación desde GitHub en directorio limpio, sin sustituciones: OK (208/208, 77 ficheros MATCH, 38 SPIR-V idénticos). Log `logs/recovery_test-20261205-154758.log` (local, no versionado).
 - **F3 no se ha iniciado.**
 
 Resultados clave de F1 [V]:
@@ -93,7 +93,7 @@ Leyenda: **[V]** comprobado en esta sesión · **[H]** hipótesis · **[P]** dec
 
 | Elemento | Valor |
 |---|---|
-| Repositorio principal | `Tekken4NativeRecomp` (git, `main`), remoto previsto `https://github.com/Isaaki87/Tekken4NativeRecomp.git` (privado) |
+| Repositorio principal | `Tekken4NativeRecomp` (git, `main`), `origin` = `https://github.com/Isaaki87/Tekken4NativeRecomp.git` (privado, publicado) |
 | IronGS | submódulo `irongs/` @ `737b4d8a8568e5f78f57b3727488485572d21998`, base `coregs-base-7b9a763c`, remotos `origin` = `https://github.com/Isaaki87/IronGS.git` y `upstream` = moesuito/coregs |
 | Dependencias | `deps.lock.json`: ps2-web-recomp `d8a0a452`, Vulkan-Headers `vulkan-sdk-1.4.363.0`, glslang 16.7.0 (SHA del zip y de `glslang.exe`) |
 | Herramientas | `tools/`: `bootstrap`, `fetch_deps`, `disc` (verify / extract-elf), `build_irongs`, `build_recomp`, `gen_recomp`, `clean`, `recovery_test`, `audit/provenance`; todas escriben `logs/<herramienta>-<fecha>.log` |

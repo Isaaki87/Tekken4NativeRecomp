@@ -7,7 +7,24 @@ Antes de empezar:
 - Actualiza este archivo después de cada avance significativo.
 - No hagas copias de estos documentos.
 
-## Última entrada — 2026-12-05 (Claude, sesión F2)
+## Última entrada — 2026-12-05 (Claude, cierre definitivo F2)
+
+**Tarea actual:** cierre de la F2. **COMPLETADA. Veredicto: GO para F3.** La F3 no se ha iniciado y necesita autorización.
+
+**Hecho en el cierre:**
+- Autenticación: Git Credential Manager ya tenía acceso a la cuenta; no hizo falta intervención.
+- Publicados (privados; la API anónima responde 404): `Isaaki87/IronGS` (`main` `737b4d8a…`, etiqueta `coregs-base-7b9a763c`, historial completo de CoreGS) y `Isaaki87/Tekken4NativeRecomp` (`main`, submódulo `irongs` fijado en `737b4d8a…`). `git ls-remote` coincide con lo local.
+- Escaneo de todo el historial publicado (3 + 16 commits): ni ISO, ELF, DATA, IRX, estados, capturas ni credenciales; ningún blob > 500 KB en el principal.
+- `recovery_test.py` desde GitHub, directorio limpio, sin `insteadOf`: OK en 4 min. 208/208 en serie (179 s), árbol generado MATCH/IDENTICAL (77 ficheros), SPIR-V 38/38 idéntico, 0 rutas locales, 204 MB, directorio borrado.
+- Temporales eliminados (scratchpad de la sesión). Se conservan `build/` y `generated/` como estado de trabajo regenerable (`tools/clean.py` los borra).
+
+**Siguiente acción exacta (si el usuario autoriza):** F2b (análisis PAL sin ejecutar) o F3 según decida el usuario. Antes de trabajar: `git pull --recurse-submodules`.
+
+**No repetir:** la auditoría F2.1, la publicación, la prueba de recuperación de F2; CTest con `-j` > 1; rutas con comas o corchetes sin `pwd -W`; Python con barras invertidas en heredocs de Bash.
+
+---
+
+## Entrada anterior — 2026-12-05 (Claude, sesión F2)
 
 **Tarea actual:** F2, «Fundación tecnológica de Tekken 4 Native Recomp e IronGS».
 - **EJECUTADA, NO CERRADA.** Falta publicar los dos repositorios en GitHub (privados) y pasar la prueba de recuperación desde GitHub. Sin eso la F2 no se cierra (mandato).
