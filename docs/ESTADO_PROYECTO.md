@@ -61,7 +61,7 @@
   - Rendimiento sin cambio medible (combate 17,0 fps, GS 9,3 ms). Diagnósticos `T4_HASHES`/`T4_HASH_VRAM`/`T4_RAW_FRAMES` y `tools/hash_diverge.py`.
   - Pendientes: CI de Actions de `b096d2e` sin revisar (sin acceso), `combat_full` Vulkan sin repetir (>30 min).
 - **Prueba física (condición de F5), 2026-12-06 [V]:** el usuario probó con `build/jugar.cmd`. Teclado: todo correcto. Mando: todo correcto (DualSense en el puerto 1). Imagen y F11: todo correcto.
-- **Escucha física del audio con reverberación, 2026-12-06 [V]:** PAL50 con `jugar.cmd audio`; suena bien según el usuario.
+- **Escucha física del audio con reverberación, 2026-12-06 [V]:** PAL50 con `jugar.cmd audio`; suena bien según el usuario. En 216,6 s hubo 292 subdesbordamientos (43,5 fps de media, 28,9 s perdidos en combate por debajo de tiempo real) y 0 lotes descartados.
 - **F6** («Sincronía de Acero», capa audiovisual): **CERRADA, GO para F7**. Informe: `reports/INFORME_OPERACION_SINCRONIA_DE_ACERO_F6.md`.
   - **Vídeo:** progresivo 480p por defecto, elegido en el selector del propio juego (SetGsCrt del juego, confirmado; D-F6-1). PAL60, PAL50 y selector como opciones. Guest a 59,9996 / 60,000 / 50,000 Hz.
   - **Audio:**

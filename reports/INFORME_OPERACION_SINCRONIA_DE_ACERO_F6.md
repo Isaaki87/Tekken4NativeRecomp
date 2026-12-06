@@ -317,7 +317,7 @@ Ryzen 7 5700X3D, RTX 4080 SUPER, `perf_baseline.py --window`, ruta Arcade PAL50,
 - Audio en 60 Hz: cortes mientras el guest no llegue a tiempo real (F7). Audio desactivado por defecto.
 - SPU2: interpolación gaussiana, PMON y ruido sin modelar; KON cuantizado a 32 muestras [P].
 - 60,000 Hz del runtime frente a 59,94 Hz del hardware: modelo documentado, sin cambiar.
-- Escucha física del audio con reverberación (2026-12-06, PAL50, `jugar.cmd audio`) [V]: «suena bien» según el usuario. Sigue desactivado por defecto hasta que el guest llegue a tiempo real en 60 Hz (F7).
+- Escucha física del audio con reverberación (2026-12-06, PAL50, `jugar.cmd audio`) [V]: «suena bien» según el usuario. Estadísticas de la sesión: 216,6 s, 9 424 fotogramas (43,5 fps de media), 1 690 fotogramas tarde (28,9 s perdidos), 292 subdesbordamientos y 0 lotes descartados. Los subdesbordamientos coinciden con los tramos por debajo de tiempo real (combate, VU1 interpretada), no con un fallo del sumidero. Sigue desactivado por defecto hasta que el guest llegue a tiempo real en 60 Hz (F7).
 
 ## 15. Veredicto
 
