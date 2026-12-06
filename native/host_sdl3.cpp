@@ -13,6 +13,11 @@
 // T4_AUDIO=1 (experimental SPU2 output), T4_FRAMES_DIR=dir (IronGS frame dumps every --frame-every),
 // T4_STATS=file.json (timings and counters at exit), T4_SCALE=n (IronGS internal scale, default 1).
 //
+// F6 user configuration: t4native.ini next to the executable (created with defaults on the first interactive
+// run; T4_CONFIG=file or none). Keys video_mode (progressive|pal60|pal50|selector), fullscreen, vsync, audio,
+// volume, gamepad; environment overrides T4_VIDEO_MODE, T4_VSYNC, T4_AUDIO, T4_VOLUME, T4_GAMEPAD. Headless runs
+// ignore the file.
+//
 // The emulation runs single-threaded on the main thread (the mode the reference runs certify); the
 // host acts once per guest VBlank. Pacing follows the guest's own rate (50 Hz PAL, 60 Hz NTSC/480p as
 // the runtime counts it), never the monitor: presentation uses mailbox (or immediate), so a present
@@ -90,11 +95,29 @@ struct Host {
     bool timing = false;
     std::vector<float> frame_ms, work_ms;
     double wait_ms_total = 0, poll_ms_total = 0, soft_present_ms_total = 0;
-    std::uint64_t late_resets = 0;
     std::vector<ps2::Press> input_test;  // T4_INPUT_TEST: virtual key presses fed through the live-input path
     std::FILE *frame_csv = nullptr;  // T4_FRAMETIMES: one line per guest frame
     double last_gs_ms = 0;
     std::uint64_t last_vu1_calls = 0;
+    double last_subsystem_ms[4] = {};
+    // F6.5 user configuration (t4native.ini; T4_* environment variables override it).
+    std::string config_path;
+    std::string video_mode = "progressive";  // progressive | pal60 | pal50 | selector
+    bool vsync = false;                      // false: mailbox (never waits for the monitor), true: fifo
+    int volume = 100;                        // master volume, percent
+    std::string gamepad;                     // empty/auto: any; else a substring of the gamepad's name for port 1
+    // F6.1: the game's own video-mode selector driven by scripted presses; checked once they are over.
+    std::uint32_t auto_crt_mode = 0;         // the SetGsCrt mode the selection must reach (0: no auto selection)
+    std::uint64_t auto_check_frame = 0;
+    // F6.3 pacing measurements
+    Clock::time_point release, first_release;
+    bool paced = false;
+    std::int64_t ideal_ns = 0;               // sum of the periods since the first paced frame
+    std::uint64_t late_frames = 0;           // frames released more than the slack after their due time
+    double lost_ms = 0;                      // time dropped by late frames (not caught up)
+    std::uint64_t rate_crt_calls = ~0ull, rate_frame0 = 0, rate_cycle0 = 0;
+    std::uint64_t audio_queue_max = 0, audio_queue_sum = 0, audio_queue_samples = 0, audio_underruns = 0;  // bytes queued in SDL
+    bool audio_playing = false;
 };
 
 Host g;
@@ -105,6 +128,130 @@ bool env_on(const char *name, bool fallback) {
     return std::strcmp(v, "0") != 0 && std::strcmp(v, "off") != 0 && std::strcmp(v, "false") != 0;
 }
 
+// ---- F6.5 configuration -------------------------------------------------------------------------------
+// A plain key = value file. Default place: t4native.ini next to the executable (portable: build/ is not
+// versioned and the file holds no paths); T4_CONFIG=file picks another, T4_CONFIG=none reads nothing.
+// Headless runs (the reference tools) never read it, so the user's choices cannot change a certified run.
+constexpr const char *kConfigTemplate =
+    "# Tekken 4 Native Recomp - user configuration (T4_* environment variables override these values)\n"
+    "# video_mode: progressive (480p 60 Hz, default) | pal60 | pal50 | selector (the game's own menu)\n"
+    "video_mode = progressive\n"
+    "# fullscreen: 0 window, 1 fullscreen (F11 toggles while playing)\n"
+    "fullscreen = 0\n"
+    "# vsync: 0 = present without waiting for the monitor (mailbox), 1 = wait for it (fifo)\n"
+    "vsync = 0\n"
+    "# audio: 0 off, 1 on\n"
+    "audio = 0\n"
+    "# volume: master volume 0-100\n"
+    "volume = 100\n"
+    "# gamepad: auto, or part of the gamepad's name to use it for player 1\n"
+    "gamepad = auto\n";
+
+std::string trim(std::string s) {
+    const auto first = s.find_first_not_of(" \t\r\n");
+    if (first == std::string::npos) return {};
+    return s.substr(first, s.find_last_not_of(" \t\r\n") - first + 1);
+}
+
+// Reads the file into `values` (creating it from the template when it does not exist); false if unreadable.
+bool read_config(const std::string &path, std::vector<std::pair<std::string, std::string>> &values) {
+    std::FILE *f = std::fopen(path.c_str(), "r");
+    if (!f) {
+        if (std::FILE *w = std::fopen(path.c_str(), "w")) {
+            std::fputs(kConfigTemplate, w);
+            std::fclose(w);
+            std::fprintf(stderr, "[host] configuration created: %s\n", path.c_str());
+        }
+        f = std::fopen(path.c_str(), "r");
+        if (!f) return false;
+    }
+    char line[512];
+    while (std::fgets(line, sizeof line, f)) {
+        std::string s = line;
+        if (const auto hash = s.find('#'); hash != std::string::npos) s.resize(hash);
+        const auto eq = s.find('=');
+        if (eq == std::string::npos) continue;
+        values.emplace_back(trim(s.substr(0, eq)), trim(s.substr(eq + 1)));
+    }
+    std::fclose(f);
+    return true;
+}
+
+bool flag_value(const std::string &v) { return v == "1" || v == "on" || v == "true" || v == "yes"; }
+
+void load_config(bool &fullscreen) {
+    const char *env = std::getenv("T4_CONFIG");
+    if (env && std::strcmp(env, "none") == 0) return;
+    if (env && *env) g.config_path = env;
+    else if (const char *base = SDL_GetBasePath()) g.config_path = std::string(base) + "t4native.ini";
+    else return;
+    std::vector<std::pair<std::string, std::string>> values;
+    if (!read_config(g.config_path, values)) {
+        std::fprintf(stderr, "[host] configuration %s unreadable; defaults used\n", g.config_path.c_str());
+        return;
+    }
+    for (const auto &[key, value] : values) {
+        if (key == "video_mode") g.video_mode = value;
+        else if (key == "fullscreen") fullscreen = fullscreen || flag_value(value);
+        else if (key == "vsync") g.vsync = flag_value(value);
+        else if (key == "audio") g.audio = flag_value(value);
+        else if (key == "volume") g.volume = std::atoi(value.c_str());
+        else if (key == "gamepad") g.gamepad = value == "auto" ? std::string() : value;
+        else std::fprintf(stderr, "[host] configuration: unknown key \"%s\" ignored\n", key.c_str());
+    }
+}
+
+// ---- F6.1 video mode --------------------------------------------------------------------------------------
+// Tekken 4 (PAL) asks for the video mode at every boot, before any memory card access: its selector
+// (frame 100 from boot) offers PAL 50 Hz, PAL 60 Hz and Progressive Scan, and 60 Hz modes ask "Start
+// game?" with No highlighted. The port drives that original selector with the presses a player would
+// make (the game then calls SetGsCrt itself: 1/0x3/1 PAL50, 1/0x2/1 PAL60, 0/0x50/1 480p); nothing in
+// the game or the runtime is forced. Only an interactive session without scripted presses does this.
+struct ModeSequence { const char *name; std::uint32_t crt_mode; const char *presses[5]; };
+constexpr ModeSequence kModes[] = {
+    {"progressive", 0x50, {"100:down", "125:down", "150:cross", "250:left", "300:cross"}},
+    {"pal60", 0x02, {"120:down", "150:cross", "250:left", "300:cross", nullptr}},
+    {"pal50", 0x03, {"150:cross", nullptr, nullptr, nullptr, nullptr}},
+};
+
+void plan_video_mode() {
+    if (g.video_mode == "selector") return;
+    const ModeSequence *mode = nullptr;
+    for (const ModeSequence &m : kModes)
+        if (g.video_mode == m.name) mode = &m;
+    if (!mode) {
+        std::fprintf(stderr, "[host] video_mode \"%s\" unknown (progressive, pal60, pal50, selector): the game's selector is shown\n",
+                     g.video_mode.c_str());
+        return;
+    }
+    if (!ps2::g_options.presses.empty() || !ps2::g_options.axis_presses.empty() || g.headless || !g.input_test.empty()) {
+        std::fprintf(stderr, "[host] video mode left to the script/snapshot (scripted presses, headless run or loaded state)\n");
+        return;
+    }
+    for (const char *spec : mode->presses) {
+        ps2::Press p{};
+        if (spec && ps2::parse_press(spec, p)) ps2::g_options.presses.push_back(p);
+    }
+    g.auto_crt_mode = mode->crt_mode;
+    for (const ps2::Press &p : ps2::g_options.presses) g.auto_check_frame = std::max<std::uint64_t>(g.auto_check_frame, p.frame + p.frames);
+    g.auto_check_frame += 60;
+    std::fprintf(stderr, "[host] video mode %s: the game's selector is answered for you (live input from frame %llu)\n", mode->name,
+                 static_cast<unsigned long long>(g.auto_check_frame - 60));
+}
+
+void check_video_mode() {
+    if (!g.auto_crt_mode || ps2::frame_count() < g.auto_check_frame) return;
+    const std::uint32_t mode = g.auto_crt_mode;
+    g.auto_crt_mode = 0;
+    if (!g.observer) return;
+    const t4::IronGsTimes &t = g.observer->times();
+    if (t.crt_mode == mode)
+        std::fprintf(stderr, "[host] video mode confirmed: SetGsCrt interlace %u mode 0x%X field %u\n", t.crt_interlace, t.crt_mode, t.crt_field);
+    else
+        std::fprintf(stderr, "[host] WARNING: the selection did not reach SetGsCrt mode 0x%X (last 0x%X): the game's own selector is yours\n",
+                     mode, t.crt_mode);
+}
+
 std::uint8_t axis_value(SDL_Gamepad *pad, SDL_GamepadAxis a) {
     const int v = SDL_GetGamepadAxis(pad, a);
     return static_cast<std::uint8_t>(std::clamp((v + 32768) >> 8, 0, 255));
@@ -113,6 +260,10 @@ std::uint8_t axis_value(SDL_Gamepad *pad, SDL_GamepadAxis a) {
 void open_pad(SDL_JoystickID id) {
     for (SDL_Gamepad *pad : g.pads)
         if (pad && SDL_GetGamepadID(pad) == id) return;
+    // F6.5: a gamepad whose name contains the configured text takes port 1 (the one in it moves to port 2).
+    const char *name = SDL_GetGamepadNameForID(id);
+    const bool preferred = !g.gamepad.empty() && name && SDL_strcasestr(name, g.gamepad.c_str()) != nullptr;
+    if (preferred && g.pads[0] && !g.pads[1]) std::swap(g.pads[0], g.pads[1]);
     for (SDL_Gamepad *&slot : g.pads)
         if (!slot) {
             slot = SDL_OpenGamepad(id);
@@ -244,6 +395,17 @@ void present_software() {
 // Called by the runtime once per guest VBlank (before the GS VBlank, so the present that follows in
 // the observer happens after the pacing wait).
 void on_vblank() {
+    // F6.1: decided at the first VBlank, when a loaded snapshot (frame far from 0) can be told from a boot.
+    static bool planned = false;
+    if (!planned) {
+        planned = true;
+        if (ps2::frame_count() < 50) plan_video_mode();
+        else if (!g.headless && g.video_mode != "selector")
+            std::fprintf(stderr, "[host] video mode left to the snapshot (state loaded at frame %llu)\n",
+                         static_cast<unsigned long long>(ps2::frame_count()));
+        for (const ps2::Press &p : ps2::g_options.presses) g.last_scripted = std::max<std::uint64_t>(g.last_scripted, p.frame + p.frames);
+    }
+    check_video_mode();
     const auto t0 = Clock::now();
     if (!g.headless) poll_events();
     else if (!g.input_test.empty() && ps2::frame_count() > g.last_scripted) poll_port(0);
@@ -256,12 +418,29 @@ void on_vblank() {
     const auto before_wait = Clock::now();
     if (g.timing) g.work_ms.push_back(std::chrono::duration<float, std::milli>(before_wait - g.last).count());
     if (g.pace) {
+        // F6.3: one guest frame per period of the guest's own mode (20 ms PAL50, 16.667 ms at 60 Hz), on the monotonic
+        // clock, never the monitor's or the audio's. A frame is released at its due time; a late frame is released at
+        // once, and the next is due one period (minus 0.5 ms of wake-up slack) after that release: the time lost is
+        // dropped, never caught up with a burst above the guest rate.
         const auto period = std::chrono::nanoseconds(ps2::g_options.pal ? 20000000 : 16666667);
-        if (!g.timing) g.due = before_wait;
-        g.due += period;
+        const auto slack = std::chrono::microseconds(500);
+        if (!g.timing) g.due = before_wait + period;
+        else g.due = std::max(g.due + period, g.release + period - slack);
+        g.ideal_ns += period.count();
         const auto now = Clock::now();
         if (g.due > now) SDL_DelayPrecise(static_cast<Uint64>(std::chrono::duration_cast<std::chrono::nanoseconds>(g.due - now).count()));
-        else if (now - g.due > period * 3) { g.due = now; ++g.late_resets; }  // late: no catch-up burst
+        else if (now - g.due > slack) {
+            ++g.late_frames;
+            g.lost_ms += std::chrono::duration<double, std::milli>(now - g.due).count();
+        }
+        g.release = Clock::now();
+        if (!g.paced) g.first_release = g.release, g.ideal_ns = 0;
+        g.paced = true;
+    }
+    // Guest rate: EE cycles per VBlank of the current mode (the runtime's model, F6.1), restarted at each SetGsCrt.
+    if (g.observer && g.observer->times().crt_calls != g.rate_crt_calls) {
+        g.rate_crt_calls = g.observer->times().crt_calls;
+        g.rate_frame0 = ps2::frame_count(), g.rate_cycle0 = ps2::now();
     }
     const auto end = Clock::now();
     g.wait_ms_total += std::chrono::duration<double, std::milli>(end - before_wait).count();
@@ -273,8 +452,14 @@ void on_vblank() {
             gs_ms = (t.gif_us + t.privileged_us + t.vblank_us + t.present_us + t.readback_us) / 1000;
         }
         const std::uint64_t vu1 = ps2::vu1_interpreted_calls();
-        std::fprintf(g.frame_csv, "%llu,%.3f,%.3f,%.3f,%llu\n", static_cast<unsigned long long>(ps2::frame_count()), g.frame_ms.back(),
-                     g.work_ms.back(), gs_ms - g.last_gs_ms, static_cast<unsigned long long>(vu1 - g.last_vu1_calls));
+        double sub[4];  // F6.6: IOP (with SPU2), SPU2, VU0 and VU1 microprograms, this frame
+        for (int i = 0; i < 4; ++i) {
+            const double total = ps2::subsystem_ms(static_cast<ps2::Subsystem>(i));
+            sub[i] = total - g.last_subsystem_ms[i];
+            g.last_subsystem_ms[i] = total;
+        }
+        std::fprintf(g.frame_csv, "%llu,%.3f,%.3f,%.3f,%llu,%.3f,%.3f,%.3f,%.3f\n", static_cast<unsigned long long>(ps2::frame_count()), g.frame_ms.back(),
+                     g.work_ms.back(), gs_ms - g.last_gs_ms, static_cast<unsigned long long>(vu1 - g.last_vu1_calls), sub[0], sub[1], sub[2], sub[3]);
         g.last_gs_ms = gs_ms;
         g.last_vu1_calls = vu1;
     }
@@ -314,10 +499,35 @@ void write_stats(int result) {
     num("pace_wait_ms_total", g.wait_ms_total);
     num("poll_ms_total", g.poll_ms_total);
     num("software_present_ms_total", g.soft_present_ms_total);
-    num("late_resets", static_cast<double>(g.late_resets));
+    if (g.paced) {  // F6.3
+        const double paced_s = std::chrono::duration<double>(g.release - g.first_release).count();
+        num("pace_frames_late", static_cast<double>(g.late_frames));
+        num("pace_lost_ms_total", g.lost_ms);
+        num("pace_drift_ms", paced_s * 1000.0 - static_cast<double>(g.ideal_ns) / 1e6);
+        num("pace_seconds", paced_s);
+    }
+    {
+        const std::uint64_t frames_now = ps2::frame_count(), cycles_now = ps2::now();
+        if (frames_now > g.rate_frame0 && cycles_now > g.rate_cycle0) {
+            num("guest_hz_current_mode", static_cast<double>(ps2::kEeClock) * static_cast<double>(frames_now - g.rate_frame0) /
+                                             static_cast<double>(cycles_now - g.rate_cycle0));
+            num("guest_hz_frames", static_cast<double>(frames_now - g.rate_frame0));
+        }
+        if (g.observer) num("guest_crt_mode", static_cast<double>(g.observer->times().crt_mode));
+    }
+    num("audio_queue_bytes_max", static_cast<double>(g.audio_queue_max));
+    num("audio_queue_bytes_mean", g.audio_queue_samples ? static_cast<double>(g.audio_queue_sum) / static_cast<double>(g.audio_queue_samples) : 0);
     num("audio_frames", static_cast<double>(g.audio_frames));
-    num("audio_drops", static_cast<double>(g.audio_drops));
+    num("audio_frames_dropped", static_cast<double>(g.audio_drops));
+    num("audio_underruns", static_cast<double>(g.audio_underruns));
     num("vu1_interpreted_calls", static_cast<double>(ps2::vu1_interpreted_calls()));
+    // F6.6: inclusive wall times on the emulation thread (t4native runs no VU thread): the IOP includes the SPU2;
+    // VU0/VU1 are the microprograms (VU0 macro instructions are inline in the EE code and stay in the EE's share).
+    num("time_iop_ms_total", ps2::subsystem_ms(ps2::Subsystem::iop));
+    num("time_spu2_ms_total", ps2::subsystem_ms(ps2::Subsystem::spu2));
+    num("time_vu0_micro_ms_total", ps2::subsystem_ms(ps2::Subsystem::vu0_micro));
+    num("time_vu1_micro_ms_total", ps2::subsystem_ms(ps2::Subsystem::vu1_micro));
+    num("time_emulation_waited_ms_total", ps2::thread_waited_ms(0));
     if (g.observer) {
         const t4::IronGsTimes &t = g.observer->times();
         num("gs_gif_ms_total", t.gif_us / 1000);
@@ -345,6 +555,8 @@ void write_stats(int result) {
         num("irongs_execute_ms_total", c.execute_us / 1000);
         num("irongs_gif_ms_total", c.gif_us / 1000);
         num("irongs_gpu_busy_ms_total", static_cast<double>(c.gpu_busy_ns) / 1e6);
+        num("irongs_gpu_draw_pass_ms_total", static_cast<double>(c.gpu_draw_pass_ns) / 1e6);
+        num("irongs_gpu_fence_wait_ms_total", static_cast<double>(c.gpu_fence_wait_ns) / 1e6);
         num("irongs_gpu_draws", static_cast<double>(c.gpu_draws));
         num("irongs_primitives", static_cast<double>(c.primitives));
         num("irongs_gpu_submissions", static_cast<double>(c.gpu_submissions));
@@ -378,9 +590,16 @@ bool open_window(bool fullscreen) {
         return false;
     }
     g.headless = env_on("T4_HEADLESS", false);
+    if (!g.headless) load_config(fullscreen);
+    g.fullscreen = fullscreen;
     g.pace = env_on("T4_PACE", !g.headless);
     g.input = env_on("T4_INPUT", !g.headless);
-    g.audio = env_on("T4_AUDIO", false);
+    g.audio = env_on("T4_AUDIO", g.audio);
+    g.vsync = env_on("T4_VSYNC", g.vsync);
+    if (const char *v = std::getenv("T4_VIDEO_MODE"); v && *v) g.video_mode = v;
+    if (const char *v = std::getenv("T4_VOLUME"); v && *v) g.volume = std::atoi(v);
+    if (const char *v = std::getenv("T4_GAMEPAD"); v && *v) g.gamepad = std::strcmp(v, "auto") == 0 ? std::string() : v;
+    g.volume = std::clamp(g.volume, 0, 100);
     if (const char *v = std::getenv("T4_FRAMES_DIR")) g.frames_dir = v;
     if (const char *v = std::getenv("T4_STATS")) g.stats_path = v;
     if (const char *v = std::getenv("T4_INPUT_TEST"))
@@ -396,7 +615,7 @@ bool open_window(bool fullscreen) {
             std::fprintf(stderr, "[host] input self-test: %zu virtual key presses\n", g.input_test.size());
         }
     if (const char *v = std::getenv("T4_FRAMETIMES"))
-        if ((g.frame_csv = std::fopen(v, "w"))) std::fputs("frame,frame_ms,work_ms,gs_ms,vu1_interpreted_calls\n", g.frame_csv);
+        if ((g.frame_csv = std::fopen(v, "w"))) std::fputs("frame,frame_ms,work_ms,gs_ms,vu1_interpreted_calls,iop_ms,spu2_ms,vu0_micro_ms,vu1_micro_ms\n", g.frame_csv);
     if (const char *v = std::getenv("T4_SCALE")) g.scale = static_cast<std::uint32_t>(std::strtoul(v, nullptr, 10));
     SDL_InitFlags flags = 0;
     if (!g.headless) flags |= SDL_INIT_VIDEO | SDL_INIT_GAMEPAD;
@@ -418,17 +637,19 @@ bool open_window(bool fullscreen) {
 }
 
 int run_window(const std::function<int()> &emulate) {
-    std::fprintf(stderr, "[host] backend %s, %s, pacing %s, input %s, audio %s\n",
+    std::fprintf(stderr, "[host] backend %s, %s, pacing %s, input %s, audio %s (volume %d %%), video mode %s, vsync %s, config %s\n",
                  g.backend == Backend::irongs ? "irongs" : g.backend == Backend::both ? "both" : "software",
                  g.headless ? "headless" : g.fullscreen ? "fullscreen" : "windowed", g.pace ? "guest rate" : "off",
-                 g.input ? "on" : "off", g.audio ? "on (experimental)" : "off");
+                 g.input ? "on" : "off", g.audio ? "on" : "off", g.volume, g.headless ? "-" : g.video_mode.c_str(), g.vsync ? "on" : "off",
+                 g.config_path.empty() ? "none" : g.config_path.c_str());
     if (g.backend != Backend::software) {
         // IronGS reads its present mode from the process environment (SDL_setenv only changes SDL's copy).
+        // vsync off: mailbox (a present never waits for the monitor); on: fifo.
         if (!std::getenv("COREGS_PRESENT_MODE")) {
 #ifdef _WIN32
-            _putenv_s("COREGS_PRESENT_MODE", "mailbox");
+            _putenv_s("COREGS_PRESENT_MODE", g.vsync ? "fifo" : "mailbox");
 #else
-            setenv("COREGS_PRESENT_MODE", "mailbox", 1);
+            setenv("COREGS_PRESENT_MODE", g.vsync ? "fifo" : "mailbox", 1);
 #endif
         }
         g.gs = std::make_unique<coregs::Renderer>();
@@ -490,22 +711,41 @@ int run_window(const std::function<int()> &emulate) {
             std::fprintf(stderr, "[host] SDL_CreateRenderer: %s\n", SDL_GetError());
             return 1;
         }
-        SDL_SetRenderVSync(g.sdl_renderer, 0);
+        SDL_SetRenderVSync(g.sdl_renderer, g.vsync ? 1 : 0);
     }
     if (g.audio) {
         const SDL_AudioSpec spec{SDL_AUDIO_S16, 2, 48000};
         g.audio_stream = SDL_OpenAudioDeviceStream(SDL_AUDIO_DEVICE_DEFAULT_PLAYBACK, &spec, nullptr, nullptr);
         if (!g.audio_stream) std::fprintf(stderr, "[host] audio unavailable: %s\n", SDL_GetError());
         else {
-            SDL_ResumeAudioStreamDevice(g.audio_stream);
-            // Audio follows the emulation: what is too far ahead is dropped, never waited for.
+            SDL_SetAudioStreamGain(g.audio_stream, static_cast<float>(g.volume) / 100.0f);  // master volume (F6.5)
+            // Audio follows the emulation, never the other way round. The SPU2 hands over 32 samples (0.67 ms of guest
+            // time) at a time, but a whole frame's worth arrives in a burst before the pacer's wait, so the device
+            // plays only once 40 ms are queued (and again after running dry: an underrun, counted, never hidden;
+            // with the guest below real time that is F7 territory). A batch that would push the queue past 100 ms is
+            // dropped whole instead of flushing the queue (F6.2: the old 250 ms flush was an audible cut).
             ps2::set_audio_sink([](const std::int16_t *samples, std::size_t frames) {
+                constexpr std::uint64_t kPrime = 48000u * 4u * 40u / 1000u, kMax = 48000u * 4u / 10u;
                 g.audio_frames += frames;
-                if (SDL_GetAudioStreamQueued(g.audio_stream) > 48000 * 4 / 4) {
-                    SDL_ClearAudioStream(g.audio_stream);
-                    ++g.audio_drops;
+                const int queued = SDL_GetAudioStreamQueued(g.audio_stream);
+                const auto q = static_cast<std::uint64_t>(std::max(queued, 0));
+                g.audio_queue_max = std::max(g.audio_queue_max, q);
+                g.audio_queue_sum += q;
+                ++g.audio_queue_samples;
+                if (g.audio_playing && q == 0) {
+                    ++g.audio_underruns;
+                    SDL_PauseAudioStreamDevice(g.audio_stream);
+                    g.audio_playing = false;
+                }
+                if (q + frames * 4 > kMax) {
+                    g.audio_drops += frames;
+                    return;
                 }
                 SDL_PutAudioStreamData(g.audio_stream, samples, static_cast<int>(frames * 4));
+                if (!g.audio_playing && q + frames * 4 >= kPrime) {
+                    SDL_ResumeAudioStreamDevice(g.audio_stream);
+                    g.audio_playing = true;
+                }
             });
         }
     }

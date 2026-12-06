@@ -19,6 +19,7 @@ struct IronGsTimes {
     double gif_us = 0, privileged_us = 0, vblank_us = 0, present_us = 0, dump_us = 0, readback_us = 0;
     std::uint64_t gif_calls = 0, gif_bytes = 0, privileged = 0, vblanks = 0, downloads = 0, download_bytes = 0;
     std::uint64_t crt_calls = 0, crt_unknown = 0;
+    std::uint32_t crt_interlace = 0, crt_mode = 0xFFFFFFFFu, crt_field = 0;  // last SetGsCrt (mode ~0: none yet)
 };
 
 class IronGsObserver final : public ps2::gs::Observer {

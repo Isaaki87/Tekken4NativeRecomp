@@ -18,7 +18,9 @@ import t4lib as L
 
 # F5: IronGS (Vulkan) references replayed with t4native (headless) on a machine with a Vulkan device.
 VULKAN_LOCKS = ('games/tekken4/vulkan/diag.lock.json', 'games/tekken4/vulkan/combat.lock.json')
-COMBAT_LOCKS = ('games/tekken4/combat.lock.json', 'games/tekken4/combat_paul.lock.json', 'games/tekken4/practice.lock.json')
+COMBAT_LOCKS = ('games/tekken4/combat.lock.json', 'games/tekken4/combat_paul.lock.json', 'games/tekken4/practice.lock.json',
+                # F6: the 60 Hz video modes chosen in the game's selector (PAL50 is the combat route above)
+                'games/tekken4/mode_480p.lock.json', 'games/tekken4/mode_pal60.lock.json')
 
 
 def rm_tree(p):

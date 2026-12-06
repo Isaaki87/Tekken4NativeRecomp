@@ -41,6 +41,7 @@ void IronGsObserver::privileged(std::uint32_t address, std::uint64_t value) {
 // selects NTSC/PAL, CMOD 0 with LC 32 and SMODE2.INT 0 is 480p).
 void IronGsObserver::set_crt(std::uint32_t interlace, std::uint32_t mode, std::uint32_t field) {
     ++t_.crt_calls;
+    t_.crt_interlace = interlace, t_.crt_mode = mode, t_.crt_field = field;
     std::uint64_t smode1 = 0;
     switch (mode) {
     case 0x02: smode1 = 0x740834504ull; break;   // NTSC

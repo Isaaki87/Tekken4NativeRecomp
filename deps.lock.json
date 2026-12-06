@@ -23,6 +23,16 @@
           "file": "patches/ps2-web-recomp/0003-gs-observer-hook.patch",
           "sha256": "dc4413761ff2dc3a328fb07c1cb8a74bb74dd9e746e9d1262d4d6ee155a67c28",
           "why": "F5: generic GS observer (GIF bytes in order, privileged writes, SetGsCrt, VBlank, LOCAL->HOST answer) so a second GS backend such as IronGS can draw; the runtime keeps every guest-visible GS behaviour (docs/DECISIONES_TECNICAS.md D-F5-1)"
+        },
+        {
+          "file": "patches/ps2-web-recomp/0004-spu2-reverb-and-mmix-routing.patch",
+          "sha256": "02cc73c3a831b8266a898243b7c7056ad1efb53932c105c74a795987b41d2e82",
+          "why": "F6: SPU2 reverb (half rate, psx-spx algorithm), VMIX/MMIX gates, core 0 routed through core 1, ADPCM shift 13-15 = 9; snapshot version 8 (docs/DECISIONES_TECNICAS.md D-F6-2)"
+        },
+        {
+          "file": "patches/ps2-web-recomp/0005-subsystem-wall-times.patch",
+          "sha256": "54cb999bf969897a711f7496706068595d259bc2bd88d5d847903e36f4f3df24",
+          "why": "F6.6: wall time per subsystem (IOP, SPU2, VU0 and VU1 microprograms) for the host's statistics; never feeds back into the emulation (docs/DECISIONES_TECNICAS.md D-F6-6)"
         }
       ]
     },

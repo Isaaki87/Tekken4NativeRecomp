@@ -105,6 +105,9 @@ def main():
         env.update(T4_GS=a.gs, T4_FRAMES_DIR=irongs_frames, T4_STATS=os.path.join(out, 'native_stats.json'),
                    T4_FRAMETIMES=os.path.join(out, 'frametimes.csv'))
         env['T4_HEADLESS'] = '0' if a.window else '1'
+        # F6.5/F6.1: a reference run never reads the user's t4native.ini nor answers the video-mode selector itself.
+        env['T4_CONFIG'] = 'none'
+        env['T4_VIDEO_MODE'] = 'selector'
     if a.interp_range:
         env['PS2_INTERP_RANGE'] = a.interp_range
     if a.vu_record:
