@@ -15,11 +15,11 @@
 //
 // F6 user configuration: t4native.ini next to the executable (created with defaults on the first interactive
 // run; T4_CONFIG=file or none). Keys video_mode (progressive|pal60|pal50|selector), fullscreen, vsync, audio,
-// volume, gamepad; environment overrides T4_VIDEO_MODE, T4_VSYNC, T4_AUDIO, T4_VOLUME, T4_GAMEPAD. Headless runs
+// volume, gamepad, gs_thread; environment overrides T4_VIDEO_MODE, T4_VSYNC, T4_AUDIO, T4_VOLUME, T4_GAMEPAD, T4_GS_THREAD. Headless runs
 // ignore the file.
 //
-// The emulation runs single-threaded on the main thread (the mode the reference runs certify); the
-// host acts once per guest VBlank. Pacing follows the guest's own rate (50 Hz PAL, 60 Hz NTSC/480p as
+// The emulation runs on the main thread and, with IronGS, the GS on a second thread (F7.5/F7.6, default; both
+// modes certified by the reference runs); the host acts once per guest VBlank. Pacing follows the guest's own rate (50 Hz PAL, 60 Hz NTSC/480p as
 // the runtime counts it), never the monitor: presentation uses mailbox (or immediate), so a present
 // never blocks on the display, and a frame that is late is not caught up in a burst.
 
@@ -126,13 +126,21 @@ struct Host {
     // F7.5: the GS (IronGS and the runtime's GS front end) on its own thread (T4_GS_THREAD=1): the emulation thread
     // posts the GIF stream, privileged writes, SetGsCrt and VBlanks to the runtime's render queue in guest order and
     // never runs more than one frame ahead of it (on_vblank waits for the previous VBlank's present).
-    bool gs_thread = false;
+    bool gs_thread = true;  // F7.6: on by default (IronGS); t4native.ini gs_thread = 0 or T4_GS_THREAD=0 turns it off
     bool gs_spread = true;  // T4_GS_SPREAD: the two threads on distinct physical cores (cpu_place.cpp)
     std::thread gs_worker;
     std::atomic<bool> gs_stop{false};
     std::atomic<std::uint64_t> gs_resize{0};  // pending window size (w << 32 | h), applied on the GS thread
     std::uint64_t vblanks_posted = 0;
     double gs_lag_wait_ms_total = 0;
+    // F7.6: release-to-present latency (on_vblank's release to the end of that VBlank's present, any thread) and the
+    // pacer test T4_DELAY_TEST=<frame>:<ms>[:gs],... (a sleep at that guest frame on the emulation thread, or on the
+    // GS thread with :gs; wall time only, the emulation is unchanged).
+    std::vector<float> latency_ms;
+    float frame_latency_ms = 0;
+    std::vector<std::pair<std::uint64_t, unsigned>> emu_delays, gs_delays;
+    std::size_t emu_delay_at = 0, gs_delay_at = 0;
+    std::atomic<unsigned> delays_applied{0};
 };
 
 Host g;
@@ -155,6 +163,8 @@ constexpr const char *kConfigTemplate =
     "fullscreen = 0\n"
     "# vsync: 0 = present without waiting for the monitor (mailbox), 1 = wait for it (fifo)\n"
     "vsync = 0\n"
+    "# gs_thread: 1 = the GS (IronGS) on its own thread (default: faster, up to one frame more latency), 0 = off\n"
+    "gs_thread = 1\n"
     "# audio: 0 off, 1 on\n"
     "audio = 0\n"
     "# volume: master volume 0-100\n"
@@ -209,6 +219,7 @@ void load_config(bool &fullscreen) {
         if (key == "video_mode") g.video_mode = value;
         else if (key == "fullscreen") fullscreen = fullscreen || flag_value(value);
         else if (key == "vsync") g.vsync = flag_value(value);
+        else if (key == "gs_thread") g.gs_thread = flag_value(value);
         else if (key == "audio") g.audio = flag_value(value);
         else if (key == "volume") g.volume = std::atoi(value.c_str());
         else if (key == "gamepad") g.gamepad = value == "auto" ? std::string() : value;
@@ -440,6 +451,16 @@ void on_vblank() {
         g.gs_lag_wait_ms_total += std::chrono::duration<double, std::milli>(Clock::now() - lag).count();
         ++g.vblanks_posted;
     }
+    if (g.timing && g.observer) {  // F7.6: the previous VBlank is presented by now (same thread, or waited for above)
+        const std::int64_t done = g.observer->last_done_ns();
+        const std::int64_t released = std::chrono::duration_cast<std::chrono::nanoseconds>(g.last.time_since_epoch()).count();
+        g.frame_latency_ms = done > released ? static_cast<float>(done - released) / 1e6f : 0.0f;
+        if (done > released) g.latency_ms.push_back(g.frame_latency_ms);
+    }
+    for (; g.emu_delay_at < g.emu_delays.size() && ps2::frame_count() >= g.emu_delays[g.emu_delay_at].first; ++g.emu_delay_at) {
+        SDL_DelayPrecise(static_cast<Uint64>(g.emu_delays[g.emu_delay_at].second) * 1000000u);  // F7.6 pacer test
+        ++g.delays_applied;
+    }
     const auto before_wait = Clock::now();
     if (g.timing) g.work_ms.push_back(std::chrono::duration<float, std::milli>(before_wait - g.last).count());
     if (g.pace) {
@@ -484,9 +505,9 @@ void on_vblank() {
             g.last_subsystem_ms[i] = total;
         }
         const std::uint64_t vu1c = ps2::vu::compiled_calls();  // F7.1: calls that ran an AOT program
-        std::fprintf(g.frame_csv, "%llu,%.3f,%.3f,%.3f,%llu,%.3f,%.3f,%.3f,%.3f,%llu\n", static_cast<unsigned long long>(ps2::frame_count()), g.frame_ms.back(),
+        std::fprintf(g.frame_csv, "%llu,%.3f,%.3f,%.3f,%llu,%.3f,%.3f,%.3f,%.3f,%llu,%.3f\n", static_cast<unsigned long long>(ps2::frame_count()), g.frame_ms.back(),
                      g.work_ms.back(), gs_ms - g.last_gs_ms, static_cast<unsigned long long>(vu1 - g.last_vu1_calls), sub[0], sub[1], sub[2], sub[3],
-                     static_cast<unsigned long long>(vu1c - g.last_vu1_compiled));
+                     static_cast<unsigned long long>(vu1c - g.last_vu1_compiled), g.frame_latency_ms);
         g.last_gs_ms = gs_ms;
         g.last_vu1_calls = vu1;
         g.last_vu1_compiled = vu1c;
@@ -524,6 +545,15 @@ void write_stats(int result) {
     num("work_ms_p50", percentile(g.work_ms, 0.50));
     num("work_ms_p95", percentile(g.work_ms, 0.95));
     num("work_ms_p99", percentile(g.work_ms, 0.99));
+    num("work_ms_p999", percentile(g.work_ms, 0.999));
+    num("work_ms_max", percentile(g.work_ms, 1.0));
+    num("frame_ms_p999", percentile(g.frame_ms, 0.999));
+    if (!g.latency_ms.empty()) {  // F7.6
+        num("latency_ms_p50", percentile(g.latency_ms, 0.50));
+        num("latency_ms_p99", percentile(g.latency_ms, 0.99));
+        num("latency_ms_max", percentile(g.latency_ms, 1.0));
+    }
+    num("delays_applied", g.delays_applied.load());
     num("pace_wait_ms_total", g.wait_ms_total);
     num("poll_ms_total", g.poll_ms_total);
     num("software_present_ms_total", g.soft_present_ms_total);
@@ -636,8 +666,23 @@ bool open_window(bool fullscreen) {
     g.input = env_on("T4_INPUT", !g.headless);
     g.audio = env_on("T4_AUDIO", g.audio);
     g.vsync = env_on("T4_VSYNC", g.vsync);
-    g.gs_thread = env_on("T4_GS_THREAD", false) && g.backend == Backend::irongs;
+    g.gs_thread = env_on("T4_GS_THREAD", g.gs_thread) && g.backend == Backend::irongs;
     g.gs_spread = env_on("T4_GS_SPREAD", true);
+    if (const char *v = std::getenv("T4_DELAY_TEST")) {  // F7.6 pacer test: <frame>:<ms>[:gs],...
+        for (const char *p = v; *p;) {
+            char *end = nullptr;
+            const unsigned long long frame = std::strtoull(p, &end, 10);
+            unsigned ms = 0;
+            if (*end == ':') ms = static_cast<unsigned>(std::strtoul(end + 1, &end, 10));
+            const bool gs = std::strncmp(end, ":gs", 3) == 0;
+            if (gs) end += 3;
+            if (ms) (gs ? g.gs_delays : g.emu_delays).emplace_back(frame, ms);
+            if (end == p) break;
+            p = *end ? end + 1 : end;
+        }
+        std::sort(g.emu_delays.begin(), g.emu_delays.end());
+        std::sort(g.gs_delays.begin(), g.gs_delays.end());
+    }
     if (const char *v = std::getenv("T4_VIDEO_MODE"); v && *v) g.video_mode = v;
     if (const char *v = std::getenv("T4_VOLUME"); v && *v) g.volume = std::atoi(v);
     if (const char *v = std::getenv("T4_GAMEPAD"); v && *v) g.gamepad = std::strcmp(v, "auto") == 0 ? std::string() : v;
@@ -657,7 +702,7 @@ bool open_window(bool fullscreen) {
             std::fprintf(stderr, "[host] input self-test: %zu virtual key presses\n", g.input_test.size());
         }
     if (const char *v = std::getenv("T4_FRAMETIMES"))
-        if ((g.frame_csv = std::fopen(v, "w"))) std::fputs("frame,frame_ms,work_ms,gs_ms,vu1_interpreted_calls,iop_ms,spu2_ms,vu0_micro_ms,vu1_micro_ms,vu1_compiled_calls\n", g.frame_csv);
+        if ((g.frame_csv = std::fopen(v, "w"))) std::fputs("frame,frame_ms,work_ms,gs_ms,vu1_interpreted_calls,iop_ms,spu2_ms,vu0_micro_ms,vu1_micro_ms,vu1_compiled_calls,latency_ms\n", g.frame_csv);
     if (const char *v = std::getenv("T4_SCALE")) g.scale = static_cast<std::uint32_t>(std::strtoul(v, nullptr, 10));
     SDL_InitFlags flags = 0;
     if (!g.headless) flags |= SDL_INIT_VIDEO | SDL_INIT_GAMEPAD;
@@ -810,8 +855,13 @@ int run_window(const std::function<int()> &emulate) {
                     g.gs->resize_window(static_cast<std::uint32_t>(wh >> 32), static_cast<std::uint32_t>(wh));
                 return ps2::render_pending(false, nullptr, nullptr, 8.0);
             };
-            while (!g.gs_stop.load(std::memory_order_acquire))
+            while (!g.gs_stop.load(std::memory_order_acquire)) {
                 if (drain() == ps2::Rendered::idle) ps2::wait_render_work(4);
+                for (; g.gs_delay_at < g.gs_delays.size() && ps2::gs::observed_frame() >= g.gs_delays[g.gs_delay_at].first; ++g.gs_delay_at) {
+                    SDL_DelayPrecise(static_cast<Uint64>(g.gs_delays[g.gs_delay_at].second) * 1000000u);  // F7.6 pacer test
+                    ++g.delays_applied;
+                }
+            }
             while (drain() != ps2::Rendered::idle) {}  // what the emulation posted before it stopped
         });
         std::fprintf(stderr, "[host] GS on its own thread (T4_GS_THREAD)\n");

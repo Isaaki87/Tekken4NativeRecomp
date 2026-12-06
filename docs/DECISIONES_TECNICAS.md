@@ -681,7 +681,7 @@ Restricciones del mandato: sin cambiar la simulación ni la frecuencia del guest
 | VU1 (ms) | 11,4–11,9 | 5,8 | 16,0–16,6 | 8,9 |
 
 - La VU1 baja porque sus XGKICK ya solo copian el paquete a la cola.
-- Por ahora es opcional: el valor por defecto se decide en F7.6, con pruebas del ritmo, la latencia y el audio.
+- Por ahora es opcional: el valor por defecto se decide en F7.6, con pruebas del ritmo, la latencia y el audio. Resuelto en D-F7-11: activo por defecto.
 
 **Siguiente cuello en 480p con el hilo GS** (muestreo del hilo de emulación):
 - VU1 AOT 45 %.
@@ -738,3 +738,44 @@ Restricciones del mandato: sin cambiar la simulación ni la frecuencia del guest
 | P50 (ms) | 16,9–17,0 | 16,1–16,2 | 12,8 | 12,4–12,5 |
 | P99 (ms) | 26,7–27,5 | 25,2–25,9 | 19,7–20,5 | 18,4–19,7 |
 | VU1 (ms) | 8,8–8,9 | 7,8 | 5,9 | 5,2–5,3 |
+
+### D-F7-11. F7.6: estabilidad, pruebas del pacer y el hilo GS por defecto [V]
+**Instrumentación** (diagnóstico; nunca cambia la emulación: las ejecuciones dan simulación MATCH):
+- Columna `latency_ms` en `frametimes.csv`: tiempo desde la liberación del fotograma por el pacer hasta el final del present de su VBlank, con o sin hilo GS. El observador guarda la hora de cada VBlank terminada (`last_done_ns`).
+- `T4_DELAY_TEST=<fotograma>:<ms>[:gs],...` duerme en ese fotograma en el hilo de emulación o, con `:gs`, en el hilo GS. Solo cambia el tiempo de reloj.
+- `native_stats.json`: `work_ms_p999/max`, `frame_ms_p999`, `latency_ms_p50/p99/max`, `delays_applied`.
+- `perf_baseline.py` añade por fase:
+  - percentiles del trabajo P50/P95/P99/P99,9 y el peor fotograma;
+  - fotogramas por encima de 16,67/12/8/6 ms;
+  - intervalos tardíos (> periodo + 1 ms) y tempranos (< periodo − 1 ms, es decir, ráfagas);
+  - latencia.
+
+**Campaña con pacer y ventana** (banco principal, 1 ejecución por configuración, pelea; «trabajo» es la emulación hasta la espera del pacer, con la espera al hilo GS incluida):
+
+| | 480p sin hilo | 480p hilo GS | PAL50 sin hilo | PAL50 hilo GS |
+|---|---:|---:|---:|---:|
+| fps | 35,1 | 59,1 | 43,6 | 49,9 |
+| trabajo P50 / P99 / P99,9 (ms) | 27,8 / 45,0 / 47,9 | 16,8 / 18,7 / 21,4 | 21,7 / 35,3 / 40,2 | 12,3 / 20,3 / 25,4 |
+| > 16,67 / 12 / 8 / 6 ms | 501 / 501 / 501 / 501 de 501 | 355 / 500 / 501 / 501 | 681 / 701 / 701 / 701 de 701 | 61 / 583 / 701 / 701 |
+| intervalos tardíos / tempranos | 501 / 0 | 20 / 0 | 604 / 0 | 7 / 0 |
+| latencia P50 / P99 (ms) | 0,3 / 10,0 | 2,9 / 11,1 | 0,3 / 2,5 | 9,1 / 18,7 |
+| deriva total de la ejecución (ms) | 7 420 | 220 | 2 724 | 115 |
+
+- 480p con hilo GS queda justo en el límite: el trabajo P50 de la pelea es 16,8 ms y la media 59,1 fps. Los excesos son de menos de 1 ms, así que solo 20 intervalos pasan de periodo + 1 ms. **Todavía no son 60 estables.**
+- Los objetivos de 12, 8 y 6 ms quedan lejos en la pelea, tanto en 480p como en PAL50.
+- PAL50 con hilo GS sí está a tiempo real: 49,9 fps y 7 intervalos tardíos en 701.
+
+**Pruebas del pacer** (480p y PAL50 con hilo GS; 20, 50 y 100 ms durante la pelea):
+- Hilo de emulación, 480p. Intervalos alrededor de cada retraso: 41,8 → 20,8 → 16,5; 66,4 → 16,4; 117,9 → 27,1 → 16,3.
+- PAL50: 33,7 → 22,1 → 19,5; 62,1 → 19,5; 112,0 → 31,1 → 19,5.
+- Hilo GS, 480p: el retraso se absorbe en el fotograma siguiente (28,9; 24,7 + 61,1; 112,7) y se vuelve al periodo enseguida.
+- **0 intervalos tempranos en todas las ejecuciones:** el pacer nunca recupera en ráfaga. El tiempo perdido se descarta y aparece como deriva; con los retrasos inyectados, 480p acumula 715 ms y PAL50 417 ms.
+- Simulación MATCH en todas: los retrasos solo cambian el tiempo de reloj.
+
+**Decisión: el hilo GS pasa a estar activo por defecto con IronGS.**
+- `t4native.ini` tiene la nueva clave `gs_thread = 1`; `T4_GS_THREAD=0` lo desactiva.
+- Gana 24 fps en la pelea 480p (35 → 59) y 6 en PAL50, donde llega a tiempo real.
+- Cuesta como mucho un fotograma de latencia: P99 de 11 a 19 ms frente a 2,5–10 ms sin hilo.
+- Comprobado: referencia Vulkan `mode_480p` sin variables (hilo activo) MATCH, y `combat` con `T4_GS_THREAD=0` MATCH. Las 7 referencias Vulkan ya daban MATCH con el hilo (D-F7-8, D-F7-10).
+- El backend software no cambia.
+- El audio con el hilo GS se certifica en F7.8.

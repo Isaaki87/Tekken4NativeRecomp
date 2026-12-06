@@ -136,6 +136,19 @@ def main():
         mean = lambda col: round(sum(float(r[col]) for r in sel) / len(sel), 3) if sel[0].get(col) not in (None, '') else None
         for col in ('work_ms', 'iop_ms', 'spu2_ms', 'vu0_micro_ms', 'vu1_micro_ms', 'vu1_compiled_calls'):
             phases[name][col + '_mean'] = mean(col)
+        # F7.6 stability: work (emulation up to the pacer's wait, the GS thread's lag included) against the budgets,
+        # frame intervals against the guest period (late: > period + 1 ms; early: < period - 1 ms, a burst), latency
+        if sel[0].get('work_ms') not in (None, ''):
+            wk = [float(r['work_ms']) for r in sel]
+            period = 20.0 if a.route == 'pal50' else 1000 / 60
+            phases[name].update(work_ms_p50=pct(wk, .5), work_ms_p95=pct(wk, .95), work_ms_p99=pct(wk, .99), work_ms_p999=pct(wk, .999),
+                                work_ms_max=max(wk), frame_ms_p999=pct(ft, .999),
+                                work_over_ms={'%g' % b: sum(1 for w in wk if w > b) for b in (1000 / 60, 12, 8, 6)},
+                                intervals_late=sum(1 for f in ft if f > period + 1), intervals_early=sum(1 for f in ft if f < period - 1))
+        if sel[0].get('latency_ms') not in (None, ''):
+            lat = [float(r['latency_ms']) for r in sel if float(r['latency_ms']) > 0]
+            if lat:
+                phases[name].update(latency_ms_p50=pct(lat, .5), latency_ms_p99=pct(lat, .99), latency_ms_max=max(lat))
     busy = [s for s in samples if 'cpu_s' in s]
     res = {'run_diag_exit': rc, 'phases': phases, 'samples': len(samples)}
     if len(busy) > 1:

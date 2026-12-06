@@ -92,6 +92,7 @@ void IronGsObserver::vblank(bool odd_field) {
         std::lock_guard lock(m_);
         t_.present_us += us_since(p);
     }
+    last_done_ns_.store(std::chrono::duration_cast<std::chrono::nanoseconds>(Clock::now().time_since_epoch()).count(), std::memory_order_relaxed);
     vblanks_done_.fetch_add(1, std::memory_order_release);
     vblanks_done_.notify_all();
 }

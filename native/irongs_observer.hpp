@@ -58,6 +58,9 @@ public:
         for (std::uint64_t seen = vblanks_done_.load(std::memory_order_acquire); seen < n; seen = vblanks_done_.load(std::memory_order_acquire))
             vblanks_done_.wait(seen, std::memory_order_acquire);
     }
+    // F7.6: when the last VBlank finished (its present included), steady clock in ns since its epoch; read after
+    // wait_vblanks(n) it belongs to VBlank n - 1 (the release-to-present latency).
+    std::int64_t last_done_ns() const { return last_done_ns_.load(std::memory_order_relaxed); }
     coregs::PresentPhase phase(bool odd_field) const;
 
 private:
@@ -71,6 +74,7 @@ private:
     IronGsTimes t_;
     mutable std::mutex m_;  // guards t_
     std::atomic<std::uint64_t> vblanks_done_{0};
+    std::atomic<std::int64_t> last_done_ns_{0};
     std::FILE *hash_file_ = nullptr;
     std::uint64_t hash_from_ = 0, hash_to_ = 0;
     bool hash_vram_ = false;

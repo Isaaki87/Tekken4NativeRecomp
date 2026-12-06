@@ -22,14 +22,17 @@ Antes de empezar:
 - `fetch_deps.apply_patches` verifica la serie entera, así que los parches pueden apilarse sobre un mismo fichero.
 
 **Siguiente acción exacta** (actualizada en F7.5, D-F7-8):
-1. Hilo GS hecho y certificado, opcional (`T4_GS_THREAD=1`): 480p 58 fps, PAL50 76 fps. El valor por defecto se decide en F7.6 (ritmo, latencia, audio).
+1. Hilo GS hecho y certificado; activo por defecto desde F7.6 (D-F7-11; `gs_thread = 0` o `T4_GS_THREAD=0` lo desactiva).
 2. Siguiente, en 480p con el hilo GS:
    - HECHO, rechazado (D-F7-9): macros VU0 vectorizadas. Exactas (130 M comparaciones, 7 controles negativos) pero neutras en el juego (2 rondas de A/B 3+3). Revertido; el parche está en el scratchpad de la sesión (`rejected0009`).
    - HECHO (D-F7-10, parche 0009): flags perezosos en la VU1 AOT, exactos.
      - 480p con hilo GS: 60,6–61,0 fps (P50 16,2 ms, P99 ≈25,5 ms). PAL50: 77–78 fps.
      - Certificación: 12 referencias MATCH, 44,6 M llamadas comprobadas, 0 divergencias, control negativo detectado.
    - Siguiente candidato VU1: las escrituras de `r.vf` (memoria) que acompañan a cada copia local `nX`. `mem` es `uint8_t*`, así que Clang no las elimina. Propuesta: guardar los VF en locales y escribirlos en `r` solo en las salidas, XGKICK y llamadas. El perfil por instrucción (`annot.py` del scratchpad: mapa + `llvm-objdump`) no las señala como dominantes.
-   - O F7.6: la media de 480p ya pasa de 60, pero P99 ≈25 ms, así que todavía no es estable.
+   - HECHO, F7.6 (D-F7-11): métricas de estabilidad, `latency_ms`, `T4_DELAY_TEST` y pruebas del pacer (0 ráfagas).
+     - 480p con pacer: 59,1 fps, trabajo P50 16,8 ms; todavía no son 60 estables.
+     - PAL50: tiempo real.
+4. Siguiente: F7.7 (hardware modesto, afinidad, pruebas físicas en Ally X; pedirlas al usuario), F7.8 (audio con hilo GS), certificación final, recuperación desde un clon limpio e informe. Si se busca margen en 480p: escrituras de `r.vf` en la VU1 o IN-512 para CT16.
 3. Candidato sin hacer: IN-512 para objetivos CT16 en IronGS (≈1,2 ms de espera en el hilo GS).
 
 **No repetir:**

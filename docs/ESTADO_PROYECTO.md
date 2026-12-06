@@ -94,7 +94,8 @@
       - 480p: 30,9 → 34,4 fps, VU1 19,4 → 16,7 ms.
   - **F7.5:**
     - Auditoría de IronGS: hay una espera de GPU por VBlank, la de un objetivo CT16 sobrescrito. IN-539 resulta peor y se rechaza; IronGS no se toca.
-    - GS en su propio hilo (parche 0008, `T4_GS_THREAD=1`, opcional): exacto, con hash por fotograma y 7 referencias Vulkan MATCH.
+    - GS en su propio hilo (parche 0008): exacto, con hash por fotograma y 7 referencias Vulkan MATCH. Activo por defecto desde F7.6 (D-F7-11): `gs_thread = 0` en `t4native.ini` o `T4_GS_THREAD=0` lo desactiva.
+    - F7.6, con pacer: pelea 480p a 59,1 fps (trabajo P50 16,8 ms, todavía no estable); PAL50 a tiempo real (49,9 fps). Las pruebas del pacer con 20, 50 y 100 ms no producen ráfagas.
       - PAL50: 44 → 76 fps.
       - 480p: 35 → 58 fps.
   - **Sin cambios todavía en** EE, VU0, SPU2 y el ritmo. Audio sigue desactivado por defecto.
