@@ -17,6 +17,10 @@ import t4lib as L
 
 PHASES = {'selector': (1, 150), 'notice': (151, 300), 'intro_video': (400, 800), 'menus': (850, 1280),
           'load_vs': (1300, 1650), 'fight': (1700, 2400)}
+# F7: the progressive (480p, 60 Hz) route of games/tekken4/inputs/mode_480p.txt (VU1 starts at ~1600, fight from ~1900)
+ROUTES = {'pal50': ('games/tekken4/inputs/arcade_kazuya_stage1.txt', 'games/tekken4/combat.lock.json', PHASES),
+          '480p': ('games/tekken4/inputs/mode_480p.txt', 'games/tekken4/mode_480p.lock.json',
+                   {'menus': (1000, 1500), 'load_vs': (1600, 1850), 'fight': (1900, 2400)})}
 
 
 def pct(v, p):
@@ -67,10 +71,15 @@ def main():
     ap.add_argument('--gs', default='irongs', choices=('irongs', 'both', 'software'))
     ap.add_argument('--window', action='store_true')
     ap.add_argument('--paced', action='store_true')
-    ap.add_argument('--script', default='games/tekken4/inputs/arcade_kazuya_stage1.txt')
+    ap.add_argument('--route', default='pal50', choices=sorted(ROUTES), help='script, reference and phase ranges')
+    ap.add_argument('--script', default=None)
     ap.add_argument('--frames', type=int, default=2400)
-    ap.add_argument('--expect-sim', default='games/tekken4/combat.lock.json')
+    ap.add_argument('--expect-sim', default=None)
     a = ap.parse_args()
+    global PHASES
+    script, lock, PHASES = ROUTES[a.route]
+    a.script = a.script or script
+    a.expect_sim = a.expect_sim or lock
     L.start('perf_baseline')
     if find_pid('t4native.exe') or find_pid('ps2run.exe'):
         L.fail('another t4native/ps2run is running: a baseline needs the machine to itself')
@@ -123,6 +132,10 @@ def main():
                         'frame_ms_p95': pct(ft, .95), 'frame_ms_p99': pct(ft, .99), 'frame_ms_max': max(ft),
                         'gs_cpu_ms_mean': round(sum(gs) / len(gs), 3), 'rest_cpu_ms_mean': round((sum(ft) - sum(gs)) / len(ft), 3),
                         'vu1_interpreted_calls_per_frame': round(sum(vu) / len(vu), 1)}
+        # F7: per-subsystem means (F6.6 columns) and AOT calls, when the host writes them
+        mean = lambda col: round(sum(float(r[col]) for r in sel) / len(sel), 3) if sel[0].get(col) not in (None, '') else None
+        for col in ('work_ms', 'iop_ms', 'spu2_ms', 'vu0_micro_ms', 'vu1_micro_ms', 'vu1_compiled_calls'):
+            phases[name][col + '_mean'] = mean(col)
     busy = [s for s in samples if 'cpu_s' in s]
     res = {'run_diag_exit': rc, 'phases': phases, 'samples': len(samples)}
     if len(busy) > 1:

@@ -7,7 +7,32 @@ Antes de empezar:
 - Actualiza este archivo después de cada avance significativo.
 - No hagas copias de estos documentos.
 
-## Última entrada — 2026-12-06 (Claude, cierre de F6 «Sincronía de Acero»)
+## Última entrada — 2026-12-06 (Claude, F7 «Vértigo de Acero»: F7.1–F7.3 hechas, F7.4 empieza)
+
+**Tarea actual:** F7, rendimiento. **EN CURSO.** AOT de VU1 certificado y activo por defecto; resultados registrados (D-F7-1 a D-F7-5) antes de optimizar. F8 y F9 no iniciadas.
+
+**Procesos activos:** ninguno. **Temporales:** `build/diag/f7_*`, `build/f7_*` (salidas de las campañas) y `build/f7h`, `build/f7h2`; se borran al cerrar F7.
+
+**Hecho [V]:**
+- **F7.1:** `tools/vu_aot.py` reconstruye la imagen de VU1 desde `.vudata` (sin ejecutar el juego), escribe las 17 entradas del lock y ejecuta `vurecomp` (43 programas, determinista). `native/vu1_aot.cpp` + biblioteca `t4vu1`; AOT por defecto, `T4_VU1_AOT=0` = intérprete.
+- **F7.2 (parche 0006):** `PS2_VU_CHECK=<n>` compara cada n llamadas con el intérprete (registros, 16 KiB, cada XGKICK; cadena compilada incluida); `PS2_VU_CHECK_INJECT` (controles negativos); `PS2_VU_PROFILE=1` (tiempo exclusivo por entrada y XGKICK aparte). Fallo de flags de `vurecomp` encontrado y corregido (`fon`). 0 divergencias en 34,6 M llamadas.
+- **F7.3:** combate PAL50 16,4 → 40,5 fps (VU1 49,4 → 13,2 ms); 480p 11,8 → 30,9 fps (VU1 71,5 → 19,4 ms). El 45 % del tiempo VU1 es XGKICK (GIF y GS síncronos).
+
+**Siguiente acción exacta:**
+1. F7.4, candidato A: `Vu0Regs &__restrict r` en las funciones generadas (copia preparada en el scratchpad de la sesión; si no está, editar la línea `std::string o = std::format("void {}(Vu0Regs &r, ...` de `vurecomp.cpp`). Medir A/B (3+3, `perf_baseline.py`, y `--route 480p`) y certificar con `PS2_VU_CHECK=1` en las 5 referencias.
+2. Candidato B: flags vectorizados y sin `fl.set_mac` en programas sin lectores de flags.
+3. Después, F7.5 (IronGS, PATH1).
+
+**No repetir:**
+- Dar por buena la traducción de F4: no era equivalente (flags).
+- Correr `combat_full` con GS por software (más de 30 min); usar `--gs irongs --expect-vk`.
+- Medir con `T4_VU1_AOT` sin fijar: ahora el AOT es el valor por defecto; el intérprete es `T4_VU1_AOT=0`.
+- Lanzar `t4native` a mano sin `--memcard`: el guion de 480p cae en PAL50.
+- Regenerar el parche 0006 con `git diff` en `deps/`: incluiría 0001–0005. Hay que hacer el diff contra copias previas a 0006.
+
+---
+
+## Entrada anterior — 2026-12-06 (Claude, cierre de F6 «Sincronía de Acero»)
 
 **Tarea actual:** F6, capa audiovisual. **CERRADA, GO para F7.** Informe: `reports/INFORME_OPERACION_SINCRONIA_DE_ACERO_F6.md`. F7, F8 y F9 no iniciadas (necesitan autorización).
 

@@ -554,3 +554,57 @@ Flujo del runtime (ps2-web-recomp `d8a0a452` + 0001/0002), en modo de un hilo (e
 ### D-F6-7. Fidelidad gráfica a ×1 [V]
 - 480p a 640×448 progresivo; PAL60 640×448 y PAL50 640×512 entrelazados, sin peinado visible en los volcados; presentación 4:3 (`set_display_aspect`); sin bordes espurios. Vídeo IPU, menús con transparencias, HUD, texto y combate revisados en los tres modos.
 - Referencias nuevas con hash exacto para los modos de 60 Hz: `mode_480p.lock.json`, `mode_pal60.lock.json` (software) y sus equivalentes Vulkan (diferencia 0 en la réplica). PAL50 sigue cubierto por `combat`.
+
+## 15. Decisiones técnicas de la F7 «Vértigo de Acero» (2026-12-06, en curso)
+
+Restricciones del mandato: sin cambiar la simulación ni la frecuencia del guest, sin frameskip, sin bajar la calidad, sin relajar tolerancias. Prioridad: VU1.
+
+### D-F7-1. AOT de VU1: el `vurecomp` del runtime, sin generador nuevo [V]
+- Auditoría: el runtime ya trae la cadena completa y nunca se había enlazado en la compilación nativa:
+  - `recomp/vurecomp.cpp` traduce cada programa (entrada + código alcanzable) a C++ con extensiones vectoriales de Clang (`vector_size(16)`, sin intrínsecos x86: portable a ARM64/NEON);
+  - el runtime busca el programa por la clave del contenido alcanzable (`program_key`), invalida por generación al cambiar el microcódigo (`code_changed`) y vuelve al intérprete si no hay programa;
+  - los saltos dinámicos (JR/JALR) encadenan con el programa compilado del destino; `vurecomp` añade como entradas los destinos de BAL/JALR.
+- Imagen desde la ISO, sin ejecutar el juego: los 18 paquetes MPG de VU1 de `.vudata` en su dirección VU, ceros en el resto, dan exactamente la imagen grabada en F4 (`ad6526bd…`). `tools/vu_aot.py` la reconstruye, escribe una entrada por cada una de las 16 de F4 (17 con D-F7-5) y ejecuta `vurecomp` dos veces: 42 programas (16 + 26 destinos de salto; 43 con la entrada `0010`), árbol determinista y fijado en `games/tekken4/vu1_aot.lock.json` (solo direcciones, claves y hashes; la imagen y el C++ nunca se versionan).
+- Antes de corregir los flags (D-F7-3), el árbol era idéntico al de F4 (`7148e47c…`): la traducción reproducible de F4 no era equivalente al intérprete.
+- Enlace: `native/vu1_aot.cpp` + biblioteca `t4vu1` (archivo completo) en `ps2run` y `t4native`; el registro solo se hace con `T4_VU1_AOT=1`. Sin `generated/vu1`, la compilación sigue con el intérprete.
+
+### D-F7-2. Certificación diferencial AOT frente al intérprete (parche 0006) [V]
+- `PS2_VU_CHECK=<n>` comprueba una de cada n llamadas (1 = todas). Desde los mismos registros y memoria:
+  - el programa compilado se ejecuta primero y gobierna el juego (sus XGKICK llegan al GIF);
+  - después, el intérprete corre la misma llamada con sus XGKICK solo registrados (no se duplican efectos externos).
+- Compara todos los registros (VF por carril, ACC, VI, Q, P, I, R, MAC, STATUS, CLIP, CMSAR0, TPC), los 16 KiB de memoria de datos y cada paquete XGKICK (dirección, qwords, hash FNV-64 de los bytes). Informa del primer campo distinto con los dos valores y cuenta las divergencias por programa y campo (`[vu-check-final]`).
+- Las continuaciones tras un salto dinámico siguen en el programa compilado del destino, como fuera de la comprobación: los 26 programas que solo son destinos de salto también se verifican.
+- Estado de tubería: el runtime no arrastra estado de tubería entre llamadas (la tubería de flags y Q empieza y se vacía en cada programa), ni modela ciclos de VU1 hacia el EE. Por eso el estado completo al terminar cada microprograma es el de la lista anterior.
+- Controles negativos: `PS2_VU_CHECK_INJECT=<campo>:<n>` corrompe el resultado compilado de la llamada n. Los 9 tipos (vf, vi, acc, q, mac, clip, tpc, mem, kick) se detectan en la llamada 3000 con su campo y sus valores. Además, una mutación real del código generado (`vaddn` → `vsubn` en `14A8`) da 705 698 divergencias, todas en `BCAD0665…/14A8 vf1.x`, desde la primera llamada afectada.
+- Sin `PS2_VU_CHECK`, el comportamiento del runtime no cambia. Contadores para el host: `compiled_calls()`, `check_counts()` (`vu1_compiled_calls`, `vu1_check_*` en `T4_STATS`; columna `vu1_compiled_calls` en `T4_FRAMETIMES`).
+
+### D-F7-3. Flags exactos en el código generado [V]
+- Primera comprobación: los fotogramas de `combat` coincidían (MATCH), pero 80 927 de 2,18 M llamadas divergían, solo en MAC/STATUS al terminar el programa.
+- Causa: `vurecomp` no calculaba los flags de un programa que no los lee (`any_flags` falso). El intérprete los calcula siempre que algún código de la memoria de VU1 lee flags (`scan_flags`), y STATUS acumula bits pegajosos de todas las instrucciones.
+- Corrección (en el parche 0006): `vurecomp` emite esos flags protegidos por `fon = vu::flags_used(1)`, el mismo criterio del intérprete evaluado en tiempo de ejecución. Los flags leídos dentro del programa siguen como estaban.
+- Resultado: 0 divergencias en 9 992 239 llamadas (todas comprobadas) en `combat`, `combat_paul`, `practice`, `mode_480p` y `mode_pal60`, con 2 198 636 continuaciones encadenadas compiladas, 0 continuaciones en el intérprete y 8 778 800 paquetes XGKICK idénticos. Las 5 referencias MATCH.
+
+### D-F7-4. Primera medición del AOT certificado (F7.3) [V]
+- Banco principal (5700X3D, RTX 4080 SUPER), t4native sin ventana, IronGS Vulkan, sin limitador; 3 ejecuciones aisladas y alternadas por configuración (`tools/perf_baseline.py`, simulación MATCH en todas).
+
+| Combate | PAL50 intérprete | PAL50 AOT | 480p intérprete | 480p AOT |
+|---|---:|---:|---:|---:|
+| fps | 16,2–16,8 | 39,8–41,6 | 11,7–12,0 | 30,8–31,0 |
+| Trabajo por fotograma (ms) | 59,7–61,8 | 24,1–25,2 | 83,6–85,5 | 32,2–32,5 |
+| VU1 (ms) | 48,2–50,1 | 13,1–13,3 | 70,6–72,2 | 19,3–19,5 |
+| GS en CPU (ms) | 9,2–9,5 | 8,5–9,3 | 11,1–11,3 | 10,8–10,9 |
+| P99 (ms) | 81–98 | 35–38 | 116–125 | 48–49 |
+
+- Cobertura: 100 % en las rutas de 2400 fotogramas, salvo 1 llamada interpretada entre 2,82 M en la ruta de 480p. Llamadas VU1 por fotograma de combate: ≈2 270 en PAL50 y ≈4 100 en 480p (Marduk en 480p frente a Kazuya en PAL50, y 60 fotogramas por segundo).
+- Tiempo exclusivo por entrada (`PS2_VU_PROFILE=1`, PAL50): `32A0` 40,7 %, `14A8` 30,4 %, `2C68` 17,8 %, `1DC8` 3,9 %, `18C0` 2,8 %.
+- El tiempo «VU1» incluye los XGKICK, porque PATH1 llama al GIF y al GS de forma síncrona: 5,5 s de 12,2 s, en 1,95 M paquetes. La VU1 sola son ≈6,7 s, unos 7 ms por fotograma de combate PAL50, ya por debajo del primer escalón (10 ms). La parte de PATH1 también se suma en `gs_ms` (observador), así que la tabla de F6 contaba esa parte dos veces.
+- Sobrecoste de la instrumentación por entrada: no medible (41,7 fps con perfil frente a 39,8–41,6 sin él). Código generado: 42 programas, 513 KB de `.text` (en x86-64).
+- Causas candidatas del coste restante (F7.4, cada una con A/B y certificación diferencial): alias de la memoria VU (`uint8_t*`) con los registros, que obliga a recargar y guardar en cada instrucción; flags calculados en casi todas las instrucciones con un bucle escalar desde D-F7-3; y la parte de PATH1 (GIF y observador de IronGS), que es de F7.5.
+
+### D-F7-5. AOT de VU1 por defecto tras la certificación [V]
+- `combat_full` (Arcade completo hasta Mode Select, IronGS Vulkan) con `PS2_VU_CHECK=1`: 24 633 699 llamadas comprobadas, 0 divergencias, 9 438 068 continuaciones encadenadas compiladas, 0 en el intérprete, 21 973 901 XGKICK idénticos; simulación MATCH y rejilla de color con diferencia 0.
+- Total certificado en F7.2: 34,6 M llamadas, todas comprobadas, sin una divergencia. Además: referencias software (5) y Vulkan (7, con `combat_full`) MATCH con el AOT, y hash exacto de imagen y memoria GS por fotograma idéntico entre intérprete, AOT y AOT en 480p (0/2400).
+- La ruta completa reveló una 17.ª entrada, `0010` (clave `C056DFA1…`, misma imagen): está en el lock y `vurecomp` genera 43 programas.
+- `combat_full` con el GS por software no cabe en 30 min (llegó al fotograma 8000): no se usa como prueba.
+- Desde aquí, `t4native` y `ps2run` registran los programas AOT por defecto; `T4_VU1_AOT=0` vuelve al intérprete, que sigue siendo la referencia y el respaldo (una entrada sin programa compilado o un microcódigo modificado van al intérprete por clave de contenido).
+- `recovery_test.py` regenera el AOT desde el ELF de la ISO (`vu_aot.py`) y lo compara con el lock antes de enlazar.

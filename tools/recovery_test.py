@@ -7,7 +7,8 @@
 
 Steps: clone with submodules -> check revisions (main and IronGS) -> bootstrap -> fetch_deps (pinned,
 verified) -> disc verify + extract-elf from the image BY PATH (never copied) -> build and test IronGS
--> build the recompiler -> regenerate and compare with games/tekken4/generated.lock.json -> link ps2run
+-> build the recompiler -> regenerate and compare with games/tekken4/generated.lock.json and the VU1 AOT
+programs with games/tekken4/vu1_aot.lock.json (F7) -> link ps2run
 and t4native (runtime + IronGS + SDL3, one tree) and replay games/tekken4/diag.lock.json, the F4 combat
 references (software GS) and the F5 IronGS references (Vulkan, headless) from the ELF entry -> look for
 absolute paths of this machine in the clone -> measure disk -> delete the directory (unless --keep).
@@ -86,6 +87,9 @@ def main():
         L.run(bargs, cwd=clone)
         L.run([py, T('build_recomp.py')], cwd=clone)
         L.run([py, T('gen_recomp.py'), '--check-determinism'], cwd=clone)
+        # F7: the VU1 AOT programs, regenerated from the ISO's ELF and compared with games/tekken4/vu1_aot.lock.json;
+        # build_runtime links them and the references below run with them (the default)
+        L.run([py, T('vu_aot.py')], cwd=clone)
         # F3: link the native diagnostic executable and replay the reference run from the ELF entry.
         L.run([py, T('build_runtime.py')], cwd=clone)
         L.run([py, T('run_diag.py'), '--iso', a.iso, '--label', 'recovery', '--expect', 'games/tekken4/diag.lock.json'], cwd=clone)

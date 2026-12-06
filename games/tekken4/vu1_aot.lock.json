@@ -1,0 +1,78 @@
+{
+  "_comment": "VU1 AOT (F7.1): the image is rebuilt from .vudata (tools/vu_aot.py); entries = the 16 VU1 entry points recorded in F4 (combat) + 0010 (F7, Arcade beyond stage 1 and the 480p route). Only addresses, keys and hashes: the image and the generated C++ are never versioned.",
+  "image_sha256": "ad6526bdeb68fd741d3a35ed5cd26dec2cf611cbaaf364b89102fbe831579eb0",
+  "entries": [
+    {
+      "entry": "0000",
+      "key": "313AB472672855ED"
+    },
+    {
+      "entry": "0010",
+      "key": "C056DFA1FB56FF07"
+    },
+    {
+      "entry": "0158",
+      "key": "E2AAA9011F45528D"
+    },
+    {
+      "entry": "0298",
+      "key": "014DFE65E050A53F"
+    },
+    {
+      "entry": "0328",
+      "key": "2AFF070F0A6C1C8C"
+    },
+    {
+      "entry": "08C8",
+      "key": "4788D23F6A79F527"
+    },
+    {
+      "entry": "0A00",
+      "key": "E1776FE3639C1AF1"
+    },
+    {
+      "entry": "1300",
+      "key": "D2072A923734F0F6"
+    },
+    {
+      "entry": "14A8",
+      "key": "BCAD0665D37561A6"
+    },
+    {
+      "entry": "1890",
+      "key": "A3112D7B56741B46"
+    },
+    {
+      "entry": "18C0",
+      "key": "D3116E47E5CAFB4B"
+    },
+    {
+      "entry": "1BE8",
+      "key": "BCAD79E21AD0B6CC"
+    },
+    {
+      "entry": "1DC8",
+      "key": "6C938111F18BCF74"
+    },
+    {
+      "entry": "1F68",
+      "key": "BAC670EA42BC1819"
+    },
+    {
+      "entry": "22B0",
+      "key": "10C5D27A234C7443"
+    },
+    {
+      "entry": "2C68",
+      "key": "227869D18E559A06"
+    },
+    {
+      "entry": "32A0",
+      "key": "37D2B161653A6F1E"
+    }
+  ],
+  "tree_sha256": "877f7f2eedc6213f6102b20f45dfee882e7af0921987eb29c48135d965b0efb9",
+  "files": 4,
+  "bytes": 560075,
+  "vurecomp_report": "43 VU1 programs, 26 of them jump targets"
+}

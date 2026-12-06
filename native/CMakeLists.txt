@@ -39,10 +39,27 @@ set(SDL_CAMERA OFF CACHE BOOL "" FORCE)
 set(SDL_GPU OFF CACHE BOOL "" FORCE)
 add_subdirectory("${T4_ROOT}/deps/SDL3" sdl3 EXCLUDE_FROM_ALL)
 
+# F7.1: ahead-of-time VU1 programs (generated/vu1 from tools/vu_aot.py, never versioned), linked into both
+# executables and registered only when T4_VU1_AOT=1 (native/vu1_aot.cpp). The generated table's
+# register_generated_vu is renamed so the switch can call it.
+set(T4_VU1_GENERATED "" CACHE PATH "Folder with the generated VU1 programs (tools/vu_aot.py); empty = interpreter only")
+add_library(t4vu1 STATIC vu1_aot.cpp)
+if(T4_VU1_GENERATED)
+    file(GLOB T4_VU1_UNITS CONFIGURE_DEPENDS "${T4_VU1_GENERATED}/vu1_*.cpp")
+    target_sources(t4vu1 PRIVATE ${T4_VU1_UNITS})
+    set_source_files_properties(${T4_VU1_UNITS} PROPERTIES COMPILE_DEFINITIONS "register_generated_vu=t4_register_vu1_aot")
+    target_compile_definitions(t4vu1 PRIVATE T4_VU1_AOT_LINKED)
+    target_compile_options(t4vu1 PRIVATE -Wno-unused-label -Wno-unused-variable -Wno-unused-but-set-variable)
+endif()
+target_link_libraries(t4vu1 PUBLIC ps2runtime)
+# Whole objects: register_generated_vu must replace the runtime's weak default in both executables.
+target_link_libraries(ps2run PRIVATE "$<LINK_LIBRARY:WHOLE_ARCHIVE,t4vu1>")
+
 add_executable(t4native
     "${T4_PS2}/host/main.cpp"
     host_sdl3.cpp
     irongs_observer.cpp)
+target_link_libraries(t4native PRIVATE "$<LINK_LIBRARY:WHOLE_ARCHIVE,t4vu1>")
 target_compile_definitions(t4native PRIVATE PS2_WINDOW)
 target_include_directories(t4native PRIVATE "${T4_PS2}/host" "${CMAKE_CURRENT_SOURCE_DIR}")
 target_link_libraries(t4native PRIVATE ps2game ps2runtime coregs SDL3::SDL3-static)

@@ -35,6 +35,17 @@ def main():
     if h != lock['tree_sha256']:
         L.fail('generated/tekken4 missing or not the locked translation (run tools/gen_recomp.py)')
     L.log('generated tree %s (%d files) matches the lock' % (h, n))
+    # F7.1: VU1 AOT programs (tools/vu_aot.py), linked when present and locked; registered only with T4_VU1_AOT=1
+    vu1 = L.path('generated', 'vu1')
+    vlock = L.load_json('games/tekken4/vu1_aot.lock.json')
+    vh = L.tree_hash(vu1)[0] if os.path.isdir(vu1) else None
+    if vh is None:
+        vu1 = None
+        L.log('generated/vu1 absent: VU1 interpreter only (run tools/vu_aot.py to link the AOT programs)')
+    elif vh != vlock['tree_sha256']:
+        L.fail('generated/vu1 is not the locked VU1 translation (run tools/vu_aot.py)')
+    else:
+        L.log('generated/vu1 %s matches the lock: AOT programs linked (off unless T4_VU1_AOT=1)' % vh)
     from fetch_deps import host_platform
     cxx = L.which('clang++') or tc.get(host_platform(), {}).get('clang', {}).get('hint')
     if not cxx or not os.path.isfile(cxx):
@@ -50,6 +61,7 @@ def main():
     cmd = ['cmake', '-S', L.path('native'), '-B', a.build_dir, '-G', 'Ninja', '-DCMAKE_BUILD_TYPE=' + a.config,
            '-DCMAKE_CXX_COMPILER=' + cxx.replace(os.sep, '/'), '-DCMAKE_C_COMPILER=' + cc.replace(os.sep, '/'),
            '-DPS2_GENERATED=' + gen.replace(os.sep, '/'),
+           '-DT4_VU1_GENERATED=' + (vu1.replace(os.sep, '/') if vu1 else ''),
            '-DIRONGS_VULKAN_HEADERS_DIR=' + L.path('deps', 'Vulkan-Headers', 'include').replace(os.sep, '/'),
            '-DCOREGS_GLSLANG=' + L.path(gl['dest'], gl['tool']).replace(os.sep, '/')]
     if gl.get('tool_sha256'):

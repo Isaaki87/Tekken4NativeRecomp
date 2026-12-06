@@ -33,6 +33,11 @@
           "file": "patches/ps2-web-recomp/0005-subsystem-wall-times.patch",
           "sha256": "54cb999bf969897a711f7496706068595d259bc2bd88d5d847903e36f4f3df24",
           "why": "F6.6: wall time per subsystem (IOP, SPU2, VU0 and VU1 microprograms) for the host's statistics; never feeds back into the emulation (docs/DECISIONES_TECNICAS.md D-F6-6)"
+        },
+        {
+          "file": "patches/ps2-web-recomp/0006-vu1-aot-differential-check.patch",
+          "sha256": "744de837c6444095cb551062dc0d6ccb2498dea156ae98d0fb1c949a5f4fe506",
+          "why": "F7.2: AOT VU1 differential check against the interpreter (PS2_VU_CHECK=<every n>, registers, data memory and each XGKICK packet, calls that leave to the interpreter included), negative controls (PS2_VU_CHECK_INJECT) and compiled-call counters; no change without PS2_VU_CHECK (docs/DECISIONES_TECNICAS.md D-F7-2)"
         }
       ]
     },

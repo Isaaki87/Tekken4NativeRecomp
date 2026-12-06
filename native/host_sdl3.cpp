@@ -28,6 +28,7 @@
 #include "irongs_observer.hpp"
 #include "ps2/gs_observer.hpp"
 #include "ps2/system.hpp"
+#include "ps2/vu_ops.hpp"
 
 #include <SDL3/SDL.h>
 
@@ -98,7 +99,7 @@ struct Host {
     std::vector<ps2::Press> input_test;  // T4_INPUT_TEST: virtual key presses fed through the live-input path
     std::FILE *frame_csv = nullptr;  // T4_FRAMETIMES: one line per guest frame
     double last_gs_ms = 0;
-    std::uint64_t last_vu1_calls = 0;
+    std::uint64_t last_vu1_calls = 0, last_vu1_compiled = 0;
     double last_subsystem_ms[4] = {};
     // F6.5 user configuration (t4native.ini; T4_* environment variables override it).
     std::string config_path;
@@ -458,10 +459,13 @@ void on_vblank() {
             sub[i] = total - g.last_subsystem_ms[i];
             g.last_subsystem_ms[i] = total;
         }
-        std::fprintf(g.frame_csv, "%llu,%.3f,%.3f,%.3f,%llu,%.3f,%.3f,%.3f,%.3f\n", static_cast<unsigned long long>(ps2::frame_count()), g.frame_ms.back(),
-                     g.work_ms.back(), gs_ms - g.last_gs_ms, static_cast<unsigned long long>(vu1 - g.last_vu1_calls), sub[0], sub[1], sub[2], sub[3]);
+        const std::uint64_t vu1c = ps2::vu::compiled_calls();  // F7.1: calls that ran an AOT program
+        std::fprintf(g.frame_csv, "%llu,%.3f,%.3f,%.3f,%llu,%.3f,%.3f,%.3f,%.3f,%llu\n", static_cast<unsigned long long>(ps2::frame_count()), g.frame_ms.back(),
+                     g.work_ms.back(), gs_ms - g.last_gs_ms, static_cast<unsigned long long>(vu1 - g.last_vu1_calls), sub[0], sub[1], sub[2], sub[3],
+                     static_cast<unsigned long long>(vu1c - g.last_vu1_compiled));
         g.last_gs_ms = gs_ms;
         g.last_vu1_calls = vu1;
+        g.last_vu1_compiled = vu1c;
     }
     g.last = end;
     g.timing = true;
@@ -521,6 +525,16 @@ void write_stats(int result) {
     num("audio_frames_dropped", static_cast<double>(g.audio_drops));
     num("audio_underruns", static_cast<double>(g.audio_underruns));
     num("vu1_interpreted_calls", static_cast<double>(ps2::vu1_interpreted_calls()));
+    // F7.1: AOT VU1 programs (T4_VU1_AOT) and the differential checks against the interpreter (PS2_VU_CHECK)
+    num("vu1_compiled_calls", static_cast<double>(ps2::vu::compiled_calls()));
+    {
+        const ps2::vu::CheckCounts c = ps2::vu::check_counts();
+        num("vu1_check_calls", static_cast<double>(c.checked));
+        num("vu1_check_mismatches", static_cast<double>(c.mismatches));
+        num("vu1_check_escapes", static_cast<double>(c.escapes));
+        num("vu1_check_xgkicks", static_cast<double>(c.kicks));
+        num("vu1_check_chained", static_cast<double>(c.chained));
+    }
     // F6.6: inclusive wall times on the emulation thread (t4native runs no VU thread): the IOP includes the SPU2;
     // VU0/VU1 are the microprograms (VU0 macro instructions are inline in the EE code and stay in the EE's share).
     num("time_iop_ms_total", ps2::subsystem_ms(ps2::Subsystem::iop));
@@ -615,7 +629,7 @@ bool open_window(bool fullscreen) {
             std::fprintf(stderr, "[host] input self-test: %zu virtual key presses\n", g.input_test.size());
         }
     if (const char *v = std::getenv("T4_FRAMETIMES"))
-        if ((g.frame_csv = std::fopen(v, "w"))) std::fputs("frame,frame_ms,work_ms,gs_ms,vu1_interpreted_calls,iop_ms,spu2_ms,vu0_micro_ms,vu1_micro_ms\n", g.frame_csv);
+        if ((g.frame_csv = std::fopen(v, "w"))) std::fputs("frame,frame_ms,work_ms,gs_ms,vu1_interpreted_calls,iop_ms,spu2_ms,vu0_micro_ms,vu1_micro_ms,vu1_compiled_calls\n", g.frame_csv);
     if (const char *v = std::getenv("T4_SCALE")) g.scale = static_cast<std::uint32_t>(std::strtoul(v, nullptr, 10));
     SDL_InitFlags flags = 0;
     if (!g.headless) flags |= SDL_INIT_VIDEO | SDL_INIT_GAMEPAD;
