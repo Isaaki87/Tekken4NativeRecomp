@@ -6,8 +6,12 @@ build/kit_ally.zip: t4native.exe (statically linked; it carries the translated g
 private and never published), kits/ally/* and the two input scripts. No disc data: medir.ps1 reads the
 executable from the user's own disc image on the device. Results come back with tools/kit_report.py.
 
-  make_ally_kit.py"""
-import os, shutil, sys, zipfile
+F7.9: --base EXE adds a reference build as t4native_base.exe; medir.ps1 then alternates it with
+t4native.exe in the same session (480p_max/480p_ritmo against 480p_max_base/480p_ritmo_base), so a
+before/after on the device does not depend on the battery's state on different days.
+
+  make_ally_kit.py [--base build/f79/t4native_base.exe]"""
+import argparse, os, shutil, sys, zipfile
 import t4lib as L
 
 FILES = [('build/runtime/t4native.exe', 't4native.exe'), ('kits/ally/medir.ps1', 'medir.ps1'),
@@ -17,26 +21,35 @@ FILES = [('build/runtime/t4native.exe', 't4native.exe'), ('kits/ally/medir.ps1',
 
 
 def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument('--base', default=None, help='reference t4native.exe for the in-session before/after (F7.9)')
+    a = ap.parse_args()
     L.start('make_ally_kit')
     out = L.path('build', 'kit_ally')
     if os.path.isdir(out):
         shutil.rmtree(out)
-    for src, dst in FILES:
+    files = list(FILES)
+    if a.base:
+        files.append((os.path.relpath(os.path.abspath(a.base), L.path('.')), 't4native_base.exe'))
+    for src, dst in files:
         p = L.path(src)
         if not os.path.isfile(p):
             L.fail('missing %s' % src)
         os.makedirs(os.path.dirname(os.path.join(out, dst)) or out, exist_ok=True)
         shutil.copyfile(p, os.path.join(out, dst))
     exe_sha = L.sha256_file(os.path.join(out, 't4native.exe'))
+    lines = ['t4native.exe sha256 %s' % exe_sha]
+    if a.base:
+        lines.append('t4native_base.exe sha256 %s' % L.sha256_file(os.path.join(out, 't4native_base.exe')))
     with open(os.path.join(out, 'kit.txt'), 'w', encoding='utf-8', newline='\n') as f:
-        f.write('t4native.exe sha256 %s\n' % exe_sha)
+        f.write('\n'.join(lines) + '\n')
     z = L.path('build', 'kit_ally.zip')
     with zipfile.ZipFile(z, 'w', zipfile.ZIP_DEFLATED) as zf:
         for root, _, names in os.walk(out):
             for n in sorted(names):
                 p = os.path.join(root, n)
                 zf.write(p, os.path.join('kit_ally', os.path.relpath(p, out)))
-    L.log('kit: %s (%d bytes), t4native.exe sha256 %s' % (z, os.path.getsize(z), exe_sha))
+    L.log('kit: %s (%d bytes), %s, zip sha256 %s' % (z, os.path.getsize(z), '; '.join(lines), L.sha256_file(z)))
 
 
 if __name__ == '__main__':

@@ -6,6 +6,8 @@
 #   medir.cmd -Iso "D:\Tekken 4.iso" -Label turbo                (once per power profile)
 #   medir.cmd -Iso "D:\Tekken 4.iso" -Label turbo -Rondas 3      (three alternating rounds, for A/B comparisons)
 #   medir.cmd -Iso "D:\Tekken 4.iso" -Label turbo -Ventana       (in a window instead of full screen)
+# F7.9: with t4native_base.exe in the kit (make_ally_kit.py --base), 480p_max and 480p_ritmo also run on that reference build,
+# alternating in the same session (480p_max_base, 480p_ritmo_base), then pal50_ritmo; 480p_libre and 480p_hilo are left out.
 # The game's executable is read from the user's own disc image (mounted read-only, then unmounted) and checked by hash.
 # The label is what the user typed: it is kept apart from what the machine reports (system.json "medido", telemetry.csv).
 param(
@@ -93,16 +95,30 @@ $sys | ConvertTo-Json -Depth 4 | Set-Content -Encoding UTF8 (Join-Path $out 'sys
 #    480p_libre: shown, without the pacer; 480p_ritmo and pal50_ritmo: shown at the guest's rate with audio, as played
 #    480p_hilo: 480p_ritmo with IronGS's presentation thread (COREGS_HW_PRESENT_THREAD=1, A/B of F7.7B: off by default)
 $screen = $(if ($Ventana) { 'window' } else { 'fullscreen' })
-$runs = @(
-    @('480p_max', 'mode_480p.txt', 'none', '0', '0', '0'),
-    @('480p_libre', 'mode_480p.txt', $screen, '0', '0', '0'),
-    @('480p_ritmo', 'mode_480p.txt', $screen, '1', '1', '0'),
-    @('480p_hilo', 'mode_480p.txt', $screen, '1', '1', '1'),
-    @('pal50_ritmo', 'arcade_kazuya_stage1.txt', $screen, '1', '1', '0')
-)
+$base = Join-Path $kit 't4native_base.exe'
+$hasBase = Test-Path -LiteralPath $base
+function Get-Runs([int]$round) {
+    if (-not $hasBase) {
+        return @(
+            @('480p_max', 'mode_480p.txt', 'none', '0', '0', '0', $exe),
+            @('480p_libre', 'mode_480p.txt', $screen, '0', '0', '0', $exe),
+            @('480p_ritmo', 'mode_480p.txt', $screen, '1', '1', '0', $exe),
+            @('480p_hilo', 'mode_480p.txt', $screen, '1', '1', '1', $exe),
+            @('pal50_ritmo', 'arcade_kazuya_stage1.txt', $screen, '1', '1', '0', $exe))
+    }
+    # F7.9: the reference build (t4native_base.exe) alternates with the new one in the same session; the order of each
+    # pair flips every round so that a battery draining or warming up does not favour either build
+    $pairs = @(
+        @(@('480p_max', 'mode_480p.txt', 'none', '0', '0', '0', $exe), @('480p_max_base', 'mode_480p.txt', 'none', '0', '0', '0', $base)),
+        @(@('480p_ritmo', 'mode_480p.txt', $screen, '1', '1', '0', $exe), @('480p_ritmo_base', 'mode_480p.txt', $screen, '1', '1', '0', $base)))
+    $list = @()
+    foreach ($p in $pairs) { if ($round % 2 -eq 1) { $list += , $p[0]; $list += , $p[1] } else { $list += , $p[1]; $list += , $p[0] } }
+    $list += , @('pal50_ritmo', 'arcade_kazuya_stage1.txt', $screen, '1', '1', '0', $exe)
+    return $list
+}
 for ($round = 1; $round -le $Rondas; ++$round) {
-    foreach ($r in $runs) {
-        $name, $script, $display, $pace, $audio, $presentThread = $r
+    foreach ($r in (Get-Runs $round)) {
+        $name, $script, $display, $pace, $audio, $presentThread, $runExe = $r
         $dirName = $(if ($Rondas -gt 1) { "$name`_r$round" } else { $name })
         $dir = Join-Path $out $dirName
         New-Item -ItemType Directory -Force $dir | Out-Null
@@ -120,7 +136,7 @@ for ($round = 1; $round -le $Rondas; ++$round) {
         $env:T4_STATS = Join-Path $dir 'native_stats.json'; $env:T4_FRAMETIMES = Join-Path $dir 'frametimes.csv'
         Write-Host "[$Label] $dirName ..."
         $t0 = Get-Date
-        $p = Start-Process -FilePath $exe -ArgumentList $argv -NoNewWindow -PassThru `
+        $p = Start-Process -FilePath $runExe -ArgumentList $argv -NoNewWindow -PassThru `
             -RedirectStandardOutput (Join-Path $dir 'stdout.log') -RedirectStandardError (Join-Path $dir 'stderr.log')
         $null = $p.Handle  # keeps the exit code readable after the process ends
         $tel = New-Object T4Telemetry((Join-Path $dir 'telemetry.csv'), [string[]]($counters -replace '\|PID$', "|pid_$($p.Id)_"))

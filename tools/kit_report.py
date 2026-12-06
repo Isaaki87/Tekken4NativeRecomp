@@ -14,7 +14,9 @@ import t4lib as L
 # route: (reference lock, fight frames, guest period ms)
 ROUTES = {'480p_max': ('mode_480p', (1900, 2400), 1000 / 60), '480p_libre': ('mode_480p', (1900, 2400), 1000 / 60),
           '480p_ritmo': ('mode_480p', (1900, 2400), 1000 / 60), '480p_hilo': ('mode_480p', (1900, 2400), 1000 / 60),
-          'pal50_ritmo': ('combat', (1700, 2400), 20.0)}
+          'pal50_ritmo': ('combat', (1700, 2400), 20.0),
+          # F7.9: the same routes run by the kit's reference build (t4native_base.exe) in the same session
+          '480p_max_base': ('mode_480p', (1900, 2400), 1000 / 60), '480p_ritmo_base': ('mode_480p', (1900, 2400), 1000 / 60)}
 BS = chr(92)
 
 

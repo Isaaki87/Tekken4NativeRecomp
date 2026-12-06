@@ -1,35 +1,41 @@
-Kit de pruebas físicas F7.7B (ROG Ally X u otro equipo modesto)
-=================================================================
+Kit de pruebas físicas F7.9 (ROG Ally X u otro equipo modesto)
+================================================================
 
-Kit privado: t4native.exe lleva el código traducido del juego. No lo compartas ni lo publiques.
-El kit no incluye nada del disco. El ejecutable del juego se lee de tu propia imagen de Tekken 4
-(SCES-50878): se monta solo en lectura, se desmonta al terminar y se comprueba su hash.
+Kit privado: t4native.exe y t4native_base.exe llevan el código traducido del juego. No los compartas
+ni los publiques. El kit no incluye nada del disco. El ejecutable del juego se lee de tu propia imagen
+de Tekken 4 (SCES-50878): se monta solo en lectura, se desmonta al terminar y se comprueba su hash.
+
+Qué compara
+- t4native.exe: la versión nueva (F7.9).
+- t4native_base.exe: la versión del kit anterior (F7.7B), como referencia.
+Las dos se alternan en la misma sesión, así el estado de la batería afecta a ambas por igual.
 
 Requisitos
 - Windows 10/11 con el controlador de gráficos al día (Vulkan).
 - Tu imagen "Tekken 4.iso".
-- Unos 4 minutos por perfil de energía y ronda.
+- Unos 5 minutos por ronda. Con batería, empieza con más del 60 % de carga.
 
 Cómo medir
 1. Descomprime kit_ally.zip en una carpeta (por ejemplo, el escritorio).
-2. Elige el perfil de energía en Armoury Crate. Enchufa el cargador si puedes: con batería, Turbo
-   no llega a 30 W. Cierra los demás programas.
+2. Elige el perfil de energía en Armoury Crate y cierra los demás programas.
    Desconecta el mando externo o no lo toques: el juego va solo con su guion.
-3. Abre una consola (cmd) en la carpeta kit_ally y ejecuta, con tu ruta y una etiqueta para el perfil:
-     medir.cmd -Iso "D:\juegos\Tekken 4.iso" -Label turbo
-   Se abren cuatro pasadas seguidas. No toques nada.
-   - 480p_max: 480p sin ventana ni presentación (lo máximo que da la máquina).
-   - 480p_libre: 480p en pantalla completa sin limitador.
-   - 480p_ritmo: 480p a 60 Hz con audio, como se juega.
-   - pal50_ritmo: PAL 50 Hz con audio.
+3. Abre una consola (cmd) en la carpeta kit_ally y ejecuta, con tu ruta y una etiqueta:
+     medir.cmd -Iso "D:\juegos\Tekken 4.iso" -Label w13_bateria -Rondas 3
+   Cada ronda abre cinco pasadas seguidas. No toques nada.
+   - 480p_max y 480p_max_base: 480p sin ventana ni presentación (lo máximo que da la máquina).
+   - 480p_ritmo y 480p_ritmo_base: 480p a 60 Hz con audio, como se juega.
+   - pal50_ritmo: PAL 50 Hz con audio (solo la versión nueva).
    Opciones:
-     -Rondas 3   repite las cuatro pasadas tres veces (para comparar con más fiabilidad).
+     -Rondas 3   repite las pasadas tres veces (necesario para comparar).
      -Ventana    en ventana en lugar de pantalla completa.
-4. Repite con los demás perfiles y una etiqueta distinta cada vez, por ejemplo:
-     medir.cmd -Iso "D:\juegos\Tekken 4.iso" -Label w17
-     medir.cmd -Iso "D:\juegos\Tekken 4.iso" -Label w13
+
+Campaña (en este orden)
+   a. 13 W manual, con batería (la prioritaria):  -Label w13_bateria -Rondas 3
+   b. Turbo, con batería (control):               -Label turbo_bateria -Rondas 3
+   c. 17 W manual, con cargador (control):        -Label w17_ac -Rondas 1
    La etiqueta solo es tu nota: el informe la separa de lo que mide el equipo.
-5. Trae los ficheros results_<etiqueta>.zip. Solo contienen tiempos, contadores y telemetría
+
+4. Trae los ficheros results_<etiqueta>.zip. Solo contienen tiempos, contadores y telemetría
    (frecuencias y uso de CPU/GPU, temperatura y consumo si Windows los ofrece): ni imágenes,
    ni sonido, ni datos del juego.
 
