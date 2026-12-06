@@ -68,17 +68,32 @@ def main():
         L.run([py, T('bootstrap.py')], cwd=clone)
         L.run([py, T('fetch_deps.py')], cwd=clone)
         # F4: fetch_deps must have applied every pinned runtime patch by itself (no manual step).
-        import json
+        # F7.9: checked as a series (the pin plus every patch in order, built in a temporary index, must equal the
+        # checkout), not patch by patch: later patches may touch the context of earlier ones (0012 on 0003), so a
+        # single earlier patch no longer reverses on its own.
+        import json, subprocess
         for dep in json.load(open(os.path.join(clone, 'deps.lock.json'), encoding='utf-8'))['git']:
-            for p in dep.get('patches', []):
-                f = os.path.join(clone, p['file'])
-                if L.sha256_file(f) != p['sha256']:
+            pats = dep.get('patches', [])
+            if not pats:
+                continue
+            dest = os.path.join(clone, dep['dest'])
+            for p in pats:
+                if L.sha256_file(os.path.join(clone, p['file'])) != p['sha256']:
                     L.fail('patch %s does not match its pin in the clone' % p['file'])
-                rc, _ = L.run(['git', '-C', os.path.join(clone, dep['dest']), 'apply', '--reverse', '--check', f],
-                              check=False, capture=True)
-                L.log('patch %s on %s: %s' % (p['file'], dep['name'], 'APPLIED (verified)' if rc == 0 else 'NOT APPLIED'))
-                if rc != 0:
-                    L.fail('fetch_deps did not apply %s' % p['file'])
+            _, gd = L.run(['git', '-C', dest, 'rev-parse', '--absolute-git-dir'], capture=True)
+            env = dict(os.environ, GIT_INDEX_FILE=os.path.join(gd.strip(), 't4-recovery.index'))
+            try:
+                subprocess.run(['git', '-C', dest, 'read-tree', 'HEAD'], env=env, check=True)
+                for p in pats:
+                    if subprocess.run(['git', '-C', dest, 'apply', '--cached', os.path.join(clone, p['file'])], env=env).returncode:
+                        L.fail('patch %s does not apply on the series' % p['file'])
+                same = subprocess.run(['git', '-C', dest, 'diff', '--quiet'], env=env).returncode == 0
+            finally:
+                if os.path.exists(env['GIT_INDEX_FILE']):
+                    os.remove(env['GIT_INDEX_FILE'])
+            L.log('%s: %d patches %s' % (dep['name'], len(pats), 'APPLIED (checkout == pin + series, verified)' if same else 'NOT APPLIED'))
+            if not same:
+                L.fail('fetch_deps did not apply the patch series of %s' % dep['name'])
         L.run([py, T('disc.py'), 'verify', '--iso', a.iso], cwd=clone)
         L.run([py, T('disc.py'), 'extract-elf', '--iso', a.iso, '--quick'], cwd=clone)
         bargs = [py, T('build_irongs.py')]
