@@ -24,8 +24,8 @@ Antes de empezar:
 **Siguiente acción exacta** (actualizada en F7.5, D-F7-8):
 1. Hilo GS hecho y certificado, opcional (`T4_GS_THREAD=1`): 480p 58 fps, PAL50 76 fps. El valor por defecto se decide en F7.6 (ritmo, latencia, audio).
 2. Siguiente, en 480p con el hilo GS:
-   - Macros VU0 en el código EE (≈13,5 % del hilo): `macro_flags` vectorizado más aritmética, certificado con una prueba bit a bit frente a la versión escalar más las referencias.
-   - Después, la VU1 AOT (45 %).
+   - HECHO, rechazado (D-F7-9): macros VU0 vectorizadas. Exactas (130 M comparaciones, 7 controles negativos) pero neutras en el juego (2 rondas de A/B 3+3). Revertido; el parche está en el scratchpad de la sesión (`rejected0009`).
+   - Siguiente candidato: la VU1 AOT (45 %). Cada instrucción escribe el registro en `r.vf` (memoria) además de la copia local `nX`. `mem` es `uint8_t*`, que puede apuntar a cualquier cosa, así que Clang no elimina esas escrituras. Propuesta: que `vurecomp` mantenga los VF en locales y los escriba en `r` solo en las salidas, XGKICK y llamadas. Es un cambio de generador de código: certificar con `PS2_VU_CHECK=1` y todas las referencias.
 3. Candidato sin hacer: IN-512 para objetivos CT16 en IronGS (≈1,2 ms de espera en el hilo GS).
 
 **No repetir:**

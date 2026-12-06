@@ -686,3 +686,26 @@ Restricciones del mandato: sin cambiar la simulación ni la frecuencia del guest
 **Siguiente cuello en 480p con el hilo GS** (muestreo del hilo de emulación):
 - VU1 AOT 45 %.
 - Código EE 26 %, del que ≈13,5 % son macros VU0 (`maddbc`, `macro_flags`…). Es la evidencia nueva que pide el mandato para tocar VU0.
+
+### D-F7-9. F7.4: macros VU0 vectorizadas, exactas pero neutras (rechazado) [V]
+- Versión de cuatro carriles de `fp::add/sub/mul` y `macro_flags` (extensiones vectoriales de Clang, sin intrínsecos) para ADD/SUB/MUL/MADD/MSUB con sus formas BC y ACC. Cada rama escalar se convierte en una selección.
+- En SSE2 (el objetivo base) no hay desplazamientos por carril ni `clz`. Se sustituyeron por operaciones de coma flotante exactas, que no dependen del modo de redondeo:
+  - `x >> d` como `x · 2^-d` truncado.
+  - La normalización como el exponente de `float(x)`, que es exacto por debajo de 2^24.
+- **Exacta:** la prueba bit a bit frente a la versión escalar dio 0 fallos en 130 M comparaciones. Cubrió:
+  - todos los pares de exponentes;
+  - valores aleatorios sesgados a ceros, desnormales, cancelación, distancias de 24 a 26, desbordamiento e infradesbordamiento;
+  - instrucciones completas con `dest`/`fd` aleatorios;
+  - los 4 modos de redondeo, en SSE2 y AVX2.
+- **Controles negativos:** 7 mutaciones detectadas.
+- **Microbanco:** 58 → 36 ns por par MULABC+MADDBC.
+- **En el juego, neutro.** 480p con el hilo GS, 2 rondas de A/B de 3+3:
+
+| | antes | después |
+|---|---|---|
+| fps | 56,8–58,4 | 56,3–58,2 |
+| tiempo EE (ms) | 7,4–7,6 | 7,3–7,9 |
+| P50 (ms) | 17,0 | 17,0 |
+
+- Por qué no se nota: la versión escalar aprovecha las máscaras `dest` parciales y unas ramas predecibles. La vectorial calcula siempre 4 carriles, deja de estar en línea (+640 KB) y paga una llamada con 10 registros XMM guardados (ABI Win64).
+- **Rechazado y revertido;** no se versiona. No repetir sin datos nuevos, por ejemplo una distribución real de operandos y máscaras.
