@@ -510,3 +510,47 @@ Flujo del runtime (ps2-web-recomp `d8a0a452` + 0001/0002), en modo de un hilo (e
 ### D-F5.1-4. Referencias Vulkan renovadas con evidencia, sin tocar la tolerancia [V]
 - `vulkan/combat` y `vulkan/combat_paul` se reescribieron porque las antiguas contenían la franja (28–75 respecto al software); las nuevas quedan a ≤ 4 del software y su réplica da 0. Límite 12 sin cambiar. `combat_full` queda por repetir.
 
+
+## 14. Decisiones técnicas de la F6 «Sincronía de Acero» (2026-12-06, cerrada: GO para F7)
+
+### D-F6-1. Progresivo por defecto: automatización controlada del selector original [V]
+- Opción 1 (configuración original del juego) no viable: el selector PAL50/PAL60/Progressive aparece en cada arranque, en el fotograma 100, antes de cualquier acceso a la tarjeta; el juego no guarda la elección.
+- Opción 2 elegida: `t4native` responde al selector del juego con la secuencia de botones que elegiría el usuario (480p: `100:down 125:down 150:cross 250:left 300:cross`; PAL60: `120:down 150:cross 250:left 300:cross`; PAL50: `150:cross`). El juego llama a SetGsCrt por sí mismo; el host solo lo confirma (`video mode confirmed: SetGsCrt …` o un aviso) y entrega el mando en vivo al terminar (fotograma 306 en 480p/PAL60, 156 en PAL50). Sin SetGsCrt forzado, sin parches al ELF, sin tocar la lógica.
+- No actúa con guion, ejes, sin ventana, prueba de entrada o estado cargado después del fotograma 50. `run_diag.py` fija `T4_CONFIG=none` y `T4_VIDEO_MODE=selector`: las referencias no cambian.
+- Frecuencia del guest: el runtime modela `kEeClock / 60` = 60,000 Hz exactos (59,94 Hz en la consola real) y 50,000 Hz en PAL50. Medido: 59,9996 Hz (480p), 50,000 Hz (PAL50). Se documenta como modelo del runtime y no se cambia (afectaría a todos los ciclos y a las referencias).
+
+### D-F6-2. SPU2: auditoría y parche 0004 del runtime [V]
+- Auditoría (registro `PS2_TRACE_SPU2`, ruta de combate): Tekken 4 activa efectos (ATTR bit 7) en los dos núcleos con el preajuste SPACE (volúmenes vIIR 7E00, COMB 5000/B400/B000/4C00, WALL B000, APF 6000/5400, IN 8000; área 0xF6C0 bytes), envía voces a la reverberación (VMIXEL/ER) y enruta con MMIX 0x0FF0 (núcleo 0) y 0x0FFC (núcleo 1: salida del núcleo 0 solo en seco). No usa ADMA (BVOL = 0), PMON ni ruido.
+- Defectos del runtime: sin reverberación (la mitad húmeda en silencio); VMIX y MMIX ignorados; núcleo 0 sumado directamente a la salida (en el hardware entra en el núcleo 1 y pasa por su MVOL); volúmenes de reverberación sin registro; desplazamiento ADPCM 13–15 sin tratar.
+- Parche 0004: reverberación a media frecuencia (24 kHz) con el algoritmo documentado en psx-spx (el SPU2 hereda el del SPU), FIR de media banda de 39 coeficientes (suma 0x8000) para diezmar e interpolar; desplazamientos en palabras desde ESA, un paso por muestra de 24 kHz, envoltura en EEA; compuertas VMIX/MMIX; núcleo 0 → AVOL del núcleo 1; saturación a 16 bits del bus del núcleo antes de MVOL (orden del hardware); ADPCM 13–15 = 9. Versión de estado 8 (los estados v7 cargan con la reverberación a cero hasta que el juego la reescribe).
+- Coincidencia de registros con el preajuste SPACE de psx-spx (los desplazamientos de Tekken 4 son los del preajuste en medias palabras), lo que confirma la disposición de registros y la media frecuencia.
+- Sin cambio de simulación: `diag`, `combat`, `combat_paul`, `practice` y Vulkan `combat` MATCH.
+- Desviaciones restantes [P]: interpolación lineal en lugar de la gaussiana de 4 puntos (falta una tabla verificada de fuente independiente), PMON/NON sin modelar (Tekken 4 no los usa), latencia de KON de hasta 32 muestras.
+- Volumen: sin reducciones. La saturación pasa del final (2 772 muestras recortadas en 48 s) al bus del núcleo (157 eventos en 48 s), como en el hardware.
+
+### D-F6-3. Audio en el host: cebado de 40 ms, sin vaciados, audio desactivado por defecto [V]
+- La salida del SPU2 sigue al tiempo del guest (lotes de 32 muestras programados en ciclos del IOP); el host nunca lo usa como reloj.
+- El host anterior vaciaba la cola al pasar de 250 ms (corte audible) y empezaba a sonar sin colchón: incluso a tiempo real (PAL50, 49,97 fps) daba 75 subdesbordamientos en 140 s, porque cada fotograma llega en una ráfaga antes de la espera del ritmo.
+- Ahora: el dispositivo suena al tener 40 ms en cola y se pausa al vaciarse (subdesbordamiento contado); un lote que pasaría de 100 ms se descarta entero. PAL50 a tiempo real: 0 subdesbordamientos, 0 descartes, cola media 33 ms.
+- En los modos de 60 Hz el guest no llega a tiempo real en este PC (menús 56–59 fps, combate ≈12–17 fps) y hay cortes: son de rendimiento (F7), no del SPU2.
+- Por eso el audio sigue desactivado por defecto (`audio = 0` en `t4native.ini`); se activará cuando F7 lleve los 60 Hz a tiempo real.
+
+### D-F6-4. Ritmo de presentación [V]
+- Reloj monotónico `steady_clock` + `SDL_DelayPrecise`, con un plazo por fotograma a la frecuencia del guest (50/60 Hz del modo).
+- Un fotograma tardío no genera ráfagas de recuperación: el tiempo perdido se descarta (holgura 0,5 ms). El anterior permitía ráfagas tras retrasos de menos de 3 periodos.
+- Independiente del audio y del monitor. VSync opcional (`vsync = 1` → FIFO; por defecto Mailbox). Simulación, render y presentación siguen separados (observador → IronGS → presentación).
+- Mediciones: PAL50, 140 s: 49,97 fps, P50 20,000, P99 20,08 ms, 1 fotograma tardío (el primero), deriva 38 ms. 480p, 312 s: P50 16,67 ms, sin ráfagas; las subidas a ≈20 ms en menús y los ≈80 ms de la demo de combate son del guest (F7).
+
+### D-F6-5. Configuración del usuario: `t4native.ini` junto al ejecutable [V]
+- Claves: `video_mode` (progressive|pal60|pal50|selector), `fullscreen`, `vsync`, `audio`, `volume` (0–100, ganancia del flujo SDL), `gamepad` (`auto` o parte del nombre del mando para el puerto 1).
+- Se crea con los valores por defecto (progresivo, 4:3, ×1, audio desactivado) si falta. Las variables `T4_*` tienen prioridad; `T4_CONFIG=none` la ignora. Sin rutas absolutas en ficheros versionados.
+
+### D-F6-6. Instrumentación para F7 [V]
+- `render_counters()` devolvía 0 en GPU porque CoreGS 2.0 salía antes de copiar sus marcas de tiempo, que sí tomaba siempre. IronGS IN-543 (`f3c0d5a`) las expone: `gpu_busy_ns`, `gpu_draw_pass_ns`, `gpu_fence_wait_ns`, `gpu_submissions`. Prueba `hw_core2_gpu_time`.
+- Parche 0005 del runtime: tiempo de pared por subsistema (IOP con SPU2 dentro, SPU2, microprogramas VU0 y VU1) que el host vuelca en `T4_STATS` y por fotograma en `T4_FRAMETIMES`. Nunca vuelve a la emulación.
+- Exclusivo frente a inclusivo: IOP incluye SPU2; las VU van en el hilo de emulación (t4native no usa hilo de VU); EE ≈ trabajo del hilo − IOP − VU0 − VU1 − GS (CPU) − esperas. Las instrucciones VU0 en modo macro van dentro del código del EE y no se separan sin muestreo.
+- VU1 «JIT» de F4 frente a «interpretada» de F5: en la compilación nativa `jit::mode()` vale siempre 0 (el JIT es solo WebAssembly/Emscripten) y no hay AOT enlazado. Las llamadas que F4 llamó JIT y las que F5 cuenta en `vu1_interpreted_calls` son las mismas llamadas del intérprete, y la comparación de F4 entre «JIT» y `PS2_VU_INTERPRET=1` comparaba el intérprete consigo mismo.
+
+### D-F6-7. Fidelidad gráfica a ×1 [V]
+- 480p a 640×448 progresivo; PAL60 640×448 y PAL50 640×512 entrelazados, sin peinado visible en los volcados; presentación 4:3 (`set_display_aspect`); sin bordes espurios. Vídeo IPU, menús con transparencias, HUD, texto y combate revisados en los tres modos.
+- Referencias nuevas con hash exacto para los modos de 60 Hz: `mode_480p.lock.json`, `mode_pal60.lock.json` (software) y sus equivalentes Vulkan (diferencia 0 en la réplica). PAL50 sigue cubierto por `combat`.

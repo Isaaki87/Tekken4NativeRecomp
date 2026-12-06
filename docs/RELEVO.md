@@ -7,7 +7,47 @@ Antes de empezar:
 - Actualiza este archivo después de cada avance significativo.
 - No hagas copias de estos documentos.
 
-## Última entrada — 2026-12-06 (Claude, cierre de F5.1 «Espejo de Acero»)
+## Última entrada — 2026-12-06 (Claude, cierre de F6 «Sincronía de Acero»)
+
+**Tarea actual:** F6, capa audiovisual. **CERRADA, GO para F7.** Informe: `reports/INFORME_OPERACION_SINCRONIA_DE_ACERO_F6.md`. F7, F8 y F9 no iniciadas (necesitan autorización).
+
+**Últimos commits:** IronGS `f3c0d5a` (IN-543); proyecto `a76293d` (código, parches 0004/0005, referencias) y el de documentación de cierre. Todo publicado en `main`.
+
+**Procesos activos:** ninguno. **Temporales:** borrados (`build/f6`, `build/diag/f6_*`, PNG, WAV). Queda `build/jugar.cmd` (no versionado) para las pruebas físicas.
+
+**Hecho [V]:**
+- **Prueba física de F5:** teclado, mando (DualSense) e imagen/F11 correctos.
+- **Progresivo por defecto (D-F6-1):** el host responde al selector del propio juego y confirma el SetGsCrt del juego. `video_mode = progressive|pal60|pal50|selector`.
+- **SPU2 (D-F6-2), parche 0004:**
+  - Tekken 4 usa reverberación SPACE en los dos núcleos, y antes sonaba seca;
+  - se añaden la reverberación, MMIX/VMIX y el núcleo 0 → núcleo 1;
+  - versión de estado 8.
+- **Audio del host (D-F6-3):** cebado de 40 ms. 0 cortes a tiempo real. Desactivado por defecto hasta F7.
+- **Ritmo (D-F6-4):** sin ráfagas de recuperación. `t4native.ini` (D-F6-5).
+- **Instrumentación (D-F6-6):** IN-543 y parche 0005. Combate: VU1 48,8 de 60,1 ms por fotograma.
+- **Referencias:**
+  - `mode_480p` y `mode_pal60` nuevas, en software y Vulkan;
+  - `vulkan/combat_full` renovada con evidencia frente al software.
+  - 211/211. Recuperación: OK desde GitHub en 13,2 min (`a76293d`, 211/211, 6 software + 2 Vulkan MATCH).
+
+**Comandos nuevos (Git Bash, raíz):**
+- Partida con ventana: `build/jugar.cmd [audio]`. La configuración va en `build/runtime/t4native.ini`, que se crea al primer arranque.
+- Tiempos por subsistema: `T4_STATS=build/x.json T4_FRAMETIMES=build/x.csv`. Las columnas son `iop_ms, spu2_ms, vu0_micro_ms, vu1_micro_ms`; los totales, `time_*_ms_total` e `irongs_gpu_*`.
+- Diagnóstico del SPU2: `PS2_TRACE_SPU2=1` (registros, incluidos los maestros), `PS2_SPU2_LEVELS=1` (niveles, reverberación, recortes) y `PS2_DUMP_AUDIO=f.wav`.
+
+**Siguiente acción exacta:**
+1. Usuario: revisar en la web el CI de Actions de IronGS `f3c0d5a` (Windows y Linux). Escuchar el audio con reverberación (`jugar.cmd audio` en PAL50, donde no hay cortes).
+2. F7 (rendimiento) cuando se autorice. La prioridad es la VU1 interpretada (81 % del combate, entradas `14A8` y `32A0`, D-F4-8).
+
+**No repetir:**
+- Llamar «JIT» a la VU1 nativa: es el intérprete (D-F6-6).
+- Juzgar el audio en 60 Hz sin mirar `audio_underruns` y los fps del guest: los cortes son de rendimiento.
+- Encadenar un parche nuevo del runtime con contexto compartido con otro en el mismo fichero: `fetch_deps` verifica cada parche por separado (`apply --reverse --check`).
+- Dejar una campaña auxiliar pasar de 30 min: el software de `combat_full` necesita ≈45 min y se cortó a los 30 con los fotogramas ya escritos.
+
+---
+
+## Entrada anterior — 2026-12-06 (Claude, cierre de F5.1 «Espejo de Acero»)
 
 **Tarea actual:** F5.1, anomalías de IronGS. **CERRADA, GO.** Informe: `reports/INFORME_OPERACION_ESPEJO_DE_ACERO_F51.md`. F6 y F7 no iniciadas (necesitan autorización). F5 sigue con su condición: prueba física del usuario.
 

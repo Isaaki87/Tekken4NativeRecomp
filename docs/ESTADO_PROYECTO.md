@@ -1,6 +1,6 @@
 # Estado del proyecto — Tekken 4 Native Recomp
 
-Última actualización: 2026-12-05 (F5.1 «Espejo de Acero» CERRADA, GO: IronGS determinista y sin la franja del 1600; F5 sigue con GO CONDICIONADO para F6 a la prueba física del usuario; F6 no iniciada).
+Última actualización: 2026-12-06 (F6 «Sincronía de Acero» CERRADA, GO para F7; prueba física de F5 superada; F7 no iniciada).
 
 ## Fase actual
 
@@ -60,6 +60,23 @@
   - CTest 210/210 (+2 pruebas de regresión). Software 4/4 MATCH. Vulkan `combat` y `combat_paul` renovadas (las antiguas tenían la franja; las nuevas, a ≤ 4 del software).
   - Rendimiento sin cambio medible (combate 17,0 fps, GS 9,3 ms). Diagnósticos `T4_HASHES`/`T4_HASH_VRAM`/`T4_RAW_FRAMES` y `tools/hash_diverge.py`.
   - Pendientes: CI de Actions de `b096d2e` sin revisar (sin acceso), `combat_full` Vulkan sin repetir (>30 min).
+- **Prueba física (condición de F5), 2026-12-06 [V]:** el usuario probó con `build/jugar.cmd`. Teclado: todo correcto. Mando: todo correcto (DualSense en el puerto 1). Imagen y F11: todo correcto.
+- **F6** («Sincronía de Acero», capa audiovisual): **CERRADA, GO para F7**. Informe: `reports/INFORME_OPERACION_SINCRONIA_DE_ACERO_F6.md`.
+  - **Vídeo:** progresivo 480p por defecto, elegido en el selector del propio juego (SetGsCrt del juego, confirmado; D-F6-1). PAL60, PAL50 y selector como opciones. Guest a 59,9996 / 60,000 / 50,000 Hz.
+  - **Audio:**
+    - parche 0004: reverberación SPU2 (Tekken 4 usa el preajuste SPACE), VMIX/MMIX, núcleo 0 → núcleo 1, ADPCM 13–15;
+    - host con cola cebada de 40 ms: 0 cortes a tiempo real (PAL50).
+    - En 60 Hz hay cortes por rendimiento (F7), así que el audio sigue desactivado por defecto.
+  - **Ritmo:** plazo por fotograma sin ráfagas de recuperación. PAL50 P99 20,08 ms, deriva 38 ms en 140 s.
+  - **Configuración:** `t4native.ini` junto al ejecutable (`video_mode`, `fullscreen`, `vsync`, `audio`, `volume`, `gamepad`).
+  - **Instrumentación:**
+    - IronGS `f3c0d5a` (IN-543, tiempo de GPU de core 2);
+    - parche 0005 (tiempos de IOP, SPU2, VU0 y VU1).
+    - En combate la VU1 interpretada ocupa 48,8 de 60,1 ms. No había JIT de VU nativo en F4: era el intérprete.
+  - **Referencias:**
+    - nuevas, exactas: `mode_480p` y `mode_pal60`, software y Vulkan;
+    - `vulkan/combat_full` renovada (la antigua tenía la franja: hasta 105 del software; la nueva ≤ 5).
+    - CTest 211/211. Combate 16,74 fps (−1,8 %, coste del SPU2).
 
 Resultados clave de F1 [V]:
 - CoreGS tiene dos linajes:
@@ -156,7 +173,9 @@ Leyenda: **[V]** comprobado en esta sesión · **[H]** hipótesis · **[P]** dec
 | Línea base previa a F2 (ISO y documentación) | 4 476 342 811 B |
 | Cierre de F2 | 4 681 897 587 B |
 | Cierre de F3 (salvo F3.0) | 4 742 265 561 B |
-| Cierre de F3.0 | **4 742 845 922 B** (≈4,42 GiB; objetivo < 15 GB) |
+| Cierre de F3.0 | 4 742 845 922 B |
+| Cierre de F5 | 4 978 855 240 B |
+| Cierre de F6 | **4 999 825 459 B** (≈4,66 GiB; objetivo < 15 GB) |
 | `deps/` | Vulkan-Headers 46,6 MB, glslang Windows 63,1 MB, ps2-web-recomp 24,2 MB |
 | `build/` | runtime 56,6 MB, irongs 35,7 MB, recomp 4,9 MB |
 | `generated/` + `cache/` | 20,9 MB + 2,0 MB |
