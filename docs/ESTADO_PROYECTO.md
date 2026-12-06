@@ -1,6 +1,6 @@
 # Estado del proyecto — Tekken 4 Native Recomp
 
-Última actualización: 2026-12-06 (F7 «Vértigo de Acero» EN CURSO: AOT de VU1 certificado y activo por defecto; F7.4 candidato B integrado; F7.5 hilo GS opcional; F7.4 flags perezosos en la VU1 AOT (parche 0009): 480p 60,6–61 fps sin limitador, PAL50 77–78 fps; aún no estable, P99 ≈25 ms).
+Última actualización: 2026-12-06 (F7.9 «Eficiencia energética»: G1 (parche 0012) y E1 (parche 0013) certificados, trabajo de la pelea −9,7 % frente a F7.7B en el banco; kit F7.9 con A/B en la misma sesión listo; falta la medición física a 13 W con batería. Informe `reports/INFORME_F7_9_EFICIENCIA_ENERGETICA.md`).
 
 ## Fase actual
 
@@ -109,7 +109,14 @@
     - F7.6, con pacer: pelea 480p a 59,1 fps (trabajo P50 16,8 ms, todavía no estable); PAL50 a tiempo real (49,9 fps). Las pruebas del pacer con 20, 50 y 100 ms no producen ráfagas.
       - PAL50: 44 → 76 fps.
       - 480p: 35 → 58 fps.
-  - **Sin cambios todavía en** EE, VU0, SPU2 y el ritmo. Audio activo por defecto desde F7.8.
+    - F7.9 (D-F7-17, D-F7-18; informe `reports/INFORME_F7_9_EFICIENCIA_ENERGETICA.md`): eficiencia energética para la Ally X a 13 W con batería.
+      - Auditoría de 4 ZIP (falta `results_turbo_ac(1).zip`, 17 W). Con cargador, 13 W y Turbo rinden igual (67,7 fps `480p_max`). Con batería, a 13 W: 52,3 fps y 19,13 ms de trabajo, con subidas desiguales (resto EE+VIF+DMA +41 %, hilo GS +65 %) para un reloj efectivo solo −5,6 %. [H] Penaliza el tráfico de memoria.
+      - G1 (parche 0012): el hilo GS no recorre los datos GIF con IronGS. Hilo GS ocupado −12 %.
+      - E1 (parche 0013): avance exacto, en forma cerrada, de los bucles de sondeo de `T0_COUNT` (70 000 lecturas por fotograma). Trabajo −7 %.
+      - Certificados juntos: 5 software + 7 Vulkan MATCH, 0 divergencias VU1, regeneración idéntica, prueba diferencial `timer_spin_test` 400 000 casos.
+      - Kit F7.9 en el banco frente a F7.7B: `480p_max` 66,4 → 73,5 fps; trabajo 15,06 → 13,60 ms; `480p_ritmo` P99 19,3 → 16,0 ms; CPU del proceso a 60 Hz −20 a −40 %.
+      - Falta la campaña física (13 W con batería, con Turbo y 17 W como control).
+  - **Sin cambios todavía en** VU0 (macros: D-F7-9 rechazado), SPU2 y el ritmo. EE: E1 (F7.9). Audio activo por defecto desde F7.8.
 
 Resultados clave de F1 [V]:
 - CoreGS tiene dos linajes:

@@ -7,7 +7,40 @@ Antes de empezar:
 - Actualiza este archivo después de cada avance significativo.
 - No hagas copias de estos documentos.
 
-## Última entrada — 2026-12-06 (Claude, F7 «Vértigo de Acero»: F7.4 candidato B integrado)
+## Última entrada — 2026-12-06 (Claude 1, F7.9 «Eficiencia energética»: trabajo de banco CERRADO, pendiente la campaña física)
+
+**Tarea:** F7.9 (mandato del usuario: 60 fps estables en la Ally X con batería a 13 W). Informe: `reports/INFORME_F7_9_EFICIENCIA_ENERGETICA.md`.
+
+**Procesos activos:** ninguno. **Temporales:** `build/f79/` y `build/diag/f79_*` borrados (proyecto 4,9 GB); quedan `build/kit_ally.zip` y `build/kit_ally/` (kit F7.9).
+
+**Hecho [V]:**
+- Auditoría de 4 de los 5 ZIP (`tools/f79_audit.py`). **Falta `results_turbo_ac(1).zip`** (17 W con cargador).
+  - Con cargador, 13 W y Turbo rinden igual.
+  - Con batería a 13 W: 52,3 fps, trabajo 19,13 ms. Suben de forma desigual el resto EE+VIF+DMA (+41 %) y el hilo GS (+65 %), mientras el reloj solo baja un 5,6 %. [H] Penaliza el tráfico de memoria.
+- G1 (parche 0012, D-F7-17): el hilo GS no recorre los datos GIF con IronGS. Hilo GS −12 %.
+- E1 (parche 0013, D-F7-18): avance exacto de los bucles de sondeo de `T*_COUNT` (traductor + `hw::spin_wait_timer` + `tests/timer_spin_test.cpp`). Trabajo −7 %.
+- Certificados juntos: 5 software + 7 Vulkan MATCH, 0 divergencias VU1 (34,6 M llamadas), regeneración idéntica.
+- Kit F7.9 (`build/kit_ally.zip`, SHA-256 `b94a447d…`): `t4native.exe` `60ee2810…` y `t4native_base.exe` = F7.7B `606e69ae…`, alternados en la misma sesión. En el banco: `480p_max` 66,4 → 73,5 fps, trabajo 15,06 → 13,60 ms.
+- Afinidad: 2C4T +6,8 %, 4C4T +8,0 % frente a F7.7B.
+- Commits publicados: `b877ba6` (G1+E1), `a018c03` (kit), recovery_test por serie de parches, y la documentación y el informe.
+- Diagnóstico nuevo: `T4_SAMPLE_GS` (muestreo del hilo GS), columna `gs_idle_ms` y `gs_thread_idle_ms_total`. Las pruebas del runtime se compilan con `-DPS2_BUILD_TESTS=ON` (necesita `CMAKE_RC_COMPILER=llvm-rc`).
+
+**Siguiente acción exacta:** esperar los ZIP de la campaña del kit F7.9:
+1. `w13_bateria -Rondas 3`;
+2. `turbo_bateria -Rondas 3`;
+3. `w17_ac -Rondas 1`.
+
+Analizarlos con `python tools/f79_audit.py <zips>` y `tools/kit_report.py`, comparando cada ruta con su `_base`. Después, decidir el cierre de F7 (informe, sección 10). No abrir más optimización sin datos físicos.
+
+**Líneas abiertas o agotadas:**
+- VU1 AOT: 44 % del hilo de emulación; lo siguiente sería asignar registros por programa en `vurecomp`, una fase propia.
+- Macros VU0: cerradas (D-F7-9).
+- `hw`: agotada.
+- VIF `run`: 4 %. SPU2: 4 %.
+
+---
+
+## Entrada anterior — 2026-12-06 (Claude, F7 «Vértigo de Acero»: F7.4 candidato B integrado)
 
 **Tarea actual:** F7, rendimiento. **EN CURSO.** F7.1–F7.3 hechas; en F7.4 el candidato B está certificado e integrado (D-F7-6, D-F7-7). F8 y F9 no iniciadas.
 
