@@ -72,11 +72,19 @@ def main():
     syms.sort()
     addrs = [s[0] for s in syms]
     by_sym, by_area, total, header = collections.Counter(), collections.Counter(), 0, ''
+    callers = collections.Counter()
     for line in open(a.samples, encoding='utf-8'):
         if line.startswith('#'):
             header = line.strip()
             continue
         mod, rva, n = line.split()
+        if mod == '@caller':
+            chain = []
+            for r in rva.split(','):
+                i = bisect.bisect_right(addrs, int(r, 16)) - 1
+                chain.append(short(syms[i][1]) if i >= 0 else '?')
+            callers[' <- '.join(chain)] += int(n)
+            continue
         rva, n = int(rva, 16), int(n)
         total += n
         if mod.lower() != 't4native.exe':
@@ -98,6 +106,10 @@ def main():
     print('\nTop functions:')
     for (name, obj), n in top:
         print('  %6.2f %%  %7d  %-30s %s' % (100.0 * n / total, n, area(obj)[:30], short(name)[:150]))
+    if callers:
+        print('\nCallers in t4native of the samples outside it (waits, driver, C library):')
+        for chain, n in callers.most_common(25):
+            print('  %6.2f %%  %7d  %s' % (100.0 * n / total, n, chain[:220]))
     if a.json:
         with open(a.json, 'w', encoding='utf-8', newline='\n') as f:
             json.dump({'header': header, 'total': total, 'areas': by_area.most_common(),

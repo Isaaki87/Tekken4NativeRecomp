@@ -23,7 +23,9 @@ constexpr std::uint32_t kSmode1 = 0x12000010u, kSmode2 = 0x12000020u;
 void IronGsObserver::gif(int path, const std::uint8_t *data, std::size_t bytes) {
     const auto t = Clock::now();
     r_.gif_transfer(path, data, bytes);
-    t_.gif_us += us_since(t);
+    const double us = us_since(t);
+    std::lock_guard lock(m_);
+    t_.gif_us += us;
     ++t_.gif_calls;
     t_.gif_bytes += bytes;
 }
@@ -32,7 +34,9 @@ void IronGsObserver::privileged(std::uint32_t address, std::uint64_t value) {
     const auto t = Clock::now();
     if ((address & ~7u) == kSmode2) smode2_ = value;
     r_.write_privileged(address & ~7u, value);
-    t_.privileged_us += us_since(t);
+    const double us = us_since(t);
+    std::lock_guard lock(m_);
+    t_.privileged_us += us;
     ++t_.privileged;
 }
 
@@ -40,15 +44,21 @@ void IronGsObserver::privileged(std::uint32_t address, std::uint64_t value) {
 // values the PS2 BIOS writes for each mode (the ones every GS implementation recognises: SMODE1.CMOD
 // selects NTSC/PAL, CMOD 0 with LC 32 and SMODE2.INT 0 is 480p).
 void IronGsObserver::set_crt(std::uint32_t interlace, std::uint32_t mode, std::uint32_t field) {
-    ++t_.crt_calls;
-    t_.crt_interlace = interlace, t_.crt_mode = mode, t_.crt_field = field;
+    {
+        std::lock_guard lock(m_);
+        ++t_.crt_calls;
+        t_.crt_interlace = interlace, t_.crt_mode = mode, t_.crt_field = field;
+    }
     std::uint64_t smode1 = 0;
     switch (mode) {
     case 0x02: smode1 = 0x740834504ull; break;   // NTSC
     case 0x03: smode1 = 0x740836504ull; break;   // PAL
     case 0x50: smode1 = 0x1742890504ull; break;  // DTV 720x480p
     default:
-        ++t_.crt_unknown;
+        {
+            std::lock_guard lock(m_);
+            ++t_.crt_unknown;
+        }
         std::fprintf(stderr, "[irongs] SetGsCrt mode 0x%X has no BIOS table here; display left unchanged\n", mode);
         return;
     }
@@ -68,16 +78,22 @@ void IronGsObserver::vblank(bool odd_field) {
     r_.flush();
     r_.set_display_field(odd_field);
     r_.next_frame();
-    t_.vblank_us += us_since(t);
-    ++t_.vblanks;
-    const std::uint64_t frame = ps2::frame_count();
+    {
+        std::lock_guard lock(m_);
+        t_.vblank_us += us_since(t);
+        ++t_.vblanks;
+    }
+    const std::uint64_t frame = ps2::gs::observed_frame();  // F7.5: the VBlank's own frame, on any thread
     if (!dump_dir_.empty() && dump_every_ && frame % dump_every_ == 0) dump(frame, odd_field);
     if ((hash_file_ && frame >= hash_from_ && frame <= hash_to_) || raw_frames_.count(frame)) diagnose(frame, odd_field);
     if (present_) {
         const auto p = Clock::now();
         r_.present(phase(odd_field));
+        std::lock_guard lock(m_);
         t_.present_us += us_since(p);
     }
+    vblanks_done_.fetch_add(1, std::memory_order_release);
+    vblanks_done_.notify_all();
 }
 
 void IronGsObserver::dump(std::uint64_t frame, bool odd_field) {
@@ -102,6 +118,7 @@ void IronGsObserver::dump(std::uint64_t frame, bool odd_field) {
             std::fclose(f);
         }
     }
+    std::lock_guard lock(m_);
     t_.dump_us += us_since(t);
 }
 
@@ -144,12 +161,14 @@ void IronGsObserver::diagnose(std::uint64_t frame, bool odd_field) {
         }
         std::fputc('\n', hash_file_);
     }
+    std::lock_guard lock(m_);
     t_.dump_us += us_since(t);
 }
 
 bool IronGsObserver::read_image(std::uint8_t *data, std::uint32_t qwords) {
     const auto t = Clock::now();
     r_.read_transfer_fifo(data, static_cast<std::size_t>(qwords) * 16);
+    std::lock_guard lock(m_);
     t_.readback_us += us_since(t);
     ++t_.downloads;
     t_.download_bytes += static_cast<std::uint64_t>(qwords) * 16;

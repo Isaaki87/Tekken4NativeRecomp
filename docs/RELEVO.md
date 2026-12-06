@@ -21,12 +21,12 @@ Antes de empezar:
   - 480p: 34,4 fps (trabajo 29 ms).
 - `fetch_deps.apply_patches` verifica la serie entera, así que los parches pueden apilarse sobre un mismo fichero.
 
-**Siguiente acción exacta:**
-1. F7.5, auditoría de IronGS y PATH1 con el muestreador en 480p (`T4_SAMPLE_FROM=1900 … --route 480p`).
-   - Focos: `HostToLocalPageAligned` y `writeRect` (subidas), decodificación CLUT, `FrontEnd::Kick`, coste por XGKICK.
-   - Mantener IN-541/542/543 y las barreras necesarias.
-   - Los cambios genéricos van al repositorio IronGS, con pruebas (211).
-2. Investigar el `ntdll` del 8,9 %: esperas del hilo de emulación (¿cola GS?).
+**Siguiente acción exacta** (actualizada en F7.5, D-F7-8):
+1. Hilo GS hecho y certificado, opcional (`T4_GS_THREAD=1`): 480p 58 fps, PAL50 76 fps. El valor por defecto se decide en F7.6 (ritmo, latencia, audio).
+2. Siguiente, en 480p con el hilo GS:
+   - Macros VU0 en el código EE (≈13,5 % del hilo): `macro_flags` vectorizado más aritmética, certificado con una prueba bit a bit frente a la versión escalar más las referencias.
+   - Después, la VU1 AOT (45 %).
+3. Candidato sin hacer: IN-512 para objetivos CT16 en IronGS (≈1,2 ms de espera en el hilo GS).
 
 **No repetir:**
 - `__restrict` en las funciones generadas: neutro.

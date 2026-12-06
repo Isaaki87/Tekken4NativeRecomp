@@ -43,6 +43,11 @@
           "file": "patches/ps2-web-recomp/0007-vu1-aot-vector-flags.patch",
           "sha256": "c62bd6f85669e74baf7a80a6bed8822109b39cfbf531d826798f1de16425e7bb",
           "why": "F7.4 candidate B: the generated VU1 code computes MAC/STATUS from the result still in its vector register (vu::vflags, the four lanes at once) instead of the scalar flags() on the stored register; same bits, certified against the scalar interpreter with PS2_VU_CHECK=1 (docs/DECISIONES_TECNICAS.md D-F7-6)"
+        },
+        {
+          "file": "patches/ps2-web-recomp/0008-observer-on-render-thread.patch",
+          "sha256": "dac2834c32d370e326167ce09266f87ded3d0462916cd906d3d616fdd15884c0",
+          "why": "F7.5: a GS observer (IronGS) may run on the render thread: privileged writes, SetGsCrt and VBlanks (with their frame, gs::observed_frame) go through the render queue in guest order, and LOCAL->HOST transfers with an observer always wait for the render thread (never the download cache). Without the render queue nothing changes (docs/DECISIONES_TECNICAS.md D-F7-8)"
         }
       ]
     },

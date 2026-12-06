@@ -1,0 +1,58 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright (c) 2026 Tekken 4 Native Recomp contributors
+//
+// F7.5: thread placement for the GS thread (T4_GS_THREAD). The emulation thread and the GS thread each run flat out
+// and hand work to each other every frame; when the scheduler puts them on the two logical processors of one physical
+// core (SMT) both slow down (measured on the 5700X3D: 59 instead of 79 fps in one run of three). Each of the two threads
+// is given the CPU sets of one logical processor per physical core, so they can never share a core. Windows CPU Sets
+// are a preference of the scheduler, not a hard affinity, and every other thread of the process keeps all processors.
+// Other platforms: nothing (yet).
+#include "cpu_place.hpp"
+
+#include <cstdio>
+
+#ifdef _WIN32
+#define WIN32_LEAN_AND_MEAN
+#define NOMINMAX
+#include <windows.h>
+
+#include <map>
+#include <vector>
+
+namespace t4 {
+
+int place_on_distinct_cores(const char *who) {
+    ULONG bytes = 0;
+    GetSystemCpuSetInformation(nullptr, 0, &bytes, GetCurrentProcess(), 0);
+    if (!bytes) return 0;
+    std::vector<unsigned char> buffer(bytes);
+    auto *info = reinterpret_cast<PSYSTEM_CPU_SET_INFORMATION>(buffer.data());
+    if (!GetSystemCpuSetInformation(info, bytes, &bytes, GetCurrentProcess(), 0)) return 0;
+    std::map<std::pair<WORD, BYTE>, ULONG> first;  // (group, core) -> its first CPU set
+    std::size_t logical = 0;
+    for (ULONG at = 0; at < bytes;) {
+        const auto *e = reinterpret_cast<const SYSTEM_CPU_SET_INFORMATION *>(buffer.data() + at);
+        if (e->Type == CpuSetInformation) {
+            ++logical;
+            const auto key = std::make_pair(e->CpuSet.Group, e->CpuSet.CoreIndex);
+            if (!first.count(key)) first[key] = e->CpuSet.Id;
+        }
+        at += e->Size;
+    }
+    if (first.size() < 2 || first.size() == logical) return 0;  // one core, or no SMT: nothing to separate
+    std::vector<ULONG> ids;
+    for (const auto &[key, id] : first) ids.push_back(id);
+    if (!SetThreadSelectedCpuSets(GetCurrentThread(), ids.data(), static_cast<ULONG>(ids.size()))) return 0;
+    std::fprintf(stderr, "[host] %s thread: one logical processor per core (%zu of %zu)\n", who, ids.size(), logical);
+    return static_cast<int>(ids.size());
+}
+
+}
+
+#else
+
+namespace t4 {
+int place_on_distinct_cores(const char *) { return 0; }
+}
+
+#endif

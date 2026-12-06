@@ -59,7 +59,8 @@ add_executable(t4native
     "${T4_PS2}/host/main.cpp"
     host_sdl3.cpp
     irongs_observer.cpp
-    sampler.cpp)
+    sampler.cpp
+    cpu_place.cpp)
 target_link_libraries(t4native PRIVATE "$<LINK_LIBRARY:WHOLE_ARCHIVE,t4vu1>")
 target_compile_definitions(t4native PRIVATE PS2_WINDOW)
 target_include_directories(t4native PRIVATE "${T4_PS2}/host" "${CMAKE_CURRENT_SOURCE_DIR}")

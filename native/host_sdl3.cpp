@@ -25,6 +25,7 @@
 
 #include "window.hpp"
 
+#include "cpu_place.hpp"
 #include "irongs_observer.hpp"
 #include "sampler.hpp"
 #include "ps2/gs_observer.hpp"
@@ -34,12 +35,14 @@
 #include <SDL3/SDL.h>
 
 #include <algorithm>
+#include <atomic>
 #include <chrono>
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
 #include <memory>
 #include <string>
+#include <thread>
 #include <vector>
 
 namespace {
@@ -120,6 +123,16 @@ struct Host {
     std::uint64_t rate_crt_calls = ~0ull, rate_frame0 = 0, rate_cycle0 = 0;
     std::uint64_t audio_queue_max = 0, audio_queue_sum = 0, audio_queue_samples = 0, audio_underruns = 0;  // bytes queued in SDL
     bool audio_playing = false;
+    // F7.5: the GS (IronGS and the runtime's GS front end) on its own thread (T4_GS_THREAD=1): the emulation thread
+    // posts the GIF stream, privileged writes, SetGsCrt and VBlanks to the runtime's render queue in guest order and
+    // never runs more than one frame ahead of it (on_vblank waits for the previous VBlank's present).
+    bool gs_thread = false;
+    bool gs_spread = true;  // T4_GS_SPREAD: the two threads on distinct physical cores (cpu_place.cpp)
+    std::thread gs_worker;
+    std::atomic<bool> gs_stop{false};
+    std::atomic<std::uint64_t> gs_resize{0};  // pending window size (w << 32 | h), applied on the GS thread
+    std::uint64_t vblanks_posted = 0;
+    double gs_lag_wait_ms_total = 0;
 };
 
 Host g;
@@ -246,7 +259,7 @@ void check_video_mode() {
     const std::uint32_t mode = g.auto_crt_mode;
     g.auto_crt_mode = 0;
     if (!g.observer) return;
-    const t4::IronGsTimes &t = g.observer->times();
+    const t4::IronGsTimes t = g.observer->times();
     if (t.crt_mode == mode)
         std::fprintf(stderr, "[host] video mode confirmed: SetGsCrt interlace %u mode 0x%X field %u\n", t.crt_interlace, t.crt_mode, t.crt_field);
     else
@@ -360,7 +373,10 @@ void poll_events() {
         case SDL_EVENT_GAMEPAD_ADDED: open_pad(e.gdevice.which); break;
         case SDL_EVENT_GAMEPAD_REMOVED: close_pad(e.gdevice.which); break;
         case SDL_EVENT_WINDOW_PIXEL_SIZE_CHANGED:
-            if (g.gs && g.gs->has_window())
+            if (g.gs_thread)  // IronGS belongs to the GS thread
+                g.gs_resize.store((static_cast<std::uint64_t>(static_cast<std::uint32_t>(e.window.data1)) << 32) |
+                                  static_cast<std::uint32_t>(e.window.data2));
+            else if (g.gs && g.gs->has_window())
                 g.gs->resize_window(static_cast<std::uint32_t>(e.window.data1), static_cast<std::uint32_t>(e.window.data2));
             break;
         default: break;
@@ -417,6 +433,13 @@ void on_vblank() {
         present_software();
         g.soft_present_ms_total += std::chrono::duration<double, std::milli>(Clock::now() - t1).count();
     }
+    if (g.gs_thread) {
+        // F7.5: at most one frame in flight on the GS thread: the VBlanks posted before this one must be presented.
+        const auto lag = Clock::now();
+        g.observer->wait_vblanks(g.vblanks_posted);
+        g.gs_lag_wait_ms_total += std::chrono::duration<double, std::milli>(Clock::now() - lag).count();
+        ++g.vblanks_posted;
+    }
     const auto before_wait = Clock::now();
     if (g.timing) g.work_ms.push_back(std::chrono::duration<float, std::milli>(before_wait - g.last).count());
     if (g.pace) {
@@ -450,7 +473,7 @@ void on_vblank() {
     if (g.timing && g.frame_csv) {
         double gs_ms = 0;
         if (g.observer) {
-            const t4::IronGsTimes &t = g.observer->times();
+            const t4::IronGsTimes t = g.observer->times();
             gs_ms = (t.gif_us + t.privileged_us + t.vblank_us + t.present_us + t.readback_us) / 1000;
         }
         const std::uint64_t vu1 = ps2::vu1_interpreted_calls();
@@ -544,13 +567,15 @@ void write_stats(int result) {
     num("time_vu1_micro_ms_total", ps2::subsystem_ms(ps2::Subsystem::vu1_micro));
     num("time_emulation_waited_ms_total", ps2::thread_waited_ms(0));
     if (g.observer) {
-        const t4::IronGsTimes &t = g.observer->times();
+        const t4::IronGsTimes t = g.observer->times();
         num("gs_gif_ms_total", t.gif_us / 1000);
         num("gs_privileged_ms_total", t.privileged_us / 1000);
         num("gs_vblank_flush_ms_total", t.vblank_us / 1000);
         num("gs_present_ms_total", t.present_us / 1000);
         num("gs_dump_ms_total", t.dump_us / 1000);
         num("gs_readback_ms_total", t.readback_us / 1000);
+        num("gs_thread", g.gs_thread ? 1.0 : 0.0);
+        num("gs_lag_wait_ms_total", g.gs_lag_wait_ms_total);
         num("gs_gif_calls", static_cast<double>(t.gif_calls));
         num("gs_gif_bytes", static_cast<double>(t.gif_bytes));
         num("gs_privileged_writes", static_cast<double>(t.privileged));
@@ -611,6 +636,8 @@ bool open_window(bool fullscreen) {
     g.input = env_on("T4_INPUT", !g.headless);
     g.audio = env_on("T4_AUDIO", g.audio);
     g.vsync = env_on("T4_VSYNC", g.vsync);
+    g.gs_thread = env_on("T4_GS_THREAD", false) && g.backend == Backend::irongs;
+    g.gs_spread = env_on("T4_GS_SPREAD", true);
     if (const char *v = std::getenv("T4_VIDEO_MODE"); v && *v) g.video_mode = v;
     if (const char *v = std::getenv("T4_VOLUME"); v && *v) g.volume = std::atoi(v);
     if (const char *v = std::getenv("T4_GAMEPAD"); v && *v) g.gamepad = std::strcmp(v, "auto") == 0 ? std::string() : v;
@@ -774,10 +801,33 @@ int run_window(const std::function<int()> &emulate) {
         }
     }
     ps2::g_options.on_vblank = on_vblank;
+    if (g.gs_thread && g.observer) {
+        ps2::start_render_thread();
+        g.gs_worker = std::thread([] {
+            if (g.gs_spread) t4::place_on_distinct_cores("GS");
+            const auto drain = [] {
+                if (const std::uint64_t wh = g.gs_resize.exchange(0); wh && g.gs->has_window())
+                    g.gs->resize_window(static_cast<std::uint32_t>(wh >> 32), static_cast<std::uint32_t>(wh));
+                return ps2::render_pending(false, nullptr, nullptr, 8.0);
+            };
+            while (!g.gs_stop.load(std::memory_order_acquire))
+                if (drain() == ps2::Rendered::idle) ps2::wait_render_work(4);
+            while (drain() != ps2::Rendered::idle) {}  // what the emulation posted before it stopped
+        });
+        std::fprintf(stderr, "[host] GS on its own thread (T4_GS_THREAD)\n");
+        if (g.gs_spread) t4::place_on_distinct_cores("emulation");
+    } else {
+        g.gs_thread = false;
+    }
     g.start = g.last = Clock::now();
     t4::start_sampler();  // F7 diagnostic (T4_SAMPLE)
     const int result = emulate();
     t4::stop_sampler();
+    if (g.gs_worker.joinable()) {
+        g.gs_stop.store(true, std::memory_order_release);
+        ps2::wake_render_thread();
+        g.gs_worker.join();
+    }
     ps2::g_options.on_vblank = nullptr;
     ps2::gs::set_observer(nullptr, false);
     if (g.gs) g.gs->wait_idle();

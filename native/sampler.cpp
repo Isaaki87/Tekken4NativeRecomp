@@ -5,7 +5,9 @@
 // helper thread suspends the emulation thread, reads its instruction pointer and resumes it; at the end
 // the histogram goes to the file as "<module> <rva hex> <count>" lines (tools/sample_report.py maps the
 // addresses to functions with the linker map). T4_SAMPLE_FROM=n counts only guest frames >= n (e.g. the
-// fight). It never feeds back into the emulation; with T4_SAMPLE unset nothing starts. Windows only.
+// fight). When the thread is outside t4native.exe (a wait, the driver, the C library) the stack is unwound
+// to its first four t4native frames, written as "@caller <rva>,<rva>,... <count>" lines, so waits get callers. It never
+// feeds back into the emulation; with T4_SAMPLE unset nothing starts. Windows only.
 #include "sampler.hpp"
 
 #include "ps2/system.hpp"
@@ -34,26 +36,67 @@ struct State {
     std::thread thread;
     std::atomic<bool> stop{false};
     std::unordered_map<std::uint64_t, std::uint64_t> hits;
+    std::map<std::string, std::uint64_t> callers;  // "rva,rva,rva,rva" of the first t4native frames, outermost last
+    std::uint64_t exe_begin = 0, exe_end = 0;
     std::uint64_t samples = 0, skipped = 0;
     std::uint64_t from = 0;
     std::string path;
 };
 State *g_state = nullptr;
 
+#if defined(_M_X64) || defined(__x86_64__)
+// From a sample outside t4native.exe, the first kCallerDepth t4native frames (x64 unwind data; a frame without
+// it ends the walk rather than guessing).
+constexpr int kCallerDepth = 4;
+void record_callers(State &s, CONTEXT c) {
+    std::string key;
+    int found = 0;
+    for (int depth = 0; depth < 48 && found < kCallerDepth; ++depth) {
+        const std::uint64_t pc = c.Rip;
+        if (depth && pc >= s.exe_begin && pc < s.exe_end) {
+            char buf[24];
+            std::snprintf(buf, sizeof buf, "%s%llx", found ? "," : "", static_cast<unsigned long long>(pc - s.exe_begin));
+            key += buf;
+            ++found;
+        }
+        DWORD64 base = 0;
+        PRUNTIME_FUNCTION f = RtlLookupFunctionEntry(pc, &base, nullptr);
+        if (!f) break;
+        void *handler = nullptr;
+        DWORD64 frame = 0;
+        RtlVirtualUnwind(UNW_FLAG_NHANDLER, base, pc, f, &c, &handler, &frame, nullptr);
+        if (!c.Rip) break;
+    }
+    if (found) ++s.callers[key];
+}
+#endif
+
 void loop(State &s) {
-    timeBeginPeriod(1);
+    // A high-resolution waitable timer keeps about 1 ms between samples; Sleep(1) follows the system timer, which
+    // Windows 11 leaves at 15.6 ms for a process without a visible window (the perf runs).
+    HANDLE timer = CreateWaitableTimerExW(nullptr, nullptr, CREATE_WAITABLE_TIMER_HIGH_RESOLUTION, TIMER_ALL_ACCESS);
+    if (!timer) timeBeginPeriod(1);
     while (!s.stop.load(std::memory_order_relaxed)) {
-        Sleep(1);
+        if (timer) {
+            LARGE_INTEGER due;
+            due.QuadPart = -10000;  // 1 ms, relative
+            SetWaitableTimer(timer, &due, 0, nullptr, nullptr, FALSE);
+            WaitForSingleObject(timer, INFINITE);
+        } else {
+            Sleep(1);
+        }
         if (ps2::frame_count() < s.from) {
             ++s.skipped;
             continue;
         }
         if (SuspendThread(s.target) == static_cast<DWORD>(-1)) break;
         CONTEXT c{};
-        c.ContextFlags = CONTEXT_CONTROL;
+        c.ContextFlags = CONTEXT_FULL;
         if (GetThreadContext(s.target, &c)) {
 #if defined(_M_X64) || defined(__x86_64__)
-            ++s.hits[c.Rip];
+            const std::uint64_t ip = c.Rip;
+            ++s.hits[ip];
+            if (ip < s.exe_begin || ip >= s.exe_end) record_callers(s, c);
 #elif defined(_M_ARM64) || defined(__aarch64__)
             ++s.hits[c.Pc];
 #endif
@@ -61,7 +104,8 @@ void loop(State &s) {
         }
         ResumeThread(s.target);
     }
-    timeEndPeriod(1);
+    if (timer) CloseHandle(timer);
+    else timeEndPeriod(1);
 }
 
 }
@@ -77,6 +121,12 @@ void start_sampler() {
         std::fprintf(stderr, "[sampler] DuplicateHandle failed\n");
         delete s;
         return;
+    }
+    if (HMODULE exe = GetModuleHandleA(nullptr)) {
+        const auto *dos = reinterpret_cast<const IMAGE_DOS_HEADER *>(exe);
+        const auto *nt = reinterpret_cast<const IMAGE_NT_HEADERS *>(reinterpret_cast<const std::uint8_t *>(exe) + dos->e_lfanew);
+        s->exe_begin = reinterpret_cast<std::uint64_t>(exe);
+        s->exe_end = s->exe_begin + nt->OptionalHeader.SizeOfImage;
     }
     g_state = s;
     s->thread = std::thread(loop, std::ref(*s));
@@ -109,6 +159,7 @@ void stop_sampler() {
             std::fprintf(f, "%s %llx %llu\n", name, static_cast<unsigned long long>(rva), static_cast<unsigned long long>(n));
             per_module[name] += n;
         }
+        for (const auto &[chain, n] : s->callers) std::fprintf(f, "@caller %s %llu\n", chain.c_str(), static_cast<unsigned long long>(n));
         std::fclose(f);
     }
     std::fprintf(stderr, "[sampler] %llu samples:", static_cast<unsigned long long>(s->samples));

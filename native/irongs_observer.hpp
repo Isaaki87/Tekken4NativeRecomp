@@ -9,7 +9,9 @@
 #include "coregs/coregs.h"
 #include "ps2/gs_observer.hpp"
 
+#include <atomic>
 #include <cstdint>
+#include <mutex>
 #include <set>
 #include <string>
 
@@ -45,7 +47,17 @@ public:
     void set_hashes(const std::string &path, std::uint64_t from, std::uint64_t to, bool vram);
     void set_raw(const std::string &dir, std::set<std::uint64_t> frames) { raw_dir_ = dir, raw_frames_ = std::move(frames); }
     ~IronGsObserver() override;
-    const IronGsTimes &times() const { return t_; }
+    // A copy of the counters (F7.5: the observer may run on the GS thread while the host reads them).
+    IronGsTimes times() const {
+        std::lock_guard lock(m_);
+        return t_;
+    }
+    // VBlanks delivered so far; wait_vblanks(n) returns once at least n were (the GS thread's lag bound).
+    std::uint64_t vblanks_done() const { return vblanks_done_.load(std::memory_order_acquire); }
+    void wait_vblanks(std::uint64_t n) const {
+        for (std::uint64_t seen = vblanks_done_.load(std::memory_order_acquire); seen < n; seen = vblanks_done_.load(std::memory_order_acquire))
+            vblanks_done_.wait(seen, std::memory_order_acquire);
+    }
     coregs::PresentPhase phase(bool odd_field) const;
 
 private:
@@ -57,6 +69,8 @@ private:
     std::string dump_dir_;
     std::uint32_t dump_every_ = 0;
     IronGsTimes t_;
+    mutable std::mutex m_;  // guards t_
+    std::atomic<std::uint64_t> vblanks_done_{0};
     std::FILE *hash_file_ = nullptr;
     std::uint64_t hash_from_ = 0, hash_to_ = 0;
     bool hash_vram_ = false;

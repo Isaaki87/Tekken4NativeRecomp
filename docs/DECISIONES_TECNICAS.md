@@ -642,3 +642,47 @@ Restricciones del mandato: sin cambiar la simulación ni la frecuencia del guest
 
 - Integrado y activo con el AOT.
 - Coste restante: 480p necesita ≈12 ms menos para 60 fps. La VU1 sola es ≈6 ms en PAL50; el resto de su tiempo es XGKICK. Siguiente, F7.5: IronGS y PATH1.
+
+### D-F7-8. F7.5: el GS en su propio hilo (parche 0008, `T4_GS_THREAD=1`) [V]
+
+**Auditoría con el muestreador** (pila hasta 4 marcos de `t4native` en las muestras fuera del ejecutable; temporizador de alta resolución):
+- En la pelea PAL50, el 5,6 % del hilo de emulación espera una valla de la GPU dentro de IronGS: `wait_slot` ← `wait_all_drained` ← `Gpu::Reduce` ← `Readback` ← `StoreDrawnBeforeWrite`.
+- Lo provoca una sola escritura por VBlank, que `COREGS_CORE2_STORE_TRACE` muestra: un bloque PSMT8 de 16×16 en `bp=15200 bw=16`, sobre un objetivo CT16 de 256×512 (`bp=15200 bw=4`) que el juego dibujó y la GPU leyó.
+- Ninguna de las vías GPU de IronGS la acepta:
+  - IN-512 y IN-538 (fusión por bits y por bloques) solo aceptan objetivos de 32 bits.
+  - IN-539 (`COREGS_CORE2_WHOLE_BLOCK_WRITES=1`, desactivado por defecto) sí la acepta, pero es peor aquí: 40,8 frente a 42,8 fps y 1,93 frente a 1,27 s de espera de valla, porque el objetivo sigue dibujado y cada escritura posterior repite el almacenamiento en la GPU. Rechazado.
+- Llevar IN-512 a CT16 sería un cambio de sombreadores de IronGS para ≈1,2 ms. Queda como candidato. No se toca IronGS.
+
+**Decisión: el hilo de GS.**
+- Todo el lado GS sale del hilo de emulación: el frontal de IronGS en CPU (≈21 %), sus esperas de GPU (≈7 %) y el GS sombra del runtime (≈5 %). Usa la cola de render que el runtime ya tiene para el anfitrión web y de ventana.
+- Parche 0008 (`0008-observer-on-render-thread.patch`):
+  - Con la cola activa, las escrituras privilegiadas, SetGsCrt y las VBlank llegan al observador por la cola, en orden del guest.
+  - Cada VBlank lleva su fotograma: `gs::observed_frame()`, que usan los volcados y los hashes.
+  - Con observador, las transferencias LOCAL→HOST esperan siempre al hilo de render; nunca salen de la caché de descargas, que podía devolver datos antiguos.
+  - Las señales, FINISH y CSR ya se resolvían en el hilo de emulación (`gif::scan`), en el mismo punto del orden del guest.
+  - Sin la cola no cambia nada: las 5 referencias software dan MATCH.
+- Anfitrión:
+  - Un hilo GS ejecuta `render_pending`.
+  - `on_vblank` espera a que se hayan presentado las VBlank anteriores, así que hay como mucho un fotograma en vuelo y la latencia no crece.
+  - Los cambios de tamaño de ventana se aplican en el hilo GS, y los contadores del observador están protegidos por un mutex.
+  - `cpu_place.cpp` (`T4_GS_SPREAD`, activo por defecto) da a los dos hilos un procesador lógico por núcleo físico (CPU Sets de Windows, preferencia del planificador). Sin eso, 1 de cada 3 ejecuciones caía de 79 a 59 fps porque los hilos compartían núcleo SMT; con la afinidad `0x5555` del proceso, 76,7–78,4 fps en 3 de 3.
+
+**Certificación con `T4_GS_THREAD=1`:**
+- Hash exacto por fotograma de la imagen y de los 4 MiB de memoria GS, con y sin el hilo: 0 diferencias en 2 400 fotogramas de `combat` (PAL50) y otros 2 400 de `mode_480p`. Son 1 621 y 1 459 imágenes distintas: hashes reales.
+- Referencias Vulkan: 7 MATCH (`combat_full` con diferencia de color 0; `practice` 4, como antes).
+
+**Rendimiento** (pelea sin limitador, 3 ejecuciones aisladas; banco principal):
+
+| | PAL50 sin hilo | PAL50 hilo GS | 480p sin hilo | 480p hilo GS |
+|---|---:|---:|---:|---:|
+| fps | 43,1–44,9 | 75,2–77,1 | 34,4–35,7 | 57,7–58,0 |
+| P50 (ms) | 22,0–22,4 | 12,6–12,7 | 28,3–28,5 | 16,7–17,0 |
+| P99 (ms) | 28–35 | 19–20 | 34–45 | 27,5–28 |
+| VU1 (ms) | 11,4–11,9 | 5,8 | 16,0–16,6 | 8,9 |
+
+- La VU1 baja porque sus XGKICK ya solo copian el paquete a la cola.
+- Por ahora es opcional: el valor por defecto se decide en F7.6, con pruebas del ritmo, la latencia y el audio.
+
+**Siguiente cuello en 480p con el hilo GS** (muestreo del hilo de emulación):
+- VU1 AOT 45 %.
+- Código EE 26 %, del que ≈13,5 % son macros VU0 (`maddbc`, `macro_flags`…). Es la evidencia nueva que pide el mandato para tocar VU0.
