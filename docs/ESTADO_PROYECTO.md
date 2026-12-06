@@ -1,6 +1,6 @@
 # Estado del proyecto — Tekken 4 Native Recomp
 
-Última actualización: 2026-12-06 (F7 «Vértigo de Acero» EN CURSO: AOT de VU1 certificado y activo por defecto; F7.4 candidato B integrado; F7.5 hilo GS opcional: 480p 58 fps, PAL50 76 fps).
+Última actualización: 2026-12-06 (F7 «Vértigo de Acero» EN CURSO: AOT de VU1 certificado y activo por defecto; F7.4 candidato B integrado; F7.5 hilo GS opcional; F7.4 flags perezosos en la VU1 AOT (parche 0009): 480p 60,6–61 fps sin limitador, PAL50 77–78 fps; aún no estable, P99 ≈25 ms).
 
 ## Fase actual
 

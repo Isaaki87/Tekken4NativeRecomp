@@ -48,6 +48,11 @@
           "file": "patches/ps2-web-recomp/0008-observer-on-render-thread.patch",
           "sha256": "dac2834c32d370e326167ce09266f87ded3d0462916cd906d3d616fdd15884c0",
           "why": "F7.5: a GS observer (IronGS) may run on the render thread: privileged writes, SetGsCrt and VBlanks (with their frame, gs::observed_frame) go through the render queue in guest order, and LOCAL->HOST transfers with an observer always wait for the render thread (never the download cache). Without the render queue nothing changes (docs/DECISIONES_TECNICAS.md D-F7-8)"
+        },
+        {
+          "file": "patches/ps2-web-recomp/0009-vu1-aot-lazy-flags.patch",
+          "sha256": "d368f1c3f7fec3aedf80e644a66fe78de96b7ab55d63b66512f8a09d2e0a3a8d",
+          "why": "F7.4: vurecomp computes MAC/STATUS of an upper instruction no instruction of the program can read (a second liveness analysis in which exits are not readers) lazily: LazyFlags ORs the per-lane tests and flush() gives the exact MAC/STATUS (last result, sticky OR) before any flag access, kick or exit; nothing enters the flag pipeline (docs/DECISIONES_TECNICAS.md D-F7-10)"
         }
       ]
     },

@@ -25,7 +25,11 @@ Antes de empezar:
 1. Hilo GS hecho y certificado, opcional (`T4_GS_THREAD=1`): 480p 58 fps, PAL50 76 fps. El valor por defecto se decide en F7.6 (ritmo, latencia, audio).
 2. Siguiente, en 480p con el hilo GS:
    - HECHO, rechazado (D-F7-9): macros VU0 vectorizadas. Exactas (130 M comparaciones, 7 controles negativos) pero neutras en el juego (2 rondas de A/B 3+3). Revertido; el parche está en el scratchpad de la sesión (`rejected0009`).
-   - Siguiente candidato: la VU1 AOT (45 %). Cada instrucción escribe el registro en `r.vf` (memoria) además de la copia local `nX`. `mem` es `uint8_t*`, que puede apuntar a cualquier cosa, así que Clang no elimina esas escrituras. Propuesta: que `vurecomp` mantenga los VF en locales y los escriba en `r` solo en las salidas, XGKICK y llamadas. Es un cambio de generador de código: certificar con `PS2_VU_CHECK=1` y todas las referencias.
+   - HECHO (D-F7-10, parche 0009): flags perezosos en la VU1 AOT, exactos.
+     - 480p con hilo GS: 60,6–61,0 fps (P50 16,2 ms, P99 ≈25,5 ms). PAL50: 77–78 fps.
+     - Certificación: 12 referencias MATCH, 44,6 M llamadas comprobadas, 0 divergencias, control negativo detectado.
+   - Siguiente candidato VU1: las escrituras de `r.vf` (memoria) que acompañan a cada copia local `nX`. `mem` es `uint8_t*`, así que Clang no las elimina. Propuesta: guardar los VF en locales y escribirlos en `r` solo en las salidas, XGKICK y llamadas. El perfil por instrucción (`annot.py` del scratchpad: mapa + `llvm-objdump`) no las señala como dominantes.
+   - O F7.6: la media de 480p ya pasa de 60, pero P99 ≈25 ms, así que todavía no es estable.
 3. Candidato sin hacer: IN-512 para objetivos CT16 en IronGS (≈1,2 ms de espera en el hilo GS).
 
 **No repetir:**

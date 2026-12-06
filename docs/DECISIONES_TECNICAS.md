@@ -709,3 +709,32 @@ Restricciones del mandato: sin cambiar la simulación ni la frecuencia del guest
 
 - Por qué no se nota: la versión escalar aprovecha las máscaras `dest` parciales y unas ramas predecibles. La vectorial calcula siempre 4 carriles, deja de estar en línea (+640 KB) y paga una llamada con 10 registros XMM guardados (ABI Win64).
 - **Rechazado y revertido;** no se versiona. No repetir sin datos nuevos, por ejemplo una distribución real de operandos y máscaras.
+
+### D-F7-10. F7.4: flags perezosos en la VU1 AOT (parche 0009) [V]
+- **Evidencia:** muestreo por instrucción de los programas VU1 más calientes (480p, hilo GS). El perfil es plano, pero el patrón que más se repite es el cálculo de MAC/STATUS:
+  - escrituras de `r.mac`;
+  - `andl $0xff0` y `setne/leal` de STATUS;
+  - reducciones `pshufd/por/movd`.
+- `fon` es cierto en Tekken (su código VU1 lee la MAC), así que se calculaba en cada instrucción.
+- **Causa:** el análisis de vida de `vurecomp` cuenta las salidas como lectores. Las instrucciones cercanas a una salida quedaban «vivas» aunque ninguna instrucción del programa las leyera.
+- **Cambio** (`0009-vu1-aot-lazy-flags.patch`):
+  - Un segundo análisis igual al primero, pero en el que las salidas no leen: mismas reglas de anulación, con la ventana de latencia de 4 ciclos.
+  - Las instrucciones cuyos MAC/STATUS no puede leer ninguna instrucción del programa llaman a `LazyFlags::add()`, que solo acumula con OR las pruebas por carril en tres vectores y guarda el último resultado. No hacen reducciones ni entran en `FlagPipe`.
+  - `flush()` reconstruye el estado exacto antes de cada instrucción que lee o fija flags, del intérprete, de XGKICK y de cada salida.
+  - Ese estado es: MAC del último resultado; STATUS = (STATUS anterior & 0xFF0) | bits del último | (OR de todos) << 6, la forma cerrada de los bits pegajosos.
+  - DIV solo toca los bits 0x30, que todas las operaciones conservan, así que el orden no importa.
+  - Los programas con lectores de STATUS (FSAND/FSEQ/FSOR/FSSET) no se cambian.
+  - En los 43 programas quedan 962 cálculos perezosos y 137 inmediatos. Árbol AOT `af1bdd20…`, determinista.
+- **Certificación:**
+  - `tests/vu_lazy_flags_test.cpp`: 2 M secuencias aleatorias frente a `vflags` aplicado uno a uno, 0 fallos. Dos mutaciones detectadas (sin OR pegajoso, sin último resultado).
+  - `PS2_VU_CHECK=1` en las 5 referencias software: MATCH, 9 993 244 llamadas, 0 divergencias.
+  - Control negativo en el juego (`LazyFlags` sin el último resultado): 740 974 divergencias de MAC. La imagen sigue MATCH, así que la comprobación diferencial ve más que las referencias.
+  - Referencias Vulkan con hilo GS y `PS2_VU_CHECK=1`: 7 MATCH, 34 626 944 llamadas, 0 divergencias. `combat_full` con diferencia de color 0 y 21 973 901 XGKICK idénticos; `practice` 4, como antes.
+- **Rendimiento** (pelea, hilo GS, 3+3 alternadas, banco principal):
+
+| | 480p antes | 480p después | PAL50 antes | PAL50 después |
+|---|---:|---:|---:|---:|
+| fps | 57,7–58,6 | 60,6–61,0 | 75,5–75,7 | 77,0–78,3 |
+| P50 (ms) | 16,9–17,0 | 16,1–16,2 | 12,8 | 12,4–12,5 |
+| P99 (ms) | 26,7–27,5 | 25,2–25,9 | 19,7–20,5 | 18,4–19,7 |
+| VU1 (ms) | 8,8–8,9 | 7,8 | 5,9 | 5,2–5,3 |

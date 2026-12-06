@@ -71,8 +71,8 @@
       "key": "37D2B161653A6F1E"
     }
   ],
-  "tree_sha256": "d48bffdb4f79d0a6acf5e91db814da38cbba36e0f4a46f9d978c3b73c96994e8",
+  "tree_sha256": "af1bdd2029ee001f0bd03122209e4be91c6d9b11c9f82c9f145afac84bf1a25b",
   "files": 4,
-  "bytes": 555509,
+  "bytes": 529492,
   "vurecomp_report": "43 VU1 programs, 26 of them jump targets"
 }
