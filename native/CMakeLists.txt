@@ -58,9 +58,15 @@ target_link_libraries(ps2run PRIVATE "$<LINK_LIBRARY:WHOLE_ARCHIVE,t4vu1>")
 add_executable(t4native
     "${T4_PS2}/host/main.cpp"
     host_sdl3.cpp
-    irongs_observer.cpp)
+    irongs_observer.cpp
+    sampler.cpp)
 target_link_libraries(t4native PRIVATE "$<LINK_LIBRARY:WHOLE_ARCHIVE,t4vu1>")
 target_compile_definitions(t4native PRIVATE PS2_WINDOW)
 target_include_directories(t4native PRIVATE "${T4_PS2}/host" "${CMAKE_CURRENT_SOURCE_DIR}")
 target_link_libraries(t4native PRIVATE ps2game ps2runtime coregs SDL3::SDL3-static)
 target_compile_options(t4native PRIVATE -Wall -Wextra)
+if(WIN32)
+    target_link_libraries(t4native PRIVATE winmm)
+    # F7: linker map (function addresses) for tools/sample_report.py; no change to the code
+    target_link_options(t4native PRIVATE "LINKER:/MAP:${CMAKE_BINARY_DIR}/t4native.map")
+endif()

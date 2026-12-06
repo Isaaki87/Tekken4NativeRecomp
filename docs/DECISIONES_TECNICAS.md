@@ -608,3 +608,37 @@ Restricciones del mandato: sin cambiar la simulación ni la frecuencia del guest
 - `combat_full` con el GS por software no cabe en 30 min (llegó al fotograma 8000): no se usa como prueba.
 - Desde aquí, `t4native` y `ps2run` registran los programas AOT por defecto; `T4_VU1_AOT=0` vuelve al intérprete, que sigue siendo la referencia y el respaldo (una entrada sin programa compilado o un microcódigo modificado van al intérprete por clave de contenido).
 - `recovery_test.py` regenera el AOT desde el ELF de la ISO (`vu_aot.py`) y lo compara con el lock antes de enlazar.
+
+### D-F7-6. F7.4: candidato A rechazado y muestreador de CPU (diagnóstico) [V]
+- Candidato A (`Vu0Regs &__restrict r` en las funciones generadas, con cuerpo estático y envoltorio para no cambiar el nombre decorado de MSVC): neutro en A/B (3+3, dentro del ruido). Rechazado y revertido; no se versiona.
+- Techo de los flags (solo diagnóstico, nunca certificable): sin calcular los flags no leídos, VU1 13,2 → 10,9 ms y 44 fps en PAL50. Así que los flags valían ≈2,3 ms.
+- `native/sampler.cpp` (`T4_SAMPLE=<fichero>`, `T4_SAMPLE_FROM=<fotograma>`, solo Windows): cada ≈1 ms suspende el hilo de emulación, lee su puntero de instrucción y lo reanuda. Nunca influye en la emulación; sin la variable no arranca. `t4native` genera un mapa de enlazado (`build/runtime/t4native.map`) y `tools/sample_report.py` reparte las muestras por función y por área.
+- Pelea PAL50 con AOT (8 982 muestras desde el fotograma 1700):
+  - VU1 AOT 27,4 % (`2C68` 10,5, `32A0` 8,4, `14A8` 6,8).
+  - IronGS 21,1 % (núcleo 15,2: subida de texturas `HostToLocalPageAligned` 4,0, `writeRect` 1,6, decodificación CLUT 1,6; GPU 6,0).
+  - Código EE traducido 14,0 %, del que ≈5,5 % son macros VU0 (`maddbc`, `macro_flags`, `mulabc`…).
+  - `ntdll` 8,9 % y el controlador 4,1 %.
+  - Registros hardware 4,9 % (`hw::read32` 2,9 y `timer_read` 1,8).
+  - GS del runtime 3,8 %, VIF 2,6 %, SPU2 2,4 %.
+
+### D-F7-7. F7.4 candidato B: flags vectorizados exactos (parche 0007) [V]
+- El código generado calcula MAC y STATUS a partir del resultado que sigue en su registro vectorial: `vu::vflags` prueba los cuatro carriles a la vez. Antes se usaba el bucle escalar `flags()` sobre el registro ya guardado. Los bits son los mismos por construcción.
+- El intérprete conserva el `flags()` escalar, así que la comparación diferencial compara dos implementaciones distintas.
+- Parche `0007-vu1-aot-vector-flags.patch`, apilado sobre 0006. `fetch_deps.apply_patches` ahora verifica la serie entera: construye el pin más todos los parches en un índice temporal y lo compara con la copia de trabajo. Aplica la serie solo sobre una copia limpia y rechaza cualquier otro cambio (comprobado con un cambio ajeno).
+- Lock AOT: árbol `d48bffdb…`, 43 programas.
+- Certificación con `PS2_VU_CHECK=1`:
+  - 5 referencias software MATCH: 9 992 244 llamadas, 0 divergencias.
+  - `combat_full` Vulkan MATCH, diferencia de color 0: 24 633 699 llamadas, 0 divergencias, 21 973 901 XGKICK idénticos.
+  - 6 referencias Vulkan restantes MATCH. En `practice` la diferencia de color es 4 de 12, la misma que antes de B.
+  - Control negativo propio: cambiar el `dest` de `vflags` (14 → 7) en el código generado da 143 780 divergencias, localizadas en `mac` de `2C68` y `32A0`.
+- A/B, 3+3 ejecuciones, pelea sin limitador:
+
+| | PAL50 AOT | PAL50 B | 480p AOT | 480p B |
+|---|---:|---:|---:|---:|
+| fps | 39,8–41,6 | 44,0–45,0 | 30,8–31,0 | 34,1–35,0 |
+| Trabajo (ms) | 24,1–25,2 | 22,2–22,7 | 32,2–32,5 | 28,6–29,3 |
+| VU1 (ms) | 13,1–13,3 | 11,4–11,6 | 19,3–19,5 | 16,5–16,9 |
+| P99 (ms) | 35–38 | 29–33 | 48–49 | 44 |
+
+- Integrado y activo con el AOT.
+- Coste restante: 480p necesita ≈12 ms menos para 60 fps. La VU1 sola es ≈6 ms en PAL50; el resto de su tiempo es XGKICK. Siguiente, F7.5: IronGS y PATH1.

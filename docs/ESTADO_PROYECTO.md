@@ -1,6 +1,6 @@
 # Estado del proyecto — Tekken 4 Native Recomp
 
-Última actualización: 2026-12-06 (F7 «Vértigo de Acero» EN CURSO: AOT de VU1 certificado y activo por defecto; F7.4 en marcha).
+Última actualización: 2026-12-06 (F7 «Vértigo de Acero» EN CURSO: AOT de VU1 certificado y activo por defecto; F7.4 candidato B integrado, 480p 34,4 fps).
 
 ## Fase actual
 
@@ -78,7 +78,7 @@
     - nuevas, exactas: `mode_480p` y `mode_pal60`, software y Vulkan;
     - `vulkan/combat_full` renovada (la antigua tenía la franja: hasta 105 del software; la nueva ≤ 5).
     - CTest 211/211. Combate 16,74 fps (−1,8 %, coste del SPU2).
-- **F7** («Vértigo de Acero», rendimiento): **EN CURSO**. Decisiones D-F7-1 a D-F7-5.
+- **F7** («Vértigo de Acero», rendimiento): **EN CURSO**. Decisiones D-F7-1 a D-F7-7.
   - **F7.1 AOT de VU1:** el `vurecomp` del runtime, nunca enlazado hasta ahora. La imagen de VU1 se reconstruye desde `.vudata` sin ejecutar el juego (`tools/vu_aot.py`, lock `vu1_aot.lock.json`): 17 entradas, 43 programas. Enlazado en `t4native` y `ps2run` y activo por defecto (`T4_VU1_AOT=0` = intérprete).
   - **F7.2 certificación diferencial (parche 0006):** compara cada llamada con el intérprete (registros, memoria, XGKICK). Encontró y se corrigió un fallo de flags MAC/STATUS en la traducción de F4. Resultado: 0 divergencias en 34,6 M llamadas (5 referencias y `combat_full`), 9 controles negativos y una mutación real detectados.
   - **Referencias con el AOT:** software 5 MATCH, Vulkan 7 MATCH (con `combat_full`), hash exacto de imagen y memoria GS idéntico al intérprete en 480p.
@@ -86,6 +86,12 @@
     - PAL50: 16,4 → 40,5 fps; VU1 49,4 → 13,2 ms; trabajo 61 → 24,7 ms.
     - 480p: 11,8 → 30,9 fps; VU1 71,5 → 19,4 ms; trabajo 84,6 → 32,3 ms.
     - El 45 % del tiempo «VU1» es XGKICK (GIF/GS síncrono).
+  - **F7.4:**
+    - Candidato A (`__restrict`) neutro, rechazado.
+    - Muestreador de CPU (`T4_SAMPLE`, `tools/sample_report.py`): en la pelea, VU1 27 %, IronGS 21 %, EE 14 %.
+    - Candidato B (flags vectorizados, parche 0007) certificado e integrado:
+      - PAL50: 40,5 → 44,6 fps, VU1 13,2 → 11,5 ms.
+      - 480p: 30,9 → 34,4 fps, VU1 19,4 → 16,7 ms.
   - **Sin cambios todavía en** IronGS, EE, VU0, SPU2 y el ritmo. Audio sigue desactivado por defecto.
 
 Resultados clave de F1 [V]:

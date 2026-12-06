@@ -26,6 +26,7 @@
 #include "window.hpp"
 
 #include "irongs_observer.hpp"
+#include "sampler.hpp"
 #include "ps2/gs_observer.hpp"
 #include "ps2/system.hpp"
 #include "ps2/vu_ops.hpp"
@@ -774,7 +775,9 @@ int run_window(const std::function<int()> &emulate) {
     }
     ps2::g_options.on_vblank = on_vblank;
     g.start = g.last = Clock::now();
+    t4::start_sampler();  // F7 diagnostic (T4_SAMPLE)
     const int result = emulate();
+    t4::stop_sampler();
     ps2::g_options.on_vblank = nullptr;
     ps2::gs::set_observer(nullptr, false);
     if (g.gs) g.gs->wait_idle();

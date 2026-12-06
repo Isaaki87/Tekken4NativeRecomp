@@ -38,6 +38,11 @@
           "file": "patches/ps2-web-recomp/0006-vu1-aot-differential-check.patch",
           "sha256": "744de837c6444095cb551062dc0d6ccb2498dea156ae98d0fb1c949a5f4fe506",
           "why": "F7.2: AOT VU1 differential check against the interpreter (PS2_VU_CHECK=<every n>, registers, data memory and each XGKICK packet, calls that leave to the interpreter included), negative controls (PS2_VU_CHECK_INJECT) and compiled-call counters; no change without PS2_VU_CHECK (docs/DECISIONES_TECNICAS.md D-F7-2)"
+        },
+        {
+          "file": "patches/ps2-web-recomp/0007-vu1-aot-vector-flags.patch",
+          "sha256": "c62bd6f85669e74baf7a80a6bed8822109b39cfbf531d826798f1de16425e7bb",
+          "why": "F7.4 candidate B: the generated VU1 code computes MAC/STATUS from the result still in its vector register (vu::vflags, the four lanes at once) instead of the scalar flags() on the stored register; same bits, certified against the scalar interpreter with PS2_VU_CHECK=1 (docs/DECISIONES_TECNICAS.md D-F7-6)"
         }
       ]
     },

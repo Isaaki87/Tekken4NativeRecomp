@@ -7,7 +7,36 @@ Antes de empezar:
 - Actualiza este archivo después de cada avance significativo.
 - No hagas copias de estos documentos.
 
-## Última entrada — 2026-12-06 (Claude, F7 «Vértigo de Acero»: F7.1–F7.3 hechas, F7.4 empieza)
+## Última entrada — 2026-12-06 (Claude, F7 «Vértigo de Acero»: F7.4 candidato B integrado)
+
+**Tarea actual:** F7, rendimiento. **EN CURSO.** F7.1–F7.3 hechas; en F7.4 el candidato B está certificado e integrado (D-F7-6, D-F7-7). F8 y F9 no iniciadas.
+
+**Procesos activos:** ninguno. **Temporales:** `build/diag/f7_*`, `build/f7_*` (salidas de campañas, muestras) y `build/f7h`, `build/f7h2`; se borran al cerrar F7.
+
+**Hecho [V]:**
+- Candidato A (`__restrict`): neutro, rechazado.
+- Muestreador `T4_SAMPLE`/`T4_SAMPLE_FROM` (`native/sampler.cpp`) más `tools/sample_report.py`, que usa el mapa `build/runtime/t4native.map`.
+- Parche 0007 (`vu::vflags`): exacto, 0 divergencias en 34,6 M llamadas, 12 referencias MATCH y un control negativo propio detectado.
+  - PAL50: 44,6 fps.
+  - 480p: 34,4 fps (trabajo 29 ms).
+- `fetch_deps.apply_patches` verifica la serie entera, así que los parches pueden apilarse sobre un mismo fichero.
+
+**Siguiente acción exacta:**
+1. F7.5, auditoría de IronGS y PATH1 con el muestreador en 480p (`T4_SAMPLE_FROM=1900 … --route 480p`).
+   - Focos: `HostToLocalPageAligned` y `writeRect` (subidas), decodificación CLUT, `FrontEnd::Kick`, coste por XGKICK.
+   - Mantener IN-541/542/543 y las barreras necesarias.
+   - Los cambios genéricos van al repositorio IronGS, con pruebas (211).
+2. Investigar el `ntdll` del 8,9 %: esperas del hilo de emulación (¿cola GS?).
+
+**No repetir:**
+- `__restrict` en las funciones generadas: neutro.
+- Generar un parche nuevo de `deps/` con `git diff` directo: incluye toda la serie. Hay que hacer el diff contra el pin más los parches previos, aplicados en un directorio temporal.
+- Correr `combat_full` con GS por software; usar `--gs irongs --expect-vk`.
+- Lanzar `t4native` a mano sin `--memcard`.
+
+---
+
+## Entrada anterior — 2026-12-06 (Claude, F7 «Vértigo de Acero»: F7.1–F7.3 hechas, F7.4 empieza)
 
 **Tarea actual:** F7, rendimiento. **EN CURSO.** AOT de VU1 certificado y activo por defecto; resultados registrados (D-F7-1 a D-F7-5) antes de optimizar. F8 y F9 no iniciadas.
 
