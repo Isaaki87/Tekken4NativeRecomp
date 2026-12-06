@@ -11,7 +11,7 @@ battery discharge). Nothing is invented: a value the kit did not record is print
 kit_report.py's (frames and EE cycles against the Vulkan references).
 
   f79_audit.py [--json OUT] [--csv OUT] ZIP [ZIP ...]"""
-import argparse, csv, io, json, statistics, zipfile
+import argparse, csv, io, json, os, statistics, sys, zipfile
 import t4lib as L
 from kit_report import ROUTES, route_of, pct
 
@@ -108,10 +108,14 @@ def run(zf, base, route):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--json')
-    ap.add_argument('--csv')
+    ap.add_argument('--json', metavar='OUT.json', help='write the rows as JSON to OUT.json (a new file, never a .zip)')
+    ap.add_argument('--csv', metavar='OUT.csv', help='write the rows as CSV to OUT.csv (a new file, never a .zip)')
     ap.add_argument('zips', nargs='+')
     a = ap.parse_args()
+    # F7 close: an output path must never be an input or a ZIP (`--json results.zip` once overwrote a result ZIP)
+    for out in (a.json, a.csv):
+        if out and (out.lower().endswith('.zip') or any(os.path.abspath(out) == os.path.abspath(z) for z in a.zips)):
+            sys.exit('refusing to write %s: an output must not be a ZIP or an input' % out)
     out = {}
     for z in a.zips:
         zf = zipfile.ZipFile(z)

@@ -1,6 +1,6 @@
 # Estado del proyecto — Tekken 4 Native Recomp
 
-Última actualización: 2026-12-06 (F7.9 «Eficiencia energética»: G1 (parche 0012) y E1 (parche 0013) certificados, trabajo de la pelea −9,7 % frente a F7.7B en el banco; kit F7.9 con A/B en la misma sesión listo; falta la medición física a 13 W con batería. Informe `reports/INFORME_F7_9_EFICIENCIA_ENERGETICA.md`).
+Última actualización: 2026-12-07 (F7 «Vértigo de Acero» CERRADA, GO para v0.1.0: G1+E1 certificados en la Ally X (20/20 MATCH, 0 subdesbordamientos); 480p a 60 Hz estable con cargador, no con batería (limitación conocida). Informe `reports/INFORME_CERTIFICACION_FISICA_Y_CIERRE_F7.md`. La fase siguiente necesita autorización).
 
 ## Fase actual
 
@@ -78,7 +78,7 @@
     - nuevas, exactas: `mode_480p` y `mode_pal60`, software y Vulkan;
     - `vulkan/combat_full` renovada (la antigua tenía la franja: hasta 105 del software; la nueva ≤ 5).
     - CTest 211/211. Combate 16,74 fps (−1,8 %, coste del SPU2).
-- **F7** («Vértigo de Acero», rendimiento): **EN CURSO**. Decisiones D-F7-1 a D-F7-8.
+- **F7** («Vértigo de Acero», rendimiento): **CERRADA, GO para v0.1.0** (D-F7-19, `reports/INFORME_CERTIFICACION_FISICA_Y_CIERRE_F7.md`). Decisiones D-F7-1 a D-F7-8.
   - **F7.1 AOT de VU1:** el `vurecomp` del runtime, nunca enlazado hasta ahora. La imagen de VU1 se reconstruye desde `.vudata` sin ejecutar el juego (`tools/vu_aot.py`, lock `vu1_aot.lock.json`): 17 entradas, 43 programas. Enlazado en `t4native` y `ps2run` y activo por defecto (`T4_VU1_AOT=0` = intérprete).
   - **F7.2 certificación diferencial (parche 0006):** compara cada llamada con el intérprete (registros, memoria, XGKICK). Encontró y se corrigió un fallo de flags MAC/STATUS en la traducción de F4. Resultado: 0 divergencias en 34,6 M llamadas (5 referencias y `combat_full`), 9 controles negativos y una mutación real detectados.
   - **Referencias con el AOT:** software 5 MATCH, Vulkan 7 MATCH (con `combat_full`), hash exacto de imagen y memoria GS idéntico al intérprete en 480p.
@@ -115,7 +115,11 @@
       - E1 (parche 0013): avance exacto, en forma cerrada, de los bucles de sondeo de `T0_COUNT` (70 000 lecturas por fotograma). Trabajo −7 %.
       - Certificados juntos: 5 software + 7 Vulkan MATCH, 0 divergencias VU1, regeneración idéntica, prueba diferencial `timer_spin_test` 400 000 casos.
       - Kit F7.9 en el banco frente a F7.7B: `480p_max` 66,4 → 73,5 fps; trabajo 15,06 → 13,60 ms; `480p_ritmo` P99 19,3 → 16,0 ms; CPU del proceso a 60 Hz −20 a −40 %.
-      - Falta la campaña física (13 W con batería, con Turbo y 17 W como control).
+      - Campaña física (D-F7-19): 20/20 MATCH y 0 subdesbordamientos.
+        - 17 W con cargador a 60 Hz: P99 de trabajo 17,26 → 15,96 ms, CPU 81 → 69 %.
+        - Turbo con batería: sin limitador 59,5 → 61,4 fps; a 60 Hz neutro (≈57 fps), con el hilo GS saturado (IronGS 15,5 ms y presentación).
+        - El ZIP de 13 W de F7.9 se perdió (auditoría con `--json`; herramienta ya protegida). 13 W con batería = 52 fps (F7.7B).
+      - **Limitación de v0.1.0:** 480p a 60 Hz estable solo con cargador. Con batería, PAL50 a tiempo real o 480p a ≈52–57 fps.
   - **Sin cambios todavía en** VU0 (macros: D-F7-9 rechazado), SPU2 y el ritmo. EE: E1 (F7.9). Audio activo por defecto desde F7.8.
 
 Resultados clave de F1 [V]:

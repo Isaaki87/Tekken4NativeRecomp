@@ -7,7 +7,26 @@ Antes de empezar:
 - Actualiza este archivo después de cada avance significativo.
 - No hagas copias de estos documentos.
 
-## Última entrada — 2026-12-06 (Claude 1, F7.9 «Eficiencia energética»: trabajo de banco CERRADO, pendiente la campaña física)
+## Última entrada — 2026-12-07 (Claude 1, cierre de F7: certificación física de F7.9) — F7 CERRADA
+
+**Tarea:** certificación física de F7.9 y cierre de F7. **HECHO.** Informe: `reports/INFORME_CERTIFICACION_FISICA_Y_CIERRE_F7.md` (D-F7-19).
+
+**Procesos activos:** ninguno. **Temporales:** ninguno. Borrados `build/f7_*`, `build/diag/f7_*`, `build/f7g`, `build/f7h`, `build/f7h2` y `build/f7c`. Se conservan el kit F7.9 (`build/kit_ally.zip`) y los ZIP del usuario, sin modificar.
+
+**Hecho [V]:**
+- Ally X, kit F7.9: Turbo con batería (3 rondas) y 17 W con cargador (1 ronda). 20/20 MATCH, 0 subdesbordamientos.
+- Sin limitador mejora (Turbo con batería 59,5 → 61,4 fps). A 60 Hz con cargador mejora (P99 17,3 → 16,0 ms, CPU 81 → 69 %). A 60 Hz con batería es neutro (≈57 fps): el hilo GS está saturado (IronGS 15,5 ms y presentación) y la presentación baja el reloj un 11 %.
+- G1+E1: GO definitivo. **F7 CERRADA para v0.1.0**, con la limitación «480p/60 estable solo con cargador».
+- Incidencia: `f79_audit.py --json <zip>` sobrescribió el ZIP de 13 W con batería de F7.9; no se recuperó (la copia de ChatGPT era el `manual13` de F7.7).
+  - La herramienta ya rechaza salidas `.zip` o que coincidan con una entrada.
+  - **Escribir siempre las salidas de auditoría en ficheros nuevos y comprobar antes los argumentos.**
+- ZIP del usuario en `Tekken 4 [NTSC-PAL] [Es,Fr,De,En,It]\text 3` (SHA-256 en el informe, sección 1), intactos.
+
+**Siguiente acción exacta:** ninguna sin autorización del usuario. **No iniciar la fase siguiente.** Las líneas futuras (trabajo de IronGS en el hilo GS, registros de la VU1 AOT, VIF, SPU2) están en el informe, sección 7.
+
+---
+
+## Entrada anterior — 2026-12-06 (Claude 1, F7.9 «Eficiencia energética»: trabajo de banco CERRADO, pendiente la campaña física)
 
 **Tarea:** F7.9 (mandato del usuario: 60 fps estables en la Ally X con batería a 13 W). Informe: `reports/INFORME_F7_9_EFICIENCIA_ENERGETICA.md`.
 

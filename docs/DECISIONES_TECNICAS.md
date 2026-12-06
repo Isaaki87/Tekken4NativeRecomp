@@ -1030,3 +1030,35 @@ Informe: `reports/INFORME_F7_7B_OPTIMIZACION_ALLY_X.md`.
 |---|---:|---:|---:|
 | 2C4T | 64,6 / 64,2 | 68,6 / 68,9 | +6,8 % |
 | 4C4T | 66,9 / 67,4 | 71,6 / 73,4 | +8,0 % |
+
+### D-F7-19. Cierre de F7: certificación física de G1+E1 en la Ally X [V]
+Informe: `reports/INFORME_CERTIFICACION_FISICA_Y_CIERRE_F7.md`.
+
+**Datos.** Kit F7.9: F7.9 y F7.7B alternados en la misma sesión.
+- Turbo con batería, 3 rondas.
+- 17 W con cargador, 1 ronda.
+- El ZIP de 13 W con batería de F7.9 se perdió: la herramienta de auditoría lo sobrescribió con `--json`. `tools/f79_audit.py` ya rechaza salidas `.zip` y salidas que coincidan con una entrada. Para 13 W rige la medición de F7.7B.
+
+**Resultados:**
+- 20/20 pasadas con simulación MATCH y 0 subdesbordamientos.
+- Sin limitador, Turbo con batería: 59,47 → 61,36 fps; resto EE+VIF+DMA −0,55 ms.
+- 60 Hz, 17 W con cargador:
+  - trabajo 14,92 → 14,16 ms, P99 17,26 → 15,96 ms;
+  - CPU del proceso 81 → 69 %;
+  - llegadas tarde del pacer 27 → 6.
+- 60 Hz, Turbo con batería:
+  - 57,35 → 57,03 fps, neutro dentro del ruido;
+  - cola mejor (peor fotograma 120 → 33 ms);
+  - mediana peor (trabajo P50 15,9 → 17,2 ms; causa no demostrada).
+- PAL50 a tiempo real en todos los perfiles.
+
+**Diagnóstico de 60 Hz con batería [V]:**
+- Con presentación a pantalla completa, el reloj efectivo baja un ≈11 % frente a la pasada sin presentación.
+- El hilo GS está ocupado 16,0–16,25 ms de 16,67 (`gs_idle_ms`). Las llamadas de IronGS pasan de 8,5–9,7 ms con cargador a 13,9–15,9 ms con batería. G1 no las reduce.
+- [H] Estados de energía de memoria/fabric con batería; reparto de potencia CPU/iGPU.
+
+**Decisión:**
+- G1+E1: GO definitivo, activos por defecto.
+- F7 CERRADA para v0.1.0. Limitación conocida: con batería, 480p a 60 Hz no es estable (Turbo ≈57, 13 W ≈52 fps). Se recomienda jugar con cargador, o usar PAL50 con batería.
+- No se abre otra optimización.
+- Líneas futuras, con autorización: trabajo de IronGS en el hilo GS, asignación de registros de la VU1 AOT, VIF `run`, SPU2.
