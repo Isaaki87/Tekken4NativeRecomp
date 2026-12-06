@@ -17,6 +17,7 @@ Antes de empezar:
 
 **Hecho [V]:**
 - **Prueba física de F5:** teclado, mando (DualSense) e imagen/F11 correctos.
+- **Escucha física del audio con reverberación** (PAL50, `jugar.cmd audio`, 2026-12-06): suena bien según el usuario.
 - **Progresivo por defecto (D-F6-1):** el host responde al selector del propio juego y confirma el SetGsCrt del juego. `video_mode = progressive|pal60|pal50|selector`.
 - **SPU2 (D-F6-2), parche 0004:**
   - Tekken 4 usa reverberación SPACE en los dos núcleos, y antes sonaba seca;
@@ -36,7 +37,7 @@ Antes de empezar:
 - Diagnóstico del SPU2: `PS2_TRACE_SPU2=1` (registros, incluidos los maestros), `PS2_SPU2_LEVELS=1` (niveles, reverberación, recortes) y `PS2_DUMP_AUDIO=f.wav`.
 
 **Siguiente acción exacta:**
-1. Usuario: revisar en la web el CI de Actions de IronGS `f3c0d5a` (Windows y Linux). Escuchar el audio con reverberación (`jugar.cmd audio` en PAL50, donde no hay cortes).
+1. Usuario: revisar en la web el CI de Actions de IronGS `f3c0d5a` (Windows y Linux). La escucha del audio ya está hecha (suena bien).
 2. F7 (rendimiento) cuando se autorice. La prioridad es la VU1 interpretada (81 % del combate, entradas `14A8` y `32A0`, D-F4-8).
 
 **No repetir:**
