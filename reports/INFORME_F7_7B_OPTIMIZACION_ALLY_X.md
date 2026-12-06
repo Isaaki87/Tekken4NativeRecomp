@@ -192,7 +192,8 @@ Banco: Ryzen 7 5700X3D, RTX 4080 SUPER, pantalla 3840×2160 a 59 Hz. `PS2_VU_CHE
 ## 8. Commits
 
 - IronGS `c7f7e58` (`Isaaki87/IronGS`, `main`): «hw: split the GS thread's presentation wait by call; present thread A/B (IN-544)».
-- Tekken4NativeRecomp, `main`: «F7.7B: Ally X measurements analysed, wait diagnostics, kit with telemetry and present-thread A/B (D-F7-16)», con el submódulo `irongs` en `c7f7e58`.
+- Tekken4NativeRecomp `127318f` (`main`): «F7.7B: Ally X measurements analysed, wait diagnostics, kit with telemetry and present-thread A/B (D-F7-16)», con el submódulo `irongs` en `c7f7e58`.
+- Kit generado desde esos commits: `build/kit_ally.zip` (7 269 101 bytes). `t4native.exe` sha256 `606e69ae3516e3893575952eb7c68fcdc31e49b221d6d36e14ab00c58edad286`.
 - Sin ISO, ELF, código traducido ni datos protegidos en ningún commit. `build/kit_ally.zip` no se versiona.
 
 ## 9. Pruebas físicas pendientes (usuario)
