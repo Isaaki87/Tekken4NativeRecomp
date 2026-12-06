@@ -53,6 +53,11 @@
           "file": "patches/ps2-web-recomp/0009-vu1-aot-lazy-flags.patch",
           "sha256": "d368f1c3f7fec3aedf80e644a66fe78de96b7ab55d63b66512f8a09d2e0a3a8d",
           "why": "F7.4: vurecomp computes MAC/STATUS of an upper instruction no instruction of the program can read (a second liveness analysis in which exits are not readers) lazily: LazyFlags ORs the per-lane tests and flush() gives the exact MAC/STATUS (last result, sticky OR) before any flag access, kick or exit; nothing enters the flag pipeline (docs/DECISIONES_TECNICAS.md D-F7-10)"
+        },
+        {
+          "file": "patches/ps2-web-recomp/0010-vu1-aot-vector-lane-writes.patch",
+          "sha256": "7ecbbcb80634fd2b90671ba89f9d9fd6af441526f3a8f34250ac69fc082017c2",
+          "why": "F7.4: vurecomp writes the lanes of a partial dest (MOVE, MR32, MFIR, MFP, RNEXT/RGET, LQ/SQ family, scalar-path upper results) as one 16-byte blend instead of 4-byte stores, which the following 16-byte load of the same register cannot forward (store-forwarding stalls in the hottest VU1 programs). Same lanes written, same values (docs/DECISIONES_TECNICAS.md D-F7-12)"
         }
       ]
     },

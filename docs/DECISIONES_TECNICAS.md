@@ -779,3 +779,35 @@ Restricciones del mandato: sin cambiar la simulación ni la frecuencia del guest
 - Comprobado: referencia Vulkan `mode_480p` sin variables (hilo activo) MATCH, y `combat` con `T4_GS_THREAD=0` MATCH. Las 7 referencias Vulkan ya daban MATCH con el hilo (D-F7-8, D-F7-10).
 - El backend software no cambia.
 - El audio con el hilo GS se certifica en F7.8.
+
+### D-F7-12. F7.4: escrituras de carriles de la VU1 AOT como mezclas de 16 bytes (parche 0010) [V]
+**Problema** (muestreador `T4_SAMPLE` en la pelea 480p con hilo GS; el hilo de emulación es el crítico, VU1 AOT 42 % y EE 28 %):
+- Los puntos más calientes de `vu1_37D2B161653A6F1E` y `vu1_BCAD0665D37561A6` son cargas de 16 bytes de un registro (`movdqa 0x200(%r13)`: `r.acc`; `r.vf[23]`, `r.vf[24]`) justo después de escribir uno de sus carriles con 4 bytes.
+- Una escritura de 4 bytes seguida de una lectura de 16 bytes del mismo bloque no puede reenviarse desde el búfer de escritura: la carga espera a que la escritura llegue a la caché (≈10–15 ciclos).
+- Fuentes en el código generado: 79 `memcpy` de 4 bytes de las LQ/LQI/LQD parciales, 53 MOVE, 45 resultados escalares de OPMULA/OPMSUB en `r.acc`, 7 MFP y 1 MR32.
+
+**Cambio** (`vurecomp`, parche 0010): todo destino parcial se escribe con una sola mezcla de 16 bytes, `vstore(dst, vsel(vload(dst), nuevo, máscara))`. Afecta a:
+- MOVE, MR32 (rotación con `__builtin_shufflevector` del origen leído antes), MFIR, MFP, RNEXT/RGET;
+- la familia LQ (una lectura de 16 bytes de la memoria VU y la mezcla) y la familia SQ (lectura-modificación-escritura del qword alineado);
+- el camino escalar de la unidad superior.
+
+Se escriben los mismos carriles con los mismos valores. Fuera de la máscara se conserva lo que había, y el código generado ya no tiene escrituras de un carril suelto.
+
+**Certificación:**
+- `PS2_VU_CHECK=1`: 5 referencias software MATCH y 7 Vulkan MATCH (`combat_full` incluida, diferencia de color 0, `practice` 4, como siempre). 44,6 M llamadas comprobadas, 0 divergencias.
+- Control negativo: máscara de una LQ de `vf24` con un carril de más. Da 46 473 divergencias, todas en `vf24.z`.
+- El lock `vu1_aot.lock.json` cambia; la regeneración es determinista (mismo lock tras reconstruir).
+
+**A/B** (sin limitador, hilo GS, pelea, 3+3 intercalado, binario anterior frente al nuevo):
+
+| | anterior | parche 0010 |
+|---|---:|---:|
+| 480p fps | 62,53 / 62,48 / 62,75 (62,6) | 63,38 / 66,51 / 63,18 (64,4) |
+| 480p VU1 ms / trabajo ms | 7,64 / 15,98 | 7,09 / 15,55 |
+| PAL50 fps | 81,34 / 82,21 / 81,09 (81,6) | 79,60 / 81,22 / 82,01 (80,9) |
+| PAL50 VU1 ms / trabajo ms | 5,10 / 12,26 | 4,66 / 12,36 |
+
+**Decisión: integrado.**
+- 480p gana 1,8 fps (+2,8 %); la peor ejecución nueva supera a la mejor anterior.
+- La VU1 baja un 7–9 % en las dos rutas.
+- En PAL50 los fps quedan dentro del ruido: ese modo ya va de sobra a tiempo real.

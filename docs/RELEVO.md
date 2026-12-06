@@ -29,10 +29,11 @@ Antes de empezar:
      - 480p con hilo GS: 60,6–61,0 fps (P50 16,2 ms, P99 ≈25,5 ms). PAL50: 77–78 fps.
      - Certificación: 12 referencias MATCH, 44,6 M llamadas comprobadas, 0 divergencias, control negativo detectado.
    - Siguiente candidato VU1: las escrituras de `r.vf` (memoria) que acompañan a cada copia local `nX`. `mem` es `uint8_t*`, así que Clang no las elimina. Propuesta: guardar los VF en locales y escribirlos en `r` solo en las salidas, XGKICK y llamadas. El perfil por instrucción (`annot.py` del scratchpad: mapa + `llvm-objdump`) no las señala como dominantes.
+   - HECHO (D-F7-12, parche 0010): escrituras parciales de registros VU1 como mezclas de 16 bytes. Elimina los bloqueos de reenvío de escrituras; exacto. 480p sin limitador: 62,6 → 64,4 fps.
    - HECHO, F7.6 (D-F7-11): métricas de estabilidad, `latency_ms`, `T4_DELAY_TEST` y pruebas del pacer (0 ráfagas).
      - 480p con pacer: 59,1 fps, trabajo P50 16,8 ms; todavía no son 60 estables.
      - PAL50: tiempo real.
-4. Siguiente: F7.7 (hardware modesto, afinidad, pruebas físicas en Ally X; pedirlas al usuario), F7.8 (audio con hilo GS), certificación final, recuperación desde un clon limpio e informe. Si se busca margen en 480p: escrituras de `r.vf` en la VU1 o IN-512 para CT16.
+4. Siguiente: F7.7 (hardware modesto, afinidad, pruebas físicas en Ally X; pedirlas al usuario), F7.8 (audio con hilo GS), certificación final, recuperación desde un clon limpio e informe. Si se busca más margen en 480p: macros VU0 con flags perezosos, escrituras de `r.vf` en la VU1 o IN-512 para CT16.
 3. Candidato sin hacer: IN-512 para objetivos CT16 en IronGS (≈1,2 ms de espera en el hilo GS).
 
 **No repetir:**
