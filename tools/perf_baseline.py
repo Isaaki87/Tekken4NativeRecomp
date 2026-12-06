@@ -70,6 +70,7 @@ def main():
     ap.add_argument('--label', default='perf')
     ap.add_argument('--gs', default='irongs', choices=('irongs', 'both', 'software'))
     ap.add_argument('--window', action='store_true')
+    ap.add_argument('--fullscreen', action='store_true', help='F7.7B: borderless fullscreen window (implies --window)')
     ap.add_argument('--paced', action='store_true')
     ap.add_argument('--route', default='pal50', choices=sorted(ROUTES), help='script, reference and phase ranges')
     ap.add_argument('--script', default=None)
@@ -86,8 +87,10 @@ def main():
     env = dict(os.environ, T4_PACE='1' if a.paced else '0')
     cmd = [sys.executable, L.path('tools', 'run_diag.py'), '--iso', a.iso, '--label', a.label, '--gs', a.gs, '--script', a.script,
            '--frames', str(a.frames), '--frame-every', '100']
-    if a.window:
+    if a.window or a.fullscreen:
         cmd.append('--window')
+    if a.fullscreen:
+        cmd.append('--trace=--fullscreen')
     if a.expect_sim and a.gs != 'software':
         cmd += ['--expect-sim', a.expect_sim]
     samples, stop = [], threading.Event()

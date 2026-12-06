@@ -110,6 +110,9 @@ def main():
         env['T4_VIDEO_MODE'] = 'selector'
         # F7.8: the game has audio on by default; a reference or measurement run stays silent unless asked (T4_AUDIO=1)
         env.setdefault('T4_AUDIO', '0')
+        # F7.7B: a controller left connected would take over the pad after the script's last press (the Ally X runs
+        # diverged that way); reference and measurement runs read only the script unless asked (T4_INPUT=1)
+        env.setdefault('T4_INPUT', '0')
     if a.interp_range:
         env['PS2_INTERP_RANGE'] = a.interp_range
     if a.vu_record:

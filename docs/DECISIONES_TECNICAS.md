@@ -914,3 +914,55 @@ El control añade unos 12 ms de cola, es decir, de latencia del audio. La veloci
   - Se corrigió un fallo del script: los corchetes de una ruta se interpretaban como comodines; ahora usa `-LiteralPath` en todas partes.
 
 **Pendiente (usuario):** ejecutar el kit en la Ally X con cada perfil de energía (por ejemplo 13, 17, 25 y 30 W Turbo, enchufada y con batería) y devolver los `results_*.zip`.
+- Hecho en F7.7B (D-F7-16): tres perfiles con batería.
+
+### D-F7-16. F7.7B: optimización dirigida por las mediciones de la Ally X [V en el banco; Ally X pendiente del usuario]
+Informe: `reports/INFORME_F7_7B_OPTIMIZACION_ALLY_X.md`.
+
+**Resultados de la Ally X** (kit F7.7, pelea, 3 ZIP del usuario, todos con batería al 86–93 %, pantalla a 60 Hz):
+
+| etiqueta (del usuario) | esquema medido | 480p sin limitador | 480p con pacer y audio | PAL50 con pacer y audio |
+|---|---|---:|---:|---:|
+| turbo30 | Turbo | 59,88 fps | 59,75 fps, P99 17,95 ms | 50,0 fps |
+| manual17 | Performance | 58,95 fps | 58,9 fps, P99 22,3 ms | 49,99 fps |
+| manual13 | Silent | 53,25 fps | 51,75 fps, P99 27,3 ms | 48,65 fps |
+
+- La etiqueta no prueba el TDP efectivo: con batería Turbo no da 30 W, y los esquemas medidos no coinciden con las etiquetas.
+- 0 subdesbordamientos de audio en todas las ejecuciones.
+
+**Causas demostradas:**
+1. **Divergencias de simulación (3 de 9) por entrada en vivo.** Tras la última pulsación del guion (fotograma 1480 o 1280), el host lee el mando conectado ("XInput Controller #1"). Los recuentos de VU1 por fotograma son idénticos hasta los fotogramas 2078–2254, todos posteriores al guion. Corrección: `T4_INPUT=0` por defecto en `run_diag.py` y en el kit. Con eso, 19 de 19 ejecuciones con ventana del banco coinciden en fotogramas y ciclos EE (2400, 11955772068).
+2. **480p sin limitador ≈ 60 fps en la Ally: límite de la presentación, no de la máquina.** El hilo GS espera 10–11,5 ms por fotograma en la presentación, y el hilo de emulación espera ≈8,8 ms al hilo GS. La causa es Immediate con 2 imágenes bajo el compositor (Mailbox no existe en esa superficie), con la GPU ocupada solo ≈3,6 ms. El kit nuevo añade `480p_max`, sin ventana, que mide la capacidad real.
+3. **Con pacer, en el banco la espera del hilo GS está casi entera en `vkAcquireNextImageKHR` con timeout 0.** NVIDIA bloquea dentro de esa llamada hasta 14,8 ms (1514 de 1790 ms en ventana; 2515 de 2780 en pantalla completa). El reparto entre ejecuciones es bimodal (0,4–3,9 s por ejecución) según la fase entre el reloj del guest y el refresco. Ese bloqueo no se traslada a la pelea: allí la espera del hilo de emulación al hilo GS es ≈0 ms por fotograma (columna `lag_ms`). La espera de los menús cabe en el periodo.
+4. **En la pelea manda el trabajo del hilo de emulación.** Banco: ≈15,0–15,9 ms de 16,7 (VU1 ≈7 ms). Ally Turbo: 15,7 ms (VU1 7,4). Ally «13 W»: 19,0 ms (VU1 8,3). El hilo GS va en paralelo con 9–12 ms (banco) y ≈15 ms (Ally); no se suman.
+   - Los fotogramas tardíos de la pelea son picos del propio trabajo de emulación (≈20 ms), no esperas.
+
+**Hipótesis descartadas:**
+- Más imágenes en la cadena de intercambio (Immediate con 3): 59,0 / 56,7 / 57,2 fps de media (im3 / im2 / Mailbox, 3 rondas alternas), con una dispersión entre rondas tan grande como la diferencia. Sin beneficio demostrable.
+- Pantalla completa sin bordes en el banco: sin mejora (57,1 / 58,8 frente a 58,4 / 59,8 en ventana).
+- Un controlador que gira en la adquisición y roba CPU al hilo de emulación: el CPU del proceso (0,73–0,84 núcleos) no sigue a la espera de presentación.
+- Contrapresión de la cola GS: `time_emulation_waited_ms_total` = 0 en todas las ejecuciones.
+- Hilo de presentación (`COREGS_HW_PRESENT_THREAD=1`) como predeterminado en el banco: la espera del hilo GS baja de 0,27–2,87 a 0,02 ms por fotograma, pero los fps de la pelea no mejoran (56,8 / 58,3 / 59,1 frente a 59,9 / 58,8 / 59,1), porque el límite es el hilo de emulación. Queda desactivado y entra en el kit como A/B físico (`480p_hilo`), donde el hilo GS sí espera ≈3,7 ms por fotograma.
+
+**Cambios:**
+- IronGS (D-F7-16, IN-544): la espera del hilo GS en la presentación se desglosa por tipo de llamada (barrera, adquisición, envío, presentación) en `coregs::Stats`. Además, `COREGS_HW_PRESENT_THREAD=1` (A/B, desactivado por defecto) lleva la ruta de cola propia al hilo de presentación de TASK-174. 211 de 211 pruebas pasan.
+- Host:
+  - columnas por fotograma `lag_ms` (espera del hilo de emulación al hilo GS), `gs_wait_ms` (esperas de presentación del hilo GS) y `gpu_ms`;
+  - `native_stats` con el desglose y la espera del hilo de presentación.
+- `run_diag.py`: `T4_INPUT=0` por defecto. `perf_baseline.py --fullscreen`.
+- Kit F7.7B:
+  - pasadas `480p_max` (sin presentación), `480p_libre`, `480p_ritmo`, `480p_hilo` y `pal50_ritmo`, en pantalla completa por defecto (`-Ventana` para ventana) y con `-Rondas N` alternas;
+  - `T4_INPUT=0`;
+  - telemetría PDH con nombres ingleses (cualquier idioma de Windows; ≈14 ms por muestra, 1 Hz): reloj efectivo, uso de CPU y del proceso, 3D de la GPU, memoria de la GPU, temperatura y potencia si existen, y descarga de batería;
+  - la etiqueta del usuario, separada de lo medido.
+- `kit_report.py`: solo la pelea, con P99.9 y peor fotograma, las esperas de cada hilo sin sumarlas, la telemetría y salida JSON.
+
+**Certificación en el banco** (`PS2_VU_CHECK=1`, `T4_VU1_AOT=1`, IronGS `c7f7e58`):
+- Las 7 referencias Vulkan (`diag`, `mode_480p`, `mode_pal60`, `combat`, `combat_paul`, `practice`, `combat_full`) dan simulación MATCH, rejilla de color dentro del límite (diferencia mayor 0–4 de 12) y 0 divergencias en 34 626 944 llamadas VU1.
+- La ruta predeterminada solo cambia en los contadores. Las referencias por software no se repiten: no tocan IronGS, y la simulación se confirma en las 7 Vulkan.
+- A/B con y sin `COREGS_HW_PRESENT_THREAD`: la misma simulación en 6 de 6.
+- Kit F7.7B de extremo a extremo en pantalla completa: 5 de 5 MATCH, 0 subdesbordamientos, telemetría y ZIP correctos.
+- El desglose de esperas suma lo mismo que el total.
+- CTest de IronGS 211/211.
+
+**Pendiente (usuario):** el kit F7.7B en la Ally X, enchufada, con `-Rondas 3` en los perfiles de 13 W, 17 W y Turbo. Decide `480p_hilo` frente a `480p_ritmo` y mide la capacidad real (`480p_max`). Sin esos datos no hay certificación física.

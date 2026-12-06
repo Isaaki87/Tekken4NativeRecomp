@@ -1,14 +1,19 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright (c) 2026 Tekken 4 Native Recomp contributors
 #
-# F7.7: physical test kit for modest hardware (ROG Ally X). Runs t4native.exe on three fixed routes and keeps only
-# timings and counters (no picture, no sound, no game data) in results\<label>\, zipped as results_<label>.zip.
-#   medir.cmd -Iso "D:\Tekken 4.iso" -Label 25W         (run it once per power profile: 13W, 17W, 25W, 30W Turbo...)
+# F7.7/F7.7B: physical test kit for modest hardware (ROG Ally X). Runs t4native.exe on fixed routes and keeps only timings,
+# counters and machine telemetry (no picture, no sound, no game data) in results\<label>\, zipped as results_<label>.zip.
+#   medir.cmd -Iso "D:\Tekken 4.iso" -Label turbo                (once per power profile)
+#   medir.cmd -Iso "D:\Tekken 4.iso" -Label turbo -Rondas 3      (three alternating rounds, for A/B comparisons)
+#   medir.cmd -Iso "D:\Tekken 4.iso" -Label turbo -Ventana       (in a window instead of full screen)
 # The game's executable is read from the user's own disc image (mounted read-only, then unmounted) and checked by hash.
+# The label is what the user typed: it is kept apart from what the machine reports (system.json "medido", telemetry.csv).
 param(
     [Parameter(Mandatory = $true)][string]$Iso,
     [Parameter(Mandatory = $true)][string]$Label,
-    [int]$Frames = 2400
+    [int]$Frames = 2400,
+    [int]$Rondas = 1,
+    [switch]$Ventana
 )
 $ErrorActionPreference = 'Stop'
 $kit = Split-Path -Parent $MyInvocation.MyCommand.Path
@@ -16,6 +21,7 @@ $exe = Join-Path $kit 't4native.exe'
 $elf = Join-Path $kit 'cache\SCES_508.78'
 $elfSha = '30CAF994EE029144A95C7DFA96FD5527B2D7A447F7951E054F4EAAE79158E5F4'
 if ($Label -notmatch '^[A-Za-z0-9_.-]+$') { throw "Label: only letters, digits, _ . -" }
+if ($Rondas -lt 1 -or $Rondas -gt 5) { throw "Rondas: 1 to 5" }
 if (-not (Test-Path -LiteralPath $exe)) { throw "missing $exe" }
 if (-not (Test-Path -LiteralPath $Iso)) { throw "missing disc image $Iso" }
 $Iso = (Resolve-Path -LiteralPath $Iso).Path
@@ -28,7 +34,7 @@ if (-not (Test-Path -LiteralPath $elf)) {
     if (-not $mounted) { $img = Mount-DiskImage -ImagePath $Iso -PassThru -Access ReadOnly }
     try {
         $letter = ($img | Get-Volume).DriveLetter
-        Copy-Item "$($letter):\SCES_508.78" $elf
+        Copy-Item -LiteralPath "$($letter):\SCES_508.78" $elf
     } finally {
         if (-not $mounted) { Dismount-DiskImage -ImagePath $Iso | Out-Null }
     }
@@ -38,52 +44,102 @@ if ((Get-FileHash -LiteralPath $elf -Algorithm SHA256).Hash -ne $elfSha) {
     throw 'the disc image is not the expected Tekken 4 (SCES-50878): executable hash differs'
 }
 
-# 2. The machine
+# 2. Telemetry: Windows performance counters by their English names (any Windows language), about one sample a second.
+# Power and temperature only where the machine exposes them; nothing is estimated.
+Add-Type -Path (Join-Path $kit 'telemetria.cs')
+$counters = @(
+    '\Processor Information(_Total)\% Processor Performance', '\Processor Information(_Total)\Processor Frequency',
+    '\Processor Information(_Total)\% Processor Utility', '\Processor Information(*)\% Processor Performance',
+    '\Process(*)\% Processor Time|t4native', '\GPU Engine(*)\Utilization Percentage|PID',
+    '\GPU Adapter Memory(*)\Dedicated Usage', '\GPU Adapter Memory(*)\Shared Usage',
+    '\Thermal Zone Information(*)\High Precision Temperature', '\Power Meter(*)\Power', '\Energy Meter(*)\Power')
+function Get-Battery {
+    try {
+        $b = Get-CimInstance -Namespace root/wmi -ClassName BatteryStatus -ErrorAction Stop | Select-Object -First 1
+        if ($b) { return @{ online = [bool]$b.PowerOnline; discharging = [bool]$b.Discharging; discharge_mw = $b.DischargeRate; charge_mw = $b.ChargeRate; mv = $b.Voltage } }
+    } catch {}
+    return $null
+}
+
+# 3. The machine
 $out = Join-Path $kit "results\$Label"
 if (Test-Path -LiteralPath $out) { Remove-Item -LiteralPath $out -Recurse -Force }
 New-Item -ItemType Directory -Force $out | Out-Null
+$cpu = Get-CimInstance Win32_Processor | Select-Object -First 1
 $sys = [ordered]@{
     label = $Label
+    label_nota = 'typed by the user: not a measurement (it does not prove the effective power limit)'
     date = (Get-Date).ToString('s')
-    cpu = (Get-CimInstance Win32_Processor | Select-Object -First 1 | ForEach-Object { "$($_.Name.Trim()), $($_.NumberOfCores)C/$($_.NumberOfLogicalProcessors)T, max $($_.MaxClockSpeed) MHz" })
-    gpu = @(Get-CimInstance Win32_VideoController | ForEach-Object { "$($_.Name) (driver $($_.DriverVersion))" })
-    ram_gb = [math]::Round((Get-CimInstance Win32_ComputerSystem).TotalPhysicalMemory / 1GB, 1)
-    os = (Get-CimInstance Win32_OperatingSystem | ForEach-Object { "$($_.Caption) $($_.Version)" })
-    power_scheme = (((powercfg /getactivescheme) -join ' ') -replace '^[^:]*:\s*', '')  # GUID (name), without the localised label
-    on_battery = [bool](Get-CimInstance Win32_Battery -ErrorAction SilentlyContinue | Where-Object { $_.BatteryStatus -eq 1 })
-    battery_pct = (Get-CimInstance Win32_Battery -ErrorAction SilentlyContinue | Select-Object -First 1).EstimatedChargeRemaining
-    displays = @(Get-CimInstance Win32_VideoController | ForEach-Object { "$($_.CurrentHorizontalResolution)x$($_.CurrentVerticalResolution) @ $($_.CurrentRefreshRate) Hz" })
-}
-$sys | ConvertTo-Json | Set-Content -Encoding UTF8 (Join-Path $out 'system.json')
-
-# 3. The runs: (name, input script, paced, audio)
-$runs = @(
-    @('480p_libre', 'mode_480p.txt', '0', '0'),
-    @('480p_ritmo', 'mode_480p.txt', '1', '1'),
-    @('pal50_ritmo', 'arcade_kazuya_stage1.txt', '1', '1')
-)
-foreach ($r in $runs) {
-    $name, $script, $pace, $audio = $r
-    $dir = Join-Path $out $name
-    New-Item -ItemType Directory -Force $dir | Out-Null
-    $argv = @("`"$elf`"", '--disc', "`"$Iso`"", '--frames', "$Frames", '--memcard', "`"$(Join-Path $dir 'card.ps2')`"", '--window')
-    foreach ($line in Get-Content -LiteralPath (Join-Path $kit "inputs\$script")) {
-        $w = ($line -split '#', 2)[0].Trim() -split '\s+'
-        if ($w.Count -eq 2 -and ($w[0] -eq '--press' -or $w[0] -eq '--axis')) { $argv += $w[0], $w[1] }
+    kit = (Get-Content -LiteralPath (Join-Path $kit 'kit.txt') -ErrorAction SilentlyContinue) -join ' '
+    rondas = $Rondas
+    pantalla = $(if ($Ventana) { 'window' } else { 'fullscreen' })
+    medido = [ordered]@{
+        cpu = "$($cpu.Name.Trim()), $($cpu.NumberOfCores)C/$($cpu.NumberOfLogicalProcessors)T, max $($cpu.MaxClockSpeed) MHz"
+        cpu_max_mhz = $cpu.MaxClockSpeed
+        gpu = @(Get-CimInstance Win32_VideoController | ForEach-Object { "$($_.Name) (driver $($_.DriverVersion))" })
+        ram_gb = [math]::Round((Get-CimInstance Win32_ComputerSystem).TotalPhysicalMemory / 1GB, 1)
+        os = (Get-CimInstance Win32_OperatingSystem | ForEach-Object { "$($_.Caption) $($_.Version)" })
+        power_scheme = (((powercfg /getactivescheme) -join ' ') -replace '^[^:]*:\s*', '')  # GUID (name), without the localised label
+        on_battery = [bool](Get-CimInstance Win32_Battery -ErrorAction SilentlyContinue | Where-Object { $_.BatteryStatus -eq 1 })
+        battery_pct = (Get-CimInstance Win32_Battery -ErrorAction SilentlyContinue | Select-Object -First 1).EstimatedChargeRemaining
+        battery = Get-Battery
+        displays = @(Get-CimInstance Win32_VideoController | ForEach-Object { "$($_.CurrentHorizontalResolution)x$($_.CurrentVerticalResolution) @ $($_.CurrentRefreshRate) Hz" })
     }
-    $env:T4_GS = 'irongs'; $env:T4_CONFIG = 'none'; $env:T4_VIDEO_MODE = 'selector'; $env:T4_HEADLESS = '0'
-    $env:T4_PACE = $pace; $env:T4_AUDIO = $audio
-    $env:T4_STATS = Join-Path $dir 'native_stats.json'; $env:T4_FRAMETIMES = Join-Path $dir 'frametimes.csv'
-    Write-Host "[$Label] $name ..."
-    $t0 = Get-Date
-    $p = Start-Process -FilePath $exe -ArgumentList $argv -NoNewWindow -Wait -PassThru `
-        -RedirectStandardOutput (Join-Path $dir 'stdout.log') -RedirectStandardError (Join-Path $dir 'stderr.log')
-    "exit $($p.ExitCode), wall $([math]::Round(((Get-Date) - $t0).TotalSeconds, 1)) s" | Set-Content (Join-Path $dir 'exit.txt')
-    Remove-Item -Force -ErrorAction SilentlyContinue -LiteralPath (Join-Path $dir 'card.ps2')  # a save of the game: not a result
-    Write-Host "[$Label] $name exit $($p.ExitCode)"
+}
+$sys | ConvertTo-Json -Depth 4 | Set-Content -Encoding UTF8 (Join-Path $out 'system.json')
+
+# 4. The runs: (name, input script, display, paced, audio, presentation thread)
+#    480p_max: no window and no presentation (the most the machine does, without the display's limits)
+#    480p_libre: shown, without the pacer; 480p_ritmo and pal50_ritmo: shown at the guest's rate with audio, as played
+#    480p_hilo: 480p_ritmo with IronGS's presentation thread (COREGS_HW_PRESENT_THREAD=1, A/B of F7.7B: off by default)
+$screen = $(if ($Ventana) { 'window' } else { 'fullscreen' })
+$runs = @(
+    @('480p_max', 'mode_480p.txt', 'none', '0', '0', '0'),
+    @('480p_libre', 'mode_480p.txt', $screen, '0', '0', '0'),
+    @('480p_ritmo', 'mode_480p.txt', $screen, '1', '1', '0'),
+    @('480p_hilo', 'mode_480p.txt', $screen, '1', '1', '1'),
+    @('pal50_ritmo', 'arcade_kazuya_stage1.txt', $screen, '1', '1', '0')
+)
+for ($round = 1; $round -le $Rondas; ++$round) {
+    foreach ($r in $runs) {
+        $name, $script, $display, $pace, $audio, $presentThread = $r
+        $dirName = $(if ($Rondas -gt 1) { "$name`_r$round" } else { $name })
+        $dir = Join-Path $out $dirName
+        New-Item -ItemType Directory -Force $dir | Out-Null
+        $argv = @("`"$elf`"", '--disc', "`"$Iso`"", '--frames', "$Frames", '--memcard', "`"$(Join-Path $dir 'card.ps2')`"", '--window')
+        if ($display -eq 'fullscreen') { $argv += '--fullscreen' }
+        foreach ($line in Get-Content -LiteralPath (Join-Path $kit "inputs\$script")) {
+            $w = ($line -split '#', 2)[0].Trim() -split '\s+'
+            if ($w.Count -eq 2 -and ($w[0] -eq '--press' -or $w[0] -eq '--axis')) { $argv += $w[0], $w[1] }
+        }
+        $env:T4_GS = 'irongs'; $env:T4_CONFIG = 'none'; $env:T4_VIDEO_MODE = 'selector'
+        $env:T4_HEADLESS = $(if ($display -eq 'none') { '1' } else { '0' })
+        $env:T4_PACE = $pace; $env:T4_AUDIO = $audio
+        $env:T4_INPUT = '0'  # F7.7B: only the script drives the game (a connected controller made the runs diverge)
+        if ($presentThread -eq '1') { $env:COREGS_HW_PRESENT_THREAD = '1' } else { Remove-Item Env:COREGS_HW_PRESENT_THREAD -ErrorAction SilentlyContinue }
+        $env:T4_STATS = Join-Path $dir 'native_stats.json'; $env:T4_FRAMETIMES = Join-Path $dir 'frametimes.csv'
+        Write-Host "[$Label] $dirName ..."
+        $t0 = Get-Date
+        $p = Start-Process -FilePath $exe -ArgumentList $argv -NoNewWindow -PassThru `
+            -RedirectStandardOutput (Join-Path $dir 'stdout.log') -RedirectStandardError (Join-Path $dir 'stderr.log')
+        $null = $p.Handle  # keeps the exit code readable after the process ends
+        $tel = New-Object T4Telemetry((Join-Path $dir 'telemetry.csv'), [string[]]($counters -replace '\|PID$', "|pid_$($p.Id)_"))
+        $battery = New-Object System.Collections.Generic.List[object]
+        $tick = 0
+        while (-not $p.WaitForExit(1000)) {
+            $tel.Sample()
+            if ((++$tick % 5) -eq 0) { $b = Get-Battery; if ($b) { $b.t_s = [math]::Round(((Get-Date) - $t0).TotalSeconds, 1); $battery.Add($b) } }
+        }
+        $tel.Dispose()
+        [ordered]@{ counters_available = $tel.Available; counters_missing = $tel.Missing; battery = $battery } |
+            ConvertTo-Json -Depth 4 | Set-Content -Encoding UTF8 (Join-Path $dir 'telemetry.json')
+        "exit $($p.ExitCode), wall $([math]::Round(((Get-Date) - $t0).TotalSeconds, 1)) s" | Set-Content (Join-Path $dir 'exit.txt')
+        Remove-Item -Force -ErrorAction SilentlyContinue -LiteralPath (Join-Path $dir 'card.ps2')  # a save of the game: not a result
+        Write-Host "[$Label] $dirName exit $($p.ExitCode)"
+    }
 }
 
-# 4. One zip to bring back
+# 5. One zip to bring back
 $zip = Join-Path $kit "results_$Label.zip"
 if (Test-Path -LiteralPath $zip) { Remove-Item -LiteralPath $zip }
 Compress-Archive -LiteralPath $out -DestinationPath $zip

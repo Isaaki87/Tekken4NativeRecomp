@@ -22,6 +22,9 @@ struct IronGsTimes {
     std::uint64_t gif_calls = 0, gif_bytes = 0, privileged = 0, vblanks = 0, downloads = 0, download_bytes = 0;
     std::uint64_t crt_calls = 0, crt_unknown = 0;
     std::uint32_t crt_interlace = 0, crt_mode = 0xFFFFFFFFu, crt_field = 0;  // last SetGsCrt (mode ~0: none yet)
+    // F7.7B: IronGS's own totals read on the observer's thread after each present: the GS thread's waits inside the
+    // presentation step (fences, acquire, submit, present) and the GPU's busy time (timestamps, frames already done).
+    double present_wait_us = 0, gpu_busy_us = 0;
 };
 
 class IronGsObserver final : public ps2::gs::Observer {

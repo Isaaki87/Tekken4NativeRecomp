@@ -97,12 +97,19 @@
     - GS en su propio hilo (parche 0008): exacto, con hash por fotograma y 7 referencias Vulkan MATCH. Activo por defecto desde F7.6 (D-F7-11): `gs_thread = 0` en `t4native.ini` o `T4_GS_THREAD=0` lo desactiva.
     - Escrituras de carriles de la VU1 AOT como mezclas de 16 bytes (parche 0010, D-F7-12): exactas (12 referencias, 0 divergencias). Pelea 480p sin limitador: 62,6 → 64,4 fps; VU1 −7 a −9 %.
     - `vfix` con comparación de coma flotante (parche 0011, D-F7-13): exacto (prueba exhaustiva de 2^32 entradas y 12 referencias). Trabajo −0,4 a −0,5 ms por fotograma.
-    - F7.7 (D-F7-15): el proceso usa ≈1,45 núcleos. Con 2 núcleos la media se mantiene y el P99 sube a ≈26 ms. Kit de pruebas físicas (`kits/ally`, `build/kit_ally.zip`) probado de extremo a extremo; falta ejecutarlo en la Ally X.
+    - F7.7 (D-F7-15): el proceso usa ≈1,45 núcleos. Con 2 núcleos la media se mantiene y el P99 sube a ≈26 ms. Kit de pruebas físicas (`kits/ally`, `build/kit_ally.zip`) probado de extremo a extremo.
+    - F7.7B (D-F7-16, informe `reports/INFORME_F7_7B_OPTIMIZACION_ALLY_X.md`): primeros datos de la Ally X, con batería.
+      - 480p con pacer: Turbo 59,75 fps, «17 W» 58,9 fps, «13 W» 51,75 fps.
+      - En la pelea manda el hilo de emulación: Ally 15,7 / 16,0 / 19,0 ms; banco ≈15,4 ms.
+      - El ≈60 sin limitador de la Ally es la presentación: Immediate con 2 imágenes bajo el compositor.
+      - Las divergencias venían del mando en vivo; corregido con `T4_INPUT=0` en las medidas.
+      - Nuevo: desglose de esperas de presentación (IronGS IN-544) y `COREGS_HW_PRESENT_THREAD` (A/B, desactivado: neutro en el banco).
+      - Kit F7.7B con telemetría y A/B físico. Falta la medición física del usuario.
     - F7.8 (D-F7-14): audio con hilo GS y control dinámico de velocidad. 0 subdesbordamientos en 7 ejecuciones con ventana (antes 13), simulación MATCH. Audio activo por defecto.
     - F7.6, con pacer: pelea 480p a 59,1 fps (trabajo P50 16,8 ms, todavía no estable); PAL50 a tiempo real (49,9 fps). Las pruebas del pacer con 20, 50 y 100 ms no producen ráfagas.
       - PAL50: 44 → 76 fps.
       - 480p: 35 → 58 fps.
-  - **Sin cambios todavía en** EE, VU0, SPU2 y el ritmo. Audio sigue desactivado por defecto.
+  - **Sin cambios todavía en** EE, VU0, SPU2 y el ritmo. Audio activo por defecto desde F7.8.
 
 Resultados clave de F1 [V]:
 - CoreGS tiene dos linajes:

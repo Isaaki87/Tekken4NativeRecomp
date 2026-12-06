@@ -103,6 +103,7 @@ struct Host {
     std::vector<ps2::Press> input_test;  // T4_INPUT_TEST: virtual key presses fed through the live-input path
     std::FILE *frame_csv = nullptr;  // T4_FRAMETIMES: one line per guest frame
     double last_gs_ms = 0;
+    double frame_lag_ms = 0, last_gs_wait_us = 0, last_gpu_us = 0;  // F7.7B: per-frame CSV columns
     std::uint64_t last_vu1_calls = 0, last_vu1_compiled = 0;
     double last_subsystem_ms[4] = {};
     // F6.5 user configuration (t4native.ini; T4_* environment variables override it).
@@ -452,7 +453,8 @@ void on_vblank() {
         // F7.5: at most one frame in flight on the GS thread: the VBlanks posted before this one must be presented.
         const auto lag = Clock::now();
         g.observer->wait_vblanks(g.vblanks_posted);
-        g.gs_lag_wait_ms_total += std::chrono::duration<double, std::milli>(Clock::now() - lag).count();
+        g.frame_lag_ms = std::chrono::duration<double, std::milli>(Clock::now() - lag).count();
+        g.gs_lag_wait_ms_total += g.frame_lag_ms;
         ++g.vblanks_posted;
     }
     if (g.timing && g.observer) {  // F7.6: the previous VBlank is presented by now (same thread, or waited for above)
@@ -496,10 +498,11 @@ void on_vblank() {
     g.wait_ms_total += std::chrono::duration<double, std::milli>(end - before_wait).count();
     if (g.timing) g.frame_ms.push_back(std::chrono::duration<float, std::milli>(end - g.last).count());
     if (g.timing && g.frame_csv) {
-        double gs_ms = 0;
+        double gs_ms = 0, gs_wait_us = g.last_gs_wait_us, gpu_us = g.last_gpu_us;
         if (g.observer) {
             const t4::IronGsTimes t = g.observer->times();
             gs_ms = (t.gif_us + t.privileged_us + t.vblank_us + t.present_us + t.readback_us) / 1000;
+            gs_wait_us = t.present_wait_us, gpu_us = t.gpu_busy_us;
         }
         const std::uint64_t vu1 = ps2::vu1_interpreted_calls();
         double sub[4];  // F6.6: IOP (with SPU2), SPU2, VU0 and VU1 microprograms, this frame
@@ -509,9 +512,11 @@ void on_vblank() {
             g.last_subsystem_ms[i] = total;
         }
         const std::uint64_t vu1c = ps2::vu::compiled_calls();  // F7.1: calls that ran an AOT program
-        std::fprintf(g.frame_csv, "%llu,%.3f,%.3f,%.3f,%llu,%.3f,%.3f,%.3f,%.3f,%llu,%.3f\n", static_cast<unsigned long long>(ps2::frame_count()), g.frame_ms.back(),
+        std::fprintf(g.frame_csv, "%llu,%.3f,%.3f,%.3f,%llu,%.3f,%.3f,%.3f,%.3f,%llu,%.3f,%.3f,%.3f,%.3f\n", static_cast<unsigned long long>(ps2::frame_count()), g.frame_ms.back(),
                      g.work_ms.back(), gs_ms - g.last_gs_ms, static_cast<unsigned long long>(vu1 - g.last_vu1_calls), sub[0], sub[1], sub[2], sub[3],
-                     static_cast<unsigned long long>(vu1c - g.last_vu1_compiled), g.frame_latency_ms);
+                     static_cast<unsigned long long>(vu1c - g.last_vu1_compiled), g.frame_latency_ms, g.frame_lag_ms,
+                     (gs_wait_us - g.last_gs_wait_us) / 1000, (gpu_us - g.last_gpu_us) / 1000);
+        g.last_gs_wait_us = gs_wait_us, g.last_gpu_us = gpu_us;
         g.last_gs_ms = gs_ms;
         g.last_vu1_calls = vu1;
         g.last_vu1_compiled = vu1c;
@@ -636,6 +641,13 @@ void write_stats(int result) {
         num("irongs_faults", static_cast<double>(s.faults));
         num("irongs_swapchain_recreations", static_cast<double>(s.swapchain_recreations));
         num("irongs_gs_present_wait_ms_total", s.gs_present_wait_us / 1000);
+        // F7.7B: the GS thread's presentation waits by call, and the presentation thread's wait for the display (COREGS_HW_PRESENT_THREAD)
+        num("irongs_gs_fence_wait_ms_total", s.gs_fence_wait_us / 1000);
+        num("irongs_gs_acquire_wait_ms_total", s.gs_acquire_wait_us / 1000);
+        num("irongs_gs_submit_ms_total", s.gs_submit_us / 1000);
+        num("irongs_gs_queue_present_ms_total", s.gs_queue_present_us / 1000);
+        num("irongs_present_thread", s.present_thread ? 1 : 0);
+        num("irongs_presenter_display_wait_ms_total", s.presenter_display_wait_us / 1000);
         num("irongs_translate_ms_total", c.translate_us / 1000);
         num("irongs_execute_ms_total", c.execute_us / 1000);
         num("irongs_gif_ms_total", c.gif_us / 1000);
@@ -718,7 +730,7 @@ bool open_window(bool fullscreen) {
             std::fprintf(stderr, "[host] input self-test: %zu virtual key presses\n", g.input_test.size());
         }
     if (const char *v = std::getenv("T4_FRAMETIMES"))
-        if ((g.frame_csv = std::fopen(v, "w"))) std::fputs("frame,frame_ms,work_ms,gs_ms,vu1_interpreted_calls,iop_ms,spu2_ms,vu0_micro_ms,vu1_micro_ms,vu1_compiled_calls,latency_ms\n", g.frame_csv);
+        if ((g.frame_csv = std::fopen(v, "w"))) std::fputs("frame,frame_ms,work_ms,gs_ms,vu1_interpreted_calls,iop_ms,spu2_ms,vu0_micro_ms,vu1_micro_ms,vu1_compiled_calls,latency_ms,lag_ms,gs_wait_ms,gpu_ms\n", g.frame_csv);
     if (const char *v = std::getenv("T4_SCALE")) g.scale = static_cast<std::uint32_t>(std::strtoul(v, nullptr, 10));
     SDL_InitFlags flags = 0;
     if (!g.headless) flags |= SDL_INIT_VIDEO | SDL_INIT_GAMEPAD;

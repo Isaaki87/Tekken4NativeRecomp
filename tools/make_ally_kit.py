@@ -11,7 +11,7 @@ import os, shutil, sys, zipfile
 import t4lib as L
 
 FILES = [('build/runtime/t4native.exe', 't4native.exe'), ('kits/ally/medir.ps1', 'medir.ps1'),
-         ('kits/ally/medir.cmd', 'medir.cmd'), ('kits/ally/LEEME.txt', 'LEEME.txt'),
+         ('kits/ally/medir.cmd', 'medir.cmd'), ('kits/ally/LEEME.txt', 'LEEME.txt'), ('kits/ally/telemetria.cs', 'telemetria.cs'),
          ('games/tekken4/inputs/mode_480p.txt', 'inputs/mode_480p.txt'),
          ('games/tekken4/inputs/arcade_kazuya_stage1.txt', 'inputs/arcade_kazuya_stage1.txt')]
 

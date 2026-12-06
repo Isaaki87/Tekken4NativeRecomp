@@ -89,8 +89,11 @@ void IronGsObserver::vblank(bool odd_field) {
     if (present_) {
         const auto p = Clock::now();
         r_.present(phase(odd_field));
+        const double wait_us = r_.stats().gs_present_wait_us;
+        const double gpu_us = static_cast<double>(r_.render_counters().gpu_busy_ns) / 1000.0;
         std::lock_guard lock(m_);
         t_.present_us += us_since(p);
+        t_.present_wait_us = wait_us, t_.gpu_busy_us = gpu_us;
     }
     last_done_ns_.store(std::chrono::duration_cast<std::chrono::nanoseconds>(Clock::now().time_since_epoch()).count(), std::memory_order_relaxed);
     vblanks_done_.fetch_add(1, std::memory_order_release);

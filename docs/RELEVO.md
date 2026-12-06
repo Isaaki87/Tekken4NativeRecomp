@@ -31,7 +31,10 @@ Antes de empezar:
    - Siguiente candidato VU1: las escrituras de `r.vf` (memoria) que acompañan a cada copia local `nX`. `mem` es `uint8_t*`, así que Clang no las elimina. Propuesta: guardar los VF en locales y escribirlos en `r` solo en las salidas, XGKICK y llamadas. El perfil por instrucción (`annot.py` del scratchpad: mapa + `llvm-objdump`) no las señala como dominantes.
    - HECHO (D-F7-12, parche 0010): escrituras parciales de registros VU1 como mezclas de 16 bytes. Elimina los bloqueos de reenvío de escrituras; exacto. 480p sin limitador: 62,6 → 64,4 fps.
    - HECHO (D-F7-13, parche 0011): `vfix` con `MINPS` en lugar del mínimo entero emulado. Exacto (2^32 entradas). Trabajo −0,4 ms en 480p y −0,5 ms en PAL50.
-   - F7.7 (D-F7-15): proxies de núcleos hechos. Kit `build/kit_ally.zip` (se reconstruye con `tools/make_ally_kit.py`); resultados con `tools/kit_report.py results_*.zip`. **Esperando al usuario:** ejecutarlo en la Ally X por perfil de energía.
+   - F7.7 (D-F7-15): proxies de núcleos hechos. Kit `build/kit_ally.zip` (se reconstruye con `tools/make_ally_kit.py`); resultados con `tools/kit_report.py [--json out] results_*.zip`.
+   - F7.7B (D-F7-16): analizados los 3 ZIP de la Ally X (con batería). Kit F7.7B con `480p_max`, `480p_hilo` (A/B del hilo de presentación), `-Rondas`, telemetría PDH y `T4_INPUT=0`.
+     - **Esperando al usuario:** el kit enchufado, con `-Rondas 3`, en 13 W, 17 W y Turbo. Decidir `COREGS_HW_PRESENT_THREAD` con esos datos: activarlo solo si `480p_hilo` gana en la Ally y no pierde en el banco.
+     - Para 13 W hace falta bajar el trabajo del hilo de emulación ≈3 ms (VU1 ≈8 ms). Candidatos medidos: escrituras de `r.vf` en la VU1, macros VU0 con flags perezosos. Antes, confirmar con `480p_max` del kit.
    - HECHO, F7.8 (D-F7-14): audio con hilo GS, control dinámico de velocidad (0 subdesbordamientos) y audio activo por defecto. Falta la escucha física del usuario.
    - HECHO, F7.6 (D-F7-11): métricas de estabilidad, `latency_ms`, `T4_DELAY_TEST` y pruebas del pacer (0 ráfagas).
      - 480p con pacer: 59,1 fps, trabajo P50 16,8 ms; todavía no son 60 estables.
@@ -184,6 +187,9 @@ Antes de empezar:
   python tools/perf_baseline.py --iso "$ISO" --window
   ```
   Necesita la máquina libre.
+  - F7.7B: `--fullscreen`, `--route 480p --paced`.
+  - `run_diag` pone `T4_INPUT=0` (sin mando en vivo) salvo que se pida otra cosa.
+  - En `frametimes.csv`, `lag_ms`, `gs_wait_ms` y `gpu_ms` son de hilos concurrentes: no se suman.
 
 **Siguiente acción exacta:**
 1. Que el usuario haga la prueba física: ventana, modos, combate con teclado y con mando, F11, cierre.
