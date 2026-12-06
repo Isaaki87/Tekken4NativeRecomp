@@ -42,7 +42,7 @@ struct State {
     std::uint64_t from = 0;
     std::string path;
 };
-State *g_state = nullptr;
+State *g_state[2] = {nullptr, nullptr};  // [0] emulation thread (T4_SAMPLE), [1] GS thread (T4_SAMPLE_GS, F7.9)
 
 #if defined(_M_X64) || defined(__x86_64__)
 // From a sample outside t4native.exe, the first kCallerDepth t4native frames (x64 unwind data; a frame without
@@ -110,9 +110,9 @@ void loop(State &s) {
 
 }
 
-void start_sampler() {
-    const char *path = std::getenv("T4_SAMPLE");
-    if (!path || g_state) return;
+void start_sampler(int which) {
+    const char *path = std::getenv(which ? "T4_SAMPLE_GS" : "T4_SAMPLE");
+    if (!path || g_state[which]) return;
     auto *s = new State;
     s->path = path;
     if (const char *f = std::getenv("T4_SAMPLE_FROM")) s->from = std::strtoull(f, nullptr, 10);
@@ -128,13 +128,13 @@ void start_sampler() {
         s->exe_begin = reinterpret_cast<std::uint64_t>(exe);
         s->exe_end = s->exe_begin + nt->OptionalHeader.SizeOfImage;
     }
-    g_state = s;
+    g_state[which] = s;
     s->thread = std::thread(loop, std::ref(*s));
-    std::fprintf(stderr, "[sampler] sampling the emulation thread into %s (from guest frame %llu)\n", path, static_cast<unsigned long long>(s->from));
+    std::fprintf(stderr, "[sampler] sampling the %s thread into %s (from guest frame %llu)\n", which ? "GS" : "emulation", path, static_cast<unsigned long long>(s->from));
 }
 
-void stop_sampler() {
-    State *s = g_state;
+void stop_sampler(int which) {
+    State *s = g_state[which];
     if (!s) return;
     s->stop = true;
     s->thread.join();
@@ -167,7 +167,7 @@ void stop_sampler() {
     std::fprintf(stderr, "\n");
     CloseHandle(s->target);
     delete s;
-    g_state = nullptr;
+    g_state[which] = nullptr;
 }
 
 }
@@ -175,10 +175,10 @@ void stop_sampler() {
 #else
 
 namespace t4 {
-void start_sampler() {
-    if (std::getenv("T4_SAMPLE")) std::fprintf(stderr, "[sampler] T4_SAMPLE is only implemented on Windows\n");
+void start_sampler(int which) {
+    if (std::getenv(which ? "T4_SAMPLE_GS" : "T4_SAMPLE")) std::fprintf(stderr, "[sampler] T4_SAMPLE is only implemented on Windows\n");
 }
-void stop_sampler() {}
+void stop_sampler(int) {}
 }
 
 #endif

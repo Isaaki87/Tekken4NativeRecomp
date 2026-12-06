@@ -104,6 +104,8 @@ struct Host {
     std::FILE *frame_csv = nullptr;  // T4_FRAMETIMES: one line per guest frame
     double last_gs_ms = 0;
     double frame_lag_ms = 0, last_gs_wait_us = 0, last_gpu_us = 0;  // F7.7B: per-frame CSV columns
+    std::atomic<std::uint64_t> gs_idle_ns{0};  // F7.9: time the GS thread waited for work (its busy time = wall - idle)
+    std::uint64_t last_gs_idle_ns = 0;
     std::uint64_t last_vu1_calls = 0, last_vu1_compiled = 0;
     double last_subsystem_ms[4] = {};
     // F6.5 user configuration (t4native.ini; T4_* environment variables override it).
@@ -504,6 +506,7 @@ void on_vblank() {
             gs_ms = (t.gif_us + t.privileged_us + t.vblank_us + t.present_us + t.readback_us) / 1000;
             gs_wait_us = t.present_wait_us, gpu_us = t.gpu_busy_us;
         }
+        const std::uint64_t gs_idle = g.gs_idle_ns.load(std::memory_order_relaxed);
         const std::uint64_t vu1 = ps2::vu1_interpreted_calls();
         double sub[4];  // F6.6: IOP (with SPU2), SPU2, VU0 and VU1 microprograms, this frame
         for (int i = 0; i < 4; ++i) {
@@ -512,10 +515,12 @@ void on_vblank() {
             g.last_subsystem_ms[i] = total;
         }
         const std::uint64_t vu1c = ps2::vu::compiled_calls();  // F7.1: calls that ran an AOT program
-        std::fprintf(g.frame_csv, "%llu,%.3f,%.3f,%.3f,%llu,%.3f,%.3f,%.3f,%.3f,%llu,%.3f,%.3f,%.3f,%.3f\n", static_cast<unsigned long long>(ps2::frame_count()), g.frame_ms.back(),
+        std::fprintf(g.frame_csv, "%llu,%.3f,%.3f,%.3f,%llu,%.3f,%.3f,%.3f,%.3f,%llu,%.3f,%.3f,%.3f,%.3f,%.3f\n", static_cast<unsigned long long>(ps2::frame_count()), g.frame_ms.back(),
                      g.work_ms.back(), gs_ms - g.last_gs_ms, static_cast<unsigned long long>(vu1 - g.last_vu1_calls), sub[0], sub[1], sub[2], sub[3],
                      static_cast<unsigned long long>(vu1c - g.last_vu1_compiled), g.frame_latency_ms, g.frame_lag_ms,
-                     (gs_wait_us - g.last_gs_wait_us) / 1000, (gpu_us - g.last_gpu_us) / 1000);
+                     (gs_wait_us - g.last_gs_wait_us) / 1000, (gpu_us - g.last_gpu_us) / 1000,
+                     static_cast<double>(gs_idle - g.last_gs_idle_ns) / 1e6);
+        g.last_gs_idle_ns = gs_idle;
         g.last_gs_wait_us = gs_wait_us, g.last_gpu_us = gpu_us;
         g.last_gs_ms = gs_ms;
         g.last_vu1_calls = vu1;
@@ -626,6 +631,7 @@ void write_stats(int result) {
         num("gs_readback_ms_total", t.readback_us / 1000);
         num("gs_thread", g.gs_thread ? 1.0 : 0.0);
         num("gs_lag_wait_ms_total", g.gs_lag_wait_ms_total);
+        num("gs_thread_idle_ms_total", static_cast<double>(g.gs_idle_ns.load()) / 1e6);
         num("gs_gif_calls", static_cast<double>(t.gif_calls));
         num("gs_gif_bytes", static_cast<double>(t.gif_bytes));
         num("gs_privileged_writes", static_cast<double>(t.privileged));
@@ -730,7 +736,7 @@ bool open_window(bool fullscreen) {
             std::fprintf(stderr, "[host] input self-test: %zu virtual key presses\n", g.input_test.size());
         }
     if (const char *v = std::getenv("T4_FRAMETIMES"))
-        if ((g.frame_csv = std::fopen(v, "w"))) std::fputs("frame,frame_ms,work_ms,gs_ms,vu1_interpreted_calls,iop_ms,spu2_ms,vu0_micro_ms,vu1_micro_ms,vu1_compiled_calls,latency_ms,lag_ms,gs_wait_ms,gpu_ms\n", g.frame_csv);
+        if ((g.frame_csv = std::fopen(v, "w"))) std::fputs("frame,frame_ms,work_ms,gs_ms,vu1_interpreted_calls,iop_ms,spu2_ms,vu0_micro_ms,vu1_micro_ms,vu1_compiled_calls,latency_ms,lag_ms,gs_wait_ms,gpu_ms,gs_idle_ms\n", g.frame_csv);
     if (const char *v = std::getenv("T4_SCALE")) g.scale = static_cast<std::uint32_t>(std::strtoul(v, nullptr, 10));
     SDL_InitFlags flags = 0;
     if (!g.headless) flags |= SDL_INIT_VIDEO | SDL_INIT_GAMEPAD;
@@ -898,19 +904,26 @@ int run_window(const std::function<int()> &emulate) {
         ps2::start_render_thread();
         g.gs_worker = std::thread([] {
             if (g.gs_spread) t4::place_on_distinct_cores("GS");
+            t4::start_sampler(1);  // F7.9 diagnostic (T4_SAMPLE_GS)
             const auto drain = [] {
                 if (const std::uint64_t wh = g.gs_resize.exchange(0); wh && g.gs->has_window())
                     g.gs->resize_window(static_cast<std::uint32_t>(wh >> 32), static_cast<std::uint32_t>(wh));
                 return ps2::render_pending(false, nullptr, nullptr, 8.0);
             };
             while (!g.gs_stop.load(std::memory_order_acquire)) {
-                if (drain() == ps2::Rendered::idle) ps2::wait_render_work(4);
+                if (drain() == ps2::Rendered::idle) {
+                    const auto idle_from = Clock::now();
+                    ps2::wait_render_work(4);
+                    g.gs_idle_ns.fetch_add(static_cast<std::uint64_t>(std::chrono::duration_cast<std::chrono::nanoseconds>(Clock::now() - idle_from).count()),
+                                           std::memory_order_relaxed);
+                }
                 for (; g.gs_delay_at < g.gs_delays.size() && ps2::gs::observed_frame() >= g.gs_delays[g.gs_delay_at].first; ++g.gs_delay_at) {
                     SDL_DelayPrecise(static_cast<Uint64>(g.gs_delays[g.gs_delay_at].second) * 1000000u);  // F7.6 pacer test
                     ++g.delays_applied;
                 }
             }
             while (drain() != ps2::Rendered::idle) {}  // what the emulation posted before it stopped
+            t4::stop_sampler(1);
         });
         std::fprintf(stderr, "[host] GS on its own thread (T4_GS_THREAD)\n");
         if (g.gs_spread) t4::place_on_distinct_cores("emulation");

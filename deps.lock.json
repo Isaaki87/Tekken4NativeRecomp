@@ -63,6 +63,16 @@
           "file": "patches/ps2-web-recomp/0011-vu-vfix-float-clamp.patch",
           "sha256": "fde443b754d1816be28b5c833f0c16789376c9c5642f45795b99bf14be658091",
           "why": "F7.4: vfix (PS2 float to host float) clamps |x| with a float comparison instead of an integer minimum: same result for all 2^32 inputs under every MXCSR (tests/vu_vfix_test.cpp, exhaustive, with a negative control), a single MINPS on SSE2 instead of the four-instruction PMINSD emulation in every VU arithmetic result and register load (docs/DECISIONES_TECNICAS.md D-F7-13)"
+        },
+        {
+          "file": "patches/ps2-web-recomp/0012-gs-skip-render-walk-with-observer.patch",
+          "sha256": "1f45d05e6ac052c43993edb80d51e8543e44e7b3bb20420c867d8d12259dd7fb",
+          "why": "F7.9: with an observer that replaces the rasteriser (IronGS) the render side no longer walks GIF data through the unused software GS (docs/DECISIONES_TECNICAS.md D-F7-17)"
+        },
+        {
+          "file": "patches/ps2-web-recomp/0013-ee-timer-spin-fast-forward.patch",
+          "sha256": "f83dd53f68f4f494d687b064a0f3d88af83895a4196a932856d5ddfac58ec424",
+          "why": "F7.9 E1 (D-F7-18): the translator recognises a loop that only polls a word against a constant (lw; slti/sltiu; bne back) and calls hw::spin_wait_timer at its head, which, for a timer COUNT register only, takes off the budget in closed form the iterations that certainly read below the bound and go round again without a preemption point. Exact: same reads, cycles, exits and preemptions; Tekken 4 polls T0_COUNT ~70 000 times a frame (0x00196C98)."
         }
       ]
     },

@@ -966,3 +966,67 @@ Informe: `reports/INFORME_F7_7B_OPTIMIZACION_ALLY_X.md`.
 - CTest de IronGS 211/211.
 
 **Pendiente (usuario):** el kit F7.7B en la Ally X, enchufada, con `-Rondas 3` en los perfiles de 13 W, 17 W y Turbo. Decide `480p_hilo` frente a `480p_ritmo` y mide la capacidad real (`480p_max`). Sin esos datos no hay certificación física.
+
+### D-F7-17. F7.9: el hilo GS no recorre los datos GIF con IronGS (parche 0012, G1) [V en el banco; Ally X pendiente del usuario]
+**Problema.** Con IronGS (Vulkan) como único rasterizador, el hilo GS seguía pasando cada paquete GIF por el GS de software del runtime (`gif::render` → `gs::kick`), aunque nadie lee ese estado. Las señales (SIGNAL/FINISH/LABEL) y las transferencias ya salen del escaneo del lado de emulación. Muestreo del hilo GS (`T4_SAMPLE_GS`): ≈11 % de sus muestras en ese recorrido. Con batería (ZIP 13 W) el hilo GS sube un 65 % y queda a 14,8–15,9 ms por fotograma, casi en el límite.
+
+**Cambio.**
+- Runtime (parche 0012): `gs::render_walk_needed()` devuelve verdadero solo con rasterizador de CPU, captura (`PS2_CAPTURE`), traza (`PS2_TRACE_GSSEQ`) o `PS2_GS_WALK=1`, que sirve de A/B y control negativo. Si no, `gif::render` sale tras llamar al observador.
+- Host: diagnóstico nuevo.
+  - `T4_SAMPLE_GS`: muestreo del hilo GS, una segunda ranura del muestreador.
+  - Columna `gs_idle_ms` en `T4_FRAMETIMES` y `gs_thread_idle_ms_total` en `native_stats`. Ocupación del hilo GS = fotograma − espera; `gs_cpu_ms` solo mide las llamadas de IronGS.
+
+**Medición** (banco, pelea 480p sin limitador; un binario, 3+3 alternas con y sin `PS2_GS_WALK=1`):
+- Hilo GS ocupado: 11,11 → 9,78 ms (−12 %), rangos sin solapar.
+- Emulación: −1,1 % (ruido).
+- Simulación MATCH en las 6.
+
+**Efecto secundario:** los contadores `[gs] primitives` y `[gif] path` del runtime salen a 0 con IronGS solo. Son diagnóstico y no intervienen en la simulación.
+
+### D-F7-18. F7.9: avance exacto de los bucles de sondeo de temporizador (parche 0013, E1) [V en el banco; Ally X pendiente del usuario]
+**Problema.** Instrumentación de `hw::read32` en la pelea (fotogramas 1900–2400): 34 978 569 lecturas de `T0_COUNT` (0x10000000), unas 70 000 por fotograma. Todas vienen de un solo bucle del juego, 0x00196C98: `lw v0,0(v1); nop…; sltiu v0,v0,1828; bne v0,$0,…; nop`, de 7 ciclos por vuelta. Cada vuelta cuesta una lectura lenta: `slow_ld32` → `hw::read32` → `timer_read` → `now`/`scheduled_at`. Es ≈8 % de las muestras del hilo de emulación, ≈1,3 ms por fotograma.
+
+**Cambio** (parche 0013):
+- **Traductor** (`codegen.cpp`, `timer_spin`): reconoce en una etiqueta el bloque exacto «un `lw rA, off(rB)`, NOPs, `slti`/`sltiu rC, rA, imm`, NOPs, `bne rC, $0` hacia la misma etiqueta y NOP en el hueco de retardo», con rA≠rB, rC≠rB, rA≠0 y rC≠0, fuera de ventanas y de módulos reubicables. Emite al principio de la etiqueta `hw::spin_wait_timer(c, dirección, cota, coste)`, donde coste = instrucciones del bloque + 2, el mismo cargo que la rama ya hace. En Tekken 4 hay un único sitio.
+- **Runtime** (`hw.cpp`):
+  - `spin_wait_timer` solo actúa si la dirección es un registro COUNT de temporizador (0x10000000/0x800/0x1000/0x1800). Si no, no hace nada y el bucle se ejecuta como siempre.
+  - Calcula en forma cerrada cuántas vueltas leerían un valor bajo la cota **y** volverían sin que el presupuesto pase a negativo, es decir, sin llegar a un punto de interrupción, y solo resta esos ciclos.
+  - Modela `timer_read` tal cual: valor congelado si el temporizador está parado, cuenta en min(t, evento − 1) si su evento ya venció.
+  - Se abstiene si la cuenta podría dar la vuelta (0xFFFF) dentro de las lecturas, o si el temporizador está parado con un evento dentro del tramo.
+  - La vuelta que sale o la que interrumpe se ejecuta traducida, igual que antes.
+- El resultado es exacto: mismas lecturas, mismos valores, mismos ciclos, mismas salidas y mismas interrupciones. rA y rC los reescribe esa última vuelta.
+
+**Verificación:**
+- `tests/timer_spin_test.cpp`, diferencial: 400 000 estados aleatorios.
+  - Cubre los 4 temporizadores, los 4 divisores (incluido HBLANK), temporizadores parados, cuentas cerca de 0xFFFF y eventos vencidos, dentro y fuera del tramo.
+  - Cotas por encima de 0xFFFF, iguales a la primera lectura y aleatorias; costes de 1 a 400 y presupuestos de hasta 300 000 ciclos.
+  - Bucle original frente a `spin_wait_timer` + bucle: 0 diferencias en salida, último valor y presupuesto final.
+  - 194 060 casos con vueltas saltadas (642,9 M vueltas).
+  - Control negativo (una vuelta más): detectado en 21 820/21 820.
+  - Una primera versión de la prueba, que reiniciaba el origen de tiempo entre las dos pasadas, dio fallos falsos; se corrigió la prueba, no la función.
+- Regeneración determinista: árbol 938b6b52…, IDÉNTICO y MATCH con `generated.lock.json`.
+- A/B en el banco (G1 frente a G1+E1, 3+3 alternas, pelea 480p sin limitador): E1 gana en las 3 parejas.
+
+  | métrica | G1 | G1+E1 | diferencia |
+  |---|---:|---:|---:|
+  | fps | 59,80 | 64,34 | +7,6 % |
+  | trabajo medio | 17,05 ms | 15,86 ms | −7,0 % |
+  | trabajo P99 | 24,2 ms | 22,2 ms | −8,3 % |
+  | `rest` (EE+VIF+DMA) | 5,44 ms | 4,80 ms | −11,8 % |
+  | VU1, IOP, SPU2 | | | sin cambio |
+
+  La tercera pareja fue lenta en los dos lados (carga del sistema).
+- Simulación MATCH en las 6.
+
+**Certificación conjunta G1+E1 en el banco** (`PS2_VU_CHECK=1`, `T4_VU1_AOT=1`):
+- 5 referencias por software (`combat`, `combat_paul`, `mode_480p`, `mode_pal60`, `practice`): MATCH.
+- 7 referencias Vulkan (`diag`, `mode_480p`, `mode_pal60`, `combat`, `combat_paul`, `practice`, `combat_full`): simulación MATCH, rejilla de color con diferencia mayor 0–4 de 12, 0 fotogramas fuera.
+- 0 divergencias en ≈34,6 M llamadas VU1 comprobadas.
+- Regeneración determinista IDÉNTICA.
+
+**Proxies de afinidad** (F7.7B frente a G1+E1, pelea 480p sin limitador, 2 ejecuciones por lado):
+
+| máscara | F7.7B fps | G1+E1 fps | cambio |
+|---|---:|---:|---:|
+| 2C4T | 64,6 / 64,2 | 68,6 / 68,9 | +6,8 % |
+| 4C4T | 66,9 / 67,4 | 71,6 / 73,4 | +8,0 % |

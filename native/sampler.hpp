@@ -6,9 +6,10 @@
 
 namespace t4 {
 
-// Starts sampling the calling thread when T4_SAMPLE is set; otherwise does nothing.
-void start_sampler();
+// Starts sampling the calling thread when T4_SAMPLE (which = 0, the emulation thread) or T4_SAMPLE_GS (which = 1, the
+// GS thread, F7.9) is set; otherwise does nothing.
+void start_sampler(int which = 0);
 // Stops and writes the histogram.
-void stop_sampler();
+void stop_sampler(int which = 0);
 
 }
