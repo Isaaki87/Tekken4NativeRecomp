@@ -841,3 +841,42 @@ Se escriben los mismos carriles con los mismos valores. Fuera de la máscara se 
 **Decisión: integrado.**
 - El trabajo baja 0,4–0,5 ms por fotograma; 5 de 6 pares favorables.
 - Esta ronda da más fps absolutos que la de D-F7-12 en el mismo binario. El ruido entre rondas es de ±2 fps, así que solo se comparan pares intercalados.
+
+### D-F7-14. F7.8: audio con el hilo GS, control dinámico de velocidad y audio activo por defecto [V]
+**Campaña sin el control** (con pacer y ventana, hilo GS, `T4_AUDIO=1`, referencias Vulkan):
+- 480p, PAL60 y PAL50 dos veces cada uno, y `combat_full` (230 s).
+- Simulación MATCH en todas, 0 lotes descartados.
+- Subdesbordamientos: 480p 2 y 2; PAL60 3 y 1; PAL50 0 y 1; `combat_full` 4.
+
+**Causa: la deriva, no un fallo del sumidero ni del SPU2.**
+- Una nueva estadística (`audio_underrun_frames`) da el fotograma de cada subdesbordamiento. Varios llegan con los fotogramas a tiempo (PAL50 1551; `combat_full` 2274 y 3826).
+- El número sigue a `pace_drift_ms` / 40 ms: 480p 107 ms → 2, PAL60 137 → 3, `combat_full` 206 → 4, PAL50 44 → 0.
+- El pacer descarta el tiempo perdido en vez de recuperarlo en ráfaga (D-F6-4, D-F7-11). Cada fotograma tardío saca su retraso de la cola para siempre.
+- Con ≈30 ms de cola media, la cola acaba vaciándose: un hueco audible de ≈40 ms mientras se vuelve a cebar.
+
+**Cambio en el host** (`host_sdl3.cpp`; nada del runtime ni de la emulación): control dinámico de velocidad.
+- Cada 100 ms de audio, la velocidad de reproducción sigue a la cola media: `1 + 0,02 % por ms` de diferencia con el objetivo de 50 ms, limitada a ±0,5 % (`SDL_SetAudioStreamFrequencyRatio`).
+- Solo cambia lo deprisa que el dispositivo consume las muestras; las muestras del SPU2 son las mismas.
+- `T4_AUDIO_DRC=0` vuelve a la velocidad fija de F6.
+- Estadísticas nuevas: `audio_drc`, `audio_ratio_min/max/mean` y `audio_underrun_frames`.
+
+**Campaña con el control** (las mismas 7 ejecuciones):
+
+| | sin control | con control |
+|---|---:|---:|
+| subdesbordamientos (7 ejecuciones) | 13 | **0** |
+| lotes descartados | 0 | 0 |
+| cola media (ms) | 26–33 | 38–46 |
+| velocidad media | 1 | 0,9975–0,9994 (mínimo 0,995) |
+| simulación | MATCH | MATCH |
+
+El control añade unos 12 ms de cola, es decir, de latencia del audio. La velocidad baja de media un 0,1–0,25 %, porque el guest pierde ese tiempo con el pacer.
+
+**Decisión: el audio pasa a estar activo por defecto.** Era la condición de D-F6-3: los 60 Hz a tiempo real.
+- `audio = 1` en la plantilla de `t4native.ini` y en el valor interno.
+- Un `t4native.ini` ya creado conserva su valor.
+- `run_diag.py` pone `T4_AUDIO=0` si no se pide otra cosa, así que las referencias y las medidas siguen en silencio y comparables. Comprobado: `combat` Vulkan MATCH sin variables, con `audio_frames` 0.
+
+**Pendiente:**
+- Escucha física del usuario con el control activo (variación de tono ≤ 0,5 %).
+- Pruebas en la Ally X (F7.7).

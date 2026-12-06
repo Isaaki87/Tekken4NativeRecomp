@@ -10,7 +10,7 @@
 //   T4_GS=software  the runtime's software GS, shown through an SDL texture (diagnostic reference)
 //
 // Other switches: T4_HEADLESS=1 (no window, no input, no pacing), T4_PACE=0 (uncapped), T4_INPUT=0,
-// T4_AUDIO=1 (experimental SPU2 output), T4_FRAMES_DIR=dir (IronGS frame dumps every --frame-every),
+// T4_AUDIO=0/1 (SPU2 output, on by default since F7.8), T4_FRAMES_DIR=dir (IronGS frame dumps every --frame-every),
 // T4_STATS=file.json (timings and counters at exit), T4_SCALE=n (IronGS internal scale, default 1).
 //
 // F6 user configuration: t4native.ini next to the executable (created with defaults on the first interactive
@@ -80,7 +80,7 @@ using Clock = std::chrono::steady_clock;
 
 struct Host {
     Backend backend = Backend::irongs;
-    bool headless = false, fullscreen = false, pace = true, input = true, audio = false;
+    bool headless = false, fullscreen = false, pace = true, input = true, audio = true;  // audio on since F7.8 (D-F7-14)
     std::string frames_dir, stats_path;
     std::uint32_t scale = 1;
     SDL_Window *window = nullptr;
@@ -123,6 +123,10 @@ struct Host {
     std::uint64_t rate_crt_calls = ~0ull, rate_frame0 = 0, rate_cycle0 = 0;
     std::uint64_t audio_queue_max = 0, audio_queue_sum = 0, audio_queue_samples = 0, audio_underruns = 0;  // bytes queued in SDL
     bool audio_playing = false;
+    std::vector<std::uint64_t> audio_underrun_frames;  // F7.8: guest frame of the first underruns (diagnostic)
+    bool audio_drc = true;                              // F7.8: dynamic rate control (T4_AUDIO_DRC)
+    std::uint64_t audio_win_sum = 0, audio_win_n = 0, audio_win_frames = 0, audio_ratio_n = 0;
+    double audio_ratio_min = 1.0, audio_ratio_max = 1.0, audio_ratio_sum = 0;
     // F7.5: the GS (IronGS and the runtime's GS front end) on its own thread (T4_GS_THREAD=1): the emulation thread
     // posts the GIF stream, privileged writes, SetGsCrt and VBlanks to the runtime's render queue in guest order and
     // never runs more than one frame ahead of it (on_vblank waits for the previous VBlank's present).
@@ -165,8 +169,8 @@ constexpr const char *kConfigTemplate =
     "vsync = 0\n"
     "# gs_thread: 1 = the GS (IronGS) on its own thread (default: faster, up to one frame more latency), 0 = off\n"
     "gs_thread = 1\n"
-    "# audio: 0 off, 1 on\n"
-    "audio = 0\n"
+    "# audio: 0 off, 1 on (default)\n"
+    "audio = 1\n"
     "# volume: master volume 0-100\n"
     "volume = 100\n"
     "# gamepad: auto, or part of the gamepad's name to use it for player 1\n"
@@ -578,6 +582,17 @@ void write_stats(int result) {
     num("audio_frames", static_cast<double>(g.audio_frames));
     num("audio_frames_dropped", static_cast<double>(g.audio_drops));
     num("audio_underruns", static_cast<double>(g.audio_underruns));
+    {
+        std::string list;
+        for (const std::uint64_t f : g.audio_underrun_frames) list += (list.empty() ? "" : ", ") + std::to_string(f);
+        j += "  \"audio_underrun_frames\": [" + list + "],\n";
+    }
+    num("audio_drc", g.audio_drc ? 1 : 0);
+    if (g.audio_ratio_n) {  // F7.8: playback speed chosen by the rate control
+        num("audio_ratio_min", g.audio_ratio_min);
+        num("audio_ratio_max", g.audio_ratio_max);
+        num("audio_ratio_mean", g.audio_ratio_sum / static_cast<double>(g.audio_ratio_n));
+    }
     num("vu1_interpreted_calls", static_cast<double>(ps2::vu1_interpreted_calls()));
     // F7.1: AOT VU1 programs (T4_VU1_AOT) and the differential checks against the interpreter (PS2_VU_CHECK)
     num("vu1_compiled_calls", static_cast<double>(ps2::vu::compiled_calls()));
@@ -665,6 +680,7 @@ bool open_window(bool fullscreen) {
     g.pace = env_on("T4_PACE", !g.headless);
     g.input = env_on("T4_INPUT", !g.headless);
     g.audio = env_on("T4_AUDIO", g.audio);
+    g.audio_drc = env_on("T4_AUDIO_DRC", g.audio_drc);
     g.vsync = env_on("T4_VSYNC", g.vsync);
     g.gs_thread = env_on("T4_GS_THREAD", g.gs_thread) && g.backend == Backend::irongs;
     g.gs_spread = env_on("T4_GS_SPREAD", true);
@@ -813,6 +829,7 @@ int run_window(const std::function<int()> &emulate) {
             // dropped whole instead of flushing the queue (F6.2: the old 250 ms flush was an audible cut).
             ps2::set_audio_sink([](const std::int16_t *samples, std::size_t frames) {
                 constexpr std::uint64_t kPrime = 48000u * 4u * 40u / 1000u, kMax = 48000u * 4u / 10u;
+                constexpr double kTargetMs = 50.0;
                 g.audio_frames += frames;
                 const int queued = SDL_GetAudioStreamQueued(g.audio_stream);
                 const auto q = static_cast<std::uint64_t>(std::max(queued, 0));
@@ -821,6 +838,7 @@ int run_window(const std::function<int()> &emulate) {
                 ++g.audio_queue_samples;
                 if (g.audio_playing && q == 0) {
                     ++g.audio_underruns;
+                    if (g.audio_underrun_frames.size() < 32) g.audio_underrun_frames.push_back(ps2::frame_count());
                     SDL_PauseAudioStreamDevice(g.audio_stream);
                     g.audio_playing = false;
                 }
@@ -833,6 +851,24 @@ int run_window(const std::function<int()> &emulate) {
                     SDL_ResumeAudioStreamDevice(g.audio_stream);
                     g.audio_playing = true;
                 }
+                // F7.8: dynamic rate control. The pacer drops lost time instead of catching up in bursts, so every
+                // late frame takes its delay out of the queue for good, and an empty queue is an audible gap. Every
+                // 100 ms of audio the playback speed follows the mean queue: 1 + 0.02 % per ms away from the target,
+                // within +-0.5 %. Only how fast the device consumes the samples changes, never the samples or the
+                // emulation (T4_AUDIO_DRC=0: fixed rate, as in F6).
+                if (!g.audio_drc || !g.audio_playing) return;
+                g.audio_win_sum += q + frames * 4;
+                ++g.audio_win_n;
+                g.audio_win_frames += frames;
+                if (g.audio_win_frames < 4800) return;
+                const double mean_ms = static_cast<double>(g.audio_win_sum) / static_cast<double>(g.audio_win_n) / 192.0;
+                const double ratio = std::clamp(1.0 + 0.0002 * (mean_ms - kTargetMs), 0.995, 1.005);
+                SDL_SetAudioStreamFrequencyRatio(g.audio_stream, static_cast<float>(ratio));
+                g.audio_ratio_min = std::min(g.audio_ratio_min, ratio);
+                g.audio_ratio_max = std::max(g.audio_ratio_max, ratio);
+                g.audio_ratio_sum += ratio;
+                ++g.audio_ratio_n;
+                g.audio_win_sum = g.audio_win_n = g.audio_win_frames = 0;
             });
         }
     }

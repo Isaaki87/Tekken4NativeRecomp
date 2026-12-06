@@ -49,7 +49,7 @@
 | Combate | 16,5 |
 
     En combate pesa la VU1 interpretada, unos 51 ms por fotograma (F7).
-  - **Audio experimental** (`T4_AUDIO=1`): sigue al reloj del guest y satura en picos.
+  - **Audio** (activo por defecto desde F7.8, D-F7-14; `audio = 0` o `T4_AUDIO=0` lo desactiva): sigue al reloj del guest, con control dinámico de velocidad de ±0,5 %. 0 subdesbordamientos en 480p, PAL60, PAL50 y `combat_full` con el hilo GS.
   - **Recuperación desde GitHub** (`42c274c`): OK en 14,5 min, con SDL3, IronGS, `t4native` y prueba Vulkan. 403 MB.
   - **Almacenamiento:** 4 978 855 240 B.
 - **F5.1** («Espejo de Acero», anomalías de IronGS): **CERRADA, GO**. Informe: `reports/INFORME_OPERACION_ESPEJO_DE_ACERO_F51.md`.
@@ -97,6 +97,7 @@
     - GS en su propio hilo (parche 0008): exacto, con hash por fotograma y 7 referencias Vulkan MATCH. Activo por defecto desde F7.6 (D-F7-11): `gs_thread = 0` en `t4native.ini` o `T4_GS_THREAD=0` lo desactiva.
     - Escrituras de carriles de la VU1 AOT como mezclas de 16 bytes (parche 0010, D-F7-12): exactas (12 referencias, 0 divergencias). Pelea 480p sin limitador: 62,6 → 64,4 fps; VU1 −7 a −9 %.
     - `vfix` con comparación de coma flotante (parche 0011, D-F7-13): exacto (prueba exhaustiva de 2^32 entradas y 12 referencias). Trabajo −0,4 a −0,5 ms por fotograma.
+    - F7.8 (D-F7-14): audio con hilo GS y control dinámico de velocidad. 0 subdesbordamientos en 7 ejecuciones con ventana (antes 13), simulación MATCH. Audio activo por defecto.
     - F7.6, con pacer: pelea 480p a 59,1 fps (trabajo P50 16,8 ms, todavía no estable); PAL50 a tiempo real (49,9 fps). Las pruebas del pacer con 20, 50 y 100 ms no producen ráfagas.
       - PAL50: 44 → 76 fps.
       - 480p: 35 → 58 fps.

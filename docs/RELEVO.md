@@ -31,10 +31,11 @@ Antes de empezar:
    - Siguiente candidato VU1: las escrituras de `r.vf` (memoria) que acompañan a cada copia local `nX`. `mem` es `uint8_t*`, así que Clang no las elimina. Propuesta: guardar los VF en locales y escribirlos en `r` solo en las salidas, XGKICK y llamadas. El perfil por instrucción (`annot.py` del scratchpad: mapa + `llvm-objdump`) no las señala como dominantes.
    - HECHO (D-F7-12, parche 0010): escrituras parciales de registros VU1 como mezclas de 16 bytes. Elimina los bloqueos de reenvío de escrituras; exacto. 480p sin limitador: 62,6 → 64,4 fps.
    - HECHO (D-F7-13, parche 0011): `vfix` con `MINPS` en lugar del mínimo entero emulado. Exacto (2^32 entradas). Trabajo −0,4 ms en 480p y −0,5 ms en PAL50.
+   - HECHO, F7.8 (D-F7-14): audio con hilo GS, control dinámico de velocidad (0 subdesbordamientos) y audio activo por defecto. Falta la escucha física del usuario.
    - HECHO, F7.6 (D-F7-11): métricas de estabilidad, `latency_ms`, `T4_DELAY_TEST` y pruebas del pacer (0 ráfagas).
      - 480p con pacer: 59,1 fps, trabajo P50 16,8 ms; todavía no son 60 estables.
      - PAL50: tiempo real.
-4. Siguiente: F7.7 (hardware modesto, afinidad, pruebas físicas en Ally X; pedirlas al usuario), F7.8 (audio con hilo GS), certificación final, recuperación desde un clon limpio e informe. Si se busca más margen en 480p: macros VU0 con flags perezosos, escrituras de `r.vf` en la VU1 o IN-512 para CT16.
+4. Siguiente: F7.7 (hardware modesto, afinidad, pruebas físicas en Ally X; pedirlas al usuario), certificación final, recuperación desde un clon limpio e informe. Si se busca más margen en 480p: macros VU0 con flags perezosos, escrituras de `r.vf` en la VU1 o IN-512 para CT16.
 3. Candidato sin hacer: IN-512 para objetivos CT16 en IronGS (≈1,2 ms de espera en el hilo GS).
 
 **No repetir:**
@@ -105,7 +106,7 @@ Antes de empezar:
 
 **No repetir:**
 - Llamar «JIT» a la VU1 nativa: es el intérprete (D-F6-6).
-- Juzgar el audio en 60 Hz sin mirar `audio_underruns` y los fps del guest: los cortes son de rendimiento.
+- Juzgar el audio sin mirar `audio_underruns`, `audio_underrun_frames` y `pace_drift_ms`: con el control desactivado (`T4_AUDIO_DRC=0`), los cortes siguen a la deriva del pacer (D-F7-14).
 - Encadenar un parche nuevo del runtime con contexto compartido con otro en el mismo fichero: `fetch_deps` verifica cada parche por separado (`apply --reverse --check`).
 - Dejar una campaña auxiliar pasar de 30 min: el software de `combat_full` necesita ≈45 min y se cortó a los 30 con los fotogramas ya escritos.
 
@@ -170,7 +171,7 @@ Antes de empezar:
   ```
   T4_GS=irongs build/runtime/t4native.exe cache/tekken4/SCES_508.78 --disc "$ISO" --window
   ```
-  - Opciones: `--fullscreen`, `T4_AUDIO=1`.
+  - Opciones: `--fullscreen`, `T4_AUDIO=0` (el audio está activo por defecto desde F7.8).
   - Teclado: flechas, Z = ×, X = ○, A = □, S = △, Enter = Start, Q/W = L1/R1, 1/2 = L2/R2, F11 = pantalla completa, Esc = salir.
   - Comprobar el nombre exacto del ELF en `cache/tekken4/`.
 - **Referencia IronGS:**

@@ -108,6 +108,8 @@ def main():
         # F6.5/F6.1: a reference run never reads the user's t4native.ini nor answers the video-mode selector itself.
         env['T4_CONFIG'] = 'none'
         env['T4_VIDEO_MODE'] = 'selector'
+        # F7.8: the game has audio on by default; a reference or measurement run stays silent unless asked (T4_AUDIO=1)
+        env.setdefault('T4_AUDIO', '0')
     if a.interp_range:
         env['PS2_INTERP_RANGE'] = a.interp_range
     if a.vu_record:
