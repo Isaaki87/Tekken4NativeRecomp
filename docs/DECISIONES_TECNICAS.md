@@ -880,3 +880,37 @@ El control añade unos 12 ms de cola, es decir, de latencia del audio. La veloci
 **Pendiente:**
 - Escucha física del usuario con el control activo (variación de tono ≤ 0,5 %).
 - Pruebas en la Ally X (F7.7).
+
+### D-F7-15. F7.7: hardware modesto, afinidad y kit de pruebas físicas (Ally X) [V en el banco; Ally X pendiente del usuario]
+**Proxies en el banco principal** (pelea 480p sin limitador, hilo GS; afinidad de proceso con `start /affinity`; una ejecución por máscara):
+
+| núcleos | fps | trabajo P50 / P99 (ms) | GS (ms) | espera al hilo GS (ms totales) |
+|---|---:|---:|---:|---:|
+| 8C16T | 67,7 | 14,9 / 18,4 | 8,96 | 344 |
+| 4C8T | 67,0 | 14,9 / 21,1 | 9,01 | 380 |
+| 4C4T | 68,2 | 14,9 / 17,0 | 8,97 | 350 |
+| 2C4T | 64,5 | 15,0 / 25,9 | 9,54 | 510 |
+| 2C2T | 66,3 | 15,0 / 25,5 | 10,11 | 599 |
+
+- El proceso usa ≈1,45 núcleos: el hilo de emulación y el hilo GS.
+- Con 4 núcleos o más no cambia nada.
+- Con 2 núcleos la media apenas baja, pero el P99 sube a ≈26 ms: los dos hilos calientes comparten los núcleos con el controlador y el sistema.
+- La colocación de D-F7-8 (un procesador lógico por núcleo, CPU Sets) sigue siendo correcta con afinidad reducida: los conjuntos se cruzan con la máscara.
+- La Ally X (Z1 Extreme, 8C16T) no queda limitada por el número de núcleos. Lo que decide es el reloj por núcleo con su TDP y la iGPU RDNA3, y eso solo se mide en el aparato.
+
+**Kit de pruebas físicas** (`kits/ally/`, `tools/make_ally_kit.py` → `build/kit_ally.zip`, `tools/kit_report.py`):
+- `medir.cmd -Iso <imagen> -Label <perfil>` ejecuta `t4native.exe` en tres rutas fijas con entrada guionizada y ventana:
+  - 480p sin limitador;
+  - 480p con pacer y audio;
+  - PAL50 con pacer y audio.
+- Guarda solo tiempos, contadores y el registro: `results_<perfil>.zip`, ≈150 KB, sin imágenes, sonido ni datos del juego. La tarjeta de memoria de cada ejecución se borra.
+- El ELF se lee de la imagen del usuario (montada en solo lectura y desmontada después) y se verifica por SHA-256. El kit no incluye nada del disco.
+- El kit es privado: `t4native.exe` lleva el código traducido. No se publica.
+- `kit_report.py` comprueba la simulación (fotogramas y ciclos EE exactos frente a las referencias Vulkan) y resume la pelea, el ritmo y el audio.
+- **Prueba de extremo a extremo en el banco:**
+  - simulación MATCH en las 3 rutas;
+  - 480p con pacer: 59,8 fps, 0 subdesbordamientos;
+  - PAL50: 50,0 fps, 0 intervalos tardíos.
+  - Se corrigió un fallo del script: los corchetes de una ruta se interpretaban como comodines; ahora usa `-LiteralPath` en todas partes.
+
+**Pendiente (usuario):** ejecutar el kit en la Ally X con cada perfil de energía (por ejemplo 13, 17, 25 y 30 W Turbo, enchufada y con batería) y devolver los `results_*.zip`.

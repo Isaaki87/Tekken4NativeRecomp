@@ -31,6 +31,7 @@ Antes de empezar:
    - Siguiente candidato VU1: las escrituras de `r.vf` (memoria) que acompañan a cada copia local `nX`. `mem` es `uint8_t*`, así que Clang no las elimina. Propuesta: guardar los VF en locales y escribirlos en `r` solo en las salidas, XGKICK y llamadas. El perfil por instrucción (`annot.py` del scratchpad: mapa + `llvm-objdump`) no las señala como dominantes.
    - HECHO (D-F7-12, parche 0010): escrituras parciales de registros VU1 como mezclas de 16 bytes. Elimina los bloqueos de reenvío de escrituras; exacto. 480p sin limitador: 62,6 → 64,4 fps.
    - HECHO (D-F7-13, parche 0011): `vfix` con `MINPS` en lugar del mínimo entero emulado. Exacto (2^32 entradas). Trabajo −0,4 ms en 480p y −0,5 ms en PAL50.
+   - F7.7 (D-F7-15): proxies de núcleos hechos. Kit `build/kit_ally.zip` (se reconstruye con `tools/make_ally_kit.py`); resultados con `tools/kit_report.py results_*.zip`. **Esperando al usuario:** ejecutarlo en la Ally X por perfil de energía.
    - HECHO, F7.8 (D-F7-14): audio con hilo GS, control dinámico de velocidad (0 subdesbordamientos) y audio activo por defecto. Falta la escucha física del usuario.
    - HECHO, F7.6 (D-F7-11): métricas de estabilidad, `latency_ms`, `T4_DELAY_TEST` y pruebas del pacer (0 ráfagas).
      - 480p con pacer: 59,1 fps, trabajo P50 16,8 ms; todavía no son 60 estables.

@@ -1,0 +1,30 @@
+Kit de pruebas físicas F7.7 (ROG Ally X u otro equipo modesto)
+================================================================
+
+Kit privado: t4native.exe lleva el código traducido del juego. No lo compartas ni lo publiques.
+El kit no incluye nada del disco. El ejecutable del juego se lee de tu propia imagen de Tekken 4
+(SCES-50878): se monta solo en lectura, se desmonta al terminar y se comprueba su hash.
+
+Requisitos
+- Windows 10/11 con el controlador de gráficos al día (Vulkan).
+- Tu imagen "Tekken 4.iso".
+- Unos 3 minutos por perfil de energía.
+
+Cómo medir
+1. Descomprime kit_ally.zip en una carpeta (por ejemplo, el escritorio).
+2. Elige el perfil de energía en Armoury Crate (por ejemplo, Turbo 30 W) y, a ser posible, enchufa el cargador.
+   Cierra los demás programas.
+3. Abre una consola (cmd) en la carpeta kit_ally y ejecuta, con tu ruta y una etiqueta para el perfil:
+     medir.cmd -Iso "D:\juegos\Tekken 4.iso" -Label turbo30
+   Se abren tres ventanas seguidas, una detrás de otra. No toques nada: el juego va solo.
+   - 480p_libre: modo 480p sin limitador (cuánto margen hay).
+   - 480p_ritmo: 480p a 60 Hz con audio.
+   - pal50_ritmo: PAL 50 Hz con audio.
+4. Repite con los demás perfiles y una etiqueta distinta cada vez, por ejemplo:
+     medir.cmd -Iso "D:\juegos\Tekken 4.iso" -Label rendimiento17
+     medir.cmd -Iso "D:\juegos\Tekken 4.iso" -Label silencio13
+   Si quieres probar con batería, usa una etiqueta como turbo30_bateria.
+5. Trae los ficheros results_<etiqueta>.zip. Solo contienen tiempos y contadores: ni imágenes, ni sonido,
+   ni datos del juego.
+
+Opcional: escucha el audio de 480p_ritmo y anota si oyes cortes o algún cambio de tono.
