@@ -30,6 +30,7 @@ Antes de empezar:
      - Certificación: 12 referencias MATCH, 44,6 M llamadas comprobadas, 0 divergencias, control negativo detectado.
    - Siguiente candidato VU1: las escrituras de `r.vf` (memoria) que acompañan a cada copia local `nX`. `mem` es `uint8_t*`, así que Clang no las elimina. Propuesta: guardar los VF en locales y escribirlos en `r` solo en las salidas, XGKICK y llamadas. El perfil por instrucción (`annot.py` del scratchpad: mapa + `llvm-objdump`) no las señala como dominantes.
    - HECHO (D-F7-12, parche 0010): escrituras parciales de registros VU1 como mezclas de 16 bytes. Elimina los bloqueos de reenvío de escrituras; exacto. 480p sin limitador: 62,6 → 64,4 fps.
+   - HECHO (D-F7-13, parche 0011): `vfix` con `MINPS` en lugar del mínimo entero emulado. Exacto (2^32 entradas). Trabajo −0,4 ms en 480p y −0,5 ms en PAL50.
    - HECHO, F7.6 (D-F7-11): métricas de estabilidad, `latency_ms`, `T4_DELAY_TEST` y pruebas del pacer (0 ráfagas).
      - 480p con pacer: 59,1 fps, trabajo P50 16,8 ms; todavía no son 60 estables.
      - PAL50: tiempo real.

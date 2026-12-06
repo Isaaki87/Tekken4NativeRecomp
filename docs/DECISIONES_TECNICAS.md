@@ -811,3 +811,33 @@ Se escriben los mismos carriles con los mismos valores. Fuera de la máscara se 
 - 480p gana 1,8 fps (+2,8 %); la peor ejecución nueva supera a la mejor anterior.
 - La VU1 baja un 7–9 % en las dos rutas.
 - En PAL50 los fps quedan dentro del ruido: ese modo ya va de sobra a tiempo real.
+
+### D-F7-13. F7.4: `vfix` con una comparación de coma flotante (parche 0011) [V]
+**Problema.** `vfix` convierte un float de PS2 en uno del host: recorta |x| al mayor valor finito y lleva los desnormales a un cero con signo. Se aplica a cada resultado aritmético de la VU y a cada recarga de registro, entre 50 y 60 veces por programa caliente.
+- El recorte era un mínimo entero, `__builtin_elementwise_min` sobre `v4i`.
+- SSE2, el objetivo base, no tiene `PMINSD`, así que Clang lo emula con `pcmpgtd/pand/pandn/por`. Son los códigos más frecuentes de los programas VU1 calientes (muestreador, pelea 480p).
+
+**Cambio** (`vu_ops.hpp`):
+- `clamped = a < top ? a : top` sobre `v4f`, con `a = |x|` y `top = 0x7F7FFFFF`.
+- Para patrones no negativos el orden de coma flotante coincide con el entero. Un infinito o un NaN no cumple `a < top` y da `top`, igual que el mínimo entero.
+- En x86 es una sola `MINPS`, cuya definición es justo esa selección: 4 → 1722 en el binario.
+- Portable: extensiones vectoriales de Clang, sin intrínsecos.
+- Afecta a la VU1 AOT y al intérprete. El AOT generado no cambia (lock igual).
+
+**Certificación:**
+- `tests/vu_vfix_test.cpp`, exhaustivo: las 2^32 entradas frente a la definición entera, con MXCSR por defecto y con DAZ+FTZ, en los 4 modos de redondeo. 0 diferencias.
+- Control negativo (comparación invertida, que deja pasar NaN): 16 777 214 diferencias detectadas.
+- `PS2_VU_CHECK=1`: 5 referencias software MATCH y 7 Vulkan MATCH (`combat_full` incluida, diferencia de color 0, `practice` 4 como siempre). 44,6 M llamadas, 0 divergencias.
+
+**A/B** (sin limitador, hilo GS, pelea, 3+3 intercalado, frente al binario con el parche 0010):
+
+| | anterior | parche 0011 |
+|---|---:|---:|
+| 480p fps | 66,61 / 66,00 / 62,73 (65,1) | 68,01 / 65,19 / 66,98 (66,7) |
+| 480p trabajo / VU1 (ms) | 15,37 / 7,00 | 14,99 / 6,79 |
+| PAL50 fps | 85,59 / 80,49 / 82,00 (82,7) | 88,22 / 84,59 / 85,31 (86,0) |
+| PAL50 trabajo / VU1 (ms) | 12,10 / 4,62 | 11,63 / 4,51 |
+
+**Decisión: integrado.**
+- El trabajo baja 0,4–0,5 ms por fotograma; 5 de 6 pares favorables.
+- Esta ronda da más fps absolutos que la de D-F7-12 en el mismo binario. El ruido entre rondas es de ±2 fps, así que solo se comparan pares intercalados.

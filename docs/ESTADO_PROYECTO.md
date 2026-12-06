@@ -96,6 +96,7 @@
     - Auditoría de IronGS: hay una espera de GPU por VBlank, la de un objetivo CT16 sobrescrito. IN-539 resulta peor y se rechaza; IronGS no se toca.
     - GS en su propio hilo (parche 0008): exacto, con hash por fotograma y 7 referencias Vulkan MATCH. Activo por defecto desde F7.6 (D-F7-11): `gs_thread = 0` en `t4native.ini` o `T4_GS_THREAD=0` lo desactiva.
     - Escrituras de carriles de la VU1 AOT como mezclas de 16 bytes (parche 0010, D-F7-12): exactas (12 referencias, 0 divergencias). Pelea 480p sin limitador: 62,6 → 64,4 fps; VU1 −7 a −9 %.
+    - `vfix` con comparación de coma flotante (parche 0011, D-F7-13): exacto (prueba exhaustiva de 2^32 entradas y 12 referencias). Trabajo −0,4 a −0,5 ms por fotograma.
     - F7.6, con pacer: pelea 480p a 59,1 fps (trabajo P50 16,8 ms, todavía no estable); PAL50 a tiempo real (49,9 fps). Las pruebas del pacer con 20, 50 y 100 ms no producen ráfagas.
       - PAL50: 44 → 76 fps.
       - 480p: 35 → 58 fps.

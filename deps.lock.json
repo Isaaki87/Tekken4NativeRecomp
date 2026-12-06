@@ -58,6 +58,11 @@
           "file": "patches/ps2-web-recomp/0010-vu1-aot-vector-lane-writes.patch",
           "sha256": "7ecbbcb80634fd2b90671ba89f9d9fd6af441526f3a8f34250ac69fc082017c2",
           "why": "F7.4: vurecomp writes the lanes of a partial dest (MOVE, MR32, MFIR, MFP, RNEXT/RGET, LQ/SQ family, scalar-path upper results) as one 16-byte blend instead of 4-byte stores, which the following 16-byte load of the same register cannot forward (store-forwarding stalls in the hottest VU1 programs). Same lanes written, same values (docs/DECISIONES_TECNICAS.md D-F7-12)"
+        },
+        {
+          "file": "patches/ps2-web-recomp/0011-vu-vfix-float-clamp.patch",
+          "sha256": "fde443b754d1816be28b5c833f0c16789376c9c5642f45795b99bf14be658091",
+          "why": "F7.4: vfix (PS2 float to host float) clamps |x| with a float comparison instead of an integer minimum: same result for all 2^32 inputs under every MXCSR (tests/vu_vfix_test.cpp, exhaustive, with a negative control), a single MINPS on SSE2 instead of the four-instruction PMINSD emulation in every VU arithmetic result and register load (docs/DECISIONES_TECNICAS.md D-F7-13)"
         }
       ]
     },
