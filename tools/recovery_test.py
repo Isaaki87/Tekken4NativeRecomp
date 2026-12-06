@@ -71,7 +71,7 @@ def main():
         # F7.9: checked as a series (the pin plus every patch in order, built in a temporary index, must equal the
         # checkout), not patch by patch: later patches may touch the context of earlier ones (0012 on 0003), so a
         # single earlier patch no longer reverses on its own.
-        import json, subprocess
+        import json
         for dep in json.load(open(os.path.join(clone, 'deps.lock.json'), encoding='utf-8'))['git']:
             pats = dep.get('patches', [])
             if not pats:
