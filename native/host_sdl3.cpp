@@ -14,9 +14,10 @@
 // T4_STATS=file.json (timings and counters at exit), T4_SCALE=n (IronGS internal scale, default 1).
 //
 // F6 user configuration: t4native.ini next to the executable (created with defaults on the first interactive
-// run; T4_CONFIG=file or none). Keys video_mode (progressive|pal60|pal50|selector), fullscreen, vsync, audio,
-// volume, gamepad, gs_thread; environment overrides T4_VIDEO_MODE, T4_VSYNC, T4_AUDIO, T4_VOLUME, T4_GAMEPAD, T4_GS_THREAD. Headless runs
-// ignore the file.
+// run; T4_CONFIG=file or none). Keys language (F8: es|en|fr|de|it, the console language the game reads),
+// fullscreen, vsync, audio, volume, gamepad, gs_thread, and video_mode (diagnostics only, not in the file:
+// progressive by default |pal60|pal50|selector); environment overrides T4_LANGUAGE, T4_VIDEO_MODE, T4_VSYNC,
+// T4_AUDIO, T4_VOLUME, T4_GAMEPAD, T4_GS_THREAD. Headless runs ignore the file.
 //
 // The emulation runs on the main thread and, with IronGS, the GS on a second thread (F7.5/F7.6, default; both
 // modes certified by the reference runs); the host acts once per guest VBlank. Pacing follows the guest's own rate (50 Hz PAL, 60 Hz NTSC/480p as
@@ -29,6 +30,7 @@
 #include "irongs_observer.hpp"
 #include "sampler.hpp"
 #include "ps2/gs_observer.hpp"
+#include "ps2/memory.hpp"
 #include "ps2/system.hpp"
 #include "ps2/vu_ops.hpp"
 
@@ -54,8 +56,9 @@ enum Button : std::uint16_t {
     kTriangle = 1u << 12, kCircle = 1u << 13, kCross = 1u << 14, kSquare = 1u << 15,
 };
 
+// F8: both maps are the defaults; the configuration's key_<button> / pad_<button> entries replace them.
 struct KeyBinding { SDL_Scancode key; std::uint16_t button; };
-constexpr KeyBinding kKeys[] = {
+KeyBinding kKeys[] = {
     {SDL_SCANCODE_UP, kUp},        {SDL_SCANCODE_DOWN, kDown},     {SDL_SCANCODE_LEFT, kLeft},
     {SDL_SCANCODE_RIGHT, kRight},  {SDL_SCANCODE_Z, kCross},       {SDL_SCANCODE_X, kCircle},
     {SDL_SCANCODE_A, kSquare},     {SDL_SCANCODE_S, kTriangle},    {SDL_SCANCODE_Q, kL1},
@@ -64,7 +67,7 @@ constexpr KeyBinding kKeys[] = {
 };
 
 struct PadBinding { SDL_GamepadButton button; std::uint16_t mask; };
-constexpr PadBinding kPadButtons[] = {
+PadBinding kPadButtons[] = {
     {SDL_GAMEPAD_BUTTON_SOUTH, kCross},          {SDL_GAMEPAD_BUTTON_EAST, kCircle},
     {SDL_GAMEPAD_BUTTON_WEST, kSquare},          {SDL_GAMEPAD_BUTTON_NORTH, kTriangle},
     {SDL_GAMEPAD_BUTTON_LEFT_SHOULDER, kL1},     {SDL_GAMEPAD_BUTTON_RIGHT_SHOULDER, kR1},
@@ -111,10 +114,12 @@ struct Host {
     // F6.5 user configuration (t4native.ini; T4_* environment variables override it).
     std::string config_path;
     std::string video_mode = "progressive";  // progressive | pal60 | pal50 | selector
+    bool video_mode_env = false;             // T4_VIDEO_MODE given (then it applies to scripted runs too)
     bool vsync = false;                      // false: mailbox (never waits for the monitor), true: fifo
     int volume = 100;                        // master volume, percent
     std::string gamepad;                     // empty/auto: any; else a substring of the gamepad's name for port 1
-    // F6.1: the game's own video-mode selector driven by scripted presses; checked once they are over.
+    // F8: the game's own video-mode selector given its answer (see choose_video_mode); checked afterwards.
+    int auto_choice = -1;                    // the selector's choice code to give (-1: none or already given)
     std::uint32_t auto_crt_mode = 0;         // the SetGsCrt mode the selection must reach (0: no auto selection)
     std::uint64_t auto_check_frame = 0;
     // F6.3 pacing measurements
@@ -164,8 +169,9 @@ bool env_on(const char *name, bool fallback) {
 // Headless runs (the reference tools) never read it, so the user's choices cannot change a certified run.
 constexpr const char *kConfigTemplate =
     "# Tekken 4 Native Recomp - user configuration (T4_* environment variables override these values)\n"
-    "# video_mode: progressive (480p 60 Hz, default) | pal60 | pal50 | selector (the game's own menu)\n"
-    "video_mode = progressive\n"
+    "# The game always starts in its progressive mode (480p, 60 Hz).\n"
+    "# language: es | en | fr | de | it (the console language the game reads at start)\n"
+    "language = en\n"
     "# fullscreen: 0 window, 1 fullscreen (F11 toggles while playing)\n"
     "fullscreen = 0\n"
     "# vsync: 0 = present without waiting for the monitor (mailbox), 1 = wait for it (fifo)\n"
@@ -177,7 +183,13 @@ constexpr const char *kConfigTemplate =
     "# volume: master volume 0-100\n"
     "volume = 100\n"
     "# gamepad: auto, or part of the gamepad's name to use it for player 1\n"
-    "gamepad = auto\n";
+    "gamepad = auto\n"
+    "# Keyboard (player 1): key_<button> = SDL key name; gamepads: pad_<button> = SDL gamepad button\n"
+    "# (a = bottom, b = right, x = left, y = top, leftshoulder, rightshoulder, leftstick, rightstick, back, start, dpup, ...).\n"
+    "# Buttons: cross circle square triangle l1 r1 l2 r2 l3 r3 start select up down left right. Defaults:\n"
+    "# key_up = Up, key_down = Down, key_left = Left, key_right = Right, key_cross = Z, key_circle = X,\n"
+    "# key_square = A, key_triangle = S, key_l1 = Q, key_r1 = W, key_l2 = 1, key_r2 = 2, key_start = Return,\n"
+    "# key_select = Backspace; pad_cross = a, pad_circle = b, pad_square = x, pad_triangle = y.\n";
 
 std::string trim(std::string s) {
     const auto first = s.find_first_not_of(" \t\r\n");
@@ -211,6 +223,64 @@ bool read_config(const std::string &path, std::vector<std::pair<std::string, std
 
 bool flag_value(const std::string &v) { return v == "1" || v == "on" || v == "true" || v == "yes"; }
 
+// F8: the game takes its language from the console's (GetOsdConfigParam, ConfigParam.language); the PAL disc
+// holds English, French, German, Italian and Spanish text. Codes as the console's: 1 en, 2 fr, 3 es, 4 de, 5 it.
+struct Language { const char *name; int code; };
+constexpr Language kLanguages[] = {{"en", 1}, {"fr", 2}, {"es", 3}, {"de", 4}, {"it", 5}};
+
+// F8: button names of the configuration (key_<name> = SDL key name, pad_<name> = SDL gamepad button name).
+struct ButtonName { const char *name; std::uint16_t mask; };
+constexpr ButtonName kButtonNames[] = {
+    {"cross", kCross}, {"circle", kCircle}, {"square", kSquare}, {"triangle", kTriangle}, {"l1", kL1}, {"r1", kR1},
+    {"l2", kL2}, {"r2", kR2}, {"l3", kL3}, {"r3", kR3}, {"start", kStart}, {"select", kSelect},
+    {"up", kUp}, {"down", kDown}, {"left", kLeft}, {"right", kRight},
+};
+
+std::vector<std::pair<std::uint16_t, std::string>> g_key_names;  // key_<button> entries, resolved after SDL_Init
+
+void resolve_key_bindings() {
+    for (const auto &[mask, name] : g_key_names) {
+        const SDL_Keycode key = SDL_GetKeyFromName(name.c_str());
+        SDL_Scancode sc = key == SDLK_UNKNOWN ? SDL_SCANCODE_UNKNOWN : SDL_GetScancodeFromKey(key, nullptr);
+        if (sc == SDL_SCANCODE_UNKNOWN) sc = SDL_GetScancodeFromName(name.c_str());
+        if (sc == SDL_SCANCODE_UNKNOWN || sc == SDL_SCANCODE_ESCAPE || sc == SDL_SCANCODE_F11) {
+            std::fprintf(stderr, "[host] configuration: key \"%s\" not usable; default kept\n", name.c_str());
+            continue;
+        }
+        for (KeyBinding &b : kKeys)
+            if (b.button == mask) b.key = sc;
+    }
+}
+
+// key_<button> / pad_<button>: true if the key was one of them (applied or reported).
+bool set_binding(const std::string &key, const std::string &value) {
+    const bool keyboard = key.rfind("key_", 0) == 0, pad = key.rfind("pad_", 0) == 0;
+    if (!keyboard && !pad) return false;
+    std::uint16_t mask = 0;
+    for (const ButtonName &b : kButtonNames)
+        if (key.compare(4, std::string::npos, b.name) == 0) mask = b.mask;
+    bool done = false;
+    if (keyboard && mask) {
+        // Resolved once SDL runs (resolve_key_bindings): a key name means the key that bears it in the user's layout.
+        if (!value.empty()) g_key_names.emplace_back(mask, value), done = true;
+    } else if (pad && mask) {
+        const SDL_GamepadButton gb = SDL_GetGamepadButtonFromString(value.c_str());
+        for (PadBinding &b : kPadButtons)
+            if (gb != SDL_GAMEPAD_BUTTON_INVALID && b.mask == mask) b.button = gb, done = true;
+    }
+    if (!done) std::fprintf(stderr, "[host] configuration: %s = %s not understood; default kept\n", key.c_str(), value.c_str());
+    return true;
+}
+
+void set_language(const std::string &value) {
+    for (const Language &l : kLanguages)
+        if (value == l.name) {
+            ps2::g_options.osd_language = l.code;
+            return;
+        }
+    std::fprintf(stderr, "[host] language \"%s\" unknown (es, en, fr, de, it): the previous one is kept\n", value.c_str());
+}
+
 void load_config(bool &fullscreen) {
     const char *env = std::getenv("T4_CONFIG");
     if (env && std::strcmp(env, "none") == 0) return;
@@ -224,55 +294,89 @@ void load_config(bool &fullscreen) {
     }
     for (const auto &[key, value] : values) {
         if (key == "video_mode") g.video_mode = value;
+        else if (key == "language") set_language(value);
         else if (key == "fullscreen") fullscreen = fullscreen || flag_value(value);
         else if (key == "vsync") g.vsync = flag_value(value);
         else if (key == "gs_thread") g.gs_thread = flag_value(value);
         else if (key == "audio") g.audio = flag_value(value);
         else if (key == "volume") g.volume = std::atoi(value.c_str());
         else if (key == "gamepad") g.gamepad = value == "auto" ? std::string() : value;
+        else if (set_binding(key, value)) {}
         else std::fprintf(stderr, "[host] configuration: unknown key \"%s\" ignored\n", key.c_str());
     }
 }
 
-// ---- F6.1 video mode --------------------------------------------------------------------------------------
-// Tekken 4 (PAL) asks for the video mode at every boot, before any memory card access: its selector
-// (frame 100 from boot) offers PAL 50 Hz, PAL 60 Hz and Progressive Scan, and 60 Hz modes ask "Start
-// game?" with No highlighted. The port drives that original selector with the presses a player would
-// make (the game then calls SetGsCrt itself: 1/0x3/1 PAL50, 1/0x2/1 PAL60, 0/0x50/1 480p); nothing in
-// the game or the runtime is forced. Only an interactive session without scripted presses does this.
-struct ModeSequence { const char *name; std::uint32_t crt_mode; const char *presses[5]; };
-constexpr ModeSequence kModes[] = {
-    {"progressive", 0x50, {"100:down", "125:down", "150:cross", "250:left", "300:cross"}},
-    {"pal60", 0x02, {"120:down", "150:cross", "250:left", "300:cross", nullptr}},
-    {"pal50", 0x03, {"150:cross", nullptr, nullptr, nullptr, nullptr}},
-};
+// ---- F6.1/F8 video mode -----------------------------------------------------------------------------------
+// Tekken 4 (PAL) asks for the video mode at every boot, before any memory card access. Its selector is a
+// static object at 0x003716A0 run by a state table at 0x00310AF8 (boot phase 2 starts it). State 3 waits
+// for the player on the mode page (cursor items PAL 50 Hz, PAL 60 Hz, Progressive); picking an item sets
+// state 9 with the choice in byte +2 (0 PAL60, 1 PAL50, 2 480p) and the next state in byte +1. State 9 hides
+// the page and calls the game's own setter (0x001EDA58 / 0x001EDA90 / 0x001EDAC0: display request 1|2 / 4 / 6,
+// whence SetGsCrt 1/0x2/1, 1/0x3/1, 0/0x50/1), waits 40 frames, and the 60 Hz modes then ask "Start game?"
+// (state 4/5) whose Yes leads to state 8: the game stores the choice and ends the selector.
+// F8: the port no longer presses buttons. On the first VBlank (an EE-timeline event, deterministic) at which
+// the selector waits in state 3 on its mode page, it gives the selector the answer a player gives (choice,
+// next state 8 = the confirmed end), and everything after that, display setting included, is the game's own
+// code. Nothing is done if the selector or its state table is not the one described (another build).
+struct VideoMode { const char *name; int choice; std::uint32_t crt_mode; };
+constexpr VideoMode kModes[] = {{"progressive", 2, 0x50}, {"pal60", 0, 0x02}, {"pal50", 1, 0x03}};
+constexpr std::uint32_t kSelector = 0x003716A0, kSelectorStates = 0x00310AF8;
 
 void plan_video_mode() {
     if (g.video_mode == "selector") return;
-    const ModeSequence *mode = nullptr;
-    for (const ModeSequence &m : kModes)
+    const VideoMode *mode = nullptr;
+    for (const VideoMode &m : kModes)
         if (g.video_mode == m.name) mode = &m;
     if (!mode) {
         std::fprintf(stderr, "[host] video_mode \"%s\" unknown (progressive, pal60, pal50, selector): the game's selector is shown\n",
                      g.video_mode.c_str());
         return;
     }
-    if (!ps2::g_options.presses.empty() || !ps2::g_options.axis_presses.empty() || g.headless || !g.input_test.empty()) {
+    // Scripted presses (lab scripts that answer the selector themselves) leave it alone unless T4_VIDEO_MODE asks.
+    const bool scripted = !ps2::g_options.presses.empty() || !ps2::g_options.axis_presses.empty();
+    if ((scripted && !g.video_mode_env) || g.headless || !g.input_test.empty()) {
         std::fprintf(stderr, "[host] video mode left to the script/snapshot (scripted presses, headless run or loaded state)\n");
         return;
     }
-    for (const char *spec : mode->presses) {
-        ps2::Press p{};
-        if (spec && ps2::parse_press(spec, p)) ps2::g_options.presses.push_back(p);
-    }
+    g.auto_choice = mode->choice;
     g.auto_crt_mode = mode->crt_mode;
-    for (const ps2::Press &p : ps2::g_options.presses) g.auto_check_frame = std::max<std::uint64_t>(g.auto_check_frame, p.frame + p.frames);
-    g.auto_check_frame += 60;
-    std::fprintf(stderr, "[host] video mode %s: the game's selector is answered for you (live input from frame %llu)\n", mode->name,
-                 static_cast<unsigned long long>(g.auto_check_frame - 60));
+    g.auto_check_frame = UINT64_MAX;  // set when the choice is given
+}
+
+// Runs at every VBlank until the choice is given or the selector is gone (a player answered it first).
+void choose_video_mode() {
+    if (g.auto_choice < 0) return;
+    const std::uint64_t frame = ps2::frame_count();
+    // The selector's states 3, 8 and 9 must be the handlers described above (this build of the game).
+    const bool known = ps2::ld32(kSelectorStates + 3 * 4) == 0x001EDCF8u && ps2::ld32(kSelectorStates + 8 * 4) == 0x001EDF40u &&
+                       ps2::ld32(kSelectorStates + 9 * 4) == 0x001EDB08u;
+    if (!known) {
+        std::fprintf(stderr, "[host] WARNING: video mode selector not recognised (another build?): the game's selector is yours\n");
+        g.auto_choice = -1;
+        g.auto_crt_mode = 0;
+        return;
+    }
+    const std::uint8_t state = ps2::ld8(kSelector);
+    const std::uint32_t page = ps2::ld32(kSelector + 8);  // the selector's menu: shown page (4 = video modes)
+    if (state != 3 || page != 4) {
+        if (frame > 1200) {  // 20+ s without the selector waiting: give up, never act late
+            std::fprintf(stderr, "[host] WARNING: the video mode selector never waited for a choice: it is yours\n");
+            g.auto_choice = -1;
+            g.auto_crt_mode = 0;
+        }
+        return;
+    }
+    ps2::st8(kSelector + 2, static_cast<std::uint8_t>(g.auto_choice));
+    ps2::st8(kSelector + 1, 8);
+    ps2::st8(kSelector, 9);
+    std::fprintf(stderr, "[host] video mode %s chosen in the game's selector at frame %llu\n", g.video_mode.c_str(),
+                 static_cast<unsigned long long>(frame));
+    g.auto_choice = -1;
+    g.auto_check_frame = frame + 90;
 }
 
 void check_video_mode() {
+    choose_video_mode();
     if (!g.auto_crt_mode || ps2::frame_count() < g.auto_check_frame) return;
     const std::uint32_t mode = g.auto_crt_mode;
     g.auto_crt_mode = 0;
@@ -682,7 +786,28 @@ void write_stats(int result) {
 
 }
 
+// F8: T4_LIST_GAMEPADS=file writes the connected gamepads (one name per line, UTF-8) and ends the process
+// before anything of the game is loaded; the launcher uses it to show and pick gamepads.
+[[noreturn]] void list_gamepads(const char *path) {
+    int result = 1;
+    if (SDL_Init(SDL_INIT_GAMEPAD)) {
+        SDL_Delay(300);  // let the drivers report the pads already plugged in
+        int count = 0;
+        SDL_JoystickID *ids = SDL_GetGamepads(&count);
+        if (std::FILE *f = std::fopen(path, "wb")) {
+            for (int i = 0; i < count; ++i)
+                if (const char *name = SDL_GetGamepadNameForID(ids[i])) std::fprintf(f, "%s\n", name);
+            std::fclose(f);
+            result = 0;
+        }
+        SDL_free(ids);
+        SDL_Quit();
+    }
+    std::exit(result);
+}
+
 bool open_window(bool fullscreen) {
+    if (const char *v = std::getenv("T4_LIST_GAMEPADS"); v && *v) list_gamepads(v);
     g.fullscreen = fullscreen;
     const char *backend = std::getenv("T4_GS");
     if (!backend || !*backend || std::strcmp(backend, "irongs") == 0) g.backend = Backend::irongs;
@@ -717,7 +842,8 @@ bool open_window(bool fullscreen) {
         std::sort(g.emu_delays.begin(), g.emu_delays.end());
         std::sort(g.gs_delays.begin(), g.gs_delays.end());
     }
-    if (const char *v = std::getenv("T4_VIDEO_MODE"); v && *v) g.video_mode = v;
+    if (const char *v = std::getenv("T4_VIDEO_MODE"); v && *v) g.video_mode = v, g.video_mode_env = true;
+    if (const char *v = std::getenv("T4_LANGUAGE"); v && *v) set_language(v);
     if (const char *v = std::getenv("T4_VOLUME"); v && *v) g.volume = std::atoi(v);
     if (const char *v = std::getenv("T4_GAMEPAD"); v && *v) g.gamepad = std::strcmp(v, "auto") == 0 ? std::string() : v;
     g.volume = std::clamp(g.volume, 0, 100);
@@ -745,6 +871,7 @@ bool open_window(bool fullscreen) {
         std::fprintf(stderr, "[host] SDL_Init: %s\n", SDL_GetError());
         return false;
     }
+    resolve_key_bindings();
     if (!g.headless) {
         g.window = SDL_CreateWindow("Tekken 4 Native Recomp", 1280, 960, SDL_WINDOW_RESIZABLE | SDL_WINDOW_HIGH_PIXEL_DENSITY |
                                                                          (fullscreen ? SDL_WINDOW_FULLSCREEN : 0));
@@ -758,10 +885,10 @@ bool open_window(bool fullscreen) {
 }
 
 int run_window(const std::function<int()> &emulate) {
-    std::fprintf(stderr, "[host] backend %s, %s, pacing %s, input %s, audio %s (volume %d %%), video mode %s, vsync %s, config %s\n",
+    std::fprintf(stderr, "[host] backend %s, %s, pacing %s, input %s, audio %s (volume %d %%), video mode %s, language %d, vsync %s, config %s\n",
                  g.backend == Backend::irongs ? "irongs" : g.backend == Backend::both ? "both" : "software",
                  g.headless ? "headless" : g.fullscreen ? "fullscreen" : "windowed", g.pace ? "guest rate" : "off",
-                 g.input ? "on" : "off", g.audio ? "on" : "off", g.volume, g.headless ? "-" : g.video_mode.c_str(), g.vsync ? "on" : "off",
+                 g.input ? "on" : "off", g.audio ? "on" : "off", g.volume, g.headless ? "-" : g.video_mode.c_str(), ps2::g_options.osd_language, g.vsync ? "on" : "off",
                  g.config_path.empty() ? "none" : g.config_path.c_str());
     if (g.backend != Backend::software) {
         // IronGS reads its present mode from the process environment (SDL_setenv only changes SDL's copy).

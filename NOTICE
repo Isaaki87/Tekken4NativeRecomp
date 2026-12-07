@@ -17,7 +17,12 @@ Components (pinned in deps.lock.json; fetched, not vendored)
   Any binary that includes the runtime must reproduce both notices.
 - Khronos Vulkan-Headers (vulkan-sdk-1.4.363.0): Apache-2.0 OR MIT. Build only.
 - glslang 16.7.0 (release binaries): BSD-3/BSD-2/MIT/Apache-2.0; build tool, not linked.
-- SDL3 (planned, release-3.4.22): Zlib.
+- SDL3 (libsdl-org/SDL @ 4efb4a0d): Zlib. Linked statically into t4native (window, input, audio).
+
+Launcher (launcher/, F8): own code, Apache-2.0. Its architecture (in-box .NET Framework compiler, atomic
+JSON settings, bounded ISO9660 check, engine output to log files) follows the launcher of Tekken Tag
+Native Recomp (MIT part); no code of that project's GPL-3.0 RecompLauncher integration is used. The icon
+(launcher/t4.ico) is drawn by tools/make_icon.py from geometric shapes: no font, image or game asset.
 
 PCSX2 is used only as an external reference (pictures), never as code. No GPL code is part of this
 project.

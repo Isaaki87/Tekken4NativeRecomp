@@ -68,6 +68,9 @@ target_link_libraries(t4native PRIVATE ps2game ps2runtime coregs SDL3::SDL3-stat
 target_compile_options(t4native PRIVATE -Wall -Wextra)
 if(WIN32)
     target_link_libraries(t4native PRIVATE winmm)
+    # F8: icon, manifest and version information (native/t4native.rc)
+    # (a .manifest source is given by CMake to the linker, which embeds it)
+    target_sources(t4native PRIVATE t4native.rc t4native.manifest)
     # F7: linker map (function addresses) for tools/sample_report.py; no change to the code
     target_link_options(t4native PRIVATE "LINKER:/MAP:${CMAKE_BINARY_DIR}/t4native.map")
 endif()

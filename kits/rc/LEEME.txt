@@ -1,0 +1,48 @@
+TEKKEN 4 NATIVE RECOMP — versión candidata v0.1.0 (paquete de validación PRIVADO)
+===================================================================================
+
+Este paquete es solo para tus propios equipos y no se puede distribuir: el motor (engine\t4native.exe)
+contiene código traducido del ejecutable del juego. No incluye ni descarga ningún dato del juego.
+
+Requisitos probados
+- Windows 10 1903 o posterior (probado en Windows 11), 64 bits.
+- GPU con Vulkan 1.2 o superior y su controlador actual.
+- .NET Framework 4.8 (incluido en Windows 10 y 11) para el launcher.
+- Tu propia imagen ISO 1:1 del disco Tekken 4 PAL (SCES-50878, v1.00, «Es,Fr,De,En,It»):
+  4 476 272 640 bytes, SHA-256 826121dc…3376f3e6a.
+- Equipos probados: PC Ryzen 7 5700X3D + RTX 4080 SUPER, 32 GB; ROG Ally X (ver limitaciones).
+  No se afirman otros requisitos mínimos.
+
+Uso
+1. Extrae el ZIP completo en una carpeta (vale con espacios, corchetes o acentos).
+2. Abre Tekken4Launcher.exe.
+3. «Elegir ISO…» y selecciona la imagen. La primera vez se verifica la integridad (unos segundos) y se prepara
+   el juego; las siguientes veces es inmediato. Si cambias de sitio la ISO, vuelve a elegirla.
+4. Elige el idioma (español, inglés, francés, alemán o italiano). Cambia el launcher al momento y el juego
+   (menús, textos y subtítulos) al pulsar JUGAR.
+5. Pulsa JUGAR. El juego arranca siempre en su modo progresivo (480p a 60 Hz, imagen 4:3), sin selector.
+   En el juego: F11 alterna ventana y pantalla completa; Esc cierra el juego.
+
+Controles
+- Mandos: detección automática; el primero es el jugador 1 (se puede elegir en «Controles») y otro mando es el
+  jugador 2. Se pueden conectar y desconectar durante el juego. Los botones se pueden reasignar.
+- Teclado (jugador 1), por defecto: flechas = cruceta, Z = Equis, X = Círculo, A = Cuadrado, S = Triángulo,
+  Q = L1, W = R1, 1 = L2, 2 = R2, Intro = Start, Retroceso = Select; stick izquierdo I/J/K/L. Reasignable.
+
+Datos y partidas
+- Ajustes, tarjeta de memoria (cards\Card1.ps2), copias automáticas de la tarjeta (las 5 últimas, antes de cada
+  partida) y registros: %LOCALAPPDATA%\Tekken4NativeRecomp. Se conservan al actualizar a otra versión.
+- Modo portátil: crea un archivo vacío portable.txt junto a Tekken4Launcher.exe; los datos irán a la carpeta «user».
+- Para guardar: Options → Memory Card (PS2) → Save Data (o activa Auto Save). La primera vez el juego ofrece
+  formatear la tarjeta nueva: acepta. Con datos guardados el juego los lee al arrancar.
+
+Limitaciones conocidas
+- ROG Ally X: 480p a 60 Hz estable solo con el cargador conectado. Con batería baja de 60 (Turbo ≈57 fps;
+  13 W ≈52 fps, medido en la fase F7.7B).
+- PAL 50 Hz y PAL 60 Hz quedan solo para diagnóstico interno; no aparecen en el launcher.
+- Imagen 4:3 a resolución nativa x1; sin panorámico ni escalado avanzado en esta versión.
+- Los textos del launcher en francés, alemán e italiano no han sido revisados por hablantes nativos.
+
+Si algo falla
+- El launcher muestra el error y la ruta del registro. Los registros están en «Acerca de» → «Abrir carpeta de
+  registros» (launcher.log y engine-*.log). Adjúntalos al informar; no contienen datos del juego.

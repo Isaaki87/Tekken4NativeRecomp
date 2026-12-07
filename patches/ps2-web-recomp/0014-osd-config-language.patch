@@ -1,0 +1,42 @@
+--- a/host/main.cpp
++++ b/host/main.cpp
+@@ -27,7 +27,7 @@
+                  "              [--disc image.iso] [--memcard card.ps2] [--pal | --ntsc] [--trace-syscalls] [--trace-io] [--trace-threads]\n"
+                  "              [--trace-iop] [--trace-iop-hle] [--frames-dir dir] [--frame-every n]\n"
+                  "              [--press frame:button[+button][:frames]]... [--window] [--fullscreen]\n"
+-                 "              [--save-state frame:file] [--load-state file] [--widescreen] [--patches file]\n"
++                 "              [--save-state frame:file] [--load-state file] [--widescreen] [--osd-language n] [--patches file]\n"
+                  "with --load-state, the frames of --frames, --press, --axis and --save-state count on from the snapshot's\n");
+     return 2;
+ }
+@@ -79,6 +79,7 @@
+         else if (a == "--misses" && i + 1 < argc) ps2::g_options.misses_path = argv[++i];
+         else if (a == "--trace-syscalls") ps2::g_options.trace_syscalls = true;
+         else if (a == "--widescreen") ps2::g_options.widescreen = true;
++        else if (a == "--osd-language" && i + 1 < argc) ps2::g_options.osd_language = std::atoi(argv[++i]);
+         else if (a == "--patches" && i + 1 < argc) {
+             if (!ps2::load_patches(argv[++i])) return usage();
+         }
+--- a/runtime/include/ps2/system.hpp
++++ b/runtime/include/ps2/system.hpp
+@@ -42,6 +42,10 @@
+     bool trace_threads = false;
+     bool pal = true;
+     bool widescreen = false;
++    // F8: the console's system language as GetOsdConfigParam reports it (ConfigParam.language, bits 16-20: 0 Japanese,
++    // 1 English, 2 French, 3 Spanish, 4 German, 5 Italian, 6 Dutch, 7 Portuguese), with ConfigParam.version 2. -1 keeps
++    // the previous value (all language bits 0), so references recorded before F8 are unchanged.
++    int osd_language = -1;
+     bool rate_forced = false;
+     std::uint64_t max_frames = 0;
+     std::string misses_path;
+--- a/runtime/src/kernel.cpp
++++ b/runtime/src/kernel.cpp
+@@ -398,6 +398,7 @@
+     g_in_handler = g_reschedule = false;
+     g_pending_alarms.clear();
+     g_osd_config = g_options.widescreen ? 2u << 1 : 0u;
++    if (g_options.osd_language >= 0) g_osd_config |= (2u << 13) | ((static_cast<std::uint32_t>(g_options.osd_language) & 0x1Fu) << 16);
+     std::memset(g_ram + kSyscallTable, 0, 0x400);
+ }
+ 

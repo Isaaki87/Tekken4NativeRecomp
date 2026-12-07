@@ -1,0 +1,30 @@
+# SPDX-License-Identifier: Apache-2.0
+# Checks that need no game data (CI never has the disc, the ELF or the translated code):
+#  - repository hygiene: no game data, build output or secrets tracked; SPDX lines; pinned patch hashes;
+#  - the pinned dependencies fetch and verify, and the whole patch series applies to the pinned runtime;
+#  - the launcher builds with warnings as errors and passes its self-test without an ISO.
+# The IronGS submodule is not checked out: none of these steps need it.
+name: ci
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Repository audit
+        run: python tools/repo_audit.py
+      - name: Pinned dependencies and patch series
+        run: python tools/fetch_deps.py
+      - name: Launcher build and self-test (no ISO)
+        run: python tools/build_launcher.py --self-test -

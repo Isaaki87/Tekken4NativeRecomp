@@ -73,6 +73,11 @@
           "file": "patches/ps2-web-recomp/0013-ee-timer-spin-fast-forward.patch",
           "sha256": "f83dd53f68f4f494d687b064a0f3d88af83895a4196a932856d5ddfac58ec424",
           "why": "F7.9 E1 (D-F7-18): the translator recognises a loop that only polls a word against a constant (lw; slti/sltiu; bne back) and calls hw::spin_wait_timer at its head, which, for a timer COUNT register only, takes off the budget in closed form the iterations that certainly read below the bound and go round again without a preemption point. Exact: same reads, cycles, exits and preemptions; Tekken 4 polls T0_COUNT ~70 000 times a frame (0x00196C98)."
+        },
+        {
+          "file": "patches/ps2-web-recomp/0014-osd-config-language.patch",
+          "sha256": "8958d2978f2786782267b8591da3048efc3945aba094c9bf6c2a3bd027ba0b05",
+          "why": "F8 (D-F8-1): --osd-language n / Options::osd_language puts the console system language in the ConfigParam word GetOsdConfigParam returns (language bits 16-20, version 2), as a console set to that language does; -1 (default) keeps the previous word, so earlier references are unchanged. Tekken 4 PAL takes its text language from it."
         }
       ]
     },

@@ -62,6 +62,9 @@ def main():
     a = ap.parse_args()
     L.start('run_diag')
     exe = L.path('build', 'runtime', ('ps2run' if a.gs == 'software' else 't4native') + ('.exe' if os.name == 'nt' else ''))
+    if a.gs != 'software' and os.environ.get('T4_DIAG_ENGINE'):
+        exe = os.path.abspath(os.environ['T4_DIAG_ENGINE'])  # F8: A/B against another engine build (e.g. a kit's)
+        L.log('engine override: %s' % exe)
     elf = L.path(L.load_json('games/tekken4/iso.lock.json')['boot_elf']['extract_to'])
     for p in (exe, elf, a.iso):
         if not os.path.isfile(p):
