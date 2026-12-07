@@ -78,6 +78,11 @@
           "file": "patches/ps2-web-recomp/0014-osd-config-language.patch",
           "sha256": "8958d2978f2786782267b8591da3048efc3945aba094c9bf6c2a3bd027ba0b05",
           "why": "F8 (D-F8-1): --osd-language n / Options::osd_language puts the console system language in the ConfigParam word GetOsdConfigParam returns (language bits 16-20, version 2), as a console set to that language does; -1 (default) keeps the previous word, so earlier references are unchanged. Tekken 4 PAL takes its text language from it."
+        },
+        {
+          "file": "patches/ps2-web-recomp/0015-spu2-one-shot-end-and-endx.patch",
+          "sha256": "1094a0899e41f535e59a7a3b8a4d5aa6bf65391d1b68d736d4fbdba4cc4de781",
+          "why": "F8 audio (D-F8-7): an ADPCM block's loop-end flag takes effect when the block has been played, as on the hardware: ENDX is set then and, without the repeat flag, the voice releases at level 0. The runtime muted one-shot samples when it decoded their last block one block ahead, so the voice went off before ENDX was ever set; Tekken 4's IOP sound driver waits for ENDX before reusing a voice, ran out of voices after ~37 key-ons and played no more hits or effects (music, on looping voices, was unaffected)."
         }
       ]
     },

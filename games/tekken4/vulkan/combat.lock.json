@@ -4,7 +4,7 @@
   "device": "NVIDIA GeForce RTX 4080 SUPER",
   "script": "games/tekken4/inputs/arcade_kazuya_stage1.txt",
   "frames": 2400,
-  "ee_cycles": 14155789385,
+  "ee_cycles": 14155789859,
   "frame_every": 100,
   "faults": {
     "unhandled_syscall": 0,

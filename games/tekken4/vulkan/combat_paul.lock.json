@@ -4,7 +4,7 @@
   "device": "NVIDIA GeForce RTX 4080 SUPER",
   "script": "games/tekken4/inputs/arcade_paul_attack.txt",
   "frames": 2400,
-  "ee_cycles": 14155790758,
+  "ee_cycles": 14155791056,
   "frame_every": 100,
   "faults": {
     "unhandled_syscall": 0,

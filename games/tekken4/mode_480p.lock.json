@@ -1,8 +1,8 @@
 {
-  "_comment": "Reference diagnostic run (tools/run_diag.py): hashes and counters only, no game output.",
+  "_comment": "Reference diagnostic run (tools/run_diag.py): hashes and counters only, no game output. F8 (D-F8-7): renewed after runtime patch 0015 (SPU2 one-shot end/ENDX): ee_cycles +4248, 0 of 24 frame hashes changed.",
   "script": "games/tekken4/inputs/mode_480p.txt",
   "frames": 2400,
-  "ee_cycles": 11955772068,
+  "ee_cycles": 11955776316,
   "frame_every": 100,
   "frame_sha256": {
     "frame_00100.ppm": "cdbb20b5531c193ad6f0222094564cc6cd57796379ffe1ee42fbe4e8349fa301",

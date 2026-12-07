@@ -1,8 +1,8 @@
 {
-  "_comment": "F4 combat reference (tools/run_diag.py --script games/tekken4/inputs/arcade_kazuya_stage1.txt --frames 2400 --frame-every 100): boot PAL50 -> Arcade -> Kazuya vs Marduk, Stage 1, fight running. Hashes and counters only, no game output.",
+  "_comment": "F4 combat reference (tools/run_diag.py --script games/tekken4/inputs/arcade_kazuya_stage1.txt --frames 2400 --frame-every 100): boot PAL50 -> Arcade -> Kazuya vs Marduk, Stage 1, fight running. Hashes and counters only, no game output. F8 (D-F8-7): renewed after runtime patch 0015 (SPU2 one-shot end/ENDX): ee_cycles +474, 0 of 24 frame hashes changed.",
   "script": "games/tekken4/inputs/arcade_kazuya_stage1.txt",
   "frames": 2400,
-  "ee_cycles": 14155789385,
+  "ee_cycles": 14155789859,
   "frame_every": 100,
   "frame_sha256": {
     "frame_00100.ppm": "cdbb20b5531c193ad6f0222094564cc6cd57796379ffe1ee42fbe4e8349fa301",
@@ -38,7 +38,8 @@
     "vu1_cmsar1_unimplemented": 0,
     "missing_code": 0,
     "iop_fault": 0,
-    "vif_unknown_command": 0
+    "vif_unknown_command": 0,
+    "ipu_bad_code": 0
   },
   "translation_misses": 0
 }

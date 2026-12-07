@@ -1123,3 +1123,40 @@ Mandato: preparar y certificar la candidata v0.1.0 desde `23b4bf0`, con las opti
 
 ### D-F8-6. Numeración de fases
 El mandato usó F8 para la candidata v0.1.0. Linux/Steam Deck (la F8 del plan original) y Android (F9 del plan) quedan como líneas candidatas sin número. El contenido de la F9 lo decide el usuario y **no está autorizada**. [P]
+
+### D-F8-7. Audio: los golpes y efectos se cortaban; fin de las muestras sin repetición y ENDX (parche 0015) [V]
+**Síntoma** (prueba física del usuario con la RC1): la música suena, pero no se oyen golpes ni efectos.
+
+**Defecto anterior a F8, no es una regresión.** El motor de F7.9 (kit `60ee2810`) y la RC1 de F8 dan el mismo patrón de key-on. La SPU2 no cambia desde el parche 0004 (F6). El volumen del juego está en su valor por defecto: Speaker Output Stereo, BGM Volume 10, SE Volume 10.
+
+**Causa raíz:**
+1. El runtime decodifica cada bloque ADPCM un bloque por adelantado.
+2. Cuando el bloque adelantado traía la marca de fin sin repetición (fin de una muestra *one-shot*), el runtime silenciaba la voz en ese momento (Release, ENVX = 0). Lo hacía antes de reproducir ese último bloque, así que la voz se apagaba sin pasar por el cambio de bloque, que es lo que pone ENDX.
+3. Por tanto, ENDX nunca se ponía para un efecto terminado. Con las muestras en bucle (la música), ENDX sí se ponía.
+4. El driver de sonido del IOP espera ENDX para reutilizar una voz. Sin él, cada voz se usaba una vez y quedaba perdida: 19 del núcleo 0 y 11 del núcleo 1 en la ruta Arcade.
+5. Los efectos siguientes se concentraban en las 3 o 4 voces que el driver aún consideraba libres, cortándose unos a otros.
+
+**Corrección:**
+- La marca de fin de un bloque tiene efecto cuando ese bloque *se ha reproducido*, como en el hardware (psx-spx, banderas ADPCM).
+- En ese momento se pone ENDX y, sin repetición, la voz pasa a Release con nivel 0.
+- No se añaden sonidos ni se cambian volúmenes, mezcla ni muestras.
+
+**Diagnósticos del parche, desactivados por defecto:**
+- `PS2_SPU2_LEGACY_END=1`: comportamiento anterior en el mismo binario. Su WAV es idéntico byte a byte al de la RC1.
+- `PS2_SPU2_VOICE_STATS=1`: por voz, key-ons, cortes, ENDX y energía.
+- `PS2_SPU2_KEYON_LOG=1`: key-ons con hora del IOP.
+
+**Resultados [V]:**
+- Ruta Arcade completa (`combat_full`, 230 s):
+  - los mismos 224 key-ons y las mismas 54 muestras pedidas;
+  - efectos cortados en combate: 53/200 (26,5 %) antes, 1/200 (0,5 %) después; en menús, 1/23 en ambos casos;
+  - las voces de música (núcleo 1, voces 16/17/20–23) tienen la misma energía antes y después.
+- Practice con J1 atacando durante 3 minutos (≈1 030 key-ons):
+  - cortes: 600 (58 %) antes, 35 (3 %) después;
+  - ENDX = key-ons sin cortar en cada voz;
+  - audio de efectos reproducido: 14,4 M → 30,6 M muestras.
+- Equivalencia:
+  - imagen idéntica en las rutas PAL50 y 480p (24/24 hashes de fotograma en `combat`, `combat_paul`, `practice` y `mode_480p`);
+  - `ee_cycles` cambia de +298 a +7 010 ciclos (< 0,0001 %): el EE espera de otra forma al driver del IOP;
+  - en `mode_pal60` (solo diagnóstico), un fotograma de desfase en una animación cambia desde el fotograma 1 200 las decisiones aleatorias de la CPU. La ruta es la misma (mismos menús, rival y escenario).
+- Referencias renovadas: 5 de software, 6 de Vulkan y `ee_cycles` de `combat_full`. Se comprobaron con una réplica independiente (los mismos hashes en dos ejecuciones).
