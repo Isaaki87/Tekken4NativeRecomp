@@ -21,7 +21,7 @@ using System.Threading;
 namespace T4Launcher {
 
 public static class Product {
-    public const string Version = "0.1.0-rc1";
+    public const string Version = "0.1.0-rc2";
     public const string Name = "Tekken 4 Native Recomp";
 }
 

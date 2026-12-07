@@ -8,7 +8,7 @@ The engine contains code translated from the game's executable: the package is f
 and must not be distributed (README "Rebuild" for the public route). No disc image, ELF, memory card, state,
 capture or other game data goes in: the tool refuses such files and checks the list again in the zip.
 
-  python tools/make_package.py [--version 0.1.0-rc1]"""
+  python tools/make_package.py [--version 0.1.0-rc2]"""
 import argparse, hashlib, json, os, shutil, sys, zipfile
 import t4lib as L
 
@@ -22,7 +22,7 @@ def sha(p):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument('--version', default='0.1.0-rc1')
+    ap.add_argument('--version', default='0.1.0-rc2')
     a = ap.parse_args()
     L.start('make_package')
     name = 'Tekken4NativeRecomp-v%s-win64-PRIVADO' % a.version
