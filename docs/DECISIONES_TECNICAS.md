@@ -1062,3 +1062,64 @@ Informe: `reports/INFORME_CERTIFICACION_FISICA_Y_CIERRE_F7.md`.
 - F7 CERRADA para v0.1.0. Limitación conocida: con batería, 480p a 60 Hz no es estable (Turbo ≈57, 13 W ≈52 fps). Se recomienda jugar con cargador, o usar PAL50 con batería.
 - No se abre otra optimización.
 - Líneas futuras, con autorización: trabajo de IronGS en el hilo GS, asignación de registros de la VU1 AOT, VIF `run`, SPU2.
+
+---
+
+## 16. Decisiones técnicas de la F8 «Estreno de Acero» (2026-12-07): candidata pública v0.1.0
+
+Mandato: preparar y certificar la candidata v0.1.0 desde `23b4bf0`, con las optimizaciones de F7, Vulkan/IronGS y el límite estricto de 60 fps. Sin tocar Tekken Tag ni IronRender, sin nuevas optimizaciones y sin publicar la versión definitiva ni hacer públicos los repositorios sin autorización expresa. Informe: `reports/INFORME_OPERACION_ESTRENO_DE_ACERO_F8.md`.
+
+### D-F8-1. Idioma del juego por la configuración del sistema (parche 0014) [V]
+- Auditoría del disco: textos en 5 idiomas (inglés, francés, español, alemán, italiano). El juego los elige con `GetOsdConfigParam` (bits 16–20 del idioma; versión 2 en los bits 13–15), igual que con una consola configurada en ese idioma.
+- Parche 0014 del runtime (`--osd-language n` / `Options::osd_language`): códigos en 1, fr 2, es 3, de 4, it 5. Con −1 (por defecto) la palabra no cambia, así que las referencias anteriores siguen idénticas.
+- Japonés (0) y neerlandés (6) caen al inglés; portugués (7) al español. Por eso solo se ofrecen los 5 idiomas del disco.
+- Host: clave `language` en `t4native.ini` o `T4_LANGUAGE`. No hay traducciones artificiales: el texto es siempre el del disco.
+- Certificado visualmente en los 5 idiomas: menús, ayudas y subtítulos de Story.
+
+### D-F8-2. Arranque progresivo determinista por el propio código del juego [V]
+- El selector de vídeo es un objeto estático en `0x003716A0` con su tabla de estados en `0x00310AF8`:
+  - estado 3 (`0x1EDCF8`) espera al jugador en la página 4;
+  - estado 9 (`0x1EDB08`) oculta la página y llama al fijador de modo de `s+2`;
+  - estado 8 (`0x1EDF40`) cierra el selector.
+- El host comprueba en cada VBlank (en la línea de tiempo del EE, determinista) que la tabla tiene esas tres entradas. En el primer VBlank con `s[0] == 3` y la página 4 escribe `s+2 = 2` (480p), `s+1 = 8` y `s[0] = 9`.
+- El juego hace el resto con su código original (`SetGsCrt` 0/0x50/1). No se fuerzan registros GS, no se simulan pulsaciones ni se usan temporizadores. Se elige siempre en el fotograma 56 y el selector no llega a verse.
+- Si la tabla no coincide o pasan 1 200 fotogramas sin llegar al estado 3, se abandona y se registra el motivo.
+- PAL60 y PAL50 quedan para diagnóstico interno (`T4_VIDEO_MODE=pal60|pal50`); el launcher no los ofrece. Imagen x1 y 4:3.
+- Las ejecuciones sin ventana (`run_diag`) y con pulsaciones de guion no usan este camino: las referencias siguen intactas.
+
+### D-F8-3. Launcher propio en C# 5/WPF sin dependencias [V]
+- Arquitectura tomada del launcher de Tekken Tag Native Recomp (parte MIT); ningún código de su integración GPL. Tekken Tag no se ha modificado.
+- Se compila con el `csc` de .NET Framework 4 incluido en Windows (`tools/build_launcher.py`, `/warnaserror+`). Resultado: un solo exe de ≈180 KB, sin procesos residentes ni descargas.
+- Datos en `%LOCALAPPDATA%\Tekken4NativeRecomp`; con `portable.txt`, en `user\`.
+  - Ajustes en JSON con escritura atómica y `.bak`, y valores por defecto en `[OnDeserializing]`.
+  - `t4native.ini` se regenera antes de cada partida.
+  - La tarjeta va en `cards\Card1.ps2`, con las 5 últimas copias.
+  - Hasta 10 registros del motor.
+- Validación de la ISO:
+  - tamaño exacto;
+  - estructura ISO9660 acotada;
+  - `SYSTEM.CNF` (BOOT2, VER 1.00, VMODE PAL);
+  - LBA, tamaño y SHA-256 del ELF;
+  - SHA-256 completo la primera vez o si el fichero cambia.
+- Extracción del ELF por `.part`. Si falta el ELF, se recupera sin repetir el SHA-256 completo.
+- Motor lanzado con `CreateProcess`, salida a un registro y variables `T4_*`/`PS2_*`/`COREGS_*` eliminadas. Si el código de salida no es cero, se muestra el final del registro.
+- Idioma de la interfaz: los 5 del disco, al instante. Sigue a Windows la primera vez y el mismo valor fija el idioma del juego.
+- Teclas: se resuelven por nombre a través de la distribución del usuario (`SDL_GetKeyFromName` → `SDL_GetScancodeFromKey`); Esc y F11 están reservadas.
+- Botones del mando: nombres posicionales de SDL3. Mandos: `T4_LIST_GAMEPADS`.
+- `--self-test` cubre textos, ajustes, teclas y errores de la ISO; con la ISO, también preparación, recuperación e ini.
+
+### D-F8-4. Icono propio y recursos del ejecutable [V]
+- `tools/make_icon.py` dibuja con PIL formas geométricas (placa de acero y un «4» carmesí), sin fuentes, imágenes ni recursos del juego.
+- `launcher/t4.ico`: 16/32/48/64/128/256, 41 422 B, SHA-256 `ecc4651a…c2e9`. Va incrustado en el launcher y en `t4native.exe` (`native/t4native.rc`, VERSIONINFO 0.1.0).
+- `native/t4native.manifest` (fuente de CMake; en el RC chocaba con el manifiesto del enlazador) fija `activeCodePage` UTF-8. Así funcionan las rutas con caracteres CJK, certificadas con «utf 名前 ü».
+
+### D-F8-5. Paquete privado de validación y CI sin datos del juego [V]
+- `tools/make_package.py` genera `build/package/Tekken4NativeRecomp-v0.1.0-rc1-win64-PRIVADO{,.zip}`:
+  - launcher, motor, licencias, LEEME/README y `manifest.json` con SHA-256;
+  - rechaza imágenes, ELF, IRX, tarjetas, estados y capturas, y vuelve a comprobarlo dentro del zip.
+  - El motor contiene código traducido: **el paquete es privado y no se distribuye**.
+- `tools/repo_audit.py` revisa los ficheros versionados: sin datos del juego, salidas de build ni secretos; con líneas SPDX; parches con su SHA-256 del lock.
+- `.github/workflows/ci.yml` (Windows) ejecuta la auditoría, `fetch_deps` (aplica y verifica la serie de parches) y la compilación y el autotest del launcher sin ISO. No usa el submódulo IronGS, que tiene su propia CI.
+
+### D-F8-6. Numeración de fases
+El mandato usó F8 para la candidata v0.1.0. Linux/Steam Deck (la F8 del plan original) y Android (F9 del plan) quedan como líneas candidatas sin número. El contenido de la F9 lo decide el usuario y **no está autorizada**. [P]

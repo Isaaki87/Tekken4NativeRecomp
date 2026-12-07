@@ -7,7 +7,59 @@ Antes de empezar:
 - Actualiza este archivo después de cada avance significativo.
 - No hagas copias de estos documentos.
 
-## Última entrada — 2026-12-07 (Claude 1, cierre de F7: certificación física de F7.9) — F7 CERRADA
+## Última entrada — 2026-12-07 (Claude 1, F8 «Estreno de Acero») — PAUSA CONTROLADA, F8 EN CURSO
+
+**Tarea:** F8, candidata v0.1.0. El usuario pidió una pausa controlada para probar el ZIP provisional en la Ally X. **Mañana se retoma desde aquí sin repetir lo ya superado.** No publicar la versión definitiva ni hacer públicos los repositorios. No iniciar F9.
+
+**ZIP provisional entregado (PRIVADO, no distribuir: el motor contiene código traducido):**
+- Ruta: `build/package/Tekken4NativeRecomp-v0.1.0-rc1-win64-PRIVADO.zip`, 7 408 723 B, SHA-256 `11836a91e05c8339a800dbb9ca2054128e0418ccf89106335ab0b31b48c633e3`.
+- Generado por `tools/make_package.py` desde `295266b`. `Tekken4Launcher.exe` `a570dcdb…`, `engine/t4native.exe` `0afa8101…`; licencias, LEEME/README y `manifest.json`.
+- La carpeta sin comprimir está junto al ZIP.
+
+**Commits publicados en `origin/main` (repositorio privado):**
+- `3810f1d`: código F8 (arranque progresivo, parche 0014 de idioma, teclas y mandos, icono y manifiesto, `launcher/`, `make_icon`, `build_launcher`, `make_package`, `repo_audit`, CI, `kits/rc/`, NOTICE, override `T4_DIAG_ENGINE` en `run_diag`).
+- `295266b`: `recovery_test` ejecuta además `repo_audit` y el autotest del launcher con la ISO.
+- Sin commitear: `docs/DECISIONES_TECNICAS.md` (§16, D-F8-1…6) y `docs/HOJA_DE_RUTA.md` (fila F8; F9 sin definir ni autorizar). Faltan `ESTADO_PROYECTO.md` y este relevo.
+
+**Superado [V] (no repetir):**
+- Arranque progresivo determinista (D-F8-2): fotograma 56, `SetGsCrt` 0x50. PAL60/PAL50 solo para diagnóstico.
+- 5 idiomas del disco certificados visualmente (menús, ayudas, subtítulos de Story); JP/NL/PT con caída a EN/ES (D-F8-1).
+- Launcher (D-F8-3):
+  - `--self-test` PASS sin y con ISO; SHA-256 completo 3,7–4,0 s; recuperación del ELF 21–24 ms;
+  - prueba de interfaz (UIA + PrintWindow) en los 5 idiomas: preparación, mandos (DualSense detectado), JUGAR, cierre con código 0, persistencia;
+  - paquete extraído en `build/f8/pkg [rc] ñ espacio`: autotest con ISO PASS; sin motor muestra `err_engine` con la ruta.
+  - Rutas con espacios, corchetes, ñ y CJK («utf 名前 ü») OK.
+- Arcade en vivo en 480p con audio (0 subdesbordamientos); Story en los 5 idiomas.
+- Guardar y cargar: Options → Memory Card → Save Data → formatear → «Save complete»; al reiniciar se leen los datos; Load Data → «Load complete».
+- Referencias F7 con `PS2_VU_CHECK=1`: 5 software y 7 Vulkan, 12/12 MATCH (`build/f8/cert_summary.txt`). VU1: 34,63 M llamadas comprobadas, 0 discrepancias, 0 escapes; 0 subdesbordamientos.
+- A/B de rendimiento F7.9 (kit `build/kit_ally/t4native.exe` `60ee2810…`) frente a F8, ruta 480p, combate, sin límite: F7 72,82/73,88 fps, F8 73,54/73,91 fps (neutro). `build/diag/f8_perf_*`.
+- `repo_audit.py` OK (126 ficheros, 14 parches). Autotest del launcher sin ISO PASS (el paso de CI, en local).
+
+**En curso al pausar (procesos en segundo plano; terminan solos en ≈10 min):**
+- `build/f8/nc.sh`, rehecho con `--frame-every 100`; resultado en `build/f8/nc_summary.txt`. La primera pasada usó 50 por error y no vale.
+  - NC1: 480p con `--osd-language 3` → debe dar MISMATCH frente a `mode_480p.lock.json`.
+  - NC2: `PS2_VU_CHECK_INJECT=vf:3000` → debe dar ≥ 1 discrepancia; la primera pasada dio 1.
+- Después, `build/f8/paced2.sh` (resultado en `build/f8/paced2_summary.txt`): 2 parejas más, alternadas, con ventana a 60 Hz.
+  - Motivo: la primera pareja dio en combate F7 59,96 frente a F8 58,64 fps, con un pico de GPU del 97 % en la pasada F8. En menús, 60,00 frente a 59,99. Sin concluir: **no afirmar «sin pérdida a 60 Hz» hasta ver las parejas 2 y 3.**
+
+**Pendiente (mañana):**
+1. Leer `nc_summary.txt` y `paced2_summary.txt`. Si F8 sigue por debajo a 60 Hz, investigar antes del informe.
+2. Consumo de CPU del launcher en reposo durante la partida, y prueba de ventana ↔ pantalla completa (F11) con el launcher.
+3. `recovery_test.py --iso …` desde un clon de GitHub de `295266b` o posterior (incluye launcher y `repo_audit`).
+4. CI de GitHub Actions: no se pudo ver el resultado; el navegador integrado no tiene sesión y el repositorio privado da 404. Pedir al usuario que lo mire o que inicie sesión.
+5. Pruebas físicas del usuario, con el ZIP: Ally X, VS de 2 jugadores, mando J2, teclado y tarjeta en su equipo. Integrar sus resultados.
+6. Actualizar `ESTADO_PROYECTO.md`, completar el relevo y escribir `reports/INFORME_OPERACION_ESTRENO_DE_ACERO_F8.md` (GO/NO-GO por requisito). Commit y push de la documentación.
+7. Limpiar los temporales propios: `build/f8/` (scripts, salidas, láminas PNG, `pkg [rc] ñ espacio`, `err`, carpetas `l_*`, `x_*`, `ui_*`, `mc*`, «utf 名前 ü»), `build/diag/f8_*` y `build/launcher/selftest data [ñ] (x)`. Sin `rm` con comodines (una comprobación de seguridad lo bloquea): borrar por ruta literal o pedírselo al usuario. Conservar `build/kit_ally*` y los ZIP del usuario.
+
+**Limitaciones conocidas:**
+- Ally X con batería por debajo de 60 (13 W ≈52 fps, dato de F7.7B).
+- PAL solo para diagnóstico. Imagen 4:3 x1.
+- Textos FR/DE/IT del launcher sin revisión nativa.
+- VS 2P solo físico: el guion solo controla el puerto 1.
+
+---
+
+## Entrada anterior — 2026-12-07 (Claude 1, cierre de F7: certificación física de F7.9) — F7 CERRADA
 
 **Tarea:** certificación física de F7.9 y cierre de F7. **HECHO.** Informe: `reports/INFORME_CERTIFICACION_FISICA_Y_CIERRE_F7.md` (D-F7-19).
 
