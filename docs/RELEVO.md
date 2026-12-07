@@ -7,7 +7,55 @@ Antes de empezar:
 - Actualiza este archivo después de cada avance significativo.
 - No hagas copias de estos documentos.
 
-## Última entrada — 2026-12-07 (Claude 1, F8 «Estreno de Acero») — PAUSA CONTROLADA, F8 EN CURSO
+## Última entrada — 2026-12-08 (Claude 1, F8 «Estreno de Acero») — RC2 CERTIFICADA EN LABORATORIO, PENDIENTE LA VALIDACIÓN FÍSICA
+
+**Tarea:** defecto bloqueante de audio de la RC1 (prueba física del usuario: «la música suena, no se oyen golpes ni efectos») y cierre de la certificación de laboratorio de F8. **HECHO.**
+- Informe: `reports/INFORME_OPERACION_ESTRENO_DE_ACERO_F8.md`.
+- Decisión: D-F8-7.
+
+**Procesos activos:** ninguno. **Temporales:** borrados (`build/f8`, `build/f8a`, `build/diag/f8*`, la RC1 descomprimida, los datos del autotest). Se conservan las ZIP RC1 y RC2, el kit Ally y los ZIP del usuario.
+
+**Hecho [V]:**
+- **Causa raíz del audio:**
+  - el runtime silenciaba las muestras *one-shot* al decodificar por adelantado su último bloque, así que ENDX nunca se ponía;
+  - el driver de sonido del IOP espera ENDX para reutilizar voces: perdía voces y concentraba los efectos en 3 o 4, que se cortaban entre sí.
+  - Defecto anterior: desde F6, igual con el motor F7.9.
+- **Parche 0015:** el fin actúa tras reproducir el bloque, como en el hardware.
+  - Cortes en combate Arcade: 26,5 % → 0,5 %; en Practice: 58 % → 3 %.
+  - Las mismas 54 muestras pedidas; música idéntica.
+  - Volúmenes del juego por defecto (Stereo, BGM 10, SE 10).
+  - Diagnósticos `PS2_SPU2_LEGACY_END`, `PS2_SPU2_VOICE_STATS` y `PS2_SPU2_KEYON_LOG`.
+- **Referencias renovadas:**
+  - imagen idéntica en PAL50 y 480p; `ee_cycles` de +298 a +7 010;
+  - PAL60 (diagnóstico): cambia el azar de la CPU desde el fotograma 1 200;
+  - réplica 12/12 MATCH, VU1 34,62 M llamadas, 0 discrepancias, 0 subdesbordamientos.
+- **Controles negativos:** idioma ES, inyección VU1 y `PS2_SPU2_LEGACY_END`. Los tres se detectan.
+- **Rendimiento:**
+  - en la misma sesión, F7.9 y RC2 iguales: 70,3 frente a 70,6 fps sin límite; ≈58,5–59,6 a 60 Hz.
+  - El banco da hoy menos que el 2026-12-07 con todos los motores por igual [H: estado de la máquina].
+  - Launcher: 0 ms de CPU durante la partida.
+- **Recuperación desde GitHub `aeffe0a`:** OK (IronGS 211/211, árbol generado y VU1 AOT idénticos, referencias MATCH, launcher con la ISO PASS).
+- **Paquete PRIVADO** `build/package/Tekken4NativeRecomp-v0.1.0-rc2-win64-PRIVADO.zip`: 7 409 647 B, SHA-256 `9d7c23d0ae0d98f0ddc6f7ad6f18b03b9850bd3cb71c91685e7355a681dc1a35`.
+- **Commits:** `80a0151` (audio), `67a083e` (RC2), `aeffe0a` (`t4lib`: consola cp1252) y la documentación de cierre.
+
+**Lecciones:**
+- Con la salida redirigida, la consola de Python en Windows es cp1252: `t4lib.echo` sustituye los caracteres que no puede mostrar.
+- No borrar una carpeta mientras un proceso en segundo plano escribe en ella (se perdió la copia de consola de la segunda recuperación; el registro de la herramienta está completo).
+- En el árbol de `deps/` (CRLF por autocrlf), las ediciones con la herramienta Edit dejan LF: normalizar antes de generar un parche LF.
+
+**Pendiente del usuario (validación física de la RC2):**
+- golpes, efectos, voces, ambiente y menús, en el PC y en la Ally X;
+- VS de 2 jugadores y mando J2;
+- F11;
+- guardar y cargar;
+- Ally X con cargador.
+- Además: resultado de GitHub Actions (navegador sin sesión).
+
+**Siguiente acción exacta:** esperar los resultados físicos del usuario. **No publicar la versión definitiva, no hacer públicos los repositorios y no iniciar F9 sin autorización expresa.**
+
+---
+
+## Entrada anterior — 2026-12-07 (Claude 1, F8 «Estreno de Acero») — PAUSA CONTROLADA, F8 EN CURSO
 
 **Tarea:** F8, candidata v0.1.0. El usuario pidió una pausa controlada para probar el ZIP provisional en la Ally X. **Mañana se retoma desde aquí sin repetir lo ya superado.** No publicar la versión definitiva ni hacer públicos los repositorios. No iniciar F9.
 

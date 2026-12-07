@@ -1,6 +1,6 @@
 # Estado del proyecto — Tekken 4 Native Recomp
 
-Última actualización: 2026-12-07 (F7 «Vértigo de Acero» CERRADA, GO para v0.1.0: G1+E1 certificados en la Ally X (20/20 MATCH, 0 subdesbordamientos); 480p a 60 Hz estable con cargador, no con batería (limitación conocida). Informe `reports/INFORME_CERTIFICACION_FISICA_Y_CIERRE_F7.md`. La fase siguiente necesita autorización).
+Última actualización: 2026-12-08 (F8 «Estreno de Acero»: candidata v0.1.0-rc2 certificada en laboratorio; defecto de audio de la RC1 (golpes y efectos) resuelto con el parche 0015 (D-F8-7); pendiente la validación física del usuario. No publicada; repositorios privados; F9 no autorizada. Informe `reports/INFORME_OPERACION_ESTRENO_DE_ACERO_F8.md`).
 
 ## Fase actual
 
@@ -136,6 +136,14 @@ Resultados clave de F1 [V]:
 
 Leyenda: **[V]** comprobado en esta sesión · **[H]** hipótesis · **[P]** decisión pendiente del usuario.
 
+- **F8** («Estreno de Acero», candidata v0.1.0): **RC2 GO técnico en laboratorio, pendiente de la validación física del usuario**. Informe: `reports/INFORME_OPERACION_ESTRENO_DE_ACERO_F8.md`; decisiones D-F8-1 a D-F8-7.
+  - Arranque progresivo 480p/60 determinista por el selector del propio juego (D-F8-2); 5 idiomas del disco (parche 0014, D-F8-1).
+  - Launcher propio `launcher/` (C# 5/WPF, sin dependencias, 0 ms de CPU durante la partida); icono propio; paquete privado `make_package.py`; `repo_audit.py`; CI de GitHub Actions (resultado sin verificar: navegador sin sesión).
+  - **Audio (D-F8-7, parche 0015):** la RC1 cortaba golpes y efectos. El runtime silenciaba las muestras sin repetición al decodificar por adelantado su último bloque, así que ENDX nunca se ponía y el driver del IOP perdía voces. Era un defecto anterior (desde F6, igual con F7.9). Cortes en combate: 26,5 % → 0,5 %; en Practice, 58 % → 3 %. Música sin cambios.
+  - Referencias renovadas: imagen idéntica en PAL50 y 480p; `ee_cycles` +298…+7 010; PAL60 (diagnóstico) cambia el azar de la CPU. Réplica 12/12 MATCH, VU1 34,62 M llamadas, 0 discrepancias.
+  - Paquete PRIVADO `build/package/Tekken4NativeRecomp-v0.1.0-rc2-win64-PRIVADO.zip` (7 409 647 B, SHA-256 `9d7c23d0…1a35`).
+  - Pendiente del usuario: escucha de golpes y efectos, VS de 2 jugadores, mando J2, F11, Ally X con cargador.
+
 ## Entrada del juego (ISO) [V]
 
 | Campo | Valor |
@@ -219,7 +227,8 @@ Leyenda: **[V]** comprobado en esta sesión · **[H]** hipótesis · **[P]** dec
 | Cierre de F3 (salvo F3.0) | 4 742 265 561 B |
 | Cierre de F3.0 | 4 742 845 922 B |
 | Cierre de F5 | 4 978 855 240 B |
-| Cierre de F6 | **4 999 825 459 B** (≈4,66 GiB; objetivo < 15 GB) |
+| Cierre de F6 | 4 999 825 459 B |
+| F8, RC2 certificada en laboratorio (2026-12-08) | **5 248 272 174 B** (≈4,89 GiB; objetivo < 15 GB); temporales de F8 borrados |
 | `deps/` | Vulkan-Headers 46,6 MB, glslang Windows 63,1 MB, ps2-web-recomp 24,2 MB |
 | `build/` | runtime 56,6 MB, irongs 35,7 MB, recomp 4,9 MB |
 | `generated/` + `cache/` | 20,9 MB + 2,0 MB |
