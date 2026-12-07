@@ -31,9 +31,16 @@ def start(name):
     return _log.name
 
 
+def echo(text):
+    """Print to the console; characters its encoding cannot show (a cp1252 console or redirected output, e.g. the
+    'ñ' of a test path) are replaced instead of raising. The log file is always UTF-8."""
+    enc = getattr(sys.stdout, 'encoding', None) or 'utf-8'
+    print(text.encode(enc, errors='replace').decode(enc, errors='replace'), flush=True)
+
+
 def log(msg):
     line = '%s %s' % (datetime.datetime.now().isoformat(timespec='seconds'), msg)
-    print(line, flush=True)
+    echo(line)
     if _log:
         _log.write(line + '\n')
         _log.flush()
@@ -72,7 +79,7 @@ def run(cmd, cwd=None, env=None, check=True, capture=False):
         if _log:
             _log.write('    | ' + line + '\n')
         if not capture:
-            print('    | ' + line, flush=True)
+            echo('    | ' + line)
     rc = p.wait()
     if _log:
         _log.flush()
