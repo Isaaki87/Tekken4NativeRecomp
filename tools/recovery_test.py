@@ -10,7 +10,8 @@ verified) -> disc verify + extract-elf from the image BY PATH (never copied) -> 
 -> build the recompiler -> regenerate and compare with games/tekken4/generated.lock.json and the VU1 AOT
 programs with games/tekken4/vu1_aot.lock.json (F7) -> link ps2run
 and t4native (runtime + IronGS + SDL3, one tree) and replay games/tekken4/diag.lock.json, the F4 combat
-references (software GS) and the F5 IronGS references (Vulkan, headless) from the ELF entry -> look for
+references (software GS) and the F5 IronGS references (Vulkan, headless) from the ELF entry -> repository
+audit, launcher build and self-test with the image (F8) -> look for
 absolute paths of this machine in the clone -> measure disk -> delete the directory (unless --keep).
 Exit 0 only if every step passed. The log of the run is logs/recovery_test-<ts>.log of THIS checkout."""
 import argparse, datetime, os, re, shutil, stat, subprocess, sys, tempfile
@@ -131,6 +132,10 @@ def main():
                     failed.append(lock)
             if failed:
                 L.fail('combat references differ: %s' % failed)
+        # F8: repository hygiene, and the launcher builds and passes its self-test with the user's image
+        # (structure, full SHA-256, preparation, recovery, ini) in a data folder inside the clone.
+        L.run([py, T('repo_audit.py')], cwd=clone)
+        L.run([py, T('build_launcher.py'), '--self-test', a.iso], cwd=clone)
         # Regenerables: the SPIR-V the clone compiled must equal this checkout's (when it has a build).
         def spv_hash(root):
             d = os.path.join(root, 'build', 'irongs', 'src', 'shaders')
