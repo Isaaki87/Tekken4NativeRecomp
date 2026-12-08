@@ -1,48 +1,183 @@
-# Tekken 4 Native Recomp
+# TEKKEN 4 — NATIVE RECOMP
 
-Static recompilation of **Tekken 4 (PAL, SCES-50878, version 1.00)** for PC, with **IronGS**
-(`irongs/`, a native Vulkan PS2 GS renderer, fragment shader interlock) as its renderer.
+**The King of Iron Fist Tournament returns. Natively on PC.**
 
-**No game data is in this repository**: no disc image, no executable, no DATA*.BIN, no IRX, no
-translated code, no saves or captures. You need your own copy of the disc; the tools read it by path
-and check it against `games/tekken4/iso.lock.json`.
+![Version](https://img.shields.io/badge/version-0.1.0-blue)
+![Platform](https://img.shields.io/badge/platform-Windows%20x64-0078D6)
+![Renderer](https://img.shields.io/badge/renderer-Vulkan-red)
+![Graphics](https://img.shields.io/badge/graphics-IronGS-orange)
+![Status](https://img.shields.io/badge/status-Early%20Release-yellow)
 
-Status: F3 (native runtime). The translated game runs headless from the ELF entry to its display-mode menu
-with the runtime's diagnostic software GS; IronGS is not wired in yet. See `docs/ESTADO_PROYECTO.md`.
+---
 
-## Rebuild from a clean machine
+## About the project
 
-Requirements: `toolchain.lock.json` (clang 23.1.4, CMake, Ninja, Python 3.10+, Git; Windows also
-the MSVC 14.44 headers and the Windows SDK). Every tool writes a log in `logs/`.
+**Tekken 4 Native Recomp** is an independent static recompilation project bringing the original PlayStation 2 version of Tekken 4 to modern PCs.
 
-```
-git clone --recurse-submodules <this repository>
-python tools/bootstrap.py                            # check the toolchain
-python tools/fetch_deps.py                           # pinned dependencies (deps.lock.json) into deps/
-python tools/disc.py verify --iso <Tekken 4.iso>     # size, SHA-256, SYSTEM.CNF, boot ELF hash
-python tools/disc.py extract-elf --iso <Tekken 4.iso>  # only the boot ELF, into cache/
-python tools/build_irongs.py                         # IronGS + CTest (serial)
-python tools/build_recomp.py                         # eerecomp / vurecomp (ps2-web-recomp, pinned)
-python tools/gen_recomp.py --check-determinism       # generated/tekken4, compared with the lock
-python tools/build_runtime.py                        # native diagnostic executable (build/runtime/ps2run)
-python tools/run_diag.py --iso <Tekken 4.iso> --expect games/tekken4/diag.lock.json  # controlled run from the ELF entry
-python tools/vu_overlays.py list                     # VU microcode packets of the ELF
-python tools/clean.py                                # remove build/ and generated/
-python tools/recovery_test.py --iso <Tekken 4.iso>   # all of the above from GitHub in a temp dir
-```
+Rather than recreating the game from scratch, this project recompiles the original game code into native executable code, supported by a dedicated PS2 runtime and the IronGS graphics backend.
 
-## Layout
+Our philosophy is simple:
 
-| Path | Content |
+**Preserve the original game. Reduce hardware requirements. Improve the experience.**
+
+## Features
+
+- Native x86-64 execution.
+- Static EE recompilation.
+- Ahead-of-time VU1 recompilation.
+- Multithreaded execution.
+- Native Vulkan rendering through IronGS.
+- Progressive 50 Hz and 60 Hz video modes.
+- Experimental Hor+ widescreen support.
+- High-precision frame pacing.
+- Independent audio timing.
+- Gamepad support.
+- Fullscreen and windowed presentation.
+- Multilingual graphical launcher.
+- Original PAL game content and languages.
+
+## Video modes
+
+| Mode | Aspect ratio | Target FPS |
+|---|---|---|
+| PAL Progressive | 4:3 | 50 |
+| PAL Progressive Wide | 16:9 | 50 |
+| Progressive | 4:3 | 60 |
+| Progressive Wide | 16:9 | 60 |
+
+The 50 Hz progressive mode preserves the original PAL timing while presenting the full progressive image instead of the original interlaced output.
+
+Widescreen support expands the horizontal field of view while preserving the original vertical field of view.
+
+## Built for efficiency
+
+Performance is not just about achieving higher frame rates.
+
+Tekken 4 Native Recomp focuses on:
+
+- Stable frame delivery.
+- Low CPU overhead.
+- Reduced GPU workload.
+- Low input latency.
+- Efficient resource management.
+- Handheld gaming PCs.
+- Preservation of the original game behaviour.
+
+The game remains limited to its selected original refresh rate. Additional performance headroom is intended to improve stability and efficiency rather than accelerate gameplay.
+
+## Under the hood
+
+### IronGS
+
+A dedicated graphics backend based on CoreGS, evolving towards efficient and accurate PlayStation 2 graphics processing through native Vulkan.
+
+### Project Steel
+
+The engineering operations behind this release:
+
+| Operation | Purpose |
 |---|---|
-| `irongs/` | IronGS (submodule, Apache-2.0; fork of CoreGS, see `irongs/IRONGS.md`) |
-| `games/tekken4/` | disc identity, recompiler configuration, expected hashes (no game data) |
-| `tools/` | bootstrap, dependencies, disc, builds, generation, cleaning, recovery, audit |
-| `audit/f2/` | F2.1 provenance and similarity results (locations and statistics only) |
-| `docs/`, `reports/` | project state, decisions, roadmap, hand-over, phase reports (Spanish) |
-| `deps/`, `cache/`, `build/`, `generated/`, `logs/` | regenerated, never versioned |
+| Steel Trident | Multithreaded VU1 execution |
+| Steel Compass | Frame pacing and thread synchronisation |
+| Steel Core | Graphics and palette processing optimisation |
+| Panoramic Steel 50 | Progressive 50 Hz and widescreen presentation |
 
-## Licence
+Every major optimisation is evaluated against reference executions to detect regressions in game behaviour, graphics and audio.
 
-Own code: Apache-2.0 (`LICENSE`). Third parties: `NOTICE`. Tekken 4 is © Bandai Namco
-Entertainment; this project is not affiliated with or endorsed by it and distributes none of its data.
+## Getting started
+
+You will need:
+
+- A compatible Windows 10 or Windows 11 64-bit system.
+- A compatible Vulkan graphics device and driver.
+- Your own legally obtained Tekken 4 PAL disc image.
+
+### Supported game version
+
+| Property | Value |
+|---|---|
+| Game | Tekken 4 |
+| Platform | PlayStation 2 |
+| Region | PAL |
+| Serial | SCES-50878 |
+| Disc version | 1.00 |
+
+Game data is not included in this repository.
+
+Follow the installation and build instructions provided with the release to prepare the native executable using your own disc image.
+
+## Known limitations
+
+This is an early release of an ongoing engineering project.
+
+- Widescreen support is experimental.
+- Some HUD elements and 2D overlays may appear stretched in widescreen mode.
+- Original 4:3 mode is recommended for maximum visual fidelity.
+- Internal HD resolution scaling is not yet available.
+- Hardware compatibility is still being evaluated.
+- Linux and Android builds are not currently supported.
+
+## Roadmap
+
+### v0.1.0 — First Strike
+
+- [x] Native Windows execution
+- [x] IronGS Vulkan backend
+- [x] Multithreaded VU1
+- [x] Progressive 50/60 Hz modes
+- [x] Experimental widescreen
+- [x] Graphical launcher
+
+### v0.1.1 — Operation Steel HD
+
+- [ ] Efficient internal resolution scaling
+- [ ] 2x and 3x rendering modes
+- [ ] Improved HD presentation
+- [ ] Preservation of low-power performance at native resolution
+
+### Future operations
+
+- [ ] Linux support
+- [ ] Steam Deck compatibility
+- [ ] Bazzite compatibility
+- [ ] ARM64 support
+- [ ] Android research
+- [ ] Further graphics accuracy improvements
+
+## Reporting issues
+
+When reporting an issue, please include:
+
+- CPU and GPU model.
+- Operating system.
+- Graphics driver version.
+- Project version.
+- Selected video mode.
+- Steps to reproduce the issue.
+- Relevant logs or screenshots.
+
+Handheld performance reports are especially welcome.
+
+## Credits and acknowledgements
+
+This project builds upon the work of the PlayStation 2 recompilation, emulation and open-source development communities.
+
+Special thanks to the developers and contributors behind CoreGS, PS2 Web Recomp, SDL3, Vulkan and the other open-source technologies used by this project.
+
+Third-party components retain their respective licenses and copyright notices.
+
+## Disclaimer
+
+Tekken 4 Native Recomp is an unofficial, independent fan engineering project.
+
+It is not affiliated with, endorsed by or sponsored by Bandai Namco Entertainment or Sony Interactive Entertainment.
+
+Tekken and all associated characters, trademarks, artwork and game assets belong to their respective owners.
+
+No original game assets or disc images are distributed with this project.
+
+---
+
+**Built with precision. Driven by performance. Faithful to the original.**
+
+### THE KING OF IRON FIST TOURNAMENT IS BACK.
