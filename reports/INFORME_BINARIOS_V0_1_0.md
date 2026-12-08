@@ -7,6 +7,7 @@ Fecha: 2026-12-08. Autor: Claude 1. Etiqueta de referencia: `v0.1.0` → `348c1a
 | Paquete | Estado |
 |---|---|
 | **PRIVATE** (listo para jugar) | **Generado y verificado.** `build/package/Tekken4NativeRecomp-v0.1.0-win64-PRIVATE.zip` |
+| **Código fuente** | **Generado y verificado.** `build/package/Tekken4NativeRecomp-v0.1.0-source.zip` + `.sha256` (§5) |
 | **PUBLIC** (GitHub Release) | **No generado.** Requiere desarrollo adicional importante; se informa antes de proceder, como pediste (§4) |
 
 No se ha publicado nada. No se han hecho campañas, optimizaciones ni `recovery_test`.
@@ -103,9 +104,63 @@ Con las herramientas actuales, eso son 6 instalaciones manuales y 12 órdenes. A
 
 **Recomendación:** A ahora y B para la v0.1.1, verificando A en una VM limpia cuando lo autorices. **Necesito tu decisión antes de desarrollar cualquiera de las dos.**
 
-## 5. Rutas entregadas
+## 5. Paquete de código fuente (actualización 2026-12-08)
+
+Sigue el modelo de `TekkenTagNativeRecomp-v0.2.0-source.zip`:
+- archivos en la raíz del ZIP, sin carpeta prefijo;
+- un README propio del archivo;
+- un manifiesto con el SHA-256 de cada archivo;
+- rutas personales sustituidas por `%USERPROFILE%`;
+- un `.sha256` aparte con el formato `hash  nombre`.
+
+**Diferencia con el modelo:** el `.sha256` termina en LF y no en CRLF. Con CRLF, `sha256sum -c` (Git Bash) no encuentra el archivo; con LF funcionan tanto `sha256sum -c` como `Get-FileHash`.
+
+| Archivo | Tamaño | SHA-256 |
+|---|---|---|
+| `Tekken4NativeRecomp-v0.1.0-source.zip` | 1 696 489 B | `39451a72538997eb2a5560fdf8563dc5779f10d99ced3dca59ac751627000bf6` |
+| `Tekken4NativeRecomp-v0.1.0-source.zip.sha256` | 104 B | — |
+
+**Contenido (332 entradas):**
+- Los 144 archivos de la etiqueta `v0.1.0` (`348c1a8`).
+- Los 186 de IronGS en su revisión fijada (`irongs/`, `3cd71b5` = IronGS `v0.1.0`).
+- `SOURCE_ARCHIVE.md`: qué contiene, qué excluye y cómo compilar.
+- `SOURCE_MANIFEST.json`: revisiones, dependencias fijadas, exclusiones, archivos saneados y SHA-256 de los 330 archivos de código.
+
+Por áreas, incluye:
+- motor y anfitrión (`native/`), launcher (`launcher/`), herramientas y scripts de compilación (`tools/`);
+- los 18 parches fijados de ps2-web-recomp (`patches/`), `deps.lock.json` y `toolchain.lock.json`;
+- configuración y hashes de referencia (`games/tekken4/`, sin datos del juego) y textos de paquete (`kits/`);
+- `README.md`, `CHANGELOG.md`, `docs/` (incluido `BUILDING.md`), `reports/` y `audit/`;
+- CI, `LICENSE`, `NOTICE` y la licencia y el NOTICE de IronGS.
+
+Las dependencias de terceros no van incluidas, igual que en la etiqueta: `fetch_deps.py` las descarga con el commit y el SHA-256 fijados (ps2-web-recomp, Vulkan-Headers, SDL3, glslang).
+
+**Excluido:** ISO, ELF y archivos del juego, código generado (`generated/`), programas VU, cachés, `build*/`, `deps/`, `logs/`, binarios del motor y del launcher, paquetes privados, secretos.
+
+**Cambios respecto a la etiqueta:** ninguno en el código. En 8 archivos de documentación y registro:
+- las rutas `C:\Users\<usuario>` pasan a `%USERPROFILE%`;
+- el nombre de pila de la receta de commits pasa a `<owner>`.
+
+Los 8 archivos son `audit/f2/auditoria_f2.log`, `docs/ESTADO_PROYECTO.md`, `docs/RELEVO.md` y cinco informes de `reports/`; la lista está en el manifiesto. El nombre de usuario de GitHub se mantiene en las URL del repositorio, porque es necesario para clonar.
+
+**Verificación:**
+- `testzip`: sin errores.
+- 330/330 archivos coinciden con el SHA-256 del manifiesto; 144 + 186 = 330 coincide con `git ls-tree` de la etiqueta y del submódulo.
+- Están presentes los archivos clave (`README.md`, `CHANGELOG.md`, `LICENSE`, `NOTICE`, `docs/BUILDING.md`, los dos lock, `launcher/Core.cs`, `irongs/LICENSE` y `NOTICE`, `.gitmodules`, CI).
+- Comprobaciones automáticas, todas sin resultados: extensiones y rutas protegidas, firmas de código traducido (`kUnits`, `entries_NNNN`), patrones de secretos, y el nombre o el correo del propietario fuera de las URL.
+- `sha256sum -c`: OK. `Get-FileHash` da el mismo hash.
+
+No he recompilado nada, no he desarrollado un instalador y no he ejecutado `recovery_test` ni ninguna campaña.
+
+**Nota sobre lo que se ha generado.** El generador es un script temporal de la sesión, no está en el repositorio:
+- lee la etiqueta con `git archive` y no el árbol de trabajo;
+- las fechas internas del ZIP son las del commit de la etiqueta.
+
+## 6. Rutas entregadas
 
 - PRIVATE (ZIP): `C:\Users\isaac\Documents\Codex\2026-12-05\Tekken4NativeRecomp\build\package\Tekken4NativeRecomp-v0.1.0-win64-PRIVATE.zip`
 - PRIVATE (carpeta): `C:\Users\isaac\Documents\Codex\2026-12-05\Tekken4NativeRecomp\build\package\Tekken4NativeRecomp-v0.1.0-win64-PRIVATE\`
+- Código fuente: `C:\Users\isaac\Documents\Codex\2026-12-05\Tekken4NativeRecomp\build\package\Tekken4NativeRecomp-v0.1.0-source.zip`
+- SHA-256 del código fuente: `C:\Users\isaac\Documents\Codex\2026-12-05\Tekken4NativeRecomp\build\package\Tekken4NativeRecomp-v0.1.0-source.zip.sha256`
 - PUBLIC: no generado (§4).
 - Este informe: `C:\Users\isaac\Documents\Codex\2026-12-05\Tekken4NativeRecomp\reports\INFORME_BINARIOS_V0_1_0.md`
