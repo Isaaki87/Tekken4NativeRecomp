@@ -7,8 +7,9 @@ measured on other hardware.
 
 ## [0.1.0] — 2026-12-08 — "First Strike"
 
-First public source release. No binaries are distributed: you build the engine from this source and
-your own disc image (see [docs/BUILDING.md](docs/BUILDING.md)).
+First public release: a prebuilt Windows package (`Tekken4NativeRecomp-v0.1.0-win64.zip`, see its
+`PROVENANCE.md`) and the source archive. Both need your own disc image; you can also build the engine from
+source (see [docs/BUILDING.md](docs/BUILDING.md)).
 
 ### Base: release candidate RC2
 

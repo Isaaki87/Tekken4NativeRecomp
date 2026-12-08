@@ -301,7 +301,7 @@ El núcleo exige Vulkan 1.2, timeline semaphores, `fragmentStoresAndAtomics` y R
 | `docs/`, `reports/`, `tools/`, `runtime/`, `irongs/`, `platform/`, `recomp/` (código propio y los forks) | `cache/` (ELF extraído, índices) | La ISO y cualquier fichero extraído (ELF, DATA*.BIN, IOPRP, IRX) |
 | `games/tekken4/` (configuración, direcciones, hashes y lista de programas VU como hashes) | `generated/` (código C++ traducido) | Estados, tarjetas, capturas GIF y VRAM, volcados |
 | `deps.lock.json` (cada dependencia con URL, versión, commit y SHA-256) | `build*/`, `out/` | Credenciales y tokens |
-| `toolchain.lock.json` (versiones exactas y hashes de los instaladores) | `deps/` (descargas fijadas) | Binarios con código del juego (hasta que D-P5/0.7 lo decida) |
+| `toolchain.lock.json` (versiones exactas y hashes de los instaladores) | `deps/` (descargas fijadas) | Binarios con código del juego (D-P5: se publican solo como asset de Release, nunca en el repositorio) |
 | Fixtures sintéticos sin datos del juego, y hashes esperados | `.vkcache/` (caché de pipelines) | |
 | `LICENSE`, `NOTICE`, `THIRD_PARTY.md`, `.gitignore`, `.gitattributes` | | |
 
@@ -373,7 +373,7 @@ Sin cambios respecto a F0. Se añaden las puertas siguientes:
 | D-P2 | Uso de los proyectos GPL de Tekken 4 | Leer solo los README; no consultar su código (coherente con 0.5) |
 | D-P3 | Nombre IronGS / IronRender | **Resuelta**: IronRender queda congelado; IronGS = fork de CoreGS |
 | D-P4 | GS principal | **Resuelta**: IronGS. El compute exacto de ps2-web-recomp queda como oráculo |
-| D-P5 / 0.7 | Distribución de ejecutables | Sigue abierta; todo lo enlazado debe ser permisivo |
+| D-P5 / 0.7 | Distribución de ejecutables | **Resuelta por el usuario (2026-12-08)**: se publica el motor precompilado con `PROVENANCE.md` (código del juego traducido sin licencia libre, cuestión abierta declarada), con el mismo criterio que Tekken Tag Native Recomp; también fuentes y compilación local. Auditoría previa: `reports/INFORME_COMPARATIVO_DISTRIBUCION_TAG_T4.md`. En el repositorio siguen sin versionarse binarios ni código generado |
 | D-P6 | Perfil Vulkan para Android | Más adelante; preferencia ROAA |
 | D-P7 | GitHub | **Resuelta**: privado |
 | D-F1-1 | Base de IronGS: L2 Apache-2.0 @ `7b9a763c` (recomendada) o L1 MIT @ `b0008e8a`; licencia de los ficheros nuevos | **Resuelta (mandato F2)**: L2 @ `7b9a763c`, ficheros nuevos Apache-2.0 |

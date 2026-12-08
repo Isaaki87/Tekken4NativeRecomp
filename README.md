@@ -23,9 +23,13 @@ Our philosophy is simple:
 
 **Preserve the original game. Reduce hardware requirements. Improve the experience.**
 
-> **Source-only release.** This repository contains no game code, no game data and no prebuilt engine.
-> You build the engine on your own PC from your own legally obtained disc image:
-> see **[docs/BUILDING.md](docs/BUILDING.md)**.
+> **Two ways to play, both with your own legally obtained disc image** (it is never included):
+> - **Prebuilt package** (`Tekken4NativeRecomp-v0.1.0-win64.zip` in
+>   [Releases](https://github.com/Isaaki87/Tekken4NativeRecomp/releases)): extract, run `Tekken4Launcher.exe`,
+>   choose your disc image, press PLAY. Its engine contains game code translated automatically from the
+>   original executable; that code has no free licence. See `PROVENANCE.md` in the package.
+> - **Build from source**: this repository contains no game code and no game data; you generate and build
+>   the engine on your own PC from your disc image, see **[docs/BUILDING.md](docs/BUILDING.md)**.
 
 ## Features
 
@@ -111,8 +115,11 @@ You will need:
 | Image size | 4,476,272,640 bytes |
 | Image SHA-256 | `826121dcb5a85a8f085c267bcd385114e2d9c160b921291bce9d95a3376f3e6a` |
 
-Game data is not included in this repository and is never downloaded. Follow
+Game data is not included and is never downloaded. Use the prebuilt package from
+[Releases](https://github.com/Isaaki87/Tekken4NativeRecomp/releases), or follow
 [docs/BUILDING.md](docs/BUILDING.md) to build the engine and launcher from your own disc image.
+The prebuilt package also runs on PCs without the build toolchain: it carries the Visual C++ runtime
+DLLs next to the engine, and the launcher needs .NET Framework 4.8 (part of Windows 10 and 11).
 
 ## Tested hardware
 
@@ -215,8 +222,10 @@ Entertainment.
 Tekken and all associated characters, trademarks, artwork and game assets belong to their respective
 owners.
 
-No original game assets, game code or disc images are distributed with this project. Do not distribute
-the executables or translated code you build from your disc.
+No original game assets, game data or disc images are distributed with this project. The prebuilt engine
+in the Releases contains game code translated automatically from the original executable; that code has no
+free licence and belongs to its rights holders, and the project has not obtained rights to distribute it
+(see `PROVENANCE.md` in the package). The repository and the source archive contain no game code.
 
 ---
 

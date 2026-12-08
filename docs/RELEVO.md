@@ -7,7 +7,13 @@ Antes de empezar:
 - Actualiza este archivo después de cada avance significativo.
 - No hagas copias de estos documentos.
 
-## Última entrada — 2026-12-08 (Claude 1, «Estreno de Acero»: publicación de la v0.1.0) — PUBLICACIÓN DE CÓDIGO FUENTE
+## Última entrada — 2026-12-08 (Claude 1, D-P5: binario público de la v0.1.0) — PAQUETE LISTO, SIN PUBLICAR
+
+- Auditoría comparativa Tag/T4 (`reports/INFORME_COMPARATIVO_DISTRIBUCION_TAG_T4.md`): sin diferencia técnica; Tekken Tag ya publica su motor con código traducido. El usuario decide aplicar el mismo criterio (D-P5 resuelta).
+- Paquete `build/package/Tekken4NativeRecomp-v0.1.0-win64.zip` (+ `.sha256`): motor `63ed0b61…` y launcher `d17b08f1…` idénticos al PRIVATE probado, runtime VC++ junto al motor, `PROVENANCE.md`, textos `kits/v010pub`. `make_package.py --public --tag`. Fuentes `…-source.zip` (`39451a72…`).
+- README, CHANGELOG y BUILDING ya no dicen «solo fuentes». Commits locales sin subir. La Release y la visibilidad de los repositorios las hace el usuario. Informe `reports/INFORME_BINARIOS_V0_1_0.md` §7.
+
+## Entrada anterior — 2026-12-08 (Claude 1, «Estreno de Acero»: publicación de la v0.1.0) — PUBLICACIÓN DE CÓDIGO FUENTE
 
 - Autorización del usuario: estado visual aceptado, desarrollo de la v0.1.0 congelado, publicar. Sin binarios del motor (contiene código traducido del juego): la v0.1.0 es una publicación **solo de código fuente**; cada usuario compila con su ISO (`docs/BUILDING.md`).
 - Nuevos: `README.md` (inglés, revisado a partir del README del usuario `12ca6e0`), `CHANGELOG.md`, `docs/BUILDING.md`; parón de ≈0,5 s añadido a `kits/v010`; `make_package.py` por defecto `0.1.0` y `kits/v010`.

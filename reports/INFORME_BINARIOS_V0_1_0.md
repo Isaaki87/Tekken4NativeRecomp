@@ -7,6 +7,7 @@ Fecha: 2026-12-08. Autor: Claude 1. Etiqueta de referencia: `v0.1.0` → `348c1a
 | Paquete | Estado |
 |---|---|
 | **PRIVATE** (listo para jugar) | **Generado y verificado.** `build/package/Tekken4NativeRecomp-v0.1.0-win64-PRIVATE.zip` |
+| **win64** (binario público para la Release, D-P5) | **Generado y verificado.** `build/package/Tekken4NativeRecomp-v0.1.0-win64.zip` + `.sha256` (§7) |
 | **Código fuente** | **Generado y verificado.** `build/package/Tekken4NativeRecomp-v0.1.0-source.zip` + `.sha256` (§5) |
 | **PUBLIC** (GitHub Release) | **No generado.** Requiere desarrollo adicional importante; se informa antes de proceder, como pediste (§4) |
 
@@ -156,7 +157,58 @@ No he recompilado nada, no he desarrollado un instalador y no he ejecutado `reco
 - lee la etiqueta con `git archive` y no el árbol de trabajo;
 - las fechas internas del ZIP son las del commit de la etiqueta.
 
+## 7. Binario público de la Release (actualización 2026-12-08, D-P5)
+
+**Decisión.** Tras la auditoría comparativa con Tekken Tag (`reports/INFORME_COMPARATIVO_DISTRIBUCION_TAG_T4.md`), decidiste aplicar a los dos proyectos el mismo criterio: publicar el motor precompilado con un `PROVENANCE.md`. D-P5 queda registrada como resuelta en `docs/DECISIONES_TECNICAS.md`.
+
+| Archivo | Tamaño | SHA-256 |
+|---|---|---|
+| `Tekken4NativeRecomp-v0.1.0-win64.zip` | 7 735 549 B | `6b20b39b44b4bbe465c7f82e40a61a59f0698c3fecbd5d8a72d438766a174676` |
+| `Tekken4NativeRecomp-v0.1.0-win64.zip.sha256` | 103 B | — |
+| `RELEASE_NOTES_v0.1.0.md` | — | Texto para la Release (EN/ES), con los SHA-256 de los dos ZIP |
+
+**Contenido (19 entradas en la carpeta `Tekken4NativeRecomp-v0.1.0-win64/`):**
+- `Tekken4Launcher.exe` y `engine/t4native.exe`, **idénticos byte a byte** a los del paquete PRIVATE ya probado (`d17b08f1…`, `63ed0b61…`).
+- Las 4 DLL del runtime de VC++.
+- `PROVENANCE.md`, nuevo y redactado sobre el modelo de Tekken Tag. Declara:
+  - el contenido del motor: código EE traducido (75 unidades), microprogramas VU1, ps2-web-recomp con los 18 parches, IronGS y SDL3;
+  - que el código del juego no tiene licencia libre y que no se han obtenido derechos;
+  - que no contiene datos ni recursos;
+  - que no tiene GPL;
+  - la cadena de compilación;
+  - los hashes del runtime y del launcher;
+  - las fuentes y su reproducibilidad (solo verificada en el árbol de desarrollo);
+  - las cuestiones abiertas.
+- `README.txt` y `LEEME.txt` (`kits/v010pub`): los de la v0.1.0 con la cabecera pública en lugar de «paquete privado, no distribuir».
+- `licencias/`: los 9 archivos del paquete PRIVATE más `Vulkan-Headers-LICENSE.md`, añadido en los dos modos.
+- `manifest.json` con `private: false`, `source_tag: v0.1.0`, la revisión, `vc_runtime` y el SHA-256 de cada archivo.
+
+**Verificación:**
+- `testzip` sin errores.
+- `sha256sum -c` da OK.
+- No hay archivos prohibidos: el empaquetador los rechaza y vuelve a comprobar la lista dentro del ZIP.
+- Los binarios son idénticos a los del paquete PRIVATE, que pasó la referencia `mode_480p` (MATCH, diferencia 0) y cargó el runtime desde `engine\`. No lo he repetido, porque los bytes son los mismos.
+
+**Cambios en el repositorio (commits locales, sin subir):**
+- `tools/make_package.py`: `--public` (sin sufijo, exige `--crt`, incluye `PROVENANCE.md` y escribe `.sha256`) y `--tag`.
+- `kits/v010pub/`.
+- `README.md`, `CHANGELOG.md` y `docs/BUILDING.md`: ofrecen las dos vías, el paquete precompilado o compilar desde las fuentes. El aviso legal ya no dice «no se distribuye código del juego»: dice que el motor precompilado lo contiene, sin licencia libre.
+- `docs/DECISIONES_TECNICAS.md` (D-P5) y `docs/RELEVO.md`.
+
+La etiqueta `v0.1.0` no cambia. El ZIP de fuentes es de la etiqueta y su README todavía dice «Source-only release». Las notas de la Release lo aclaran; si prefieres que el ZIP de fuentes refleje el nuevo README, habría que regenerarlo desde `main`, no desde la etiqueta.
+
+**Pendiente de ti:**
+1. Subir los commits locales (`main`), cuando lo autorices.
+2. Hacer públicos los dos repositorios (principal e IronGS).
+3. Crear la Release `v0.1.0` con los dos ZIP, sus `.sha256` y el texto de `RELEASE_NOTES_v0.1.0.md`.
+
+No he publicado nada.
+
 ## 6. Rutas entregadas
+
+- win64 (público): `C:\Users\isaac\Documents\Codex\2026-12-05\Tekken4NativeRecomp\build\package\Tekken4NativeRecomp-v0.1.0-win64.zip`
+- SHA-256 del win64: `C:\Users\isaac\Documents\Codex\2026-12-05\Tekken4NativeRecomp\build\package\Tekken4NativeRecomp-v0.1.0-win64.zip.sha256`
+- Notas de la Release: `C:\Users\isaac\Documents\Codex\2026-12-05\Tekken4NativeRecomp\build\package\RELEASE_NOTES_v0.1.0.md`
 
 - PRIVATE (ZIP): `C:\Users\isaac\Documents\Codex\2026-12-05\Tekken4NativeRecomp\build\package\Tekken4NativeRecomp-v0.1.0-win64-PRIVATE.zip`
 - PRIVATE (carpeta): `C:\Users\isaac\Documents\Codex\2026-12-05\Tekken4NativeRecomp\build\package\Tekken4NativeRecomp-v0.1.0-win64-PRIVATE\`

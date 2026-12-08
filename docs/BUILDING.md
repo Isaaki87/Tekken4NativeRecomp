@@ -1,9 +1,11 @@
 # Building Tekken 4 Native Recomp
 
-Tekken 4 Native Recomp is distributed **as source code only**. The engine executable contains code
-translated from the game's own executable, so it is never published: every user builds it on their own
-machine from their own disc image. No game data is downloaded, copied or written into the repository;
-the tools read the image in place and extract only the boot executable into the ignored `cache/` folder.
+This guide builds the engine and the launcher from source. **To just play, the prebuilt package
+`Tekken4NativeRecomp-v0.1.0-win64.zip` from the Releases is enough** (no toolchain needed).
+
+The repository contains no game code: the engine's translated code is generated on your machine from your
+own disc image. No game data is downloaded, copied or written into the repository; the tools read the
+image in place and extract only the boot executable into the ignored `cache/` folder.
 
 > **Status.** These are the steps used on the development machine for v0.1.0. A full rebuild from a
 > fresh clone on a second machine has not been verified for this release yet. If a step fails, please
@@ -86,8 +88,8 @@ What each step does:
 Every hash check that fails stops the build: a mismatch means a different disc, a different compiler
 or a modified tool, and the result would not be the certified one.
 
-`generated/`, `cache/`, `build/` and `deps/` are ignored by Git. **Do not share the engine, the package
-or `generated/`: they contain code derived from the game.**
+`generated/`, `cache/`, `build/` and `deps/` are ignored by Git. `generated/`, the engine and the package
+contain code derived from the game: keep them out of the repository.
 
 ## 3. Play
 

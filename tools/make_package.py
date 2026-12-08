@@ -38,9 +38,15 @@ def main():
     ap.add_argument('--texts', default=L.path('kits', 'v010'))
     ap.add_argument('--crt', help='Microsoft.VC143.CRT folder to deploy app-local next to the engine')
     ap.add_argument('--suffix', default='PRIVATE')
+    ap.add_argument('--public', action='store_true',
+                    help='release package (user decision 2026-12-08): no suffix, PROVENANCE.md from --texts, '
+                         'app-local CRT required, .sha256 written next to the zip')
+    ap.add_argument('--tag', help='source tag the engine and launcher were built from (recorded in the manifest)')
     a = ap.parse_args()
     L.start('make_package')
-    name = 'Tekken4NativeRecomp-v%s-win64-%s' % (a.version, a.suffix)
+    if a.public and not a.crt:
+        L.fail('--public needs --crt (the engine imports the VC++ runtime)')
+    name = 'Tekken4NativeRecomp-v%s-win64' % a.version + ('' if a.public else '-' + a.suffix)
     out_root = L.path('build', 'package')
     dst = os.path.join(out_root, name)
     if os.path.isdir(dst):
@@ -57,9 +63,12 @@ def main():
         'licencias/ps2-web-recomp-LICENSE-MIT.txt': L.path('deps', 'ps2-web-recomp', 'LICENSE'),
         'licencias/ps2-web-recomp-ipu-NOTICE-BSD-2-Clause.txt': L.path('deps', 'ps2-web-recomp', 'runtime', 'src', 'ipu', 'NOTICE'),
         'licencias/SDL3-LICENSE-Zlib.txt': L.path('deps', 'SDL3', 'LICENSE.txt'),
+        'licencias/Vulkan-Headers-LICENSE.md': L.path('deps', 'Vulkan-Headers', 'LICENSE.md'),
         'LEEME.txt': os.path.join(a.texts, 'LEEME.txt'),
         'README.txt': os.path.join(a.texts, 'README.txt'),
     }
+    if a.public:
+        files['PROVENANCE.md'] = os.path.join(a.texts, 'PROVENANCE.md')
     if a.crt:
         for dll in CRT_DLLS:
             files['engine/' + dll] = os.path.join(a.crt, dll)
@@ -67,9 +76,13 @@ def main():
         if not os.path.isfile(src):
             L.fail('missing: %s' % src)
         shutil.copyfile(src, os.path.join(dst, rel.replace('/', os.sep)))
-    manifest = {'name': name, 'version': a.version, 'private': True,
-                'note': 'Private validation package: the engine contains translated game code. Do not distribute.',
+    manifest = {'name': name, 'version': a.version, 'private': not a.public,
+                'note': ('Release package. The engine contains game code translated from the original executable, '
+                         'without a free licence: see PROVENANCE.md. No game data is included.') if a.public else
+                        'Private validation package: the engine contains translated game code. Do not distribute.',
                 'source_revision': L.git_rev(L.path('.')), 'files': {}}
+    if a.tag:
+        manifest['source_tag'] = a.tag
     if a.crt:
         ver = os.path.basename(os.path.dirname(os.path.dirname(os.path.abspath(a.crt))))
         with open(os.path.join(dst, 'licencias', 'Microsoft-VC-Runtime-NOTICE.txt'), 'w', encoding='utf-8', newline='\n') as f:
@@ -99,7 +112,11 @@ def main():
                 L.fail('forbidden file in zip: %s' % n)
     for rel, m in manifest['files'].items():
         L.log('  %-60s %10d %s' % (rel, m['size'], m['sha256']))
-    L.log('package: %s (%d bytes) sha256 %s' % (zpath, os.path.getsize(zpath), sha(zpath)))
+    zsha = sha(zpath)
+    if a.public:
+        with open(zpath + '.sha256', 'w', encoding='ascii', newline='\n') as f:
+            f.write('%s  %s\n' % (zsha, name + '.zip'))
+    L.log('package: %s (%d bytes) sha256 %s' % (zpath, os.path.getsize(zpath), zsha))
     return 0
 
 

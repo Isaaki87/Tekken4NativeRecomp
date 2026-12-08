@@ -1,0 +1,69 @@
+TEKKEN 4 NATIVE RECOMP — v0.1.0 «First Strike»
+===============================================
+
+Proyecto no oficial, sin relación con Bandai Namco ni Sony. No incluye ni descarga ningún dato del juego:
+necesitas tu propia imagen del disco. El motor (engine\t4native.exe) contiene código traducido automáticamente
+del ejecutable del juego; ese código no tiene licencia libre y pertenece a sus titulares. Ver PROVENANCE.md.
+
+Requisitos probados
+- Windows 10 1903 o posterior (probado en Windows 11), 64 bits.
+- GPU con Vulkan 1.2 o superior y su controlador actual.
+- .NET Framework 4.8 (incluido en Windows 10 y 11) para el launcher.
+- Tu propia imagen ISO 1:1 del disco Tekken 4 PAL (SCES-50878, v1.00, «Es,Fr,De,En,It»):
+  4 476 272 640 bytes, SHA-256 826121dc…3376f3e6a.
+- Equipos probados: PC Ryzen 7 5700X3D + RTX 4080 SUPER, 32 GB; ROG Ally X (ver limitaciones).
+  Recomendado: 4 núcleos físicos o más. No se afirman otros requisitos mínimos.
+
+Uso
+1. Extrae el ZIP completo en una carpeta (vale con espacios, corchetes o acentos).
+2. Abre Tekken4Launcher.exe.
+3. «Elegir ISO…» y selecciona la imagen. La primera vez se verifica la integridad (unos segundos) y se prepara
+   el juego; las siguientes veces es inmediato. Si cambias de sitio la ISO, vuelve a elegirla.
+4. Elige el idioma (español, inglés, francés, alemán o italiano). Cambia el launcher al momento y el juego
+   (menús, textos y subtítulos) al pulsar JUGAR.
+5. En «Pantalla» elige la frecuencia y el formato (ver «Modos de vídeo»).
+6. Pulsa JUGAR. En el juego: F11 alterna ventana y pantalla completa; Esc cierra el juego.
+
+Modos de vídeo
+- Frecuencia: 60 Hz progresivo (480p, el modo original del juego, por defecto) o 50 Hz progresivo (el modo
+  PAL 50 Hz del propio juego, con su velocidad y temporización exactas, mostrado entero y progresivo en lugar de
+  entrelazado). Para 50 Hz lo ideal es una pantalla de 50/100 Hz o con VRR; en una de 60 Hz una de cada cinco
+  imágenes se muestra dos veces.
+- Formato: 4:3 (original, por defecto) o 16:9 panorámico (EXPERIMENTAL). El 16:9 amplía la vista 3D hacia los
+  lados con la misma vista vertical, la misma cámara y la misma jugabilidad; menús y vídeos quedan en 4:3 con
+  bandas. Limitación conocida: el HUD del combate y los textos sobre escenas 3D aparecen estirados.
+- 60 Hz con 4:3 es la referencia: vuelve a él si algo no se ve bien.
+
+Motor
+- Con 4 núcleos físicos o más el motor usa sus hilos optimizados (VU1 en su propio hilo, despertar por eventos,
+  ritmo de una espera y lectura tardía del mando); con menos, el reparto de hilos de la versión candidata RC2,
+  que con 2 núcleos rinde mejor. Es automático. El registro del motor indica el perfil elegido.
+
+Controles
+- Mandos: detección automática; el primero es el jugador 1 (se puede elegir en «Controles») y otro mando es el
+  jugador 2. Se pueden conectar y desconectar durante el juego. Los botones se pueden reasignar.
+- Teclado (jugador 1), por defecto: flechas = cruceta, Z = Equis, X = Círculo, A = Cuadrado, S = Triángulo,
+  Q = L1, W = R1, 1 = L2, 2 = R2, Intro = Start, Retroceso = Select; stick izquierdo I/J/K/L. Reasignable.
+
+Datos y partidas
+- Ajustes, tarjeta de memoria (cards\Card1.ps2), copias automáticas de la tarjeta (las 5 últimas, antes de cada
+  partida) y registros: %LOCALAPPDATA%\Tekken4NativeRecomp. Se conservan al actualizar a otra versión.
+- Modo portátil: crea un archivo vacío portable.txt junto a Tekken4Launcher.exe; los datos irán a la carpeta «user».
+- Para guardar: Options → Memory Card (PS2) → Save Data (o activa Auto Save). La primera vez el juego ofrece
+  formatear la tarjeta nueva: acepta. Con datos guardados el juego los lee al arrancar.
+- La tarjeta es la misma en todos los modos de vídeo.
+
+Limitaciones conocidas
+- ROG Ally X: las mejoras de rendimiento de esta versión están certificadas en laboratorio; su medida física en
+  la Ally X está pendiente. Con la versión anterior, 60 Hz con batería bajaba de 60 (Turbo ≈57 fps; 13 W ≈52 fps).
+  Si con batería no llega a 60, 50 Hz progresivo es una alternativa exacta del propio juego.
+- Con 2 núcleos físicos, 60 Hz no se sostiene (≈57 fps); 50 Hz sí.
+- 16:9 experimental: HUD y textos sobre 3D estirados.
+- En raras ocasiones (una vez cada 20-40 minutos, solo visto con 4 núcleos o más) el juego puede detenerse
+  medio segundo y continuar con normalidad (sin corte de audio ni cambio en el combate). La causa sigue en estudio.
+- Resolución interna nativa x1; sin escalado avanzado en esta versión.
+- Los textos del launcher en francés, alemán e italiano no han sido revisados por hablantes nativos.
+
+Si algo falla
+- El launcher muestra el error y la ruta del registro. Los registros están en «Acerca de» → «Abrir carpeta de
+  registros» (launcher.log y engine-*.log). Adjúntalos al informar; no contienen datos del juego.
