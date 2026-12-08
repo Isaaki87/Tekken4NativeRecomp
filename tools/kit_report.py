@@ -25,6 +25,11 @@ ROUTES.update({n: ('mode_480p', (1900, 2400), 1000 / 60) for n in ('480p_juego_v
 ROUTES['480p_juego_compas'] = ('mode_480p', (1900, 2400), 1000 / 60)
 # F10 (medir.ps1 -Nucleo): the final Compás + IronGS's palette decode memo
 ROUTES['480p_juego_nucleo'] = ('mode_480p', (1900, 2400), 1000 / 60)
+# F11 (medir.ps1 -Panoramico): the four video modes; 16:9 runs draw a wider 3D view, so their EE cycle count is not the
+# reference's by design (game logic equivalence is certified in the lab: docs/DECISIONES_TECNICAS.md D-F11-3)
+ROUTES.update({'60_43': ('mode_480p', (1900, 2400), 1000 / 60), '60_169': ('mode_480p', (1900, 2400), 1000 / 60),
+               '50_43': ('combat', (1700, 2400), 20.0), '50_169': ('combat', (1700, 2400), 20.0)})
+WIDE_ROUTES = {'60_169', '50_169'}
 BS = chr(92)
 
 
@@ -105,11 +110,14 @@ def analyse(name, files):
     m = re.search(r'stopped after (\d+) frames, (\d+) cycles', log)
     frames, cycles = (int(m.group(1)), int(m.group(2))) if m else (None, None)
     sim = 'MATCH' if (frames, cycles) == (ref['frames'], ref['ee_cycles']) else 'MISMATCH (%s frames, %s cycles)' % (frames, cycles)
+    if route in WIDE_ROUTES:
+        sim = 'n/a 16:9 (%s frames, %s cycles; logic certified in the lab)' % (frames, cycles)
     ns = json.loads(files['native_stats.json']) if 'native_stats.json' in files else {}
     rows = [r for r in csv.DictReader(io.StringIO(files.get('frametimes.csv', ''))) if lo <= int(r['frame']) <= hi]
     col = lambda k: [float(r[k]) for r in rows if r.get(k) not in (None, '')]
     ft, wk = col('frame_ms'), col('work_ms')
     res = {'route': route, 'round': rnd, 'sim': sim, 'fight_frames': len(ft), 'exit': files.get('exit.txt', '').strip(),
+           'display': files.get('display.txt', '').strip() or None,  # F11
            'fps': round(1000 * len(ft) / sum(ft), 2) if ft else None,
            'frame_ms': {p: pct(ft, q) for p, q in (('p50', .5), ('p95', .95), ('p99', .99), ('p999', .999), ('max', 1))},
            'work_ms': {p: pct(wk, q) for p, q in (('p50', .5), ('p95', .95), ('p99', .99), ('p999', .999), ('max', 1))},

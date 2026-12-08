@@ -19,6 +19,8 @@ def translate(tool, cfg, out):
         shutil.rmtree(out)
     os.makedirs(out)
     cmd = [tool, L.path(cfg['elf']), '--entries', L.path(cfg['entries']), '--out', out, '--stats']
+    if cfg.get('probes'):  # F11: guest addresses where the generated code calls the runtime's probe (host handler)
+        cmd += ['--probes', L.path(cfg['probes'])]
     rc, text = L.run(cmd, capture=True)
     for line in text.splitlines()[-6:]:
         L.log('eerecomp: ' + line)
@@ -58,6 +60,8 @@ def main():
     entry = {'tree_sha256': h, 'files': nfiles, 'bytes': size,
              'elf_sha256': lock['sha256'], 'ps2_web_recomp': dep['commit'],
              'entries_sha256': L.sha256_file(L.path(cfg['entries'])), 'platform_of_record': host_platform()}
+    if cfg.get('probes'):
+        entry['probes_sha256'] = L.sha256_file(L.path(cfg['probes']))
     if a.update_lock:
         with open(exp_path, 'w', encoding='utf-8', newline='\n') as f:
             json.dump(dict({'_comment': 'Hashes of the generated C++ (never versioned). Regeneration must reproduce tree_sha256.'}, **entry), f, indent=2)

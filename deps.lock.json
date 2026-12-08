@@ -93,6 +93,11 @@
           "file": "patches/ps2-web-recomp/0017-ring-wake-statistics.patch",
           "sha256": "73b94673694ca420a6a28e68f7e251d1df7bb9cb14f3fe34da33406297ac7327",
           "why": "F9.3 (experimental, branch f93-compas): wake-up statistics of the GS and VU rings (wakes with and without work, age of the first pending message); inert unless the host enables them"
+        },
+        {
+          "file": "patches/ps2-web-recomp/0018-probe-host-handler.patch",
+          "sha256": "f17e427b28d2fe7d4fc0e36b8a481c7510fc4bbb1c628b8e297756d9f751ebbb",
+          "why": "F11 (branch f11-panoramico50): the translator's probes call an optional host handler (native/panoramico.cpp: 16:9 Hor+); without a handler they print as before"
         }
       ]
     },

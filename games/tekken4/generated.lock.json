@@ -1,10 +1,11 @@
 {
   "_comment": "Hashes of the generated C++ (never versioned). Regeneration must reproduce tree_sha256.",
-  "tree_sha256": "938b6b526f42b8fa2bc276cca2d998192e70b39475a463c7fe2cabe2fab5070f",
+  "tree_sha256": "047cd08e7df4e4c9bcff47dbc4c3092a5f2534663236a9a490fc89091baa95d1",
   "files": 77,
-  "bytes": 20889569,
+  "bytes": 20889623,
   "elf_sha256": "30caf994ee029144a95c7dfa96fd5527b2d7a447f7951e054f4eaae79158e5f4",
   "ps2_web_recomp": "d8a0a452274447b8e1da984bba1a82f7716e3e8f",
   "entries_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-  "platform_of_record": "windows-x86_64"
+  "platform_of_record": "windows-x86_64",
+  "probes_sha256": "95a07ae590a5063eb93189727cb6fae547f07a22e709b7fa6eb69ed8c92365fd"
 }

@@ -1,0 +1,4 @@
+# F11 (docs/DECISIONES_TECNICAS.md D-F11-3): guest addresses where the generated code calls the runtime's probe, handled
+# by native/panoramico.cpp. Addresses only, no game data.
+1D6268   # projection builder (horizontal factor f13)
+2015A8   # view-frustum culling planes (half-width f12)

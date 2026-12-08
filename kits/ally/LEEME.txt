@@ -92,3 +92,20 @@ Con BATERÍA, primero 17 W y después 13 W:
    medir.cmd -Iso "D:\juegos\Tekken 4.iso" -Label nucleo_17w_bat -Rondas 4 -Nucleo
    medir.cmd -Iso "D:\juegos\Tekken 4.iso" -Label nucleo_13w_bat -Rondas 4 -Nucleo
 Unos 1,7 minutos por ronda. Trae los results_<etiqueta>.zip. Anota si notas los ventiladores.
+
+Prueba F11 (kit_panoramico50: Acero Panorámico 50, EXPERIMENTAL)
+================================================================
+El motor de este kit es experimental (no es la RC2). Con -Panoramico mide los cuatro modos de vídeo,
+como se juega (audio, ritmo del juego, pantalla completa, escala interna x1), rotando el orden en cada ronda:
+   - 60_43:   480p a 60 Hz, 4:3 (el modo progresivo original: la referencia).
+   - 50_43:   el modo PAL 50 Hz del juego mostrado progresivo (sin entrelazado), 4:3.
+   - 60_169:  480p a 60 Hz, 16:9 panorámico (Hor+: misma vista vertical, más vista a los lados).
+   - 50_169:  50 Hz progresivo, 16:9.
+Cada ejecución guarda display.txt con la resolución y frecuencia que Windows indica para la pantalla.
+Con BATERÍA, primero 17 W y después 13 W:
+   medir.cmd -Iso "D:\juegos\Tekken 4.iso" -Label pano_17w_bat -Rondas 3 -Panoramico
+   medir.cmd -Iso "D:\juegos\Tekken 4.iso" -Label pano_13w_bat -Rondas 3 -Panoramico
+Unos 3,5 minutos por ronda. Trae los results_<etiqueta>.zip. Anota la frecuencia de la pantalla
+(p. ej. 120 Hz) y si los modos de 50 Hz se ven más o menos fluidos que los de 60 Hz.
+Limitación conocida del 16:9: el marcador del combate y los textos sobre escenas 3D aún se ven estirados;
+menús y vídeos se muestran en 4:3 con bandas.

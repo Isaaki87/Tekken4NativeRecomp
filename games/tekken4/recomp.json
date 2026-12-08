@@ -10,5 +10,7 @@
   "overlays": null,
   "overlays_note": "windows.py list finds no code windows rewritten by a loader; the 23 DVP overlays are VU microcode, handled by vurecomp from recorded programs (F2c)",
   "out": "generated/tekken4",
-  "expected": "games/tekken4/generated.lock.json"
+  "expected": "games/tekken4/generated.lock.json",
+  "probes": "games/tekken4/probes.txt",
+  "probes_note": "F11: probe calls for 16:9 Hor+ (native/panoramico.cpp); inert in 4:3"
 }

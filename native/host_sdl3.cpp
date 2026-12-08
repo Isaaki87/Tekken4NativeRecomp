@@ -28,6 +28,7 @@
 
 #include "cpu_place.hpp"
 #include "irongs_observer.hpp"
+#include "panoramico.hpp"
 #include "sampler.hpp"
 #include "ps2/gs_observer.hpp"
 #include "ps2/memory.hpp"
@@ -113,8 +114,12 @@ struct Host {
     double last_subsystem_ms[4] = {};
     // F6.5 user configuration (t4native.ini; T4_* environment variables override it).
     std::string config_path;
-    std::string video_mode = "progressive";  // progressive | pal60 | pal50 | selector
+    std::string video_mode = "progressive";  // progressive | pal50p | pal60 | pal50 | selector
     bool video_mode_env = false;             // T4_VIDEO_MODE given (then it applies to scripted runs too)
+    bool video_mode_set = false;             // video_mode given (file or environment): `refresh` does not apply
+    int refresh = 60;                        // F11: 60 = progressive 480p, 50 = PAL50 shown progressive (pal50p)
+    std::uint64_t wide_switches = 0;         // F11: 16:9 <-> 4:3 changes of the shown aspect
+    bool wide = false;                       // F11: aspect = 16:9 (Hor+ through the probes, panoramico.cpp); false: 4:3
     bool vsync = false;                      // false: mailbox (never waits for the monitor), true: fifo
     int volume = 100;                        // master volume, percent
     std::string gamepad;                     // empty/auto: any; else a substring of the gamepad's name for port 1
@@ -194,7 +199,10 @@ bool env_on(const char *name, bool fallback) {
 // Headless runs (the reference tools) never read it, so the user's choices cannot change a certified run.
 constexpr const char *kConfigTemplate =
     "# Tekken 4 Native Recomp - user configuration (T4_* environment variables override these values)\n"
-    "# The game always starts in its progressive mode (480p, 60 Hz).\n"
+    "# refresh: 60 = the game's progressive mode (480p, 60 Hz, default); 50 = its PAL 50 Hz mode, shown progressive\n"
+    "refresh = 60\n"
+    "# aspect: 4:3 = the game's own picture (default); 16:9 = native widescreen (Hor+, same vertical field of view)\n"
+    "aspect = 4:3\n"
     "# language: es | en | fr | de | it (the console language the game reads at start)\n"
     "language = en\n"
     "# fullscreen: 0 window, 1 fullscreen (F11 toggles while playing)\n"
@@ -306,6 +314,19 @@ void set_language(const std::string &value) {
     std::fprintf(stderr, "[host] language \"%s\" unknown (es, en, fr, de, it): the previous one is kept\n", value.c_str());
 }
 
+// F11: refresh = 60 (the game's progressive mode, 480p) | 50 (the game's PAL 50 Hz mode, every frame shown whole and
+// progressive by IronGS's progressive capture, IN-548: video mode pal50p).
+void set_refresh(const std::string &value) {
+    if (value == "50" || value == "60") g.refresh = std::atoi(value.c_str());
+    else std::fprintf(stderr, "[host] refresh \"%s\" unknown (50, 60): %d kept\n", value.c_str(), g.refresh);
+}
+
+// F11: aspect = 4:3 (the game's own picture, default) | 16:9 (Hor+: same vertical field of view, wider horizontal one).
+void set_aspect(const std::string &value) {
+    if (value == "4:3" || value == "16:9") g.wide = value == "16:9";
+    else std::fprintf(stderr, "[host] aspect \"%s\" unknown (4:3, 16:9): %s kept\n", value.c_str(), g.wide ? "16:9" : "4:3");
+}
+
 void load_config(bool &fullscreen) {
     const char *env = std::getenv("T4_CONFIG");
     if (env && std::strcmp(env, "none") == 0) return;
@@ -318,7 +339,9 @@ void load_config(bool &fullscreen) {
         return;
     }
     for (const auto &[key, value] : values) {
-        if (key == "video_mode") g.video_mode = value;
+        if (key == "video_mode") g.video_mode = value, g.video_mode_set = true;
+        else if (key == "refresh") set_refresh(value);
+        else if (key == "aspect") set_aspect(value);
         else if (key == "language") set_language(value);
         else if (key == "fullscreen") fullscreen = fullscreen || flag_value(value);
         else if (key == "vsync") g.vsync = flag_value(value);
@@ -344,7 +367,8 @@ void load_config(bool &fullscreen) {
 // next state 8 = the confirmed end), and everything after that, display setting included, is the game's own
 // code. Nothing is done if the selector or its state table is not the one described (another build).
 struct VideoMode { const char *name; int choice; std::uint32_t crt_mode; };
-constexpr VideoMode kModes[] = {{"progressive", 2, 0x50}, {"pal60", 0, 0x02}, {"pal50", 1, 0x03}};
+// F11: pal50p is the game's PAL50 mode (same choice, same SetGsCrt) shown through IronGS's progressive capture.
+constexpr VideoMode kModes[] = {{"progressive", 2, 0x50}, {"pal50p", 1, 0x03}, {"pal60", 0, 0x02}, {"pal50", 1, 0x03}};
 constexpr std::uint32_t kSelector = 0x003716A0, kSelectorStates = 0x00310AF8;
 
 void plan_video_mode() {
@@ -353,7 +377,7 @@ void plan_video_mode() {
     for (const VideoMode &m : kModes)
         if (g.video_mode == m.name) mode = &m;
     if (!mode) {
-        std::fprintf(stderr, "[host] video_mode \"%s\" unknown (progressive, pal60, pal50, selector): the game's selector is shown\n",
+        std::fprintf(stderr, "[host] video_mode \"%s\" unknown (progressive, pal50p, pal60, pal50, selector): the game's selector is shown\n",
                      g.video_mode.c_str());
         return;
     }
@@ -592,9 +616,31 @@ void poll_input() {
     g.poll_ms_total += std::chrono::duration<double, std::milli>(Clock::now() - t0).count();
 }
 
+// F11 16:9: pictures drawn with the Hor+ projection (the game builds it in every VBlank of a 3D scene) are shown at 16:9;
+// the others (menus, videos, logos: 2D drawn for 4:3) at 4:3 with bars, so 2D keeps its proportions. The shown aspect
+// changes after 8 VBlanks in the new state (lone builds during 2D screens and short gaps do not flicker it).
+void update_wide_aspect() {
+    if (!g.wide || !g.gs) return;
+    constexpr int kSettle = 8;
+    static int shown = -1, streak = 0;
+    const std::uint64_t frame = ps2::frame_count(), built = t4::wide_counters().last_projection_frame;
+    const int now = built != 0 && frame - built <= 1 ? 1 : 0;
+    streak = now == shown ? 0 : streak + 1;
+    if (shown >= 0 && streak < kSettle) return;
+    if (now == shown) return;
+    const int wide = now;
+    shown = wide;
+    streak = 0;
+    g.gs->set_display_aspect(true, wide ? 16u * 1000000u / 9u : 4u * 1000000u / 3u);
+    g.wide_switches++;
+    if (env_on("T4_WIDE_LOG", false))
+        std::fprintf(stderr, "[wide] frame %llu: %s\n", static_cast<unsigned long long>(frame), wide ? "16:9" : "4:3");
+}
+
 // Called by the runtime once per guest VBlank (before the GS VBlank, so the present that follows in
 // the observer happens after the pacing wait).
 void on_vblank() {
+    update_wide_aspect();
     // F6.1: decided at the first VBlank, when a loaded snapshot (frame far from 0) can be told from a boot.
     static bool planned = false;
     if (!planned) {
@@ -762,6 +808,15 @@ void write_stats(int result) {
     num("gs_timeout_ms", g.gs_timeout_ms);
     num("gs_wake_events", g.gs_wake_events ? 1 : 0);
     num("vu_wake", g.vu_wake ? 1 : 0);
+    {  // F11
+        const t4::WideCounters &w = t4::wide_counters();
+        num("aspect_wide", g.wide ? 1 : 0);
+        num("refresh_setting", g.refresh);
+        num("wide_projection_builds", static_cast<double>(w.projections));
+        num("wide_culling_builds", static_cast<double>(w.culling));
+        num("wide_widened_builds", static_cast<double>(w.widened));
+        num("wide_aspect_switches", static_cast<double>(g.wide_switches));
+    }
     if (!g.input_latency.empty()) {
         num("input_latency_ms_p50", percentile(g.input_latency, 0.50));
         num("input_latency_ms_p99", percentile(g.input_latency, 0.99));
@@ -986,7 +1041,10 @@ bool open_window(bool fullscreen) {
         std::sort(g.emu_delays.begin(), g.emu_delays.end());
         std::sort(g.gs_delays.begin(), g.gs_delays.end());
     }
-    if (const char *v = std::getenv("T4_VIDEO_MODE"); v && *v) g.video_mode = v, g.video_mode_env = true;
+    if (const char *v = std::getenv("T4_REFRESH"); v && *v) set_refresh(v);
+    if (const char *v = std::getenv("T4_ASPECT"); v && *v) set_aspect(v);
+    if (const char *v = std::getenv("T4_VIDEO_MODE"); v && *v) g.video_mode = v, g.video_mode_env = g.video_mode_set = true;
+    if (!g.video_mode_set) g.video_mode = g.refresh == 50 ? "pal50p" : "progressive";
     if (const char *v = std::getenv("T4_LANGUAGE"); v && *v) set_language(v);
     if (const char *v = std::getenv("T4_VOLUME"); v && *v) g.volume = std::atoi(v);
     if (const char *v = std::getenv("T4_GAMEPAD"); v && *v) g.gamepad = std::strcmp(v, "auto") == 0 ? std::string() : v;
@@ -1031,6 +1089,7 @@ bool open_window(bool fullscreen) {
 }
 
 int run_window(const std::function<int()> &emulate) {
+    t4::install_wide(g.wide, env_on("T4_PROBE_TRACE", false));  // F11: the probes of games/tekken4/probes.txt
     std::fprintf(stderr, "[host] backend %s, %s, pacing %s, input %s, audio %s (volume %d %%), video mode %s, language %d, vsync %s, config %s\n",
                  g.backend == Backend::irongs ? "irongs" : g.backend == Backend::both ? "both" : "software",
                  g.headless ? "headless" : g.fullscreen ? "fullscreen" : "windowed", g.pace ? "guest rate" : "off",
@@ -1044,6 +1103,14 @@ int run_window(const std::function<int()> &emulate) {
             _putenv_s("COREGS_PRESENT_MODE", g.vsync ? "fifo" : "mailbox");
 #else
             setenv("COREGS_PRESENT_MODE", g.vsync ? "fifo" : "mailbox", 1);
+#endif
+        }
+        // F11 (IN-548): pal50p shows PAL50's frames whole and progressive; the switch is IronGS's (environment, read once).
+        if (g.video_mode == "pal50p" && !std::getenv("COREGS_CORE2_PROGRESSIVE_CAPTURE")) {
+#ifdef _WIN32
+            _putenv_s("COREGS_CORE2_PROGRESSIVE_CAPTURE", "1");
+#else
+            setenv("COREGS_CORE2_PROGRESSIVE_CAPTURE", "1", 1);
 #endif
         }
         g.gs = std::make_unique<coregs::Renderer>();
@@ -1075,7 +1142,8 @@ int run_window(const std::function<int()> &emulate) {
                 std::fprintf(stderr, "[host] IronGS attach_window failed: %s\n", native ? error.c_str() : "no native window handle on this platform");
                 return 1;
             }
-            g.gs->set_display_aspect(true, 4u * 1000000u / 3u);  // the game's 4:3 picture
+            // the game's 4:3 picture
+            g.gs->set_display_aspect(true, 4u * 1000000u / 3u);  // F11 16:9: update_wide_aspect() switches per picture
         }
         g.observer = std::make_unique<t4::IronGsObserver>(*g.gs);
         g.observer->set_dumps(g.frames_dir, ps2::g_options.frame_every);

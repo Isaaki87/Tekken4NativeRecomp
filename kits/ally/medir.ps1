@@ -19,7 +19,8 @@ param(
     [switch]$Pulso,
     [switch]$Tridente,
     [switch]$Compas,
-    [switch]$Nucleo
+    [switch]$Nucleo,
+    [switch]$Panoramico
 )
 # F9.1 (-Pulso): diagnosis of the frame drops on the device. Every run is the release candidate's engine on the 480p route
 # at 60 Hz as played, except 480p_max (no window, no pacer: the capacity) and one thing switched per run: juego (audio,
@@ -36,7 +37,11 @@ param(
 # F10 (-Nucleo): the experimental engine of "Núcleo de Acero", as played (480p, 60 Hz, audio): 480p_juego_compas (the final
 # Compás) against 480p_juego_nucleo (Compás + IronGS's exact palette memos: COREGS_CLUT_DECODE_MEMO=1, COREGS_CORE2_PALETTE_KEY_MEMO=1), alternated:
 # the order of the pair flips every round so that a battery draining or warming up does not favour either.
-if (@($Pulso, $Tridente, $Compas, $Nucleo | Where-Object { $_ }).Count -gt 1) { throw "-Pulso, -Tridente, -Compas, -Nucleo: only one" }
+# F11 (-Panoramico): the four video modes of "Acero Panorámico 50", as played (Compás engine settings, audio, paced), the
+# order rotating every round: 60_43 (480p, the original progressive mode: reference), 60_169 (480p, 16:9 Hor+), 50_43 (the
+# game's PAL 50 Hz mode shown progressive, IN-548) and 50_169 (50p, 16:9). Each run also keeps the display mode Windows
+# reports (resolution and refresh) when it starts: 50 Hz content on a 60/120 Hz panel is a pacing fact, not a failure.
+if (@($Pulso, $Tridente, $Compas, $Nucleo, $Panoramico | Where-Object { $_ }).Count -gt 1) { throw "-Pulso, -Tridente, -Compas, -Nucleo, -Panoramico: only one" }
 $ErrorActionPreference = 'Stop'
 $kit = Split-Path -Parent $MyInvocation.MyCommand.Path
 $exe = Join-Path $kit 't4native.exe'
@@ -118,6 +123,20 @@ $screen = $(if ($Ventana) { 'window' } else { 'fullscreen' })
 $base = Join-Path $kit 't4native_base.exe'
 $hasBase = Test-Path -LiteralPath $base
 function Get-Runs([int]$round) {
+    if ($Panoramico) {
+        $compas = @{ T4_VU_THREAD = '1'; T4_GS_WAKE = '2'; T4_PACER = 'hr'; T4_POLL_LATE = '1'; T4_VU_WAKE = '1' }
+        $w60 = $compas.Clone(); $w60['T4_ASPECT'] = '16:9'
+        $p50 = $compas.Clone(); $p50['COREGS_CORE2_PROGRESSIVE_CAPTURE'] = '1'
+        $w50 = $p50.Clone(); $w50['T4_ASPECT'] = '16:9'
+        $list = @(
+            @('60_43', 'mode_480p.txt', $screen, '1', '1', '0', $exe, $compas),
+            @('50_43', 'arcade_kazuya_stage1.txt', $screen, '1', '1', '0', $exe, $p50),
+            @('60_169', 'mode_480p.txt', $screen, '1', '1', '0', $exe, $w60),
+            @('50_169', 'arcade_kazuya_stage1.txt', $screen, '1', '1', '0', $exe, $w50))
+        $rot = @()
+        for ($i = 0; $i -lt $list.Count; ++$i) { $rot += , $list[($i + $round - 1) % $list.Count] }
+        return $rot
+    }
     if ($Nucleo) {
         $compas = @{ T4_VU_THREAD = '1'; T4_GS_WAKE = '2'; T4_PACER = 'hr'; T4_POLL_LATE = '1'; T4_VU_WAKE = '1' }
         $nucleo = $compas.Clone(); $nucleo['COREGS_CLUT_DECODE_MEMO'] = '1'; $nucleo['COREGS_CORE2_PALETTE_KEY_MEMO'] = '1'
@@ -193,13 +212,15 @@ for ($round = 1; $round -le $Rondas; ++$round) {
         $env:T4_INPUT = '0'  # F7.7B: only the script drives the game (a connected controller made the runs diverge)
         if ($presentThread -eq '1') { $env:COREGS_HW_PRESENT_THREAD = '1' } else { Remove-Item Env:COREGS_HW_PRESENT_THREAD -ErrorAction SilentlyContinue }
         $env:T4_STATS = Join-Path $dir 'native_stats.json'; $env:T4_FRAMETIMES = Join-Path $dir 'frametimes.csv'
-        foreach ($v in 'T4_AUDIO_DRC', 'T4_VSYNC', 'T4_SAMPLE', 'T4_SAMPLE_GS', 'T4_SAMPLE_FROM', 'T4_VU_THREAD', 'T4_GS_WAKE', 'T4_PACER', 'T4_POLL_LATE', 'T4_VU_WAKE', 'COREGS_CLUT_DECODE_MEMO', 'COREGS_CORE2_PALETTE_KEY_MEMO') { Remove-Item "Env:$v" -ErrorAction SilentlyContinue }
+        foreach ($v in 'T4_AUDIO_DRC', 'T4_VSYNC', 'T4_SAMPLE', 'T4_SAMPLE_GS', 'T4_SAMPLE_FROM', 'T4_VU_THREAD', 'T4_GS_WAKE', 'T4_PACER', 'T4_POLL_LATE', 'T4_VU_WAKE', 'COREGS_CLUT_DECODE_MEMO', 'COREGS_CORE2_PALETTE_KEY_MEMO', 'T4_ASPECT', 'T4_REFRESH', 'COREGS_CORE2_PROGRESSIVE_CAPTURE') { Remove-Item "Env:$v" -ErrorAction SilentlyContinue }
         if ($extra) {
             foreach ($kv in $extra.GetEnumerator()) {
                 $val = $(if ($kv.Key -like 'T4_SAMPLE*' -and $kv.Key -ne 'T4_SAMPLE_FROM') { Join-Path $dir $kv.Value } else { $kv.Value })
                 Set-Item "Env:$($kv.Key)" $val
             }
         }
+        @(Get-CimInstance Win32_VideoController | ForEach-Object { "$($_.CurrentHorizontalResolution)x$($_.CurrentVerticalResolution) @ $($_.CurrentRefreshRate) Hz" }) |
+            Set-Content (Join-Path $dir 'display.txt')  # F11: the panel's mode as Windows reports it at the start of the run
         Write-Host "[$Label] $dirName ..."
         $t0 = Get-Date
         $p = Start-Process -FilePath $runExe -ArgumentList $argv -NoNewWindow -PassThru `

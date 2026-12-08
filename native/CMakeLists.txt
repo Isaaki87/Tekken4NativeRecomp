@@ -60,6 +60,7 @@ add_executable(t4native
     host_sdl3.cpp
     irongs_observer.cpp
     sampler.cpp
+    panoramico.cpp
     cpu_place.cpp)
 target_link_libraries(t4native PRIVATE "$<LINK_LIBRARY:WHOLE_ARCHIVE,t4vu1>")
 target_compile_definitions(t4native PRIVATE PS2_WINDOW)

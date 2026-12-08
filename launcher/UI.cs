@@ -236,6 +236,33 @@ public class Shell : Window {
         c.Children.Add(Text(Lang.T("fs_note"), 13, false, Muted));
         c.Children.Add(Check(Lang.T("vsync"), cfg.VSync, v => { cfg.VSync = v; TrySave(); }));
         c.Children.Add(Text(Lang.T("vsync_note"), 13, false, Muted));
+        // F11: two independent selectors (refresh, picture format); 60 Hz + 4:3 is the original reference mode.
+        c.Children.Add(Text(Lang.T("refresh"), 14));
+        var refresh = new ComboBox { Width = 360, HorizontalAlignment = HorizontalAlignment.Left, FontSize = 14 };
+        refresh.Items.Add(Lang.T("refresh_60"));
+        refresh.Items.Add(Lang.T("refresh_50"));
+        refresh.SelectedIndex = cfg.Refresh == 50 ? 1 : 0;
+        refresh.SelectionChanged += delegate {
+            if (refresh.SelectedIndex < 0) return;
+            cfg.Refresh = refresh.SelectedIndex == 1 ? 50 : 60;
+            TrySave();
+            store.Log("refresh " + cfg.Refresh);
+        };
+        c.Children.Add(refresh);
+        c.Children.Add(Text(Lang.T("refresh_note"), 13, false, Muted));
+        c.Children.Add(Text(Lang.T("aspect"), 14));
+        var aspect = new ComboBox { Width = 360, HorizontalAlignment = HorizontalAlignment.Left, FontSize = 14 };
+        aspect.Items.Add(Lang.T("aspect_43"));
+        aspect.Items.Add(Lang.T("aspect_169"));
+        aspect.SelectedIndex = cfg.Aspect == "16:9" ? 1 : 0;
+        aspect.SelectionChanged += delegate {
+            if (aspect.SelectedIndex < 0) return;
+            cfg.Aspect = aspect.SelectedIndex == 1 ? "16:9" : "4:3";
+            TrySave();
+            store.Log("aspect " + cfg.Aspect);
+        };
+        c.Children.Add(aspect);
+        c.Children.Add(Text(Lang.T("aspect_note"), 13, false, Muted));
         c.Children.Add(Text(Lang.T("mode_note"), 13, false, Muted));
         c.Children.Add(Header(Lang.T("sound")));
         c.Children.Add(Check(Lang.T("audio_on"), cfg.Audio, v => { cfg.Audio = v; TrySave(); }));
