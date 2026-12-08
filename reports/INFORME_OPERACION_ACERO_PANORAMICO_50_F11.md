@@ -7,7 +7,7 @@ Fecha: 2026-12-08. Autor: Claude 1. Rama `f11-panoramico50` (solo local, sin fus
 | Capacidad | Veredicto | Motivo |
 |---|---|---|
 | **50p 4:3** | **GO de laboratorio** | Simulación del modo PAL50 del juego bit a bit; imagen progresiva exacta (oráculo 0 diferencias); audio idéntico; 0 caídas a la ruta normal en toda la cobertura |
-| **60p 16:9** | **GO PARCIAL, experimental** | Hor+ correcto en 3D y lógica equivalente (audio idéntico); el HUD del combate y el 2D sobre escenas 3D siguen estirados |
+| **60p 16:9** | **GO PARCIAL, experimental** | Hor+ correcto en el escenario 3D; menús, FMV, selección y VS en 4:3 con bandas, idénticos a 4:3; transiciones sin deformación (corrección §2.4); lógica equivalente (audio idéntico); el HUD del combate y el 2D sobre el escenario siguen estirados |
 | **50p 16:9** | **GO PARCIAL, experimental** | Igual que 60p 16:9, sobre 50p |
 | **Launcher** | **GO** | Dos selectores independientes, 5 idiomas, autoprueba PASS con la ISO |
 | **Fidelidad** | **GO** (4:3) / equivalente en lógica (16:9) | 7/7 referencias MATCH; 172/172 imágenes completas idénticas a Compás con las sondas inertes; controles negativos detectados |
@@ -42,6 +42,21 @@ Decisión del usuario (2026-12-08): la v0.1.0 será la RC2 con las mejoras certi
 - `0x2015A8` construye los planos de *culling* (640×448 y 4096×4096, k = 0,9333). **Ampliarlos es NO-GO**: cambia el encuadre de la cámara del juego y el combate diverge. Solo diagnóstico (`T4_WIDE_PARTS=3`).
 - Formato por imagen: 16:9 si la proyección se construyó en el VBlank anterior durante 8 VBlank seguidos; si no, 4:3 con bandas (menús, FMV, 2D). Escala interna x1.
 - **Corrección final (2c1b201):** la ventana se abría siempre a 1280×960, y en 16:9 la imagen panorámica quedaba con bandas arriba y abajo dentro de una ventana 4:3 (observado por el usuario). Ahora la ventana es 1280×720 en 16:9 (medido: relación 1,775 frente a 1,331 en 4:3). En pantalla completa manda la pantalla.
+
+### 2.4 Corrección de la presentación 16:9 (`ce1985f`, tras el aviso del usuario)
+
+- **Defecto [V]:** fuera de los combates, el 3D se veía comprimido dentro de una imagen 4:3. Causa: Hor+ se aplicaba a **toda** construcción de proyección, pero el título (`0x248AD4`), la selección de personaje (`0x1F706C`) y la pantalla VS (`0x1F8508`) construyen la suya **una sola vez por pantalla** y siguen dibujando con ella. Así que su 3D salía en Hor+ mientras el anfitrión, que solo veía construcciones aisladas, mostraba 4:3. Además, la histéresis de 8 VBlank dejaba imágenes comprimidas o estiradas en los cambios de pantalla, y el formato se fijaba desde el hilo de emulación, por delante de la presentación.
+- **Corrección (solo anfitrión, sin tocar culling, simulación ni IronGS):**
+  1. Hor+ solo para la cámara del escenario (`ra 0x217804`: combates, presentaciones, victorias, GAME OVER, pantallas sobre el escenario). El resto conserva la proyección 4:3 del juego.
+  2. Formato **por imagen**, decidido en el hilo GS justo antes de presentarla (gancho `set_before_present` del observador). Medido: la imagen del VBlank v es la que el juego dibujó en el fotograma v−2, y la última imagen 3D antes de un cambio de pantalla puede dibujarse una vez más sin reconstruir la proyección; regla 16:9 = cámara del escenario construida en v−2 o v−3. Sin histéresis.
+- **Verificación (solo lo afectado):**
+  - **Menús, FMV, título, selección y VS:** en 16:9, idénticos bit a bit a 4:3 (`combat_full`: título, menús, selección y VS; `mode_480p`: hasta el combate) y mostrados en 4:3 con bandas.
+  - **Combates:** 16:9 Hor+.
+  - **Transiciones:** los cambios caen en imágenes negras del propio juego (entrada al combate 1441, GAME OVER → negro 10984, vuelta 10991, récords → negro 11254). Ninguna imagen 3D se presenta con el formato equivocado; GAME OVER sale en 16:9 sin compresión.
+  - **4:3 sin regresión:** `combat_full`, `mode_480p` y `combat` MATCH; 24/24 imágenes de `combat` idénticas a la certificación anterior de la v0.1.0.
+  - **Simulación y audio:** audio idéntico entre 4:3 y 16:9 (`combat` `891b20e4ebf1f9f8`, `combat_full` `08903b2bc06cd9e5`, `mode_480p` `ef5c3dea0ece6f61`). Los ciclos EE en 16:9 varían en ~150 de 67 800 millones, como ya estaba documentado.
+  - Sin campaña de rendimiento nueva: el cambio solo afecta a qué proyecciones se ensanchan y al momento de fijar el formato (una comparación por VBlank).
+- **Sigue siendo limitación (no este defecto):** el 2D dibujado sobre el escenario 3D (HUD del combate y tabla de récords) se ve estirado en 16:9.
 
 ### 2.3 Launcher (Fase D)
 
@@ -124,7 +139,7 @@ El mandato pedía sesiones de ≥10 minutos. **No se repitieron** por decisión 
 
 ## 9. Commits, dependencias y compilación
 
-- Principal `f11-panoramico50`: `45ccac3` (código), `2c1b201` (ventana 16:9), más el commit de documentación de este informe. Desde `f10-nucleo` `f720c1c`.
+- Principal `f11-panoramico50`: `45ccac3` (código), `2c1b201` (ventana 16:9), `8bbe0a5` (documentación). Desde `f10-nucleo` `f720c1c`. Rama `v010-privada`: `ce1985f` (corrección de la presentación 16:9, §2.4).
 - IronGS `f11-panoramico50`: `caf161d` (IN-548), desde `f10-nucleo` `f38e201`.
 - Dependencias: ps2-web-recomp `d8a0a452` + parches 0001–0018 fijados por SHA-256 en `deps.lock.json` (0018 nuevo). El checkout de `deps/ps2-web-recomp` queda en pin + 0001–0018: para compilar `main` (RC2) hay que dejarlo en pin + 0001–0015.
 - Traducción: `python tools/gen_recomp.py` con `probes.txt` (lock `generated.lock.json`, árbol `047cd08e…`).
@@ -140,7 +155,8 @@ El mandato pedía sesiones de ≥10 minutos. **No se repitieron** por decisión 
 ## 11. Kit físico (Fase F)
 
 - **Ruta:** `C:\Users\isaac\Documents\Codex\2026-12-05\Tekken4NativeRecomp\build\kit_panoramico50.zip`
-- **Tamaño:** 7 342 017 B. **SHA-256:** `d60b1600f171baea0b024ab742127a08c369665445cf66a8dbd329f8b8d628d4`.
+- **Tamaño:** 7 343 372 B. **SHA-256:** `9d559b674aa1f4ebf65879be2611a0156ad6dd6a56b192b32735f0ed20ecab5c`.
+- Motor del kit: el de la v0.1.0 con la corrección del 16:9 (`346d398b…`, revisión `ce1985f`); sustituye al kit anterior (`d60b1600…`).
 - Contenido: `t4native.exe` (privado: lleva el código traducido), `medir.cmd`, `medir.ps1`, `telemetria.cs`, `LEEME.txt`, `kit.txt` y dos guiones de entrada. Sin datos del disco: `medir.ps1` extrae el ELF de la ISO del usuario en el propio equipo.
 - `-Panoramico` mide los cuatro modos en orden rotatorio por ronda (60_43, 50_43, 60_169, 50_169), con audio, acompasado, escala x1 y pantalla completa por defecto, y guarda la resolución y la frecuencia del panel, la potencia, la temperatura, la batería y la estabilidad.
 

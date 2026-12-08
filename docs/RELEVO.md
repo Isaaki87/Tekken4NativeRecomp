@@ -9,6 +9,8 @@ Antes de empezar:
 
 ## Última entrada — 2026-12-08 (Claude 1, preparación de la v0.1.0 privada) — PAQUETE LISTO, SIN PUBLICAR, DEFECTO CONOCIDO ABIERTO
 
+- **Actualización (corrección 16:9, `ce1985f`):** Hor+ solo en la cámara del escenario y formato por imagen en el hilo GS (D-F11-3). Paquete regenerado `82898e64…`; kit `build/kit_panoramico50.zip` `9d559b67…` con el motor v0.1.0 (`346d398b…`).
+
 - Informe: `reports/INFORME_PREPARACION_V0_1_0_PRIVADA.md`. Rama `v010-privada` (principal `3cd897b`, IronGS `3cd71b5`); `main` = RC2 intacta; `build/runtime` = RC2.
 - v0.1.0 = RC2 + Compás (F9.2+F9.3) con ≥4 núcleos físicos (perfil `auto`; secuencial por debajo) + Núcleo siempre + 50p y 16:9 (experimental) en el launcher. Motor `8b2ce3e4…` en `build/v010/bin`.
 - Paquete `build/package/Tekken4NativeRecomp-v0.1.0-win64-PRIVADO.zip` (7 433 148 B, `0183e541…`). 7/7 MATCH por defecto, 144/144 imágenes idénticas, control negativo detectado, launcher PASS.
