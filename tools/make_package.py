@@ -11,12 +11,19 @@ capture or other game data goes in: the tool refuses such files and checks the l
   python tools/make_package.py [--version 0.1.0-rc2] [--engine EXE] [--launcher EXE] [--texts DIR]
 
 v0.1.0: --engine/--launcher take the builds from another folder (build/runtime keeps the RC2), --texts the
-LEEME.txt/README.txt folder (default kits/rc)."""
+LEEME.txt/README.txt folder (default kits/v010).
+--crt DIR copies the Microsoft Visual C++ runtime DLLs the engine imports (msvcp140, msvcp140_atomic_wait,
+vcruntime140, vcruntime140_1) from the Visual Studio redist folder next to the engine (app-local deployment, as
+the Visual Studio licence's Distributable Code allows), so the package runs without the VC++ Redistributable."""
 import argparse, hashlib, json, os, shutil, sys, zipfile
 import t4lib as L
 
 FORBIDDEN_EXT = {'.iso', '.bin', '.elf', '.irx', '.ps2', '.state', '.ppm', '.png', '.raw', '.cue', '.img', '.mc2'}
 FORBIDDEN_NAMES = {'SCES_508.78', 'SYSTEM.CNF'}
+CRT_DLLS = ('msvcp140.dll', 'msvcp140_atomic_wait.dll', 'vcruntime140.dll', 'vcruntime140_1.dll')
+CRT_NOTE = ('engine/msvcp140.dll, msvcp140_atomic_wait.dll, vcruntime140.dll and vcruntime140_1.dll are the\n'
+            'Microsoft Visual C++ runtime (Visual Studio 2022, %s), redistributed unmodified as Distributable Code\n'
+            'under the Microsoft Visual Studio licence terms. Copyright (c) Microsoft Corporation.\n')
 
 
 def sha(p):
@@ -29,9 +36,11 @@ def main():
     ap.add_argument('--engine', default=L.path('build', 'runtime', 't4native.exe'))
     ap.add_argument('--launcher', default=L.path('build', 'launcher', 'Tekken4Launcher.exe'))
     ap.add_argument('--texts', default=L.path('kits', 'v010'))
+    ap.add_argument('--crt', help='Microsoft.VC143.CRT folder to deploy app-local next to the engine')
+    ap.add_argument('--suffix', default='PRIVATE')
     a = ap.parse_args()
     L.start('make_package')
-    name = 'Tekken4NativeRecomp-v%s-win64-PRIVADO' % a.version
+    name = 'Tekken4NativeRecomp-v%s-win64-%s' % (a.version, a.suffix)
     out_root = L.path('build', 'package')
     dst = os.path.join(out_root, name)
     if os.path.isdir(dst):
@@ -51,6 +60,9 @@ def main():
         'LEEME.txt': os.path.join(a.texts, 'LEEME.txt'),
         'README.txt': os.path.join(a.texts, 'README.txt'),
     }
+    if a.crt:
+        for dll in CRT_DLLS:
+            files['engine/' + dll] = os.path.join(a.crt, dll)
     for rel, src in files.items():
         if not os.path.isfile(src):
             L.fail('missing: %s' % src)
@@ -58,6 +70,11 @@ def main():
     manifest = {'name': name, 'version': a.version, 'private': True,
                 'note': 'Private validation package: the engine contains translated game code. Do not distribute.',
                 'source_revision': L.git_rev(L.path('.')), 'files': {}}
+    if a.crt:
+        ver = os.path.basename(os.path.dirname(os.path.dirname(os.path.abspath(a.crt))))
+        with open(os.path.join(dst, 'licencias', 'Microsoft-VC-Runtime-NOTICE.txt'), 'w', encoding='utf-8', newline='\n') as f:
+            f.write(CRT_NOTE % ver)
+        manifest['vc_runtime'] = ver
     for root, _, fs in os.walk(dst):
         for f in fs:
             p = os.path.join(root, f)
