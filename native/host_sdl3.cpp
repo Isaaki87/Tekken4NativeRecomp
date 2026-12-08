@@ -1077,7 +1077,9 @@ bool open_window(bool fullscreen) {
     }
     resolve_key_bindings();
     if (!g.headless) {
-        g.window = SDL_CreateWindow("Tekken 4 Native Recomp", 1280, 960, SDL_WINDOW_RESIZABLE | SDL_WINDOW_HIGH_PIXEL_DENSITY |
+        // F11: the window takes the chosen picture format (16:9 → 1280x720), so the widescreen picture fills it; the
+        // 4:3 screens of the 16:9 mode (menus, videos) get side bars in it. 4:3 keeps 1280x960.
+        g.window = SDL_CreateWindow("Tekken 4 Native Recomp", 1280, g.wide ? 720 : 960, SDL_WINDOW_RESIZABLE | SDL_WINDOW_HIGH_PIXEL_DENSITY |
                                                                          (fullscreen ? SDL_WINDOW_FULLSCREEN : 0));
         if (!g.window) {
             std::fprintf(stderr, "[host] SDL_CreateWindow: %s\n", SDL_GetError());
