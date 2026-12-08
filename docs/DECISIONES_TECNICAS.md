@@ -1243,3 +1243,29 @@ El mandato usó F8 para la candidata v0.1.0. Linux/Steam Deck (la F8 del plan or
 - **Hilo de presentación de IronGS** sobre Núcleo: anula *acquire/present* en el banco, pero peor con 2 núcleos; queda para una medida física separada.
 - **Techo:** el resto del coste del hilo GS es inherente (parseo GIF, *swizzle*, dibujo, traducción). Línea de redundancias de IronGS cerrada.
 - **Sala limpia:** no se leyó código de PCSX2 ni de paraLLEl-GS.
+
+## F11
+
+### D-F11-1. 50p: el modo PAL 50 Hz del propio juego, mostrado progresivo por una copia exacta repetida (IN-548) [V]
+
+- **Auditoría [V]:** el runtime fija `frame_cycles = 294 912 000 / (pal ? 50 : 60)` → 5 898 240 ciclos EE por fotograma a 50 Hz y 4 915 200 a 60 Hz (medido: referencia `combat` 5 898 245,8 de media; 480p 4 915 200 tras ≈162 fotogramas PAL50 de arranque). `g_options.pal` lo pone `SetGsCrt` modo 3 (`hw.cpp gs_set_crt`). El SPU2 avanza por ciclos a 48 kHz, sin depender del VBlank. El pacer del anfitrión usa 20 ms o 16,667 ms según el modo. El audio no es el reloj maestro.
+- **Hallazgo [V]:** en PAL50 el juego dibuja la escena **completa y progresiva**, 640×448 CT32 en bp0, y en cada VBlank la copia con un único lote de *sprites* (bilineal, MODULATE rgba 130, *dither* DIMX `0x7160342560713524`) a bp6720 CT16 640×256 (campo FFMD). El entrelazado es solo esa copia final.
+- **Cambio (IronGS, `COREGS_CORE2_PROGRESSIVE_CAPTURE=1`):** el lote de copia se repite 1:1 sobre una imagen privada con todas las filas de origen (y' = 0 o filas·16, v' = y'+8, *nearest*, el mismo estado: MODULATE, *dither*, CT16). La composición muestra esa captura (640×448, sin desplazamiento ni desentrelazado) solo si el búfer del circuito mostrado sigue teniendo exactamente esa copia; si no, cae a la ruta normal (contador `fallbacks`). Control negativo `=neg` (una fila desplazada).
+- **No es:** descarte de fotogramas, ralentizar 60 Hz, desentrelazado, cambio de frecuencia de CPU ni de tono del audio. La simulación es la del modo PAL50 del juego, bit a bit.
+- **Certificación [V]:** simulación MATCH en 7/7 referencias; oráculo píxel a píxel captura == CT16(dither(modulate(origen))): 0/860 160 diferencias; control negativo 393 416 diferencias; hash de audio idéntico PAL50 frente a 50p; cobertura sin una sola caída a la ruta normal (arranque, selector, FMV de introducción, título, *attract*, récords, combate completo 11 493 capturas en 11 500 VBlank).
+- **Anfitrión:** `refresh = 50|60` (ini) / `T4_REFRESH`; con 50 elige `pal50p` en el selector del juego (crt 0x03) y activa la captura. 576p descartado: la escena nativa tiene 448 líneas.
+
+### D-F11-2. Launcher: frecuencia y formato independientes; estados guardados por modo [V]
+
+- Dos selectores (`Refresh` 60/50, `Aspect` 4:3/16:9) escritos en `t4native.ini` (`refresh`, `aspect`), 5 idiomas, valores desconocidos → 60 Hz y 4:3. 60 Hz + 4:3 es la referencia original.
+- **Estados guardados:** el modo de vídeo forma parte del estado del juego (lo fija `SetGsCrt` al arrancar): un estado de 50 Hz no es un estado de 60 Hz y no deben mezclarse. La captura progresiva y el formato son estado del anfitrión/IronGS, no del juego. Las tarjetas de memoria son las mismas en todos los modos (mismo fichero); que una partida grabada a 50 Hz cargue bien a 60 Hz no se ha verificado [H].
+- La ISO no se modifica.
+
+### D-F11-3. 16:9 Hor+ por sondas del recompilador; ampliar el *culling* NO-GO; HUD estirado como limitación (experimental) [V]
+
+- **Sondas:** parche 0018 de ps2-web-recomp (`set_probe_handler`); `games/tekken4/probes.txt` (`1D6268`, `2015A8`) pasa a `--probes`; el código generado llama a la sonda en esas direcciones. En 4:3 son inertes: 7/7 MATCH y 172/172 imágenes completas idénticas a Compás.
+- **Proyección (`0x1D6268`):** M[0] = f13·f12, M[5] = f14·f12; f12 = 320/tan(hFOV/2) = 686,242 (hFOV ≈ 50°). Hor+ = f13 × 0,75 en el anfitrión (`panoramico.cpp`): mismo FOV vertical, horizontal más ancho. Lógica equivalente: audio idéntico a 4:3 en combat, combat_paul, practice, 480p y combat_full; los ciclos EE varían un poco (más geometría visible).
+- **Culling (`0x2015A8`) NO-GO [V]:** ampliar los planos (f12 × 4/3) cambia el encuadre de la cámara del juego y el combate diverge. Queda solo como diagnóstico (`T4_WIDE_PARTS=3`). Consecuencia: en los bordes puede faltar geometría que el juego descarta por estar fuera de su 4:3.
+- **Formato por imagen:** 16:9 si la proyección se construyó en el VBlank anterior durante 8 VBlank seguidos (histéresis), si no 4:3 con bandas (menús, FMV, 2D).
+- **Limitación conocida:** el HUD del combate y el 2D dibujado sobre escenas 3D siguen estirados. Separarlos por la ruta GIF sería heurístico, no exacto; fuera de mandato. Por eso 16:9 es GO PARCIAL experimental.
+- **Parches de la comunidad:** existen parches panorámicos de PCSX2 para Tekken 4 (otras regiones); no se consultaron ni se usaron. El trabajo sale de desensamblado propio (sala limpia).

@@ -7,7 +7,19 @@ Antes de empezar:
 - Actualiza este archivo después de cada avance significativo.
 - No hagas copias de estos documentos.
 
-## Última entrada — 2026-12-08 (Claude 1, F10 «Núcleo de Acero») — GO PARCIAL DE LABORATORIO, PENDIENTE LA PRUEBA FÍSICA A 17 W Y 13 W
+## Última entrada — 2026-12-08 (Claude 1, F11 «Acero Panorámico 50») — 50p GO DE LABORATORIO, 16:9 EXPERIMENTAL, PENDIENTE LA PRUEBA FÍSICA
+
+**Tarea:** cuatro modos seleccionables (60/50 Hz progresivos × 4:3/16:9). **HECHO en laboratorio.**
+
+- Informe: `reports/INFORME_OPERACION_ACERO_PANORAMICO_50_F11.md`. Decisiones: D-F11-1 (50p, IN-548), D-F11-2 (launcher, estados), D-F11-3 (16:9 por sondas, *culling* NO-GO, HUD).
+- Ramas solo locales: principal `f11-panoramico50` `45ccac3` + `2c1b201` (+ documentación) desde `f10-nucleo`; IronGS `f11-panoramico50` `caf161d`. Compilar en `build/f11_panoramico50/bin`. Checkout de deps en pin + 0001–0018.
+- **Decisión del usuario (2026-12-08):** v0.1.0 = RC2 + mejoras certificadas de F9–F11; 16:9 experimental por el HUD; RC2 se conserva como referencia de seguridad; ACERO HD = v0.1.1. **No publicar, no fusionar con `main`, no ejecutar `recovery_test` sin su autorización expresa.**
+- Kit `build/kit_panoramico50.zip` (7 342 017 B, `d60b1600…`): `medir.cmd -Iso … -Label pano_17w_bat -Rondas 3 -Panoramico`, luego `pano_13w_bat`.
+- Sesiones largas de ≥10 min no repetidas por prioridad (cubiertas por combate completo, reposo de 12 000 fotogramas y 42 sesiones acompasadas); quedan en el kit físico.
+- **Ojo:** parón aislado de 872 ms en una sesión 2C/2T (p60w) y máximos de 59/88 ms en 4C/4T, fuera del combate: mismas paradas del hilo anfitrión que en F10, sin causa.
+- **Siguiente:** resultados del kit; después, con autorización, preparar la v0.1.0.
+
+## Entrada anterior — 2026-12-08 (Claude 1, F10 «Núcleo de Acero») — GO PARCIAL DE LABORATORIO, PENDIENTE LA PRUEBA FÍSICA A 17 W Y 13 W
 
 **Tarea:** encontrar el techo real de IronGS y bajar su coste sin perder fidelidad. **HECHO en laboratorio.**
 
