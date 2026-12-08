@@ -48,6 +48,26 @@ int place_on_distinct_cores(const char *who) {
     return static_cast<int>(ids.size());
 }
 
+int physical_cores() {
+    DWORD_PTR process = 0, system = 0;
+    if (!GetProcessAffinityMask(GetCurrentProcess(), &process, &system)) return 0;
+    DWORD bytes = 0;
+    GetLogicalProcessorInformationEx(RelationProcessorCore, nullptr, &bytes);
+    if (!bytes) return 0;
+    std::vector<unsigned char> buffer(bytes);
+    auto *info = reinterpret_cast<PSYSTEM_LOGICAL_PROCESSOR_INFORMATION_EX>(buffer.data());
+    if (!GetLogicalProcessorInformationEx(RelationProcessorCore, info, &bytes)) return 0;
+    int cores = 0;
+    for (DWORD at = 0; at < bytes;) {
+        const auto *e = reinterpret_cast<const SYSTEM_LOGICAL_PROCESSOR_INFORMATION_EX *>(buffer.data() + at);
+        if (e->Relationship == RelationProcessorCore && e->Processor.GroupCount > 0 && e->Processor.GroupMask[0].Group == 0 &&
+            (e->Processor.GroupMask[0].Mask & process) != 0)
+            ++cores;
+        at += e->Size;
+    }
+    return cores;
+}
+
 namespace {
 HANDLE g_threads[3] = {};
 double tsc_per_ms() {  // invariant TSC: calibrated once (20 ms) against QueryPerformanceCounter
@@ -88,6 +108,7 @@ namespace t4 {
 int place_on_distinct_cores(const char *) { return 0; }
 void register_thread_cpu(int) {}
 double thread_cpu_ms(int) { return 0; }
+int physical_cores() { return 0; }
 }
 
 #endif

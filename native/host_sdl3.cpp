@@ -120,6 +120,9 @@ struct Host {
     int refresh = 60;                        // F11: 60 = progressive 480p, 50 = PAL50 shown progressive (pal50p)
     std::uint64_t wide_switches = 0;         // F11: 16:9 <-> 4:3 changes of the shown aspect
     bool wide = false;                       // F11: aspect = 16:9 (Hor+ through the probes, panoramico.cpp); false: 4:3
+    std::string profile = "auto";            // v0.1.0: auto | compas | secuencial (engine threads, see choose_profile)
+    bool compas = false;                     // v0.1.0: the profile in use is Compás (F9.2 + F9.3)
+    int physical_cores = 0;                  // v0.1.0: physical cores of the process's affinity mask (0 unknown)
     bool vsync = false;                      // false: mailbox (never waits for the monitor), true: fifo
     int volume = 100;                        // master volume, percent
     std::string gamepad;                     // empty/auto: any; else a substring of the gamepad's name for port 1
@@ -342,6 +345,7 @@ void load_config(bool &fullscreen) {
         if (key == "video_mode") g.video_mode = value, g.video_mode_set = true;
         else if (key == "refresh") set_refresh(value);
         else if (key == "aspect") set_aspect(value);
+        else if (key == "profile") g.profile = value;
         else if (key == "language") set_language(value);
         else if (key == "fullscreen") fullscreen = fullscreen || flag_value(value);
         else if (key == "vsync") g.vsync = flag_value(value);
@@ -800,6 +804,8 @@ void write_stats(int result) {
     num("delays_applied", g.delays_applied.load());
     num("pace_wait_ms_total", g.wait_ms_total);
     num("pacer_mode", g.pacer);  // F9.3
+    num("profile_compas", g.compas ? 1 : 0);  // v0.1.0
+    num("physical_cores", g.physical_cores);
     num("poll_late", g.poll_late ? 1 : 0);
     num("pacer_sleeps", static_cast<double>(g.pacer_sleeps));
     num("pacer_spin_ms_total", g.pacer_spin_ms_total);
@@ -1017,12 +1023,24 @@ bool open_window(bool fullscreen) {
     g.vsync = env_on("T4_VSYNC", g.vsync);
     g.gs_thread = env_on("T4_GS_THREAD", g.gs_thread) && g.backend == Backend::irongs;
     g.gs_spread = env_on("T4_GS_SPREAD", true);
-    g.vu_thread = env_on("T4_VU_THREAD", false) && g.gs_thread;  // F9.2: needs the GS thread (IronGS)
-    g.gs_wake = env_on("T4_GS_WAKE", false) && g.gs_thread;
+    // v0.1.0 profile: Compás (F9.2 VU1 thread + F9.3 GS wake on events, one-wait pacer, late input poll, VU wake on
+    // every post) with >= 4 physical cores, where it was certified; sequential (the RC2 engine threads) below that,
+    // where Compás measured worse (D-F9-3). profile = auto | compas | secuencial (ini) or T4_PROFILE; every T4_* switch
+    // below still overrides its own default.
+    if (const char *v = std::getenv("T4_PROFILE"); v && *v) g.profile = v;
+    g.physical_cores = t4::physical_cores();
+    if (g.profile == "compas") g.compas = true;
+    else if (g.profile == "secuencial") g.compas = false;
+    else g.compas = g.physical_cores >= 4;
+    g.compas = g.compas && g.gs_thread;
+    g.vu_thread = env_on("T4_VU_THREAD", g.compas) && g.gs_thread;  // F9.2: needs the GS thread (IronGS)
+    g.gs_wake = env_on("T4_GS_WAKE", g.compas) && g.gs_thread;
+    g.gs_wake_events = g.gs_wake && g.compas;
     if (const char *v = std::getenv("T4_GS_WAKE")) g.gs_wake_events = g.gs_wake && std::strcmp(v, "2") == 0;
+    g.pacer = g.compas ? 1 : 0;
     if (const char *v = std::getenv("T4_PACER")) g.pacer = std::strcmp(v, "hr") == 0 ? 1 : std::strcmp(v, "sleep") == 0 ? 2 : 0;
-    g.poll_late = env_on("T4_POLL_LATE", false);
-    g.vu_wake = env_on("T4_VU_WAKE", false);
+    g.poll_late = env_on("T4_POLL_LATE", g.compas);
+    g.vu_wake = env_on("T4_VU_WAKE", g.compas);
     g.ring_stats = env_on("T4_RING_STATS", false);
     if (const char *v = std::getenv("T4_GS_TIMEOUT_MS")) g.gs_timeout_ms = std::clamp(std::atoi(v), 1, 100);
     if (const char *v = std::getenv("T4_GS_SPIN_US")) g.gs_spin_us = static_cast<unsigned>(std::clamp(std::atoi(v), 0, 1000));
@@ -1097,6 +1115,10 @@ int run_window(const std::function<int()> &emulate) {
                  g.headless ? "headless" : g.fullscreen ? "fullscreen" : "windowed", g.pace ? "guest rate" : "off",
                  g.input ? "on" : "off", g.audio ? "on" : "off", g.volume, g.headless ? "-" : g.video_mode.c_str(), ps2::g_options.osd_language, g.vsync ? "on" : "off",
                  g.config_path.empty() ? "none" : g.config_path.c_str());
+    std::fprintf(stderr, "[host] profile %s (%s, %d physical cores): VU thread %s, GS wake %s, pacer %s, late input %s\n",
+                 g.compas ? "compas" : "secuencial", g.profile.c_str(), g.physical_cores, g.vu_thread ? "on" : "off",
+                 g.gs_wake_events ? "events" : g.gs_wake ? "on" : "off", g.pacer == 1 ? "hr" : g.pacer == 2 ? "sleep" : "sdl",
+                 g.poll_late ? "on" : "off");
     if (g.backend != Backend::software) {
         // IronGS reads its present mode from the process environment (SDL_setenv only changes SDL's copy).
         // vsync off: mailbox (a present never waits for the monitor); on: fifo.
@@ -1106,6 +1128,16 @@ int run_window(const std::function<int()> &emulate) {
 #else
             setenv("COREGS_PRESENT_MODE", g.vsync ? "fifo" : "mailbox", 1);
 #endif
+        }
+        // v0.1.0: F10 Núcleo (IN-546, IN-547: exact palette memos) on by default; COREGS_*=0 turns each off.
+        for (const char *name : {"COREGS_CLUT_DECODE_MEMO", "COREGS_CORE2_PALETTE_KEY_MEMO"}) {
+            if (!std::getenv(name)) {
+#ifdef _WIN32
+                _putenv_s(name, "1");
+#else
+                setenv(name, "1", 1);
+#endif
+            }
         }
         // F11 (IN-548): pal50p shows PAL50's frames whole and progressive; the switch is IronGS's (environment, read once).
         if (g.video_mode == "pal50p" && !std::getenv("COREGS_CORE2_PROGRESSIVE_CAPTURE")) {

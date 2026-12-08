@@ -14,6 +14,9 @@ int place_on_distinct_cores(const char *who);
 // the TSC rate, calibrated once against the performance counter). slot: 0 emulation, 1 GS, 2 VU. register_thread_cpu
 // is called by that thread; thread_cpu_ms by any thread (0 when the slot was never registered or not on Windows).
 void register_thread_cpu(int slot);
+
+// v0.1.0: physical cores this process may run on (its affinity mask counted per core; 0 when unknown).
+int physical_cores();
 double thread_cpu_ms(int slot);
 
 }

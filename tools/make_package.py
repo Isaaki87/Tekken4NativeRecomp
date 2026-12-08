@@ -8,7 +8,10 @@ The engine contains code translated from the game's executable: the package is f
 and must not be distributed (README "Rebuild" for the public route). No disc image, ELF, memory card, state,
 capture or other game data goes in: the tool refuses such files and checks the list again in the zip.
 
-  python tools/make_package.py [--version 0.1.0-rc2]"""
+  python tools/make_package.py [--version 0.1.0-rc2] [--engine EXE] [--launcher EXE] [--texts DIR]
+
+v0.1.0: --engine/--launcher take the builds from another folder (build/runtime keeps the RC2), --texts the
+LEEME.txt/README.txt folder (default kits/rc)."""
 import argparse, hashlib, json, os, shutil, sys, zipfile
 import t4lib as L
 
@@ -23,6 +26,9 @@ def sha(p):
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument('--version', default='0.1.0-rc2')
+    ap.add_argument('--engine', default=L.path('build', 'runtime', 't4native.exe'))
+    ap.add_argument('--launcher', default=L.path('build', 'launcher', 'Tekken4Launcher.exe'))
+    ap.add_argument('--texts', default=L.path('kits', 'rc'))
     a = ap.parse_args()
     L.start('make_package')
     name = 'Tekken4NativeRecomp-v%s-win64-PRIVADO' % a.version
@@ -33,8 +39,8 @@ def main():
     os.makedirs(os.path.join(dst, 'engine'))
     os.makedirs(os.path.join(dst, 'licencias'))
     files = {
-        'Tekken4Launcher.exe': L.path('build', 'launcher', 'Tekken4Launcher.exe'),
-        'engine/t4native.exe': L.path('build', 'runtime', 't4native.exe'),
+        'Tekken4Launcher.exe': os.path.abspath(a.launcher),
+        'engine/t4native.exe': os.path.abspath(a.engine),
         'licencias/LICENSE-Tekken4NativeRecomp-Apache-2.0.txt': L.path('LICENSE'),
         'licencias/NOTICE.txt': L.path('NOTICE'),
         'licencias/IronGS-LICENSE.txt': L.path('irongs', 'LICENSE'),
@@ -42,8 +48,8 @@ def main():
         'licencias/ps2-web-recomp-LICENSE-MIT.txt': L.path('deps', 'ps2-web-recomp', 'LICENSE'),
         'licencias/ps2-web-recomp-ipu-NOTICE-BSD-2-Clause.txt': L.path('deps', 'ps2-web-recomp', 'runtime', 'src', 'ipu', 'NOTICE'),
         'licencias/SDL3-LICENSE-Zlib.txt': L.path('deps', 'SDL3', 'LICENSE.txt'),
-        'LEEME.txt': L.path('kits', 'rc', 'LEEME.txt'),
-        'README.txt': L.path('kits', 'rc', 'README.txt'),
+        'LEEME.txt': os.path.join(a.texts, 'LEEME.txt'),
+        'README.txt': os.path.join(a.texts, 'README.txt'),
     }
     for rel, src in files.items():
         if not os.path.isfile(src):
