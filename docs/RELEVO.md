@@ -7,7 +7,20 @@ Antes de empezar:
 - Actualiza este archivo después de cada avance significativo.
 - No hagas copias de estos documentos.
 
-## Última entrada — 2026-12-08 (Claude 1, F9.3 «Compás de Acero») — GO DE LABORATORIO CONDICIONADO (≥4 NÚCLEOS), PENDIENTE LA PRUEBA FÍSICA A 17 W Y 13 W
+## Última entrada — 2026-12-08 (Claude 1, F10 «Núcleo de Acero») — GO PARCIAL DE LABORATORIO, PENDIENTE LA PRUEBA FÍSICA A 17 W Y 13 W
+
+**Tarea:** encontrar el techo real de IronGS y bajar su coste sin perder fidelidad. **HECHO en laboratorio.**
+
+- Informe: `reports/INFORME_OPERACION_NUCLEO_DE_ACERO_F10.md`. Decisión: D-F10-1.
+- Ramas solo locales: principal `f10-nucleo` `0f810fc` (+ commit de documentación) desde `f93-compas` `d85ec88`; IronGS `f10-nucleo` `f38e201` desde `c7f7e58`. Compilar en `build/f10_nucleo/bin` (`tools/build_runtime.py --build-dir build/f10_nucleo/bin --target t4native`).
+- **Núcleo** = Compás + `COREGS_CLUT_DECODE_MEMO=1` + `COREGS_CORE2_PALETTE_KEY_MEMO=1`, apagado por defecto. Motor `c9ab57c8…`.
+- **Resultado banco:** CPU del hilo GS −0,3 a −0,9 ms/f, exacta; `translate` 1,27 → 0,93 ms/VBlank. Equivalencia: 7 referencias MATCH, 216/216 imágenes completas idénticas, audio idéntico, control negativo (`COREGS_CLUT_DECODE_MEMO=neg`) detectado.
+- **Kit** `build/kit_nucleo.zip` (7 334 509 B, `adc3b28a…`): `medir.cmd -Iso … -Label nucleo_17w_bat -Rondas 4 -Nucleo`, y luego `nucleo_13w_bat`. Alterna Compás y Núcleo por ronda.
+- **Descartado:** IN-545 (quitar el *drain* de la sombra por GPU) es más caro que la espera; hilo de presentación de IronGS: no concluyente.
+- **Ojo:** dos paradas aisladas del hilo anfitrión (482 y 517 ms con GS ocioso) en 118 sesiones, no reproducidas; vigilar `frame_ms` frente a `work_ms` en el kit.
+- **Siguiente:** traer los ZIP de `kit_nucleo`; después **OPERACIÓN ACERO PANORÁMICO** (mandato).
+
+## Entrada anterior — 2026-12-08 (Claude 1, F9.3 «Compás de Acero») — GO DE LABORATORIO CONDICIONADO (≥4 NÚCLEOS), PENDIENTE LA PRUEBA FÍSICA A 17 W Y 13 W
 
 **Tarea:** sincronía, ritmo, latencia y eficiencia sobre Tridente, sin tocar EE, VU0, microprogramas VU1, IronGS, la RC2 ni Tridente. **HECHO en laboratorio.**
 - Informe: `reports/INFORME_OPERACION_COMPAS_DE_ACERO_F9_3.md`. Decisión: D-F9-3.

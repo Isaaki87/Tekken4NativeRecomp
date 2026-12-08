@@ -1,6 +1,6 @@
 # Estado del proyecto — Tekken 4 Native Recomp
 
-Última actualización: 2026-12-08 (F9.3 «Compás de Acero»: despertar del hilo GS por eventos, pacer de una espera, mando tardío y aviso en cada envío al anillo VU sobre Tridente, experimental en la rama `f93-compas`, GO de laboratorio condicionado a la prueba física con ≥4 núcleos (`build/kit_compas.zip`); F9.2 «Tridente de Acero»: VU1 en su propio hilo, experimental en la rama `f92-tridente`, GO de laboratorio condicionado a la prueba física en la Ally X con batería (`build/kit_tridente.zip`); F9.1 «Pulso de Acero» cerrada. La RC2 sigue intacta y sin publicar; pendiente su validación física. Informes `reports/INFORME_OPERACION_PULSO_DE_ACERO_F9_1.md` y `reports/INFORME_OPERACION_TRIDENTE_DE_ACERO_F9_2.md`).
+Última actualización: 2026-12-08 (F10 «Núcleo de Acero»: memorias exactas de paleta en IronGS (IN-546, IN-547), experimental en la rama `f10-nucleo`, GO PARCIAL de laboratorio, pendiente la prueba física (`build/kit_nucleo.zip`), informe `reports/INFORME_OPERACION_NUCLEO_DE_ACERO_F10.md`; F9.3 «Compás de Acero»: despertar del hilo GS por eventos, pacer de una espera, mando tardío y aviso en cada envío al anillo VU sobre Tridente, experimental en la rama `f93-compas`, GO de laboratorio condicionado a la prueba física con ≥4 núcleos (`build/kit_compas.zip`); F9.2 «Tridente de Acero»: VU1 en su propio hilo, experimental en la rama `f92-tridente`, GO de laboratorio condicionado a la prueba física en la Ally X con batería (`build/kit_tridente.zip`); F9.1 «Pulso de Acero» cerrada. La RC2 sigue intacta y sin publicar; pendiente su validación física. Informes `reports/INFORME_OPERACION_PULSO_DE_ACERO_F9_1.md` y `reports/INFORME_OPERACION_TRIDENTE_DE_ACERO_F9_2.md`).
 
 ## Fase actual
 
@@ -160,6 +160,12 @@ Leyenda: **[V]** comprobado en esta sesión · **[H]** hipótesis · **[P]** dec
   - Banco 16t frente a Tridente: latencia de presentación 3,15 → 0,65 ms, mando → presentación 29,3 → 17,3 ms (secuencial 22,4), sesión completa 7 → 0 fotogramas >33 ms (máximo 82,7 → 24,2 ms), cambios de contexto −19 %; +1,0 ms de CPU por fotograma (+4 %). 4C/4T igual. 2 núcleos físicos: NO-GO (secuencial es mejor).
   - Equivalencia: 7 referencias × {secuencial, Tridente, Compás, Compás final} MATCH (diferencia 0), audio idéntico a F9.2, controles negativos detectados, 0 cortes. Motor `1da6ad5d…`; kit `build/kit_compas.zip` (`6a0c15f5…`), prueba: 17 W y 13 W con batería.
   - Checkout de `deps/ps2-web-recomp` en pin + 0001–0017.
+- **F10** («Núcleo de Acero», techo y coste de IronGS): **GO PARCIAL de laboratorio**, pendiente la prueba física a 17 W y 13 W con batería. Informe `reports/INFORME_OPERACION_NUCLEO_DE_ACERO_F10.md`; decisión D-F10-1. **No integrado** (rama `f10-nucleo` `0f810fc` desde `f93-compas`; IronGS `f10-nucleo` `f38e201`; `main` = RC2).
+  - Radiografía (banco, Compás): CORE2 8,3–8,6 ms/VBlank; parseo GIF 2,35, *readback* de la sombra 1,1–1,3 (0,78 de espera, un *drain* por fotograma), traducción 1,27, *swizzle* 1,14, dibujo 0,9; 463 *flushes* por CLUT por VBlank; GPU no saturada.
+  - Núcleo = Compás + `COREGS_CLUT_DECODE_MEMO=1` (IN-546, paletas decodificadas recordadas con clave completa, `memcmp`) + `COREGS_CORE2_PALETTE_KEY_MEMO=1` (IN-547, hash de paleta recordado). Apagado por defecto. CPU del hilo GS −0,3 a −0,9 ms/f (−4 % a −10 %); mejor cadencia en 16t/4c4t/2c2t, mixta en 2c4t (menor CPU GS en 9/9 rondas, tardíos 5/9).
+  - Fidelidad: 7 referencias MATCH, 216/216 fotogramas completos idénticos (SHA-256), audio idéntico, control negativo detectado, 0 cortes, 0 despertares perdidos.
+  - Descartado: almacenado parcial por GPU (IN-545, `COREGS_CORE2_PARTIAL_BLOCK_WRITES`, CORE2 8,40 → 10,01 ms); hilo de presentación de IronGS sobre Núcleo (anula *acquire*, inestable a 2 núcleos). Línea de redundancias de IronGS cerrada.
+  - Motor `c9ab57c8…`; kit `build/kit_nucleo.zip` (`adc3b28a…`, `medir.ps1 -Nucleo`).
 
 ## Entrada del juego (ISO) [V]
 

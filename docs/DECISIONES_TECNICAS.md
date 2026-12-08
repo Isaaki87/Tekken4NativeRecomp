@@ -1231,3 +1231,15 @@ El mandato usó F8 para la candidata v0.1.0. Linux/Steam Deck (la F8 del plan or
   - 7 referencias × 4 modos MATCH, audio idéntico, controles negativos detectados.
 - **Regla:** si se integra, solo con ≥4 núcleos físicos y tras la prueba física con batería (17 W, luego 13 W) que confirme menos fotogramas tardíos sin más consumo.
 - **Estado:** rama `f93-compas`. Sin integrar ni publicar. RC2 y Tridente intactos; IronGS sin modificar.
+
+### D-F10-1. Núcleo: memorias exactas de paleta en IronGS; almacenado parcial por GPU descartado; experimental, GO parcial (F10) [V]
+
+- **Diagnóstico [V]:** en el banco, CORE2 gasta 8,3–8,6 ms por VBlank de combate; el hilo GS de la Ally a 13 W está saturado (13,57 ms de CPU, 0,39 ocioso, ≈2,8 bloqueado en Vulkan, datos provisionales). La GPU no está saturada.
+- **Redundancia demostrada [V]:** la paleta CPU de cada lote indexado se decodifica y se resume (FNV-1a de 256 palabras) unas 460 veces por VBlank con pocas paletas distintas; cada carga del CLUT cambia la generación aunque traiga las mismas entradas.
+- **Cambio:** IN-546 `COREGS_CLUT_DECODE_MEMO=1` (8 últimas paletas por hilo, clave = búfer CLUT entero comparado con `memcmp` + entradas, CPSM, CSA, TEXA) e IN-547 `COREGS_CORE2_PALETTE_KEY_MEMO=1` (8 últimos hashes, palabras comparadas con `memcmp`). Exactos por construcción; apagados por defecto; `COREGS_CLUT_DECODE_MEMO=neg` como control negativo.
+- **Certificación:** 7 referencias MATCH con ciclos EE idénticos; 216/216 fotogramas completos idénticos (SHA-256); audio idéntico; control negativo detectado.
+- **Rendimiento (banco):** CPU GS −0,3 a −0,9 ms/f en todas las topologías; tardíos menores en 16t, 4c4t y 2c2t; mixtos en 2c4t (sobresuscripción).
+- **Descartado [V]:** IN-545 (almacenado parcial por GPU): una lectura por CPU por fotograma deja la sombra sin dibujar para el resto del fotograma; por GPU se repite la materialización por escritura: CORE2 8,40 → 10,01 ms. Regla: no quitar el *drain* de la sombra por GPU sin una fusión de nibbles CT16 en GPU que no repita la materialización.
+- **Hilo de presentación de IronGS** sobre Núcleo: anula *acquire/present* en el banco, pero peor con 2 núcleos; queda para una medida física separada.
+- **Techo:** el resto del coste del hilo GS es inherente (parseo GIF, *swizzle*, dibujo, traducción). Línea de redundancias de IronGS cerrada.
+- **Sala limpia:** no se leyó código de PCSX2 ni de paraLLEl-GS.
