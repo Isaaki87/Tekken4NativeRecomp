@@ -7,7 +7,48 @@ Antes de empezar:
 - Actualiza este archivo después de cada avance significativo.
 - No hagas copias de estos documentos.
 
-## Última entrada — 2026-12-08 (Claude 1, F9.1 «Pulso de Acero» y F9.2 «Tridente de Acero») — F9.2 GO DE LABORATORIO CONDICIONADO, PENDIENTE LA PRUEBA FÍSICA CON BATERÍA
+## Última entrada — 2026-12-08 (Claude 1, F9.3 «Compás de Acero») — GO DE LABORATORIO CONDICIONADO (≥4 NÚCLEOS), PENDIENTE LA PRUEBA FÍSICA A 17 W Y 13 W
+
+**Tarea:** sincronía, ritmo, latencia y eficiencia sobre Tridente, sin tocar EE, VU0, microprogramas VU1, IronGS, la RC2 ni Tridente. **HECHO en laboratorio.**
+- Informe: `reports/INFORME_OPERACION_COMPAS_DE_ACERO_F9_3.md`. Decisión: D-F9-3.
+
+**Rama:** `f93-compas` (desde `f92-tridente` `73db512`): parche 0017, `deps.lock.json` con 0017, anfitrión (`host_sdl3.cpp`, `cpu_place.*`), kit `-Compas`, `kit_report.py`, informe y documentos. **`main` sigue siendo la RC2.**
+
+**Procesos activos:** ninguno.
+
+**Hecho [V]:**
+- **Causa del hueco entre sin límite y acompasado:** esperas, no potencia. El GS despertaba solo por su espera de 4 ms (en la ruta crítica de cada fotograma) y el pacer dormía en rebanadas de 1 ms.
+- **Despertar perdido [H]** en el anillo de render con el protocolo de bandera; esquivado con notificación incondicional en eventos. No subir la espera del GS.
+- **El mismo defecto en el anillo VU, previo de F9.2:** paradas de 35–50 ms en 14 de 18 sesiones de Tridente, casi siempre fuera del combate. `T4_VU_WAKE=1` lo elimina (0 en 18). El kit F9.2 lo tiene.
+- **Compás** = `T4_VU_THREAD=1 T4_GS_WAKE=2 T4_PACER=hr T4_POLL_LATE=1 T4_VU_WAKE=1`, todo apagado por defecto. Motor `build/f93_compas/bin/t4native.exe` `1da6ad5d…`.
+- **Banco 16t:**
+  - frente a Tridente: latencia de presentación 3,15 → 0,65 ms;
+  - mando → presentación 29,3 → 17,3 ms (secuencial 22,4);
+  - sesión completa: 7 → 0 fotogramas >33 ms;
+  - −19 % de cambios de contexto; +1,0 ms de CPU por fotograma.
+  - 4C/4T igual. 2 núcleos: NO-GO (secuencial mejor).
+- **Equivalencia:** 7 × {secuencial, Tridente, Compás, Compás final} MATCH, audio idéntico a F9.2, controles negativos detectados, 0 cortes.
+- **Kit** `build/kit_compas.zip` (7 329 566 B, `6a0c15f5…`): `medir.cmd -Iso … -Label compas_17w_bat -Rondas 3 -Compas`, y luego `compas_13w_bat`. Compara secuencial, Tridente y Compás en la misma sesión.
+
+**Lecciones:**
+- Un tiempo agotado largo destapa despertares perdidos: medir la edad del trabajo pendiente antes de alargar esperas.
+- La latencia de mando dependía del punto de lectura: Tridente la había empeorado en +7 ms sin que la latencia de presentación lo mostrara.
+- No ejecutar pruebas de rendimiento del kit con la batería de equivalencia en paralelo.
+- Medir siempre la sesión completa además del combate: el despertar VU perdido estaba fuera de la ventana de F9.2.
+
+**Pendiente del usuario:**
+- prueba de `kit_compas.zip` en la Ally X con batería a 17 W y a 13 W; traer los `results_*.zip`;
+- sigue pendiente lo de F9.2 y la RC2.
+
+**Siguiente acción exacta:** con los ZIP, ejecutar `python tools/kit_report.py <zip>` y comparar `480p_juego_compas` con `480p_juego_vu` y `480p_juego`.
+- Si hay 60 estables y silenciosos a 17 W: proponer **OPERACIÓN ACERO PANORÁMICO**.
+- Si a 13 W persisten las limitaciones: **OPERACIÓN ACERO 50**.
+- Antes de compilar otra rama, ajustar `deps/ps2-web-recomp`: 0001–0016 para `f92-tridente`, 0001–0015 para `main`.
+- **No publicar, no fusionar y no ejecutar `recovery_test` sin autorización.**
+
+---
+
+## Entrada anterior — 2026-12-08 (Claude 1, F9.1 «Pulso de Acero» y F9.2 «Tridente de Acero») — F9.2 GO DE LABORATORIO CONDICIONADO, PENDIENTE LA PRUEBA FÍSICA CON BATERÍA
 
 **Tarea:** cerrar el diagnóstico F9.1 y poner VU1 en su propio hilo (F9.2) sin tocar la RC2. **HECHO en laboratorio.**
 - Informes:

@@ -17,7 +17,8 @@ param(
     [int]$Rondas = 1,
     [switch]$Ventana,
     [switch]$Pulso,
-    [switch]$Tridente
+    [switch]$Tridente,
+    [switch]$Compas
 )
 # F9.1 (-Pulso): diagnosis of the frame drops on the device. Every run is the release candidate's engine on the 480p route
 # at 60 Hz as played, except 480p_max (no window, no pacer: the capacity) and one thing switched per run: juego (audio,
@@ -27,7 +28,11 @@ param(
 # 480p_juego (as played, VU1 on the emulation thread, like the RC2) against 480p_juego_vu (T4_VU_THREAD=1: VU1 on its own
 # thread), then 480p_max against 480p_max_vu (no window, no pacer: the capacity, diagnostic). The order of each pair flips
 # every round so that a battery draining or warming up does not favour either.
-if ($Pulso -and $Tridente) { throw "-Pulso and -Tridente: one or the other" }
+# F9.3 (-Compas): the experimental engine of "Compás de Acero", as played (480p, 60 Hz, audio), three ways in the same
+# session, the order rotating every round: 480p_juego (sequential, like the RC2), 480p_juego_vu (Tridente: VU1 on its own
+# thread) and 480p_juego_compas (Tridente + the GS thread woken at once on frame events, one high-resolution pacer sleep,
+# the input read right before each frame and the VU thread notified on every post). No capacity runs: the 60 Hz limit is what is measured.
+if (@($Pulso, $Tridente, $Compas | Where-Object { $_ }).Count -gt 1) { throw "-Pulso, -Tridente, -Compas: only one" }
 $ErrorActionPreference = 'Stop'
 $kit = Split-Path -Parent $MyInvocation.MyCommand.Path
 $exe = Join-Path $kit 't4native.exe'
@@ -109,6 +114,15 @@ $screen = $(if ($Ventana) { 'window' } else { 'fullscreen' })
 $base = Join-Path $kit 't4native_base.exe'
 $hasBase = Test-Path -LiteralPath $base
 function Get-Runs([int]$round) {
+    if ($Compas) {
+        $list = @(
+            @('480p_juego', 'mode_480p.txt', $screen, '1', '1', '0', $exe, @{ T4_VU_THREAD = '0' }),
+            @('480p_juego_vu', 'mode_480p.txt', $screen, '1', '1', '0', $exe, @{ T4_VU_THREAD = '1' }),
+            @('480p_juego_compas', 'mode_480p.txt', $screen, '1', '1', '0', $exe, @{ T4_VU_THREAD = '1'; T4_GS_WAKE = '2'; T4_PACER = 'hr'; T4_POLL_LATE = '1'; T4_VU_WAKE = '1' }))
+        $rot = @()
+        for ($i = 0; $i -lt $list.Count; ++$i) { $rot += , $list[($i + $round - 1) % $list.Count] }
+        return $rot
+    }
     if ($Tridente) {
         $pairs = @(
             @(@('480p_juego', 'mode_480p.txt', $screen, '1', '1', '0', $exe, @{ T4_VU_THREAD = '0' }),
@@ -168,7 +182,7 @@ for ($round = 1; $round -le $Rondas; ++$round) {
         $env:T4_INPUT = '0'  # F7.7B: only the script drives the game (a connected controller made the runs diverge)
         if ($presentThread -eq '1') { $env:COREGS_HW_PRESENT_THREAD = '1' } else { Remove-Item Env:COREGS_HW_PRESENT_THREAD -ErrorAction SilentlyContinue }
         $env:T4_STATS = Join-Path $dir 'native_stats.json'; $env:T4_FRAMETIMES = Join-Path $dir 'frametimes.csv'
-        foreach ($v in 'T4_AUDIO_DRC', 'T4_VSYNC', 'T4_SAMPLE', 'T4_SAMPLE_GS', 'T4_SAMPLE_FROM', 'T4_VU_THREAD') { Remove-Item "Env:$v" -ErrorAction SilentlyContinue }
+        foreach ($v in 'T4_AUDIO_DRC', 'T4_VSYNC', 'T4_SAMPLE', 'T4_SAMPLE_GS', 'T4_SAMPLE_FROM', 'T4_VU_THREAD', 'T4_GS_WAKE', 'T4_PACER', 'T4_POLL_LATE', 'T4_VU_WAKE') { Remove-Item "Env:$v" -ErrorAction SilentlyContinue }
         if ($extra) {
             foreach ($kv in $extra.GetEnumerator()) {
                 $val = $(if ($kv.Key -like 'T4_SAMPLE*' -and $kv.Key -ne 'T4_SAMPLE_FROM') { Join-Path $dir $kv.Value } else { $kv.Value })

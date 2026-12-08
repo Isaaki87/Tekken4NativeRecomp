@@ -1,6 +1,6 @@
 # Estado del proyecto — Tekken 4 Native Recomp
 
-Última actualización: 2026-12-08 (F9.2 «Tridente de Acero»: VU1 en su propio hilo, experimental en la rama `f92-tridente`, GO de laboratorio condicionado a la prueba física en la Ally X con batería (`build/kit_tridente.zip`); F9.1 «Pulso de Acero» cerrada. La RC2 sigue intacta y sin publicar; pendiente su validación física. Informes `reports/INFORME_OPERACION_PULSO_DE_ACERO_F9_1.md` y `reports/INFORME_OPERACION_TRIDENTE_DE_ACERO_F9_2.md`).
+Última actualización: 2026-12-08 (F9.3 «Compás de Acero»: despertar del hilo GS por eventos, pacer de una espera, mando tardío y aviso en cada envío al anillo VU sobre Tridente, experimental en la rama `f93-compas`, GO de laboratorio condicionado a la prueba física con ≥4 núcleos (`build/kit_compas.zip`); F9.2 «Tridente de Acero»: VU1 en su propio hilo, experimental en la rama `f92-tridente`, GO de laboratorio condicionado a la prueba física en la Ally X con batería (`build/kit_tridente.zip`); F9.1 «Pulso de Acero» cerrada. La RC2 sigue intacta y sin publicar; pendiente su validación física. Informes `reports/INFORME_OPERACION_PULSO_DE_ACERO_F9_1.md` y `reports/INFORME_OPERACION_TRIDENTE_DE_ACERO_F9_2.md`).
 
 ## Fase actual
 
@@ -153,6 +153,13 @@ Leyenda: **[V]** comprobado en esta sesión · **[H]** hipótesis · **[P]** dec
   - Banco 8C/16T: trabajo del hilo EE 13,89 → 6,88 ms (−50 %), P99 16,36 → 10,81; sin límite 73 → 106 fps; latencia y audio sin cambios. Con 2 núcleos físicos empeora (latencia ×3): NO-GO por debajo de 4 núcleos.
   - Nueva ruta crítica: hilo GS (≈9,5 ms en el banco, 14,5 ms en la Ally con batería). Motor experimental `0fafa0dd…`; kit `build/kit_tridente.zip` (`b0983f64…`), primera prueba: Turbo con batería.
   - Checkout de `deps/ps2-web-recomp` en pin + 0001–0016: para compilar `main` hay que dejarlo en pin + 0001–0015.
+- **F9.3** («Compás de Acero», sincronía, ritmo, latencia y eficiencia): **GO de laboratorio CONDICIONADO a la prueba física, solo con ≥4 núcleos físicos**. Informe `reports/INFORME_OPERACION_COMPAS_DE_ACERO_F9_3.md`; decisión D-F9-3. **No integrado** (rama `f93-compas` desde `f92-tridente`; `main` = RC2).
+  - Causa de la diferencia entre sin límite y acompasado: no es potencia. El hilo GS solo despertaba por su espera de 4 ms (edad media del trabajo pendiente 2,8 ms, en la ruta crítica de cada fotograma) y `SDL_DelayPrecise` duerme en rebanadas de 1 ms. Despertar perdido en el anillo de render con el protocolo de bandera [H], sin causa raíz; esquivado.
+  - **Defecto previo de F9.2 encontrado:** el anillo VU pierde 1–3 despertares cada 2 400 fotogramas (paradas de 35–50 ms; 14 de 18 sesiones de Tridente, casi siempre fuera de la ventana de combate). `T4_VU_WAKE=1` lo elimina (0 en 18 sesiones).
+  - Compás = Tridente + `T4_GS_WAKE=2` (notificación incondicional solo en eventos) + `T4_PACER=hr` (una espera de alta resolución y giro adaptativo) + `T4_POLL_LATE=1` (mando justo antes de liberar) + `T4_VU_WAKE=1`. Todo desactivado por defecto. Parche 0017 (`73b94673…`): estadísticas, máscara y aviso incondicional de los anillos.
+  - Banco 16t frente a Tridente: latencia de presentación 3,15 → 0,65 ms, mando → presentación 29,3 → 17,3 ms (secuencial 22,4), sesión completa 7 → 0 fotogramas >33 ms (máximo 82,7 → 24,2 ms), cambios de contexto −19 %; +1,0 ms de CPU por fotograma (+4 %). 4C/4T igual. 2 núcleos físicos: NO-GO (secuencial es mejor).
+  - Equivalencia: 7 referencias × {secuencial, Tridente, Compás, Compás final} MATCH (diferencia 0), audio idéntico a F9.2, controles negativos detectados, 0 cortes. Motor `1da6ad5d…`; kit `build/kit_compas.zip` (`6a0c15f5…`), prueba: 17 W y 13 W con batería.
+  - Checkout de `deps/ps2-web-recomp` en pin + 0001–0017.
 
 ## Entrada del juego (ISO) [V]
 

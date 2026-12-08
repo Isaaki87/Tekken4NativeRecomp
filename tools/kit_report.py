@@ -21,6 +21,8 @@ ROUTES = {'480p_max': ('mode_480p', (1900, 2400), 1000 / 60), '480p_libre': ('mo
 ROUTES.update({n: ('mode_480p', (1900, 2400), 1000 / 60) for n in ('480p_juego', '480p_mudo', '480p_sindrc', '480p_vsync', '480p_perfil')})
 # F9.2 (medir.ps1 -Tridente): the same engine with VU1 on its own thread (T4_VU_THREAD=1)
 ROUTES.update({n: ('mode_480p', (1900, 2400), 1000 / 60) for n in ('480p_juego_vu', '480p_max_vu')})
+# F9.3 (medir.ps1 -Compas): Tridente with the GS wake-on-events, high-resolution pacer and late input read
+ROUTES['480p_juego_compas'] = ('mode_480p', (1900, 2400), 1000 / 60)
 BS = chr(92)
 
 

@@ -1196,3 +1196,38 @@ El mandato usó F8 para la candidata v0.1.0. Linux/Steam Deck (la F8 del plan or
   - con 2 núcleos físicos la latencia se triplica.
 - **Regla:** si se integra, solo con ≥4 núcleos físicos y tras la prueba física con batería. El hilo GS es la nueva ruta crítica: en la Ally con batería la mejora queda acotada por él.
 - **Estado:** rama `f92-tridente`. Sin integrar en `main` ni publicar. La RC2 queda intacta.
+
+### D-F9-3. Compás: despertar del GS por eventos, pacer de una espera, mando tardío y aviso VU incondicional; experimental, GO condicionado (F9.3) [V]
+
+- **Diagnóstico [V]:**
+  - La diferencia entre sin límite y acompasado no es de potencia.
+  - En Windows, `Ring::post` no notificaba al hilo GS dormido, que solo despertaba por su espera de 4 ms. La edad media del trabajo pendiente era 2,8 ms, dentro de la ruta crítica (`wait_vblanks`).
+  - `SDL_DelayPrecise` duerme en rebanadas de 1 ms.
+  - La causalidad se demuestra por intervención: con despertar inmediato, la latencia de presentación pasa de 2,9 a 0,5 ms con el mismo trabajo.
+- **Defecto [H]:** el anillo de render pierde 15–26 despertares por cada 2 400 fotogramas con el protocolo de bandera `consumer_waiting_`; la notificación incondicional los elimina. Sin causa raíz.
+  - Regla: no subir la espera del GS (`T4_GS_TIMEOUT_MS`) por encima de 4 ms.
+  - Regla: el despertar por eventos notifica siempre.
+- **Mismo defecto en el anillo VU [V], previo de F9.2:** 1–3 despertares perdidos cada 2 400 fotogramas, cada uno una parada de 35–50 ms (14 de 18 sesiones de Tridente, también el motor F9.2 original). No se vio en F9.2 porque cae casi siempre fuera de la ventana de combate. **Regla:** medir también la sesión completa.
+- **Parche 0017** (`73b94673…`): estadísticas de despertar (`T4_RING_STATS`), `Ring::wake_mask` y `render_ring_wake_on_events()` (todos los tipos salvo `kGif`, `kWrap`, `kPath3Idle`), `Ring::notify_always` y `vu_ring_notify_always()` (`T4_VU_WAKE=1`: 0 despertares perdidos en 18 sesiones; +0,04 ms de EE por fotograma), y `PS2_RING_FORCE_NOTIFY` (diagnóstico). Sin variables = 0016.
+- **Anfitrión:**
+  - `T4_PACER=sdl|hr|sleep`; `hr` = un `SDL_DelayNS` hasta la hora menos un margen adaptativo (50–1500 µs) y giro con `pause`;
+  - `T4_POLL_LATE`, `T4_GS_TIMEOUT_MS`, `T4_GS_SPIN_US`, `T4_GS_WAKE=2`;
+  - CPU por hilo (`QueryThreadCycleTime`) y latencia mando → presentación (emparejamiento corregido: antes salía un periodo corta).
+- **Descartado:**
+  - despertar en todo mensaje: +1,7–2,2 ms de CPU GS;
+  - sin giro: 224 despertares por fotograma;
+  - espera GS de 50 ms: fotogramas de 45 ms;
+  - cambiar el giro VU;
+  - despertar inmediato en secuencial;
+  - pacer de solo sueño: fotograma de 46 ms;
+  - cambiar el modo de presentación: lección de Tekken Tag.
+- **Resultado (banco, 16t y 4C/4T):**
+  - latencia de presentación 3,1 → 0,9 ms;
+  - mando → presentación 29,4 → 17,6 ms;
+  - P99.9 ≈17,3 ms; 0 fotogramas >20 ms;
+  - sesión completa: 0 fotogramas >33 ms (Tridente 7, máximo 82,7 ms);
+  - −19 % de cambios de contexto; +1,0 ms de CPU por fotograma entre los tres hilos (+4 %).
+  - 2 núcleos físicos: NO-GO (se mantiene secuencial).
+  - 7 referencias × 4 modos MATCH, audio idéntico, controles negativos detectados.
+- **Regla:** si se integra, solo con ≥4 núcleos físicos y tras la prueba física con batería (17 W, luego 13 W) que confirme menos fotogramas tardíos sin más consumo.
+- **Estado:** rama `f93-compas`. Sin integrar ni publicar. RC2 y Tridente intactos; IronGS sin modificar.

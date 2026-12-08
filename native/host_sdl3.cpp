@@ -148,7 +148,24 @@ struct Host {
     bool vu_thread = false, gs_wake = false;
     std::thread vu_worker;
     double last_vu_idle_ms = 0, last_vu_sync_ms = 0;
-    std::uint64_t audio_hash = 0xcbf29ce484222325ull, audio_hash_frames = 0;  // F9.2 T4_AUDIO_HASH (diagnostic, audio off)
+    std::uint64_t audio_hash = 0xcbf29ce484222325ull, audio_hash_frames = 0;
+    // F9.3 «Compás de Acero» (experimental, all off by default = F9.2):
+    //   T4_PACER=sdl (default: SDL_DelayPrecise, 1 ms sleeps then a spin) | hr (one high-resolution sleep to the due
+    //   time minus an adaptive margin, then a short spin) | sleep (one high-resolution sleep, no spin)
+    //   T4_POLL_LATE=1: input and window events are read after the pacer's wait, right before the frame is released
+    //   T4_GS_TIMEOUT_MS: the GS thread's sleep timeout (default 4); T4_GS_SPIN_US: its spin with T4_GS_WAKE (default 20)
+    //   T4_RING_STATS=1: wake-up statistics of the GS and VU rings (patch 0017)
+    int pacer = 0;  // 0 sdl, 1 hr, 2 sleep
+    bool vu_wake = false;  // T4_VU_WAKE=1: every VU ring post notifies the VU thread (no lost wake-ups)
+    bool poll_late = false, ring_stats = false, gs_wake_events = false;  // T4_GS_WAKE=2: wake the GS on events only
+    int gs_timeout_ms = 4;
+    unsigned gs_spin_us = 20;
+    double pacer_margin_us = 300, pacer_overshoot_max_us = 0, pacer_spin_ms_total = 0;
+    std::uint64_t pacer_sleeps = 0;
+    std::int64_t poll_ns = 0, poll_prev_ns = 0, poll_hist[3] = {};  // poll_hist[0]: the latest poll
+    float input_latency_ms = 0;
+    std::vector<float> input_latency;
+    double last_cpu_ms[3] = {};  // F9.2 T4_AUDIO_HASH (diagnostic, audio off)
     std::atomic<bool> gs_stop{false};
     std::atomic<std::uint64_t> gs_resize{0};  // pending window size (w << 32 | h), applied on the GS thread
     std::uint64_t vblanks_posted = 0;
@@ -540,6 +557,41 @@ void present_software() {
     SDL_RenderPresent(g.sdl_renderer);
 }
 
+// F9.3: the pacer's wait up to g.due. sdl: SDL_DelayPrecise (as F6-F9.2). hr: one high-resolution sleep (SDL_DelayNS,
+// a high-resolution waitable timer on Windows) to the due time minus a margin, then a spin with pause; the margin
+// follows the largest recent overshoot of that sleep (decaying), between 50 us and 1.5 ms. sleep: the sleep alone.
+void pace_wait(Clock::time_point now) {
+    const auto left = std::chrono::duration_cast<std::chrono::nanoseconds>(g.due - now).count();
+    if (g.pacer == 0) {
+        SDL_DelayPrecise(static_cast<Uint64>(left));
+        return;
+    }
+    const long long margin = g.pacer == 2 ? 0 : static_cast<long long>(g.pacer_margin_us * 1000.0);
+    if (left > margin) {
+        const auto target = g.due - std::chrono::nanoseconds(margin);
+        SDL_DelayNS(static_cast<Uint64>(left - margin));
+        ++g.pacer_sleeps;
+        const double over_us = std::chrono::duration<double, std::micro>(Clock::now() - target).count();
+        g.pacer_overshoot_max_us = std::max(g.pacer_overshoot_max_us, over_us);
+        if (g.pacer == 1) g.pacer_margin_us = std::clamp(std::max(g.pacer_margin_us * 0.98, over_us + 50.0), 50.0, 1500.0);
+    }
+    if (g.pacer == 1) {
+        const auto spin_from = Clock::now();
+        while (Clock::now() < g.due) SDL_CPUPauseInstruction();
+        g.pacer_spin_ms_total += std::chrono::duration<double, std::milli>(Clock::now() - spin_from).count();
+    }
+}
+
+void poll_input() {
+    const auto t0 = Clock::now();
+    if (!g.headless) poll_events();
+    else if (!g.input_test.empty() && ps2::frame_count() > g.last_scripted) poll_port(0);
+    g.poll_prev_ns = g.poll_ns;
+    g.poll_ns = std::chrono::duration_cast<std::chrono::nanoseconds>(Clock::now().time_since_epoch()).count();
+    g.poll_hist[2] = g.poll_hist[1], g.poll_hist[1] = g.poll_hist[0], g.poll_hist[0] = g.poll_ns;
+    g.poll_ms_total += std::chrono::duration<double, std::milli>(Clock::now() - t0).count();
+}
+
 // Called by the runtime once per guest VBlank (before the GS VBlank, so the present that follows in
 // the observer happens after the pacing wait).
 void on_vblank() {
@@ -554,11 +606,8 @@ void on_vblank() {
         for (const ps2::Press &p : ps2::g_options.presses) g.last_scripted = std::max<std::uint64_t>(g.last_scripted, p.frame + p.frames);
     }
     check_video_mode();
-    const auto t0 = Clock::now();
-    if (!g.headless) poll_events();
-    else if (!g.input_test.empty() && ps2::frame_count() > g.last_scripted) poll_port(0);
+    if (!g.poll_late) poll_input();
     const auto t1 = Clock::now();
-    g.poll_ms_total += std::chrono::duration<double, std::milli>(t1 - t0).count();
     if (g.backend == Backend::software && g.sdl_renderer) {
         present_software();
         g.soft_present_ms_total += std::chrono::duration<double, std::milli>(Clock::now() - t1).count();
@@ -576,6 +625,12 @@ void on_vblank() {
         const std::int64_t released = std::chrono::duration_cast<std::chrono::nanoseconds>(g.last.time_since_epoch()).count();
         g.frame_latency_ms = done > released ? static_cast<float>(done - released) / 1e6f : 0.0f;
         if (done > released) g.latency_ms.push_back(g.frame_latency_ms);
+        // F9.3: from the input read for the frame just presented to its presentation. That frame was emulated after the
+        // previous VBlank's pacer wait, with the input read at that VBlank: before its wait (two polls back, this
+        // VBlank's poll included) or, with T4_POLL_LATE, after it (one poll back, this VBlank's late poll not done yet).
+        const std::int64_t polled = g.poll_late ? g.poll_hist[1] : g.poll_hist[2];
+        g.input_latency_ms = polled && done > polled ? static_cast<float>(done - polled) / 1e6f : 0.0f;
+        if (g.input_latency_ms > 0) g.input_latency.push_back(g.input_latency_ms);
     }
     for (; g.emu_delay_at < g.emu_delays.size() && ps2::frame_count() >= g.emu_delays[g.emu_delay_at].first; ++g.emu_delay_at) {
         SDL_DelayPrecise(static_cast<Uint64>(g.emu_delays[g.emu_delay_at].second) * 1000000u);  // F7.6 pacer test
@@ -594,15 +649,17 @@ void on_vblank() {
         else g.due = std::max(g.due + period, g.release + period - slack);
         g.ideal_ns += period.count();
         const auto now = Clock::now();
-        if (g.due > now) SDL_DelayPrecise(static_cast<Uint64>(std::chrono::duration_cast<std::chrono::nanoseconds>(g.due - now).count()));
+        if (g.due > now) pace_wait(now);
         else if (now - g.due > slack) {
             ++g.late_frames;
             g.lost_ms += std::chrono::duration<double, std::milli>(now - g.due).count();
         }
+        if (g.poll_late) poll_input();  // F9.3: the input of the frame about to be released, read as late as possible
         g.release = Clock::now();
         if (!g.paced) g.first_release = g.release, g.ideal_ns = 0;
         g.paced = true;
     }
+    if (g.poll_late && !g.pace) poll_input();
     // Guest rate: EE cycles per VBlank of the current mode (the runtime's model, F6.1), restarted at each SetGsCrt.
     if (g.observer && g.observer->times().crt_calls != g.rate_crt_calls) {
         g.rate_crt_calls = g.observer->times().crt_calls;
@@ -632,6 +689,15 @@ void on_vblank() {
                      static_cast<unsigned long long>(vu1c - g.last_vu1_compiled), g.frame_latency_ms, g.frame_lag_ms,
                      (gs_wait_us - g.last_gs_wait_us) / 1000, (gpu_us - g.last_gpu_us) / 1000,
                      static_cast<double>(gs_idle - g.last_gs_idle_ns) / 1e6);
+        {  // F9.3: CPU actually used this frame by the emulation, GS and VU threads; input-to-present latency
+            double c[3];
+            for (int i = 0; i < 3; ++i) {
+                const double v = t4::thread_cpu_ms(i);
+                c[i] = v - g.last_cpu_ms[i];
+                g.last_cpu_ms[i] = v;
+            }
+            std::fprintf(g.frame_csv, ",%.3f,%.3f,%.3f,%.3f", c[0], c[1], c[2], g.input_latency_ms);
+        }
         if (g.vu_thread) {  // F9.2: VU thread idle and EE fence time this frame
             const double vi = ps2::vu_thread_idle_ms(), vs = ps2::vu_thread_stats().sync_ms;
             std::fprintf(g.frame_csv, ",%.3f,%.3f", vi - g.last_vu_idle_ms, vs - g.last_vu_sync_ms);
@@ -687,6 +753,36 @@ void write_stats(int result) {
     }
     num("delays_applied", g.delays_applied.load());
     num("pace_wait_ms_total", g.wait_ms_total);
+    num("pacer_mode", g.pacer);  // F9.3
+    num("poll_late", g.poll_late ? 1 : 0);
+    num("pacer_sleeps", static_cast<double>(g.pacer_sleeps));
+    num("pacer_spin_ms_total", g.pacer_spin_ms_total);
+    num("pacer_margin_us_end", g.pacer_margin_us);
+    num("pacer_overshoot_max_us", g.pacer_overshoot_max_us);
+    num("gs_timeout_ms", g.gs_timeout_ms);
+    num("gs_wake_events", g.gs_wake_events ? 1 : 0);
+    num("vu_wake", g.vu_wake ? 1 : 0);
+    if (!g.input_latency.empty()) {
+        num("input_latency_ms_p50", percentile(g.input_latency, 0.50));
+        num("input_latency_ms_p99", percentile(g.input_latency, 0.99));
+    }
+    for (int i = 0; i < 3; ++i) num(i == 0 ? "cpu_emulation_ms_total" : i == 1 ? "cpu_gs_ms_total" : "cpu_vu_ms_total", t4::thread_cpu_ms(i));
+    if (g.ring_stats) {
+        for (int v = 0; v < 2; ++v) {
+            const ps2::RingWakeStats w = ps2::ring_wake_stats(v == 1);
+            const std::string k = v ? "ring_vu_" : "ring_gs_";
+            num((k + "waits").c_str(), static_cast<double>(w.waits));
+            num((k + "sleeps_with_work").c_str(), static_cast<double>(w.sleeps_with_work));
+            num((k + "sleeps_empty").c_str(), static_cast<double>(w.sleeps_empty));
+            num((k + "spin_returns").c_str(), static_cast<double>(w.spin_returns));
+            num((k + "aged").c_str(), static_cast<double>(w.aged));
+            num((k + "age_mean_ms").c_str(), w.age_mean_ms);
+            num((k + "age_max_ms").c_str(), w.age_max_ms);
+            num((k + "age_over_1ms").c_str(), static_cast<double>(w.age_over_1ms));
+            num((k + "age_over_2ms").c_str(), static_cast<double>(w.age_over_2ms));
+            num((k + "age_over_4ms").c_str(), static_cast<double>(w.age_over_4ms));
+        }
+    }
     num("poll_ms_total", g.poll_ms_total);
     num("software_present_ms_total", g.soft_present_ms_total);
     if (g.paced) {  // F6.3
@@ -868,6 +964,13 @@ bool open_window(bool fullscreen) {
     g.gs_spread = env_on("T4_GS_SPREAD", true);
     g.vu_thread = env_on("T4_VU_THREAD", false) && g.gs_thread;  // F9.2: needs the GS thread (IronGS)
     g.gs_wake = env_on("T4_GS_WAKE", false) && g.gs_thread;
+    if (const char *v = std::getenv("T4_GS_WAKE")) g.gs_wake_events = g.gs_wake && std::strcmp(v, "2") == 0;
+    if (const char *v = std::getenv("T4_PACER")) g.pacer = std::strcmp(v, "hr") == 0 ? 1 : std::strcmp(v, "sleep") == 0 ? 2 : 0;
+    g.poll_late = env_on("T4_POLL_LATE", false);
+    g.vu_wake = env_on("T4_VU_WAKE", false);
+    g.ring_stats = env_on("T4_RING_STATS", false);
+    if (const char *v = std::getenv("T4_GS_TIMEOUT_MS")) g.gs_timeout_ms = std::clamp(std::atoi(v), 1, 100);
+    if (const char *v = std::getenv("T4_GS_SPIN_US")) g.gs_spin_us = static_cast<unsigned>(std::clamp(std::atoi(v), 0, 1000));
     if (const char *v = std::getenv("T4_DELAY_TEST")) {  // F7.6 pacer test: <frame>:<ms>[:gs],...
         for (const char *p = v; *p;) {
             char *end = nullptr;
@@ -904,6 +1007,7 @@ bool open_window(bool fullscreen) {
         }
     if (const char *v = std::getenv("T4_FRAMETIMES"))
         if ((g.frame_csv = std::fopen(v, "w"))) std::fputs("frame,frame_ms,work_ms,gs_ms,vu1_interpreted_calls,iop_ms,spu2_ms,vu0_micro_ms,vu1_micro_ms,vu1_compiled_calls,latency_ms,lag_ms,gs_wait_ms,gpu_ms,gs_idle_ms", g.frame_csv);
+        if (g.frame_csv) std::fputs(",emu_cpu_ms,gs_cpu_ms,vu_cpu_ms,input_latency_ms", g.frame_csv);  // F9.3
         if (g.frame_csv) std::fputs(g.vu_thread ? ",vu_idle_ms,vu_sync_ms\n" : "\n", g.frame_csv);
     if (const char *v = std::getenv("T4_SCALE")) g.scale = static_cast<std::uint32_t>(std::strtoul(v, nullptr, 10));
     SDL_InitFlags flags = 0;
@@ -1078,9 +1182,12 @@ int run_window(const std::function<int()> &emulate) {
     ps2::g_options.on_vblank = on_vblank;
     if (g.gs_thread && g.observer) {
         ps2::start_render_thread();
-        if (g.gs_wake) ps2::prompt_render_ring(20);
+        if (g.gs_wake) ps2::prompt_render_ring(g.gs_spin_us);
+        if (g.gs_wake_events) ps2::render_ring_wake_on_events();  // F9.3: T4_GS_WAKE=2
+        if (g.ring_stats) ps2::track_ring_wakes(true);
         g.gs_worker = std::thread([] {
             if (g.gs_spread) t4::place_on_distinct_cores("GS");
+            t4::register_thread_cpu(1);
             t4::start_sampler(1);  // F7.9 diagnostic (T4_SAMPLE_GS)
             const auto drain = [] {
                 if (const std::uint64_t wh = g.gs_resize.exchange(0); wh && g.gs->has_window())
@@ -1090,7 +1197,7 @@ int run_window(const std::function<int()> &emulate) {
             while (!g.gs_stop.load(std::memory_order_acquire)) {
                 if (drain() == ps2::Rendered::idle) {
                     const auto idle_from = Clock::now();
-                    ps2::wait_render_work(4);
+                    ps2::wait_render_work(g.gs_timeout_ms);
                     g.gs_idle_ns.fetch_add(static_cast<std::uint64_t>(std::chrono::duration_cast<std::chrono::nanoseconds>(Clock::now() - idle_from).count()),
                                            std::memory_order_relaxed);
                 }
@@ -1106,8 +1213,10 @@ int run_window(const std::function<int()> &emulate) {
         if (g.gs_spread) t4::place_on_distinct_cores("emulation");
         if (g.vu_thread) {  // F9.2: after the GS thread exists (the VU thread forwards to its ring)
             ps2::start_vu_thread();
+            if (g.vu_wake) ps2::vu_ring_notify_always();  // F9.3: T4_VU_WAKE=1
             g.vu_worker = std::thread([] {
                 if (g.gs_spread) t4::place_on_distinct_cores("VU1");
+                t4::register_thread_cpu(2);
                 ps2::run_vu_thread();
             });
             std::fprintf(stderr, "[host] VU1 on its own thread (T4_VU_THREAD, experimental)\n");
@@ -1116,6 +1225,7 @@ int run_window(const std::function<int()> &emulate) {
         g.gs_thread = false;
         g.vu_thread = g.gs_wake = false;
     }
+    t4::register_thread_cpu(0);  // F9.3: the emulation thread
     g.start = g.last = Clock::now();
     t4::start_sampler();  // F7 diagnostic (T4_SAMPLE)
     const int result = emulate();

@@ -66,3 +66,17 @@ en la misma sesión, alternando el orden en cada ronda:
 Primera prueba, y por ahora la única: perfil Turbo con BATERÍA (no 17 W ni 13 W):
    medir.cmd -Iso "D:\juegos\Tekken 4.iso" -Label tridente_bat -Rondas 3 -Tridente
 Unos 3 minutos por ronda. Trae results_tridente_bat.zip.
+
+Prueba F9.3 (kit_compas: Compás de Acero, EXPERIMENTAL)
+=======================================================
+El motor de este kit es experimental (no es la RC2). Con -Compas mide tres formas de ejecutar el juego
+a 480p y 60 Hz, como se juega, rotando el orden en cada ronda:
+   - 480p_juego:         secuencial (como la RC2).
+   - 480p_juego_vu:      Tridente (VU1 en su propio hilo).
+   - 480p_juego_compas:  Tridente + Compás (el hilo GS despierta al instante en cada fotograma, una sola
+                         espera de alta resolución del ritmo, el mando leído justo antes de cada fotograma
+                         y el hilo VU avisado en cada envío, sin despertares perdidos).
+Con BATERÍA, primero 17 W y después 13 W:
+   medir.cmd -Iso "D:\juegos\Tekken 4.iso" -Label compas_17w_bat -Rondas 3 -Compas
+   medir.cmd -Iso "D:\juegos\Tekken 4.iso" -Label compas_13w_bat -Rondas 3 -Compas
+Unos 2,5 minutos por ronda. Trae los results_<etiqueta>.zip. Anota si notas los ventiladores.

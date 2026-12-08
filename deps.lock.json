@@ -88,6 +88,11 @@
           "file": "patches/ps2-web-recomp/0016-vu-thread-prompt-ring-and-vu1-sync.patch",
           "sha256": "ff0f26b0706e1e1182adf0b04fb63b9886b91df223f373181dd72795d930bce3",
           "why": "F9.2 (experimental, branch f92-tridente): VU thread usable on Windows (prompt ring wake + bounded spin, FIX2-style full-wait), VU1 memory flush on EE access, VU-side VIF1 seeded at start, clean stop, PATH1 signal counter, ring stats; inert unless the host starts the VU thread"
+        },
+        {
+          "file": "patches/ps2-web-recomp/0017-ring-wake-statistics.patch",
+          "sha256": "73b94673694ca420a6a28e68f7e251d1df7bb9cb14f3fe34da33406297ac7327",
+          "why": "F9.3 (experimental, branch f93-compas): wake-up statistics of the GS and VU rings (wakes with and without work, age of the first pending message); inert unless the host enables them"
         }
       ]
     },

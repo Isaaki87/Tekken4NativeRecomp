@@ -16,6 +16,7 @@
 #define NOMINMAX
 #include <windows.h>
 
+#include <intrin.h>
 #include <map>
 #include <vector>
 
@@ -47,12 +48,46 @@ int place_on_distinct_cores(const char *who) {
     return static_cast<int>(ids.size());
 }
 
+namespace {
+HANDLE g_threads[3] = {};
+double tsc_per_ms() {  // invariant TSC: calibrated once (20 ms) against QueryPerformanceCounter
+    static const double rate = [] {
+        LARGE_INTEGER f, a, b;
+        QueryPerformanceFrequency(&f);
+        QueryPerformanceCounter(&a);
+        const unsigned long long t0 = __rdtsc();
+        do QueryPerformanceCounter(&b); while (b.QuadPart - a.QuadPart < f.QuadPart / 50);
+        const unsigned long long t1 = __rdtsc();
+        return static_cast<double>(t1 - t0) / (static_cast<double>(b.QuadPart - a.QuadPart) * 1000.0 / static_cast<double>(f.QuadPart));
+    }();
+    return rate;
+}
+}
+
+void register_thread_cpu(int slot) {
+    if (slot < 0 || slot > 2) return;
+    HANDLE h = nullptr;
+    if (DuplicateHandle(GetCurrentProcess(), GetCurrentThread(), GetCurrentProcess(), &h, THREAD_QUERY_LIMITED_INFORMATION, FALSE, 0)) {
+        tsc_per_ms();
+        g_threads[slot] = h;
+    }
+}
+
+double thread_cpu_ms(int slot) {
+    if (slot < 0 || slot > 2 || !g_threads[slot]) return 0;
+    ULONG64 cycles = 0;
+    if (!QueryThreadCycleTime(g_threads[slot], &cycles)) return 0;
+    return static_cast<double>(cycles) / tsc_per_ms();
+}
+
 }
 
 #else
 
 namespace t4 {
 int place_on_distinct_cores(const char *) { return 0; }
+void register_thread_cpu(int) {}
+double thread_cpu_ms(int) { return 0; }
 }
 
 #endif

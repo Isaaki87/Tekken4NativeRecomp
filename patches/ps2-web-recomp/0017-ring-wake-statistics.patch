@@ -1,0 +1,190 @@
+diff --git a/runtime/include/ps2/system.hpp b/runtime/include/ps2/system.hpp
+--- a/runtime/include/ps2/system.hpp
++++ b/runtime/include/ps2/system.hpp
+@@ -136,6 +136,20 @@ struct VuThreadStats {
+     std::uint64_t memory_flushes, render_posts, render_depth_max_bytes, render_spin_hits, render_sleeps;
+ };
+ VuThreadStats vu_thread_stats();
++// T4 F9.3 (patch 0017): wake-up statistics of the render (GS) and VU rings, off unless enabled
++struct RingWakeStats {
++    std::uint64_t waits, sleeps_with_work, sleeps_empty, spin_returns, aged;
++    double age_mean_ms, age_max_ms;
++    std::uint64_t age_over_1ms, age_over_2ms, age_over_4ms;
++};
++void track_ring_wakes(bool on);
++// F9.3 (patch 0017): the render ring wakes the GS thread at once for every message but GIF data (VBlank, present,
++// privileged writes, state, resets); GIF data waits for those, the spin or the timeout. Use after prompt_render_ring.
++void render_ring_wake_on_events();
++// F9.3 (patch 0017): every post to the VU ring notifies the VU thread, whatever the waiting flag says (with the flag
++// alone about 1-3 wake-ups per 2 400 frames are lost on Windows, each a 50 ms stall). Use after start_vu_thread.
++void vu_ring_notify_always();
++RingWakeStats ring_wake_stats(bool vu_ring);
+ double vu_thread_idle_ms();
+ double thread_waited_ms(int role);
+ std::uint64_t vu1_interpreted_calls();
+diff --git a/runtime/src/gs/queue.cpp b/runtime/src/gs/queue.cpp
+--- a/runtime/src/gs/queue.cpp
++++ b/runtime/src/gs/queue.cpp
+@@ -4,6 +4,7 @@
+ #include <chrono>
+ #include <climits>
+ #include <cmath>
++#include <cstdlib>
+ #include <cstring>
+ #if defined(_M_X64) || defined(__x86_64__)
+ #include <immintrin.h>
+@@ -105,6 +106,27 @@ void Ring::make_prompt(unsigned spin_us) {
+     spin_us_ = spin_us;
+ }
+ 
++namespace {
++std::int64_t steady_ns() { return std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now().time_since_epoch()).count(); }
++}
++
++Ring::WakeStats Ring::wake_stats() const {
++    const auto r = [](const std::atomic<std::uint64_t> &a) { return a.load(std::memory_order_relaxed); };
++    return {r(w_waits_), r(w_work_), r(w_empty_), r(w_spin_), r(w_aged_), r(w_age_sum_), r(w_age_max_), r(w_o1_), r(w_o2_), r(w_o4_)};
++}
++
++void Ring::note_age() {
++    const std::int64_t t = first_pending_ns_.exchange(0, std::memory_order_relaxed);
++    if (!t) return;
++    const std::uint64_t age = static_cast<std::uint64_t>(std::max<std::int64_t>(0, steady_ns() - t));
++    w_aged_.fetch_add(1, std::memory_order_relaxed);
++    w_age_sum_.fetch_add(age, std::memory_order_relaxed);
++    if (age > w_age_max_.load(std::memory_order_relaxed)) w_age_max_.store(age, std::memory_order_relaxed);
++    if (age > 1000000) w_o1_.fetch_add(1, std::memory_order_relaxed);
++    if (age > 2000000) w_o2_.fetch_add(1, std::memory_order_relaxed);
++    if (age > 4000000) w_o4_.fetch_add(1, std::memory_order_relaxed);
++}
++
+ Ring::Stats Ring::stats() const {
+     return {posts_.load(std::memory_order_relaxed), depth_max_.load(std::memory_order_relaxed), spin_hits_.load(std::memory_order_relaxed),
+             sleeps_.load(std::memory_order_relaxed), full_waits_.load(std::memory_order_relaxed)};
+@@ -143,6 +165,10 @@ void Ring::post(Type type, std::uint32_t arg0, std::uint32_t arg1, const void *d
+     if (bytes) std::memcpy(at + sizeof h, data, bytes);
+     head_.store(head + need, std::memory_order_release);
+     posted_.fetch_add(1);
++    if (track_) {  // patch 0017: the first message since the consumer last came back starts the age clock
++        std::int64_t zero = 0;
++        first_pending_ns_.compare_exchange_strong(zero, steady_ns(), std::memory_order_relaxed);
++    }
+     if (prompt_) {
+         posts_.fetch_add(1, std::memory_order_relaxed);
+         const std::uint64_t depth = head + need - tail_.load(std::memory_order_relaxed);
+@@ -150,7 +176,22 @@ void Ring::post(Type type, std::uint32_t arg0, std::uint32_t arg1, const void *d
+ #if !defined(__EMSCRIPTEN__) && !defined(__linux__)
+         // patch 0016: on Windows the consumer sleeps on wake_cv_ (wait_for_work), which notify(posted_) never reaches:
+         // without this it only woke at its timeout.
+-        if (consumer_waiting_.exchange(0)) {
++        // patch 0017 diagnostic: PS2_RING_FORCE_NOTIFY=1 notifies on every post, whatever the waiting flag says
++        static const bool force = std::getenv("PS2_RING_FORCE_NOTIFY") != nullptr;
++        if (force || notify_always_) {  // notify_always_: VU ring with T4_VU_WAKE=1 (F9.3)
++            consumer_waiting_.store(0);
++            std::lock_guard<std::mutex> lock(wake_mutex_);
++            wake_cv_.notify_all();
++        } else if (wake_mask_ != 0xFFFFFFFFu) {
++            // patch 0017, wake on events: an event message (its bit set) always notifies, whatever the waiting flag
++            // says. With the flag alone, about 15 wake-ups per 2 400 frames were lost on Windows (F9.3, root cause not
++            // found); data messages (bit clear) never notify: they wait for the next event, the spin or the timeout.
++            if ((wake_mask_ >> (type & 31u)) & 1u) {
++                consumer_waiting_.store(0);
++                std::lock_guard<std::mutex> lock(wake_mutex_);
++                wake_cv_.notify_all();
++            }
++        } else if (consumer_waiting_.exchange(0)) {
+             std::lock_guard<std::mutex> lock(wake_mutex_);
+             wake_cv_.notify_all();
+         }
+@@ -199,6 +240,10 @@ void Ring::wake() {
+ }
+ 
+ void Ring::wait_for_work(int timeout_ms) {
++    if (track_) {
++        w_waits_.fetch_add(1, std::memory_order_relaxed);
++        if (head_.load(std::memory_order_acquire) == tail_.load(std::memory_order_relaxed)) first_pending_ns_.store(0, std::memory_order_relaxed);
++    }
+     if (prompt_ && spin_us_) {
+         // patch 0016: a bounded spin before the sleep (reads only head_/tail_, like peek), so work posted within
+         // spin_us is taken without a kernel round trip; then the unchanged registration and sleep.
+@@ -206,6 +251,10 @@ void Ring::wait_for_work(int timeout_ms) {
+         for (;;) {
+             if (head_.load(std::memory_order_acquire) != tail_.load(std::memory_order_relaxed)) {
+                 spin_hits_.fetch_add(1, std::memory_order_relaxed);
++                if (track_) {
++                    w_spin_.fetch_add(1, std::memory_order_relaxed);
++                    note_age();
++                }
+                 return;
+             }
+ #if defined(_M_X64) || defined(__x86_64__)
+@@ -234,6 +283,14 @@ void Ring::wait_for_work(int timeout_ms) {
+     else wake_cv_.wait_for(lock, std::chrono::milliseconds(timeout_ms), woken);
+     consumer_waiting_.store(0);
+ #endif
++    if (track_) {  // patch 0017
++        if (head_.load(std::memory_order_acquire) != tail_.load(std::memory_order_relaxed)) {
++            w_work_.fetch_add(1, std::memory_order_relaxed);
++            note_age();
++        } else {
++            w_empty_.fetch_add(1, std::memory_order_relaxed);
++        }
++    }
+ }
+ 
+ }
+diff --git a/runtime/src/gs/queue.hpp b/runtime/src/gs/queue.hpp
+--- a/runtime/src/gs/queue.hpp
++++ b/runtime/src/gs/queue.hpp
+@@ -36,8 +36,27 @@ public:
+         std::uint64_t posts, depth_max, spin_hits, sleeps, full_waits;
+     };
+     Stats stats() const;
++    // T4 F9.3 (patch 0017): wake-up statistics, off unless track_wakes(true). A "wake" is one return of wait_for_work
++    // after it slept (with work found, or empty: the timeout or a spurious wake). The age is how long the first message
++    // posted to an empty ring waited until the consumer came back for it (from a sleep or from the bounded spin).
++    void track_wakes(bool on) { track_ = on; }
++    // patch 0017: with make_prompt, only the message types whose bit is set wake a sleeping consumer at once (default
++    // all); the others wait for the next such message, a spin or the consumer's timeout.
++    void wake_mask(std::uint32_t mask) { wake_mask_ = mask; }
++    // patch 0017: with make_prompt, every post notifies a sleeping consumer, whatever the waiting flag says
++    void notify_always(bool on) { notify_always_ = on; }
++    struct WakeStats {
++        std::uint64_t waits, sleeps_with_work, sleeps_empty, spin_returns, aged, age_sum_ns, age_max_ns, age_over_1ms, age_over_2ms, age_over_4ms;
++    };
++    WakeStats wake_stats() const;
+ 
+ private:
++    bool track_ = false;
++    std::uint32_t wake_mask_ = 0xFFFFFFFFu;
++    bool notify_always_ = false;
++    std::atomic<std::int64_t> first_pending_ns_{0};
++    std::atomic<std::uint64_t> w_waits_{0}, w_work_{0}, w_empty_{0}, w_spin_{0}, w_aged_{0}, w_age_sum_{0}, w_age_max_{0}, w_o1_{0}, w_o2_{0}, w_o4_{0};
++    void note_age();
+     bool prompt_ = false;
+     unsigned spin_us_ = 0;
+     std::atomic<std::uint64_t> posts_{0}, depth_max_{0}, spin_hits_{0}, sleeps_{0}, full_waits_{0};
+diff --git a/runtime/src/system.cpp b/runtime/src/system.cpp
+--- a/runtime/src/system.cpp
++++ b/runtime/src/system.cpp
+@@ -549,6 +549,20 @@ std::atomic<double> g_vu_idle_ms{0.0};
+ 
+ void flush_vu_thread() { sync_vu_thread(); }
+ double vu_thread_idle_ms() { return g_vu_idle_ms.load(); }
++void vu_ring_notify_always() { gs::queue::vu().notify_always(true); }
++void render_ring_wake_on_events() {
++    gs::queue::render().wake_mask(~((1u << gs::queue::kGif) | (1u << gs::queue::kWrap) | (1u << gs::queue::kPath3Idle)));
++}
++void track_ring_wakes(bool on) {
++    gs::queue::render().track_wakes(on);
++    gs::queue::vu().track_wakes(on);
++}
++RingWakeStats ring_wake_stats(bool vu_ring) {
++    const gs::queue::Ring::WakeStats w = (vu_ring ? gs::queue::vu() : gs::queue::render()).wake_stats();
++    return {w.waits, w.sleeps_with_work, w.sleeps_empty, w.spin_returns, w.aged,
++            w.aged ? static_cast<double>(w.age_sum_ns) / static_cast<double>(w.aged) / 1e6 : 0.0, static_cast<double>(w.age_max_ns) / 1e6,
++            w.age_over_1ms, w.age_over_2ms, w.age_over_4ms};
++}
+ double thread_waited_ms(int role) { return gs::queue::waited_ms(static_cast<gs::queue::Role>(role)); }
+ std::uint64_t vu1_interpreted_calls() { return vu::interpreted_calls(); }
+ 
