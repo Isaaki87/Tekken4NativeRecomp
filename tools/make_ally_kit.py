@@ -10,7 +10,13 @@ F7.9: --base EXE adds a reference build as t4native_base.exe; medir.ps1 then alt
 t4native.exe in the same session (480p_max/480p_ritmo against 480p_max_base/480p_ritmo_base), so a
 before/after on the device does not depend on the battery's state on different days.
 
-  make_ally_kit.py [--base build/f79/t4native_base.exe]"""
+F9.1: --name kit_pulso builds build/kit_pulso/ and build/kit_pulso.zip instead (the earlier kit is left as it is);
+the same medir.ps1 runs the frame-drop diagnosis with -Pulso.
+
+F9.2: --engine EXE takes the kit's t4native.exe from another build (default build/runtime, the release candidate);
+kit_tridente uses build/f92_tridente/bin/t4native.exe and medir.ps1 -Tridente.
+
+  make_ally_kit.py [--base build/f79/t4native_base.exe] [--name kit_ally] [--engine build/f92_tridente/bin/t4native.exe]"""
 import argparse, os, shutil, sys, zipfile
 import t4lib as L
 
@@ -23,12 +29,18 @@ FILES = [('build/runtime/t4native.exe', 't4native.exe'), ('kits/ally/medir.ps1',
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--base', default=None, help='reference t4native.exe for the in-session before/after (F7.9)')
+    ap.add_argument('--name', default='kit_ally', help='kit folder and zip name under build/ (F9.1)')
+    ap.add_argument('--engine', default=None, help="the kit's t4native.exe (F9.2; default build/runtime/t4native.exe)")
     a = ap.parse_args()
+    if not a.name.replace('_', '').isalnum():
+        ap.error('--name: letters, digits and _ only')
     L.start('make_ally_kit')
-    out = L.path('build', 'kit_ally')
+    out = L.path('build', a.name)
     if os.path.isdir(out):
         shutil.rmtree(out)
     files = list(FILES)
+    if a.engine:
+        files[0] = (os.path.relpath(os.path.abspath(a.engine), L.path('.')), 't4native.exe')
     if a.base:
         files.append((os.path.relpath(os.path.abspath(a.base), L.path('.')), 't4native_base.exe'))
     for src, dst in files:
@@ -43,12 +55,12 @@ def main():
         lines.append('t4native_base.exe sha256 %s' % L.sha256_file(os.path.join(out, 't4native_base.exe')))
     with open(os.path.join(out, 'kit.txt'), 'w', encoding='utf-8', newline='\n') as f:
         f.write('\n'.join(lines) + '\n')
-    z = L.path('build', 'kit_ally.zip')
+    z = L.path('build', a.name + '.zip')
     with zipfile.ZipFile(z, 'w', zipfile.ZIP_DEFLATED) as zf:
         for root, _, names in os.walk(out):
             for n in sorted(names):
                 p = os.path.join(root, n)
-                zf.write(p, os.path.join('kit_ally', os.path.relpath(p, out)))
+                zf.write(p, os.path.join(a.name, os.path.relpath(p, out)))
     L.log('kit: %s (%d bytes), %s, zip sha256 %s' % (z, os.path.getsize(z), '; '.join(lines), L.sha256_file(z)))
 
 

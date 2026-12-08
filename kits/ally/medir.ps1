@@ -15,8 +15,19 @@ param(
     [Parameter(Mandatory = $true)][string]$Label,
     [int]$Frames = 2400,
     [int]$Rondas = 1,
-    [switch]$Ventana
+    [switch]$Ventana,
+    [switch]$Pulso,
+    [switch]$Tridente
 )
+# F9.1 (-Pulso): diagnosis of the frame drops on the device. Every run is the release candidate's engine on the 480p route
+# at 60 Hz as played, except 480p_max (no window, no pacer: the capacity) and one thing switched per run: juego (audio,
+# DRC, mailbox: as shipped), mudo (no audio), sindrc (fixed audio rate), vsync (fifo); the order rotates every round.
+# Then 480p_perfil: as played, with the emulation and GS thread samplers (sampler.cpp) from guest frame 1900 (the fight).
+# F9.2 (-Tridente): the experimental engine of "Tridente de Acero" compares its two architectures in the same session:
+# 480p_juego (as played, VU1 on the emulation thread, like the RC2) against 480p_juego_vu (T4_VU_THREAD=1: VU1 on its own
+# thread), then 480p_max against 480p_max_vu (no window, no pacer: the capacity, diagnostic). The order of each pair flips
+# every round so that a battery draining or warming up does not favour either.
+if ($Pulso -and $Tridente) { throw "-Pulso and -Tridente: one or the other" }
 $ErrorActionPreference = 'Stop'
 $kit = Split-Path -Parent $MyInvocation.MyCommand.Path
 $exe = Join-Path $kit 't4native.exe'
@@ -98,6 +109,29 @@ $screen = $(if ($Ventana) { 'window' } else { 'fullscreen' })
 $base = Join-Path $kit 't4native_base.exe'
 $hasBase = Test-Path -LiteralPath $base
 function Get-Runs([int]$round) {
+    if ($Tridente) {
+        $pairs = @(
+            @(@('480p_juego', 'mode_480p.txt', $screen, '1', '1', '0', $exe, @{ T4_VU_THREAD = '0' }),
+              @('480p_juego_vu', 'mode_480p.txt', $screen, '1', '1', '0', $exe, @{ T4_VU_THREAD = '1' })),
+            @(@('480p_max', 'mode_480p.txt', 'none', '0', '0', '0', $exe, @{ T4_VU_THREAD = '0' }),
+              @('480p_max_vu', 'mode_480p.txt', 'none', '0', '0', '0', $exe, @{ T4_VU_THREAD = '1' })))
+        $list = @()
+        foreach ($p in $pairs) { if ($round % 2 -eq 1) { $list += , $p[0]; $list += , $p[1] } else { $list += , $p[1]; $list += , $p[0] } }
+        return $list
+    }
+    if ($Pulso) {
+        $list = @(
+            @('480p_juego', 'mode_480p.txt', $screen, '1', '1', '0', $exe, @{}),
+            @('480p_mudo', 'mode_480p.txt', $screen, '1', '0', '0', $exe, @{}),
+            @('480p_sindrc', 'mode_480p.txt', $screen, '1', '1', '0', $exe, @{ T4_AUDIO_DRC = '0' }),
+            @('480p_vsync', 'mode_480p.txt', $screen, '1', '1', '0', $exe, @{ T4_VSYNC = '1' }),
+            @('480p_max', 'mode_480p.txt', 'none', '0', '0', '0', $exe, @{}))
+        $rot = @()
+        for ($i = 0; $i -lt $list.Count; ++$i) { $rot += , $list[($i + $round - 1) % $list.Count] }
+        $list = $rot
+        if ($round -eq $Rondas) { $list += , @('480p_perfil', 'mode_480p.txt', $screen, '1', '1', '0', $exe, @{ T4_SAMPLE = 'samples.txt'; T4_SAMPLE_GS = 'samples_gs.txt'; T4_SAMPLE_FROM = '1900' }) }
+        return $list
+    }
     if (-not $hasBase) {
         return @(
             @('480p_max', 'mode_480p.txt', 'none', '0', '0', '0', $exe),
@@ -118,7 +152,7 @@ function Get-Runs([int]$round) {
 }
 for ($round = 1; $round -le $Rondas; ++$round) {
     foreach ($r in (Get-Runs $round)) {
-        $name, $script, $display, $pace, $audio, $presentThread, $runExe = $r
+        $name, $script, $display, $pace, $audio, $presentThread, $runExe, $extra = $r
         $dirName = $(if ($Rondas -gt 1) { "$name`_r$round" } else { $name })
         $dir = Join-Path $out $dirName
         New-Item -ItemType Directory -Force $dir | Out-Null
@@ -134,6 +168,13 @@ for ($round = 1; $round -le $Rondas; ++$round) {
         $env:T4_INPUT = '0'  # F7.7B: only the script drives the game (a connected controller made the runs diverge)
         if ($presentThread -eq '1') { $env:COREGS_HW_PRESENT_THREAD = '1' } else { Remove-Item Env:COREGS_HW_PRESENT_THREAD -ErrorAction SilentlyContinue }
         $env:T4_STATS = Join-Path $dir 'native_stats.json'; $env:T4_FRAMETIMES = Join-Path $dir 'frametimes.csv'
+        foreach ($v in 'T4_AUDIO_DRC', 'T4_VSYNC', 'T4_SAMPLE', 'T4_SAMPLE_GS', 'T4_SAMPLE_FROM', 'T4_VU_THREAD') { Remove-Item "Env:$v" -ErrorAction SilentlyContinue }
+        if ($extra) {
+            foreach ($kv in $extra.GetEnumerator()) {
+                $val = $(if ($kv.Key -like 'T4_SAMPLE*' -and $kv.Key -ne 'T4_SAMPLE_FROM') { Join-Path $dir $kv.Value } else { $kv.Value })
+                Set-Item "Env:$($kv.Key)" $val
+            }
+        }
         Write-Host "[$Label] $dirName ..."
         $t0 = Get-Date
         $p = Start-Process -FilePath $runExe -ArgumentList $argv -NoNewWindow -PassThru `

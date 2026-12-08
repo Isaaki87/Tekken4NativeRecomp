@@ -7,7 +7,54 @@ Antes de empezar:
 - Actualiza este archivo después de cada avance significativo.
 - No hagas copias de estos documentos.
 
-## Última entrada — 2026-12-08 (Claude 1, F8 «Estreno de Acero») — RC2 CERTIFICADA EN LABORATORIO, PENDIENTE LA VALIDACIÓN FÍSICA
+## Última entrada — 2026-12-08 (Claude 1, F9.1 «Pulso de Acero» y F9.2 «Tridente de Acero») — F9.2 GO DE LABORATORIO CONDICIONADO, PENDIENTE LA PRUEBA FÍSICA CON BATERÍA
+
+**Tarea:** cerrar el diagnóstico F9.1 y poner VU1 en su propio hilo (F9.2) sin tocar la RC2. **HECHO en laboratorio.**
+- Informes:
+  - `reports/INFORME_OPERACION_PULSO_DE_ACERO_F9_1.md`;
+  - `reports/INFORME_OPERACION_TRIDENTE_DE_ACERO_F9_2.md`.
+- Decisiones: D-F9-1, D-F9-2.
+
+**Rama:** `f92-tridente` (desde `main` `d798824`), con el parche 0016, `deps.lock.json` con 0016, el anfitrión y el kit. **`main` sigue siendo la RC2.**
+
+**Procesos activos:** ninguno.
+
+**Temporales:** borrados (`build/diag/f92_*`, 286 MB). Se conservan:
+- `build/f92_tridente/`: motor experimental, rendimiento, equivalencia y base del parche;
+- `build/kit_tridente.zip`, `build/kit_pulso.zip`;
+- `build/f91/`.
+
+**Hecho [V]:**
+- **RC2 intacta:** `build/runtime/t4native.exe` `b38fdf93…`; ZIP `9d7c23d0…`. Sin `recovery_test` ni recuperaciones desde GitHub.
+- **Fase A:** datos físicos de la RC2 del 8 de diciembre (extracción del usuario; los ZIP no están en este equipo). Con batería, falta de margen de CPU a 2,67 GHz. El hilo GS da 14,5 ms con batería.
+- **Auditoría del hilo VU:** despertar perdido en Windows (anillo SPSC; defecto previo), riesgo FIX2 de anillo lleno, accesos del EE a VU1, `g_vu_side` en estados (sí se guarda; se siembra al cargar), parada, PATH1 (0 señales).
+- **Parche 0016** (`ff0f26b0…`) y `T4_VU_THREAD` (por defecto 0). Motor `build/f92_tridente/bin/t4native.exe` `0fafa0dd…`.
+- **Equivalencia:** 7 referencias MATCH apagado/encendido, audio idéntico, estados cruzados idénticos, estrés MATCH, controles negativos 4/4.
+- **Banco:**
+  - 8C/16T: trabajo EE 13,89 → 6,88 ms, P99 16,36 → 10,81; sin límite 73 → 106 fps.
+  - 4C/4T y 4C/8T: igual de bien.
+  - 2C/4T y 2C/2T: peor (latencia ×3) → NO-GO por debajo de 4 núcleos físicos.
+- **Kit** `build/kit_tridente.zip` (7 323 417 B, `b0983f64…`): `medir.cmd -Iso … -Label tridente_bat -Rondas 3 -Tridente`. Compara las dos arquitecturas en la misma sesión. Probado en el banco: 4/4 MATCH.
+
+**Lecciones:**
+- En Windows, `Ring::post` del runtime no despierta al consumidor dormido en `wake_cv_`: el hilo GS de la RC2 solo despierta por su espera de 4 ms. Candidato de mejora aparte (`T4_GS_WAKE`).
+- Un control negativo debe tocar un mecanismo que se ejerce de verdad: el de la barrera de memoria VU1 no discriminaba (accesos solo en el arranque).
+- Los estados no son reproducibles byte a byte ni entre dos ejecuciones iguales: comparar las diferencias contra ese ruido.
+- La copia del ELF que hace el kit es de solo lectura: quitar el atributo antes de borrarla.
+
+**Pendiente del usuario:**
+- validación física de la RC2 (sin cambios);
+- prueba de `kit_tridente.zip` en la Ally X, solo Turbo con batería; traer `results_tridente_bat.zip`.
+
+**Siguiente acción exacta:** con `results_tridente_bat.zip`, ejecutar `python tools/kit_report.py <zip>` y comparar `480p_juego` con `480p_juego_vu`.
+- Si mejora sin regresiones: proponer la integración con la regla de ≥4 núcleos físicos.
+- Si no: el hilo GS manda; preparar F9.3 (sincronías de IronGS).
+- Antes de compilar `main`, dejar `deps/ps2-web-recomp` en pin + 0001–0015.
+- **No publicar, no fusionar en `main` y no ejecutar `recovery_test` sin autorización.**
+
+---
+
+## Entrada anterior — 2026-12-08 (Claude 1, F8 «Estreno de Acero») — RC2 CERTIFICADA EN LABORATORIO, PENDIENTE LA VALIDACIÓN FÍSICA
 
 **Tarea:** defecto bloqueante de audio de la RC1 (prueba física del usuario: «la música suena, no se oyen golpes ni efectos») y cierre de la certificación de laboratorio de F8. **HECHO.**
 - Informe: `reports/INFORME_OPERACION_ESTRENO_DE_ACERO_F8.md`.

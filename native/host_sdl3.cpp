@@ -141,6 +141,14 @@ struct Host {
     bool gs_thread = true;  // F7.6: on by default (IronGS); t4native.ini gs_thread = 0 or T4_GS_THREAD=0 turns it off
     bool gs_spread = true;  // T4_GS_SPREAD: the two threads on distinct physical cores (cpu_place.cpp)
     std::thread gs_worker;
+    // F9.2 (experimental, off by default): VU1 microprograms on their own thread (T4_VU_THREAD=1), the runtime's VU
+    // thread with patch 0016 (prompt VU ring, flushes on EE access to VU1 memory). The emulation thread posts VIF1 to
+    // it; it runs VIF1/VU1/XGKICK and forwards everything to the GS thread in order. T4_GS_WAKE=1 (diagnostic): the GS
+    // ring wakes the GS thread at once too.
+    bool vu_thread = false, gs_wake = false;
+    std::thread vu_worker;
+    double last_vu_idle_ms = 0, last_vu_sync_ms = 0;
+    std::uint64_t audio_hash = 0xcbf29ce484222325ull, audio_hash_frames = 0;  // F9.2 T4_AUDIO_HASH (diagnostic, audio off)
     std::atomic<bool> gs_stop{false};
     std::atomic<std::uint64_t> gs_resize{0};  // pending window size (w << 32 | h), applied on the GS thread
     std::uint64_t vblanks_posted = 0;
@@ -619,11 +627,17 @@ void on_vblank() {
             g.last_subsystem_ms[i] = total;
         }
         const std::uint64_t vu1c = ps2::vu::compiled_calls();  // F7.1: calls that ran an AOT program
-        std::fprintf(g.frame_csv, "%llu,%.3f,%.3f,%.3f,%llu,%.3f,%.3f,%.3f,%.3f,%llu,%.3f,%.3f,%.3f,%.3f,%.3f\n", static_cast<unsigned long long>(ps2::frame_count()), g.frame_ms.back(),
+        std::fprintf(g.frame_csv, "%llu,%.3f,%.3f,%.3f,%llu,%.3f,%.3f,%.3f,%.3f,%llu,%.3f,%.3f,%.3f,%.3f,%.3f", static_cast<unsigned long long>(ps2::frame_count()), g.frame_ms.back(),
                      g.work_ms.back(), gs_ms - g.last_gs_ms, static_cast<unsigned long long>(vu1 - g.last_vu1_calls), sub[0], sub[1], sub[2], sub[3],
                      static_cast<unsigned long long>(vu1c - g.last_vu1_compiled), g.frame_latency_ms, g.frame_lag_ms,
                      (gs_wait_us - g.last_gs_wait_us) / 1000, (gpu_us - g.last_gpu_us) / 1000,
                      static_cast<double>(gs_idle - g.last_gs_idle_ns) / 1e6);
+        if (g.vu_thread) {  // F9.2: VU thread idle and EE fence time this frame
+            const double vi = ps2::vu_thread_idle_ms(), vs = ps2::vu_thread_stats().sync_ms;
+            std::fprintf(g.frame_csv, ",%.3f,%.3f", vi - g.last_vu_idle_ms, vs - g.last_vu_sync_ms);
+            g.last_vu_idle_ms = vi, g.last_vu_sync_ms = vs;
+        }
+        std::fputc('\n', g.frame_csv);
         g.last_gs_idle_ns = gs_idle;
         g.last_gs_wait_us = gs_wait_us, g.last_gpu_us = gpu_us;
         g.last_gs_ms = gs_ms;
@@ -725,6 +739,31 @@ void write_stats(int result) {
     num("time_vu0_micro_ms_total", ps2::subsystem_ms(ps2::Subsystem::vu0_micro));
     num("time_vu1_micro_ms_total", ps2::subsystem_ms(ps2::Subsystem::vu1_micro));
     num("time_emulation_waited_ms_total", ps2::thread_waited_ms(0));
+    if (g.audio_hash_frames) {
+        char h[24];
+        std::snprintf(h, sizeof h, "%016llx", static_cast<unsigned long long>(g.audio_hash));
+        j += std::string("  \"audio_hash\": \"") + h + "\",\n";
+        num("audio_hash_frames", static_cast<double>(g.audio_hash_frames));
+    }
+    num("path1_signal_hits", static_cast<double>(ps2::path1_signal_hits()));  // F9.2: SIGNAL/FINISH/LABEL/transfer A+D in VU1 kicks
+    num("vu_thread", g.vu_thread ? 1 : 0);
+    num("gs_wake", g.gs_wake ? 1 : 0);
+    if (g.vu_thread || g.gs_wake) {
+        const ps2::VuThreadStats v = ps2::vu_thread_stats();
+        num("vu_thread_idle_ms_total", ps2::vu_thread_idle_ms());
+        num("vu_ring_posts", static_cast<double>(v.posts));
+        num("vu_ring_depth_max_bytes", static_cast<double>(v.depth_max_bytes));
+        num("vu_ring_spin_hits", static_cast<double>(v.spin_hits));
+        num("vu_ring_sleeps", static_cast<double>(v.sleeps));
+        num("vu_ring_full_waits", static_cast<double>(v.full_waits));
+        num("vu_syncs", static_cast<double>(v.syncs));
+        num("vu_sync_ms_total", v.sync_ms);
+        num("vu1_memory_flushes", static_cast<double>(v.memory_flushes));
+        num("render_ring_posts", static_cast<double>(v.render_posts));
+        num("render_ring_depth_max_bytes", static_cast<double>(v.render_depth_max_bytes));
+        num("render_ring_spin_hits", static_cast<double>(v.render_spin_hits));
+        num("render_ring_sleeps", static_cast<double>(v.render_sleeps));
+    }
     if (g.observer) {
         const t4::IronGsTimes t = g.observer->times();
         num("gs_gif_ms_total", t.gif_us / 1000);
@@ -827,6 +866,8 @@ bool open_window(bool fullscreen) {
     g.vsync = env_on("T4_VSYNC", g.vsync);
     g.gs_thread = env_on("T4_GS_THREAD", g.gs_thread) && g.backend == Backend::irongs;
     g.gs_spread = env_on("T4_GS_SPREAD", true);
+    g.vu_thread = env_on("T4_VU_THREAD", false) && g.gs_thread;  // F9.2: needs the GS thread (IronGS)
+    g.gs_wake = env_on("T4_GS_WAKE", false) && g.gs_thread;
     if (const char *v = std::getenv("T4_DELAY_TEST")) {  // F7.6 pacer test: <frame>:<ms>[:gs],...
         for (const char *p = v; *p;) {
             char *end = nullptr;
@@ -862,7 +903,8 @@ bool open_window(bool fullscreen) {
             std::fprintf(stderr, "[host] input self-test: %zu virtual key presses\n", g.input_test.size());
         }
     if (const char *v = std::getenv("T4_FRAMETIMES"))
-        if ((g.frame_csv = std::fopen(v, "w"))) std::fputs("frame,frame_ms,work_ms,gs_ms,vu1_interpreted_calls,iop_ms,spu2_ms,vu0_micro_ms,vu1_micro_ms,vu1_compiled_calls,latency_ms,lag_ms,gs_wait_ms,gpu_ms,gs_idle_ms\n", g.frame_csv);
+        if ((g.frame_csv = std::fopen(v, "w"))) std::fputs("frame,frame_ms,work_ms,gs_ms,vu1_interpreted_calls,iop_ms,spu2_ms,vu0_micro_ms,vu1_micro_ms,vu1_compiled_calls,latency_ms,lag_ms,gs_wait_ms,gpu_ms,gs_idle_ms", g.frame_csv);
+        if (g.frame_csv) std::fputs(g.vu_thread ? ",vu_idle_ms,vu_sync_ms\n" : "\n", g.frame_csv);
     if (const char *v = std::getenv("T4_SCALE")) g.scale = static_cast<std::uint32_t>(std::strtoul(v, nullptr, 10));
     SDL_InitFlags flags = 0;
     if (!g.headless) flags |= SDL_INIT_VIDEO | SDL_INIT_GAMEPAD;
@@ -961,6 +1003,13 @@ int run_window(const std::function<int()> &emulate) {
         }
         SDL_SetRenderVSync(g.sdl_renderer, g.vsync ? 1 : 0);
     }
+    if (!g.audio && env_on("T4_AUDIO_HASH", false)) {  // F9.2: FNV-1a of the guest's audio samples, no device
+        ps2::set_audio_sink([](const std::int16_t *samples, std::size_t frames) {
+            const auto *b = reinterpret_cast<const std::uint8_t *>(samples);
+            for (std::size_t i = 0; i < frames * 4; ++i) g.audio_hash = (g.audio_hash ^ b[i]) * 0x100000001b3ull;
+            g.audio_hash_frames += frames;
+        });
+    }
     if (g.audio) {
         const SDL_AudioSpec spec{SDL_AUDIO_S16, 2, 48000};
         g.audio_stream = SDL_OpenAudioDeviceStream(SDL_AUDIO_DEVICE_DEFAULT_PLAYBACK, &spec, nullptr, nullptr);
@@ -1029,6 +1078,7 @@ int run_window(const std::function<int()> &emulate) {
     ps2::g_options.on_vblank = on_vblank;
     if (g.gs_thread && g.observer) {
         ps2::start_render_thread();
+        if (g.gs_wake) ps2::prompt_render_ring(20);
         g.gs_worker = std::thread([] {
             if (g.gs_spread) t4::place_on_distinct_cores("GS");
             t4::start_sampler(1);  // F7.9 diagnostic (T4_SAMPLE_GS)
@@ -1054,13 +1104,26 @@ int run_window(const std::function<int()> &emulate) {
         });
         std::fprintf(stderr, "[host] GS on its own thread (T4_GS_THREAD)\n");
         if (g.gs_spread) t4::place_on_distinct_cores("emulation");
+        if (g.vu_thread) {  // F9.2: after the GS thread exists (the VU thread forwards to its ring)
+            ps2::start_vu_thread();
+            g.vu_worker = std::thread([] {
+                if (g.gs_spread) t4::place_on_distinct_cores("VU1");
+                ps2::run_vu_thread();
+            });
+            std::fprintf(stderr, "[host] VU1 on its own thread (T4_VU_THREAD, experimental)\n");
+        }
     } else {
         g.gs_thread = false;
+        g.vu_thread = g.gs_wake = false;
     }
     g.start = g.last = Clock::now();
     t4::start_sampler();  // F7 diagnostic (T4_SAMPLE)
     const int result = emulate();
     t4::stop_sampler();
+    if (g.vu_worker.joinable()) {  // F9.2: drain the VU ring (fence), then let the thread return
+        ps2::stop_vu_thread();
+        g.vu_worker.join();
+    }
     if (g.gs_worker.joinable()) {
         g.gs_stop.store(true, std::memory_order_release);
         ps2::wake_render_thread();

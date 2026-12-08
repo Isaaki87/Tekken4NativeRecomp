@@ -83,6 +83,11 @@
           "file": "patches/ps2-web-recomp/0015-spu2-one-shot-end-and-endx.patch",
           "sha256": "1094a0899e41f535e59a7a3b8a4d5aa6bf65391d1b68d736d4fbdba4cc4de781",
           "why": "F8 audio (D-F8-7): an ADPCM block's loop-end flag takes effect when the block has been played, as on the hardware: ENDX is set then and, without the repeat flag, the voice releases at level 0. The runtime muted one-shot samples when it decoded their last block one block ahead, so the voice went off before ENDX was ever set; Tekken 4's IOP sound driver waits for ENDX before reusing a voice, ran out of voices after ~37 key-ons and played no more hits or effects (music, on looping voices, was unaffected)."
+        },
+        {
+          "file": "patches/ps2-web-recomp/0016-vu-thread-prompt-ring-and-vu1-sync.patch",
+          "sha256": "ff0f26b0706e1e1182adf0b04fb63b9886b91df223f373181dd72795d930bce3",
+          "why": "F9.2 (experimental, branch f92-tridente): VU thread usable on Windows (prompt ring wake + bounded spin, FIX2-style full-wait), VU1 memory flush on EE access, VU-side VIF1 seeded at start, clean stop, PATH1 signal counter, ring stats; inert unless the host starts the VU thread"
         }
       ]
     },

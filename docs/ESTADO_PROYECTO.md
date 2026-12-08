@@ -1,6 +1,6 @@
 # Estado del proyecto — Tekken 4 Native Recomp
 
-Última actualización: 2026-12-08 (F8 «Estreno de Acero»: candidata v0.1.0-rc2 certificada en laboratorio; defecto de audio de la RC1 (golpes y efectos) resuelto con el parche 0015 (D-F8-7); pendiente la validación física del usuario. No publicada; repositorios privados; F9 no autorizada. Informe `reports/INFORME_OPERACION_ESTRENO_DE_ACERO_F8.md`).
+Última actualización: 2026-12-08 (F9.2 «Tridente de Acero»: VU1 en su propio hilo, experimental en la rama `f92-tridente`, GO de laboratorio condicionado a la prueba física en la Ally X con batería (`build/kit_tridente.zip`); F9.1 «Pulso de Acero» cerrada. La RC2 sigue intacta y sin publicar; pendiente su validación física. Informes `reports/INFORME_OPERACION_PULSO_DE_ACERO_F9_1.md` y `reports/INFORME_OPERACION_TRIDENTE_DE_ACERO_F9_2.md`).
 
 ## Fase actual
 
@@ -143,6 +143,16 @@ Leyenda: **[V]** comprobado en esta sesión · **[H]** hipótesis · **[P]** dec
   - Referencias renovadas: imagen idéntica en PAL50 y 480p; `ee_cycles` +298…+7 010; PAL60 (diagnóstico) cambia el azar de la CPU. Réplica 12/12 MATCH, VU1 34,62 M llamadas, 0 discrepancias.
   - Paquete PRIVADO `build/package/Tekken4NativeRecomp-v0.1.0-rc2-win64-PRIVADO.zip` (7 409 647 B, SHA-256 `9d7c23d0…1a35`).
   - Pendiente del usuario: escucha de golpes y efectos, VS de 2 jugadores, mando J2, F11, Ally X con cargador.
+- **F9.1** («Pulso de Acero», diagnóstico de las bajadas de FPS en la Ally X): **CERRADA**. Informe `reports/INFORME_OPERACION_PULSO_DE_ACERO_F9_1.md`; decisión D-F9-1.
+  - Causa: falta de margen de CPU, no un defecto. Con batería en Turbo la CPU va a ≈2,67 GHz: `work_ms` > 16,67 en el 31 % del combate (0,4 % con cargador). 430 de los 466 desbordes caen fuera del pico de contenido 1967–1984.
+  - Coste: VU1 ≈7 ms/fotograma (35 %), macros VU0 ≈15 %, hilo GS 14,5 ms con batería (9,5 con cargador), espera de `Gpu::Reduce` ≈0,9 ms. Audio y DRC se quedan (sin DRC: 22 cortes con batería).
+  - Datos físicos de la RC2 (8 de diciembre) extraídos por el usuario: `results_turbo_bat.zip` (`804892d2…`), `results_turbo_ac(2).zip` (`d8c71016…`). Kit `build/kit_pulso.zip` (`1a0e0412…`).
+- **F9.2** («Tridente de Acero», VU1 en su propio hilo): **GO de laboratorio CONDICIONADO a la prueba física**. Informe `reports/INFORME_OPERACION_TRIDENTE_DE_ACERO_F9_2.md`; decisión D-F9-2. **No integrado** (rama `f92-tridente`, `main` = RC2).
+  - Parche 0016 (anillo SPSC «pronto» en Windows, barrera en accesos del EE a VU1, `g_vu_side` sembrado al arrancar y al cargar estado, parada limpia, contador PATH1) y `T4_VU_THREAD=1` en el anfitrión, **desactivado por defecto**.
+  - Equivalencia: 7 referencias MATCH apagado/encendido, ciclos EE idénticos, audio idéntico bit a bit, estados cruzados idénticos, estrés de temporización MATCH, controles negativos detectados (4/4).
+  - Banco 8C/16T: trabajo del hilo EE 13,89 → 6,88 ms (−50 %), P99 16,36 → 10,81; sin límite 73 → 106 fps; latencia y audio sin cambios. Con 2 núcleos físicos empeora (latencia ×3): NO-GO por debajo de 4 núcleos.
+  - Nueva ruta crítica: hilo GS (≈9,5 ms en el banco, 14,5 ms en la Ally con batería). Motor experimental `0fafa0dd…`; kit `build/kit_tridente.zip` (`b0983f64…`), primera prueba: Turbo con batería.
+  - Checkout de `deps/ps2-web-recomp` en pin + 0001–0016: para compilar `main` hay que dejarlo en pin + 0001–0015.
 
 ## Entrada del juego (ISO) [V]
 

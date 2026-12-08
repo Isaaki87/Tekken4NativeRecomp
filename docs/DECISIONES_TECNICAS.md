@@ -1160,3 +1160,39 @@ El mandato usó F8 para la candidata v0.1.0. Linux/Steam Deck (la F8 del plan or
   - `ee_cycles` cambia de +298 a +7 010 ciclos (< 0,0001 %): el EE espera de otra forma al driver del IOP;
   - en `mode_pal60` (solo diagnóstico), un fotograma de desfase en una animación cambia desde el fotograma 1 200 las decisiones aleatorias de la CPU. La ruta es la misma (mismos menús, rival y escenario).
 - Referencias renovadas: 5 de software, 6 de Vulkan y `ee_cycles` de `combat_full`. Se comprobaron con una réplica independiente (los mismos hashes en dos ejecuciones).
+
+## F9
+
+### D-F9-1. Bajadas de FPS en la Ally X: margen de CPU, no un defecto (F9.1) [V]
+
+- **Datos:** campaña física de la RC2 del 8 de diciembre (Turbo con batería y con cargador), extraída por el usuario. No se usan las campañas F7.7B/F7.9 del 6 de diciembre.
+- **Conclusión:** con batería la CPU baja a ≈2,67 GHz (73,9 % de rendimiento) y el trabajo por fotograma pasa de 14,1 a 16,1 ms. El presupuesto de 16,67 ms se rompe en el 31 % del combate (0,4 % con cargador). El pico de contenido 1967–1984 explica solo 36 de 466 desbordes.
+- **Palancas, por tamaño:** VU1 en el hilo de emulación (≈7 ms), macros VU0 (≈15 %), hilo GS (14,5 ms con batería), espera de `Gpu::Reduce` (≈0,9 ms; simbolización pendiente).
+- **Decisiones:** audio y DRC se mantienen (sin DRC hay cortes). Las campañas de 17 W y 13 W se cancelan. Se ataca primero VU1 (D-F9-2).
+
+### D-F9-2. VU1 en su propio hilo: experimental, desactivado por defecto, GO condicionado (F9.2) [V]
+
+- **Diseño:** el modo «hilo VU» del runtime: el EE publica VIF1 en un anillo SPSC y ejecuta VIF1 en sombra; el hilo VU ejecuta VIF1/VU1/XGKICK y reenvía todo al hilo GS en orden.
+- **Parche 0016:**
+  - anillo «pronto»: en Windows despierta la variable de condición en la que duerme el consumidor; antes solo despertaba al agotar la espera. Es un defecto previo que también tiene el anillo GS de la RC2; allí no se toca salvo con `T4_GS_WAKE=1`.
+  - giro acotado de 20 µs antes de dormir;
+  - instantánea de anillo lleno tras registrarse (lección FIX2 de Tekken Tag, consultado solo en lectura);
+  - barrera cuando el EE accede directamente a la memoria de VU1;
+  - `g_vu_side` sembrado completo desde la sombra del EE al arrancar y al cargar un estado;
+  - parada limpia;
+  - contador de A+D 0x50–0x62 en PATH1 (0 en Tekken 4);
+  - diagnósticos `PS2_VU_NEG_DROP`, `PS2_VU_JITTER_US`, `PS2_VU_NO_MEM_FLUSH` y `PS2_VU_SPIN_US`.
+- **Anfitrión:** `T4_VU_THREAD=1` (por defecto 0; exige el hilo GS), `T4_AUDIO_HASH=1` (diagnóstico) y estadísticas del anillo.
+- **Equivalencia:**
+  - 7 referencias IronGS MATCH apagado/encendido, con ciclos EE idénticos;
+  - audio idéntico (FNV-1a);
+  - 4 cargas cruzadas de estado idénticas;
+  - estrés de 2 ms MATCH;
+  - descarte de un paquete VIF1 detectado 4/4.
+  - El control de `PS2_VU_NO_MEM_FLUSH` no discrimina: los accesos ocurren solo en el arranque.
+- **Rendimiento (banco):**
+  - hilo EE 13,89 → 6,88 ms; sale el 100 % de VU1; barreras en juego: 0; anillo sin esperas por lleno;
+  - CPU +6 %;
+  - con 2 núcleos físicos la latencia se triplica.
+- **Regla:** si se integra, solo con ≥4 núcleos físicos y tras la prueba física con batería. El hilo GS es la nueva ruta crítica: en la Ally con batería la mejora queda acotada por él.
+- **Estado:** rama `f92-tridente`. Sin integrar en `main` ni publicar. La RC2 queda intacta.

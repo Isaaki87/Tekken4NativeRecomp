@@ -17,6 +17,10 @@ ROUTES = {'480p_max': ('mode_480p', (1900, 2400), 1000 / 60), '480p_libre': ('mo
           'pal50_ritmo': ('combat', (1700, 2400), 20.0),
           # F7.9: the same routes run by the kit's reference build (t4native_base.exe) in the same session
           '480p_max_base': ('mode_480p', (1900, 2400), 1000 / 60), '480p_ritmo_base': ('mode_480p', (1900, 2400), 1000 / 60)}
+# F9.1 (medir.ps1 -Pulso): one switch per run on the 480p route at 60 Hz, and the sampled run
+ROUTES.update({n: ('mode_480p', (1900, 2400), 1000 / 60) for n in ('480p_juego', '480p_mudo', '480p_sindrc', '480p_vsync', '480p_perfil')})
+# F9.2 (medir.ps1 -Tridente): the same engine with VU1 on its own thread (T4_VU_THREAD=1)
+ROUTES.update({n: ('mode_480p', (1900, 2400), 1000 / 60) for n in ('480p_juego_vu', '480p_max_vu')})
 BS = chr(92)
 
 

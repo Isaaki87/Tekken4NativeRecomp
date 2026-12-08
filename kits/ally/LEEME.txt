@@ -40,3 +40,29 @@ Campaña (en este orden)
    ni sonido, ni datos del juego.
 
 Opcional: escucha el audio de 480p_ritmo y anota si oyes cortes o algún cambio de tono.
+
+Diagnóstico F9.1 (kit_pulso: bajadas de FPS)
+============================================
+Con -Pulso el kit mide la versión candidata (RC2) a 480p y 60 Hz, como se juega, cambiando una sola
+cosa en cada pasada; el orden rota en cada ronda:
+   - 480p_juego:  como sale (audio, control de ritmo del audio, presentación mailbox).
+   - 480p_mudo:   sin audio.
+   - 480p_sindrc: audio a ritmo fijo (sin control dinámico).
+   - 480p_vsync:  presentación sincronizada con la pantalla (fifo).
+   - 480p_max:    sin ventana ni límite de 60 (lo máximo que da la máquina).
+Al final, 480p_perfil repite 480p_juego con los muestreadores de los hilos de emulación y GS
+(direcciones del programa, ni imágenes ni sonido).
+   Perfil Turbo con cargador:   medir.cmd -Iso "D:\juegos\Tekken 4.iso" -Label turbo_ac -Rondas 3 -Pulso
+   Perfil Turbo con batería:    medir.cmd -Iso "D:\juegos\Tekken 4.iso" -Label turbo_bat -Rondas 3 -Pulso
+Unos 5 minutos por ronda. Trae los results_<etiqueta>.zip.
+
+Prueba F9.2 (kit_tridente: VU1 en su propio hilo, EXPERIMENTAL)
+===============================================================
+El motor de este kit es experimental (no es la RC2). Con -Tridente compara sus dos arquitecturas
+en la misma sesión, alternando el orden en cada ronda:
+   - 480p_juego:     como se juega, VU1 en el hilo de emulación (igual que la RC2).
+   - 480p_juego_vu:  como se juega, VU1 en su propio hilo (T4_VU_THREAD=1).
+   - 480p_max y 480p_max_vu: sin ventana ni límite de 60 (capacidad, solo diagnóstico).
+Primera prueba, y por ahora la única: perfil Turbo con BATERÍA (no 17 W ni 13 W):
+   medir.cmd -Iso "D:\juegos\Tekken 4.iso" -Label tridente_bat -Rondas 3 -Tridente
+Unos 3 minutos por ronda. Trae results_tridente_bat.zip.

@@ -1,0 +1,405 @@
+diff --git a/runtime/include/ps2/system.hpp b/runtime/include/ps2/system.hpp
+--- a/runtime/include/ps2/system.hpp
++++ b/runtime/include/ps2/system.hpp
+@@ -125,6 +125,17 @@ void start_render_thread();
+ void start_vu_thread();
+ void run_vu_thread();
+ void flush_vu_thread();
++// T4 F9.2 (patch 0016): VU thread controls and counters (diagnostic; nothing feeds back into the emulation)
++void stop_vu_thread();
++void prompt_render_ring(unsigned spin_us);
++std::uint64_t vu1_memory_flushes();
++std::uint64_t path1_signal_hits();
++struct VuThreadStats {
++    std::uint64_t posts, depth_max_bytes, spin_hits, sleeps, full_waits, syncs;
++    double sync_ms;
++    std::uint64_t memory_flushes, render_posts, render_depth_max_bytes, render_spin_hits, render_sleeps;
++};
++VuThreadStats vu_thread_stats();
+ double vu_thread_idle_ms();
+ double thread_waited_ms(int role);
+ std::uint64_t vu1_interpreted_calls();
+diff --git a/runtime/src/gs/gif.cpp b/runtime/src/gs/gif.cpp
+--- a/runtime/src/gs/gif.cpp
++++ b/runtime/src/gs/gif.cpp
+@@ -86,7 +86,17 @@ struct GsSink {
+     void image(const std::uint8_t *data, std::uint32_t qwords) { gs::write_image(data, qwords); }
+ };
+ 
+-void scan(Path &p, const std::uint8_t *data, std::uint32_t qwc) {
++// T4 F9.2 (patch 0016): A+D writes of SIGNAL/FINISH/LABEL or of the transfer registers in PATH1 (VU1 XGKICK)
++// packets. The EE side scans them as they pass; with VU1 on its own thread PATH1 is never scanned there, so the
++// VU thread only counts them (count_only), to prove whether the game ever relies on them.
++std::atomic<std::uint64_t> g_path1_hits{0};
++Path g_count1;
++
++void scan(Path &p, const std::uint8_t *data, std::uint32_t qwc, bool count_only = false);
++Path &g_scan_path1();
++
++void scan(Path &p, const std::uint8_t *data, std::uint32_t qwc, bool count_only) {
++    const bool path1 = &p == &g_scan_path1() || &p == &g_count1;
+     std::uint32_t i = 0;
+     while (i < qwc) {
+         Reg128 q;
+@@ -110,11 +120,14 @@ void scan(Path &p, const std::uint8_t *data, std::uint32_t qwc) {
+             for (; i < qwc && p.active; ++i) {
+                 const std::uint8_t *at = data + static_cast<std::size_t>(i) * 16;
+                 if (((p.regs >> (p.reg * 4)) & 0xFu) == 0xEu && at[8] >= 0x50 && at[8] <= 0x62) {
++                    if (path1) g_path1_hits.fetch_add(1, std::memory_order_relaxed);
++                    if (count_only) goto next_reg;
+                     std::uint64_t value;
+                     std::memcpy(&value, at, 8);
+                     if (at[8] >= 0x60) gs::signal(at[8], value);
+                     else if (at[8] <= 0x53) gs::note_transfer(at[8], value);
+                 }
++            next_reg:
+                 if (++p.reg >= p.nreg) {
+                     p.reg = 0;
+                     if (++p.loop >= p.nloop) p.active = false;
+@@ -145,6 +158,7 @@ void scan(Path &p, const std::uint8_t *data, std::uint32_t qwc) {
+ }
+ 
+ Path g_scan[4];
++Path &g_scan_path1() { return g_scan[1]; }
+ 
+ // PATH3 under VIF1's MSKPATH3: while the mask is up a real GIF leaves channel 2's data
+ // waiting, and a mask that comes up while a packet is under way stops PATH3 at the packet's
+@@ -170,6 +184,7 @@ void out(int path, const std::uint8_t *data, std::uint32_t qwc) {
+         return;
+     }
+     if (gs::queue::role() != gs::queue::Role::Vu) scan(g_scan[path], data, qwc);
++    else if (path == 1) scan(g_count1, data, qwc, true);
+     gs::queue::post(gs::queue::kGif, static_cast<std::uint32_t>(path), qwc, data, qwc * 16);
+ }
+ 
+@@ -335,3 +350,7 @@ void state(ps2::state::Stream &s) {
+ }
+ 
+ }
++
++namespace ps2 {
++std::uint64_t path1_signal_hits() { return gif::g_path1_hits.load(std::memory_order_relaxed); }
++}
+diff --git a/runtime/src/gs/queue.cpp b/runtime/src/gs/queue.cpp
+--- a/runtime/src/gs/queue.cpp
++++ b/runtime/src/gs/queue.cpp
+@@ -5,6 +5,9 @@
+ #include <climits>
+ #include <cmath>
+ #include <cstring>
++#if defined(_M_X64) || defined(__x86_64__)
++#include <immintrin.h>
++#endif
+ 
+ #ifdef __EMSCRIPTEN__
+ #include <emscripten.h>
+@@ -97,6 +100,16 @@ void Ring::start(std::size_t capacity) {
+     capacity_ = capacity;
+ }
+ 
++void Ring::make_prompt(unsigned spin_us) {
++    prompt_ = true;
++    spin_us_ = spin_us;
++}
++
++Ring::Stats Ring::stats() const {
++    return {posts_.load(std::memory_order_relaxed), depth_max_.load(std::memory_order_relaxed), spin_hits_.load(std::memory_order_relaxed),
++            sleeps_.load(std::memory_order_relaxed), full_waits_.load(std::memory_order_relaxed)};
++}
++
+ void Ring::post(Type type, std::uint32_t arg0, std::uint32_t arg1, const void *data, std::uint32_t bytes) {
+     const std::uint64_t need = sizeof(Header) + align16(bytes);
+     std::uint64_t head = head_.load(std::memory_order_relaxed);
+@@ -113,14 +126,37 @@ void Ring::post(Type type, std::uint32_t arg0, std::uint32_t arg1, const void *d
+             break;
+         }
+         producer_waiting_.store(1);
++        if (prompt_) {
++            // patch 0016 (FIX2 lesson): the snapshot the producer sleeps on is taken after it registers, and the
++            // consumer only reads the flag, so a pop counted in an older snapshot cannot consume the wake-up.
++            full_waits_.fetch_add(1, std::memory_order_relaxed);
++            const std::uint32_t registered = freed_.load();
++            if (head + pad + need - tail_.load() > capacity_) wait(freed_, registered);
++            continue;
++        }
+         if (head + pad + need - tail_.load() > capacity_) wait(freed_, seen);
+     }
++    if (prompt_ && producer_waiting_.load(std::memory_order_relaxed)) producer_waiting_.store(0, std::memory_order_relaxed);
+     std::uint8_t *at = buffer_.get() + head % capacity_;
+     const Header h{type, bytes, arg0, arg1};
+     std::memcpy(at, &h, sizeof h);
+     if (bytes) std::memcpy(at + sizeof h, data, bytes);
+     head_.store(head + need, std::memory_order_release);
+     posted_.fetch_add(1);
++    if (prompt_) {
++        posts_.fetch_add(1, std::memory_order_relaxed);
++        const std::uint64_t depth = head + need - tail_.load(std::memory_order_relaxed);
++        if (depth > depth_max_.load(std::memory_order_relaxed)) depth_max_.store(depth, std::memory_order_relaxed);
++#if !defined(__EMSCRIPTEN__) && !defined(__linux__)
++        // patch 0016: on Windows the consumer sleeps on wake_cv_ (wait_for_work), which notify(posted_) never reaches:
++        // without this it only woke at its timeout.
++        if (consumer_waiting_.exchange(0)) {
++            std::lock_guard<std::mutex> lock(wake_mutex_);
++            wake_cv_.notify_all();
++        }
++        return;
++#endif
++    }
+     if (consumer_waiting_.exchange(0)) notify(posted_);
+ }
+ 
+@@ -143,6 +179,10 @@ bool Ring::peek(Header &header, const std::uint8_t *&payload) {
+ void Ring::pop(const Header &header) {
+     tail_.store(tail_.load(std::memory_order_relaxed) + sizeof(Header) + align16(header.bytes), std::memory_order_release);
+     freed_.fetch_add(1);
++    if (prompt_) {
++        if (producer_waiting_.load()) notify(freed_);  // patch 0016: load, not exchange (the producer deregisters itself)
++        return;
++    }
+     if (producer_waiting_.exchange(0)) notify(freed_);
+ }
+ 
+@@ -159,6 +199,22 @@ void Ring::wake() {
+ }
+ 
+ void Ring::wait_for_work(int timeout_ms) {
++    if (prompt_ && spin_us_) {
++        // patch 0016: a bounded spin before the sleep (reads only head_/tail_, like peek), so work posted within
++        // spin_us is taken without a kernel round trip; then the unchanged registration and sleep.
++        const auto spin_end = std::chrono::steady_clock::now() + std::chrono::microseconds(spin_us_);
++        for (;;) {
++            if (head_.load(std::memory_order_acquire) != tail_.load(std::memory_order_relaxed)) {
++                spin_hits_.fetch_add(1, std::memory_order_relaxed);
++                return;
++            }
++#if defined(_M_X64) || defined(__x86_64__)
++            _mm_pause();
++#endif
++            if (std::chrono::steady_clock::now() >= spin_end) break;
++        }
++    }
++    if (prompt_) sleeps_.fetch_add(1, std::memory_order_relaxed);
+     const std::uint32_t seen = posted_.load();
+     consumer_waiting_.store(1);
+     if (head_.load() != tail_.load()) {
+diff --git a/runtime/src/gs/queue.hpp b/runtime/src/gs/queue.hpp
+--- a/runtime/src/gs/queue.hpp
++++ b/runtime/src/gs/queue.hpp
+@@ -28,8 +28,19 @@ public:
+     void pop(const Header &header);
+     void wait_for_work(int timeout_ms);
+     void wake();
++    // T4 F9.2 (patch 0016): a prompt ring wakes a sleeping consumer at once on Windows (the condition variable it
++    // sleeps on, not only the atomic), lets the consumer spin up to spin_us before it sleeps, takes the producer's
++    // full-ring snapshot after it registers (no lost wake-up) and counts its traffic. Off by default (no change).
++    void make_prompt(unsigned spin_us);
++    struct Stats {
++        std::uint64_t posts, depth_max, spin_hits, sleeps, full_waits;
++    };
++    Stats stats() const;
+ 
+ private:
++    bool prompt_ = false;
++    unsigned spin_us_ = 0;
++    std::atomic<std::uint64_t> posts_{0}, depth_max_{0}, spin_hits_{0}, sleeps_{0}, full_waits_{0};
+     std::unique_ptr<std::uint8_t[]> buffer_;
+     std::uint64_t capacity_ = 0;
+     alignas(64) std::atomic<std::uint64_t> head_{0};
+diff --git a/runtime/src/memory.cpp b/runtime/src/memory.cpp
+--- a/runtime/src/memory.cpp
++++ b/runtime/src/memory.cpp
+@@ -2,6 +2,9 @@
+ #include "vu_micro.hpp"
+ #include "ps2/memory.hpp"
+ #include "ps2/system.hpp"
++#include "gs/queue.hpp"
++
++#include <atomic>
+ 
+ #include <cstdio>
+ #include <cstdlib>
+@@ -93,9 +96,21 @@ void unmapped(const char *what, std::uint32_t a) {
+     std::fprintf(stderr, "[mem] %s at unmapped 0x%08X (pc 0x%08X)\n", what, a, g_cpu.pc);
+ }
+ 
++// T4 F9.2 (patch 0016): with VU1 on its own thread, an EE load or store in VU1 memory (code or data) first lets the VU
++// thread finish what was posted before it, as a DMA into VU memory already does (dmac.cpp). Counted.
++std::atomic<std::uint64_t> g_vu1_memory_flushes{0};
++void vu1_access(const Target &t) {
++    if (t.region != Region::Vu || !(t.address & 0x8000u) || !gs::queue::vu_active() || gs::queue::role() == gs::queue::Role::Vu) return;
++    g_vu1_memory_flushes.fetch_add(1, std::memory_order_relaxed);
++    // Negative control (F9.2 diagnostic only): PS2_VU_NO_MEM_FLUSH=1 skips the flush, to show the references catch it.
++    static const bool skip = std::getenv("PS2_VU_NO_MEM_FLUSH") != nullptr;
++    if (!skip) flush_vu_thread();
++}
++
+ template <typename T>
+ T read_slow(std::uint32_t a) {
+     const Target t = resolve(a);
++    vu1_access(t);
+     if (t.host) {
+         T v;
+         std::memcpy(&v, t.host, sizeof v);
+@@ -115,6 +130,7 @@ T read_slow(std::uint32_t a) {
+ template <typename T>
+ void write_slow(std::uint32_t a, T v) {
+     const Target t = resolve(a);
++    vu1_access(t);
+     if (t.host) {
+         if (g_watch_on && t.region == Region::Ram) {
+             const std::uint32_t base = t.address & (kRamSize - 1);
+@@ -148,6 +164,7 @@ std::uint64_t slow_ld64(std::uint32_t a) { return read_slow<std::uint64_t>(a); }
+ 
+ void slow_ld128(std::uint32_t a, Reg128 &out) {
+     const Target t = resolve(a);
++    vu1_access(t);
+     if (t.host) std::memcpy(&out, t.host, 16);
+     else if (t.region == Region::Io) hw::read128(t.address, out);
+     else std::memset(&out, 0, 16);
+@@ -160,9 +177,14 @@ void slow_st64(std::uint32_t a, std::uint64_t v) { write_slow(a, v); }
+ 
+ void slow_st128(std::uint32_t a, const Reg128 &v) {
+     const Target t = resolve(a);
++    vu1_access(t);
+     if (t.host) std::memcpy(t.host, &v, 16);
+     else if (t.region == Region::Io) hw::write128(t.address, v);
+     else unmapped("write128", a);
+ }
+ 
+ }
++
++namespace ps2 {
++std::uint64_t vu1_memory_flushes() { return g_vu1_memory_flushes.load(std::memory_order_relaxed); }
++}
+diff --git a/runtime/src/system.cpp b/runtime/src/system.cpp
+--- a/runtime/src/system.cpp
++++ b/runtime/src/system.cpp
+@@ -32,6 +32,7 @@
+ #include <fstream>
+ #include <cstdlib>
+ #include <iterator>
++#include <thread>
+ #include <mutex>
+ #include <stdexcept>
+ 
+@@ -279,12 +280,17 @@ std::function<void()> event_action(int id, std::uint64_t at) {
+ }
+ 
+ std::atomic<std::uint32_t> g_vu_fence{0};
++std::atomic<std::uint64_t> g_vu_syncs{0}, g_vu_sync_ns{0};  // T4 F9.2 (patch 0016): EE waits for the VU thread
+ 
+ void sync_vu_thread() {
+     if (!gs::queue::vu_active()) return;
++    const auto t0 = std::chrono::steady_clock::now();
+     const std::uint32_t seen = g_vu_fence.load();
+     gs::queue::vu().post(gs::queue::kVuFence, 0, 0, nullptr, 0);
+     while (g_vu_fence.load() == seen) gs::queue::wait(g_vu_fence, seen);
++    g_vu_syncs.fetch_add(1, std::memory_order_relaxed);
++    g_vu_sync_ns.fetch_add(static_cast<std::uint64_t>(std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now() - t0).count()),
++                           std::memory_order_relaxed);
+ }
+ 
+ void machine_state(state::Stream &s) {
+@@ -515,7 +521,29 @@ void resize_window(std::uint32_t width, std::uint32_t height) { gs::resize_windo
+ bool present_frame() { return gs::present(); }
+ void init_graphics() { gs::init(); }
+ void start_render_thread() { gs::start_thread(); }
+-void start_vu_thread() { gs::queue::vu().start(32u << 20); }
++// T4 F9.2 (patch 0016): the VU ring is prompt (it wakes its sleeping consumer at once on Windows, spins up to
++// spin_us first); the VU side of VIF1 starts as a copy of the EE side, so a thread started after a snapshot or after
++// boot code ran begins from the same VIF1 state; stop_vu_thread drains it and lets run_vu_thread return.
++std::atomic<bool> g_vu_stop{false};
++void start_vu_thread() {
++    gs::queue::vu().start(32u << 20);
++    unsigned spin_us = 20;
++    if (const char *v = std::getenv("PS2_VU_SPIN_US")) spin_us = static_cast<unsigned>(std::strtoul(v, nullptr, 10));
++    gs::queue::vu().make_prompt(spin_us);
++    vif::seed_vu_side();
++}
++void prompt_render_ring(unsigned spin_us) { gs::queue::render().make_prompt(spin_us); }
++void stop_vu_thread() {
++    if (!gs::queue::vu_active()) return;
++    sync_vu_thread();
++    g_vu_stop.store(true);
++    gs::queue::vu().wake();
++}
++VuThreadStats vu_thread_stats() {
++    const gs::queue::Ring::Stats v = gs::queue::vu().stats(), r = gs::queue::render().stats();
++    return {v.posts, v.depth_max, v.spin_hits, v.sleeps, v.full_waits, g_vu_syncs.load(), static_cast<double>(g_vu_sync_ns.load()) / 1e6, vu1_memory_flushes(),
++            r.posts, r.depth_max, r.spin_hits, r.sleeps};
++}
+ 
+ std::atomic<double> g_vu_idle_ms{0.0};
+ 
+@@ -527,12 +555,22 @@ std::uint64_t vu1_interpreted_calls() { return vu::interpreted_calls(); }
+ void run_vu_thread() {
+     gs::queue::role() = gs::queue::Role::Vu;
+     gs::queue::Ring &in = gs::queue::vu();
++    // F9.2 diagnostics (off unless set): PS2_VU_NEG_DROP=<n> drops the n-th VIF1 packet on the VU side (negative
++    // control: the references must catch it); PS2_VU_JITTER_US=<us> sleeps a pseudo-random 0..us every 64 messages
++    // (stress: the result must not depend on the VU thread's timing).
++    const char *drop_env = std::getenv("PS2_VU_NEG_DROP"), *jitter_env = std::getenv("PS2_VU_JITTER_US");
++    const std::uint64_t drop_at = drop_env ? std::strtoull(drop_env, nullptr, 10) : 0;
++    const unsigned jitter_us = jitter_env ? static_cast<unsigned>(std::strtoul(jitter_env, nullptr, 10)) : 0;
++    std::uint64_t vif1_seen = 0, messages = 0;
++    std::uint32_t lcg = 12345;
+     for (;;) {
+         gs::queue::Header h;
+         const std::uint8_t *payload = nullptr;
+         while (in.peek(h, payload)) {
+             switch (h.type) {
+-            case gs::queue::kVif1: vif::transfer(1, payload, h.arg0); break;
++            case gs::queue::kVif1:
++                if (++vif1_seen != drop_at) vif::transfer(1, payload, h.arg0);  // drop_at: F9.2 negative control only
++                break;
+             case gs::queue::kVif1Write: vif::write(1, h.arg0, h.arg1); break;
+             case gs::queue::kGif: gif::transfer(static_cast<int>(h.arg0), payload, h.arg1); break;
+             case gs::queue::kPath3Idle: gif::vif1_idle(); break;
+@@ -551,7 +589,12 @@ void run_vu_thread() {
+             default: gs::queue::render().post(static_cast<gs::queue::Type>(h.type), h.arg0, h.arg1, payload, h.bytes); break;
+             }
+             in.pop(h);
++            if (jitter_us && ++messages % 64 == 0) {
++                lcg = lcg * 1664525u + 1013904223u;
++                std::this_thread::sleep_for(std::chrono::microseconds((lcg >> 8) % (jitter_us + 1)));
++            }
+         }
++        if (g_vu_stop.load()) return;
+         const auto start = std::chrono::steady_clock::now();
+         in.wait_for_work(50);
+         g_vu_idle_ms.store(g_vu_idle_ms.load() + std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - start).count());
+diff --git a/runtime/src/vif.cpp b/runtime/src/vif.cpp
+--- a/runtime/src/vif.cpp
++++ b/runtime/src/vif.cpp
+@@ -296,6 +296,10 @@ void reset() {
+ 
+ void reset_vu_side() { g_vu_side = Unit{}; }
+ 
++void seed_vu_side() {
++    g_vu_side = g_units[1];  // unfinished commands included: both sides see the same VIF1 stream from here on
++}
++
+ void stats() {
+     for (int u = 0; u < 2; ++u) {
+         std::fprintf(stderr, "[vif%d]", u);
+@@ -414,6 +418,9 @@ void state(ps2::state::Stream &s) {
+         s.pod(u->stalled);
+         s.vec(u->pending);
+     }
++    // F9.2 (patch 0016): at the fence the VU side equals the EE-side shadow of VIF1, but a state saved without the VU
++    // thread holds an unused (zero) VU side; take it from the EE side so either kind of state loads in either mode.
++    if (s.loading()) seed_vu_side();
+ }
+ 
+ }
+diff --git a/runtime/src/vif.hpp b/runtime/src/vif.hpp
+--- a/runtime/src/vif.hpp
++++ b/runtime/src/vif.hpp
+@@ -12,6 +12,7 @@ void state(ps2::state::Stream &s);
+ 
+ void reset();
+ void reset_vu_side();
++void seed_vu_side();  // T4 F9.2 (patch 0016): the VU side of VIF1 starts as a copy of the EE side
+ void stats();
+ void transfer(int unit, const std::uint8_t *data, std::uint32_t qwc);
+ bool stalled(int unit);
