@@ -7,90 +7,97 @@
 ![Renderer](https://img.shields.io/badge/renderer-Vulkan-red)
 ![Graphics](https://img.shields.io/badge/graphics-IronGS-orange)
 ![Status](https://img.shields.io/badge/status-Early%20Release-yellow)
+![License](https://img.shields.io/badge/license-Apache--2.0-green)
 
 ---
 
 ## About the project
 
-**Tekken 4 Native Recomp** is an independent static recompilation project bringing the original PlayStation 2 version of Tekken 4 to modern PCs.
+**Tekken 4 Native Recomp** is an independent static recompilation project bringing the original
+PlayStation 2 version of Tekken 4 to modern PCs.
 
-Rather than recreating the game from scratch, this project recompiles the original game code into native executable code, supported by a dedicated PS2 runtime and the IronGS graphics backend.
+Rather than recreating the game from scratch, this project recompiles the original game code into native
+x86-64 code, supported by a dedicated PS2 runtime and the IronGS Vulkan graphics backend.
 
 Our philosophy is simple:
 
 **Preserve the original game. Reduce hardware requirements. Improve the experience.**
 
+> **Source-only release.** This repository contains no game code, no game data and no prebuilt engine.
+> You build the engine on your own PC from your own legally obtained disc image:
+> see **[docs/BUILDING.md](docs/BUILDING.md)**.
+
 ## Features
 
-- Native x86-64 execution.
-- Static EE recompilation.
-- Ahead-of-time VU1 recompilation.
-- Multithreaded execution.
+- Native x86-64 execution of the statically recompiled game executable.
+- Ahead-of-time VU1 microcode recompilation.
+- Multithreaded execution (EE, VU1 and GS on separate threads on 4+ core CPUs).
 - Native Vulkan rendering through IronGS.
 - Progressive 50 Hz and 60 Hz video modes.
-- Experimental Hor+ widescreen support.
-- High-precision frame pacing.
-- Independent audio timing.
-- Gamepad support.
+- Experimental Hor+ 16:9 widescreen for fights.
+- High-resolution frame pacing and independent audio timing.
+- Keyboard and gamepads (hot-plug, two players, remapping).
 - Fullscreen and windowed presentation.
-- Multilingual graphical launcher.
-- Original PAL game content and languages.
+- PS2 memory card in a file, with automatic backups.
+- Graphical launcher in English, Spanish, French, German and Italian.
+- The game's own five PAL languages.
 
 ## Video modes
 
 | Mode | Aspect ratio | Target FPS |
 |---|---|---|
+| Progressive (default, reference) | 4:3 | 60 |
+| Progressive Wide (experimental) | 16:9 | 60 |
 | PAL Progressive | 4:3 | 50 |
-| PAL Progressive Wide | 16:9 | 50 |
-| Progressive | 4:3 | 60 |
-| Progressive Wide | 16:9 | 60 |
+| PAL Progressive Wide (experimental) | 16:9 | 50 |
 
-The 50 Hz progressive mode preserves the original PAL timing while presenting the full progressive image instead of the original interlaced output.
+The 50 Hz mode keeps the game's original PAL timing and speed while showing the full progressive picture
+instead of the original interlaced output. It is best on a 50/100 Hz or VRR display.
 
-Widescreen support expands the horizontal field of view while preserving the original vertical field of view.
+Widescreen widens the horizontal field of view of the fight camera while keeping the original vertical
+field of view. Menus, character select and videos stay 4:3 with side bars. See *Known limitations*.
 
 ## Built for efficiency
 
-Performance is not just about achieving higher frame rates.
+Performance is not only about higher frame rates. The design goals are:
 
-Tekken 4 Native Recomp focuses on:
+- Stable frame delivery at the game's original refresh rate.
+- Low CPU overhead, so the game holds its speed on modest and handheld PCs.
+- Late input polling and single-wait frame pacing.
+- Exact behaviour: optimisations must not change the game.
 
-- Stable frame delivery.
-- Low CPU overhead.
-- Reduced GPU workload.
-- Low input latency.
-- Efficient resource management.
-- Handheld gaming PCs.
-- Preservation of the original game behaviour.
-
-The game remains limited to its selected original refresh rate. Additional performance headroom is intended to improve stability and efficiency rather than accelerate gameplay.
+The game stays limited to its selected original refresh rate: spare performance goes into stability and
+efficiency, not into running the game faster.
 
 ## Under the hood
 
 ### IronGS
 
-A dedicated graphics backend based on CoreGS, evolving towards efficient and accurate PlayStation 2 graphics processing through native Vulkan.
+A graphics backend based on CoreGS that processes PlayStation 2 GS graphics natively through Vulkan.
 
 ### Project Steel
 
 The engineering operations behind this release:
 
-| Operation | Purpose |
+| Operation | What it changed |
 |---|---|
-| Steel Trident | Multithreaded VU1 execution |
-| Steel Compass | Frame pacing and thread synchronisation |
-| Steel Core | Graphics and palette processing optimisation |
-| Panoramic Steel 50 | Progressive 50 Hz and widescreen presentation |
+| Steel Trident | VU1 runs on its own thread |
+| Steel Compass | Event-driven GS thread, single-wait frame pacing, late input polling |
+| Steel Core | Exact caching of palette (CLUT) decoding in IronGS |
+| Panoramic Steel 50 | 50 Hz progressive mode and experimental 16:9 widescreen |
 
-Every major optimisation is evaluated against reference executions to detect regressions in game behaviour, graphics and audio.
+Every optimisation is checked against recorded reference runs: picture, audio and game-state hashes must
+match exactly. For v0.1.0, 7 of 7 reference runs match. See [CHANGELOG.md](CHANGELOG.md).
 
 ## Getting started
 
 You will need:
 
-- A compatible Windows 10 or Windows 11 64-bit system.
-- A compatible Vulkan graphics device and driver.
-- Your own legally obtained Tekken 4 PAL disc image.
+- Windows 10 (1903 or later) or Windows 11, 64-bit.
+- A GPU with Vulkan 1.2 or later and a current driver.
+- Your own 1:1 ISO image of the supported disc (below).
+- The build toolchain listed in [docs/BUILDING.md](docs/BUILDING.md) (clang 23.1.4, CMake, Ninja,
+  Python, Visual Studio 2022 Build Tools).
 
 ### Supported game version
 
@@ -98,24 +105,41 @@ You will need:
 |---|---|
 | Game | Tekken 4 |
 | Platform | PlayStation 2 |
-| Region | PAL |
+| Region | PAL (Es/Fr/De/En/It) |
 | Serial | SCES-50878 |
 | Disc version | 1.00 |
+| Image size | 4,476,272,640 bytes |
+| Image SHA-256 | `826121dcb5a85a8f085c267bcd385114e2d9c160b921291bce9d95a3376f3e6a` |
 
-Game data is not included in this repository.
+Game data is not included in this repository and is never downloaded. Follow
+[docs/BUILDING.md](docs/BUILDING.md) to build the engine and launcher from your own disc image.
 
-Follow the installation and build instructions provided with the release to prepare the native executable using your own disc image.
+## Tested hardware
+
+| Machine | Result |
+|---|---|
+| Ryzen 7 5700X3D + RTX 4080 SUPER, 32 GB, Windows 11 (development bench) | All four modes hold 60.00 / 50.00 fps on 4 cores; frame time P99 16.8 ms (60 Hz) and 20.1 ms (50 Hz) |
+| Same bench limited to 2 physical cores | 50 Hz holds; 60 Hz does not (≈57 fps) |
+| ASUS ROG Ally X (Windows 11) | Measured with the previous engine only: 60 Hz on battery reached ≈57 fps (Turbo) and ≈52 fps (13 W). v0.1.0 has not been measured on it yet |
+
+Recommended: 4 or more physical cores. No other minimum requirements are claimed yet. Hardware reports are
+very welcome.
 
 ## Known limitations
 
 This is an early release of an ongoing engineering project.
 
-- Widescreen support is experimental.
-- Some HUD elements and 2D overlays may appear stretched in widescreen mode.
-- Original 4:3 mode is recommended for maximum visual fidelity.
-- Internal HD resolution scaling is not yet available.
-- Hardware compatibility is still being evaluated.
-- Linux and Android builds are not currently supported.
+- **16:9 is experimental.** The fight HUD, rankings and other 2D graphics drawn over 3D scenes are
+  stretched horizontally, and objects at the far left and right edges can be missing because the game's
+  own culling is unchanged. Use 4:3 for maximum visual fidelity.
+- **Rare pause of about 0.5 s.** Roughly once every 20–40 minutes, seen only with the 4-core profile, the
+  game can freeze for about half a second and then continue normally (no audio cut, no change to the
+  match). The cause is under investigation.
+- On 2 physical cores 60 Hz does not hold; use 50 Hz.
+- Native internal resolution only; HD scaling is planned for v0.1.1.
+- Only the PAL disc above is supported.
+- Windows x64 only; Linux and Android builds are not currently supported.
+- The French, German and Italian launcher texts have not been reviewed by native speakers.
 
 ## Roadmap
 
@@ -151,30 +175,48 @@ When reporting an issue, please include:
 - CPU and GPU model.
 - Operating system.
 - Graphics driver version.
-- Project version.
-- Selected video mode.
+- Project version (and Git commit if you built from source).
+- Selected video mode and picture format.
 - Steps to reproduce the issue.
-- Relevant logs or screenshots.
+- The launcher and engine logs (launcher: *About → Open logs folder*); they contain no game data.
+
+Please never attach disc images, extracted game files, the `generated/` folder or engine executables.
 
 Handheld performance reports are especially welcome.
 
+## License
+
+The project's own code is licensed under the [Apache License 2.0](LICENSE). Third-party components keep
+their own licences; see [NOTICE](NOTICE).
+
 ## Credits and acknowledgements
 
-This project builds upon the work of the PlayStation 2 recompilation, emulation and open-source development communities.
+This project builds upon the work of the PlayStation 2 recompilation, emulation and open-source
+communities:
 
-Special thanks to the developers and contributors behind CoreGS, PS2 Web Recomp, SDL3, Vulkan and the other open-source technologies used by this project.
+- **ps2-web-recomp** by Samir Nuri (MIT): static recompiler and PS2 runtime. Its IPU tables come from
+  **Play!** (BSD-2-Clause).
+- **CoreGS** by João Alano and the GT4Recomp contributors (moesuito/coregs, Apache-2.0, with the MIT
+  notice of its GT4Recomp lineage): the base of IronGS.
+- **SDL3** (Zlib): window, input and audio.
+- **Khronos Vulkan-Headers** (Apache-2.0 / MIT) and **glslang** (BSD/MIT/Apache-2.0).
+- **PCSX2**, used only as an external visual reference for comparing pictures; none of its code is used.
 
-Third-party components retain their respective licenses and copyright notices.
+Third-party components keep their licences and copyright notices; see [NOTICE](NOTICE) and
+`irongs/NOTICE`.
 
 ## Disclaimer
 
 Tekken 4 Native Recomp is an unofficial, independent fan engineering project.
 
-It is not affiliated with, endorsed by or sponsored by Bandai Namco Entertainment or Sony Interactive Entertainment.
+It is not affiliated with, endorsed by or sponsored by Bandai Namco Entertainment or Sony Interactive
+Entertainment.
 
-Tekken and all associated characters, trademarks, artwork and game assets belong to their respective owners.
+Tekken and all associated characters, trademarks, artwork and game assets belong to their respective
+owners.
 
-No original game assets or disc images are distributed with this project.
+No original game assets, game code or disc images are distributed with this project. Do not distribute
+the executables or translated code you build from your disc.
 
 ---
 

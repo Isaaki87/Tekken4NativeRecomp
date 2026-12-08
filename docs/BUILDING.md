@@ -1,0 +1,118 @@
+# Building Tekken 4 Native Recomp
+
+Tekken 4 Native Recomp is distributed **as source code only**. The engine executable contains code
+translated from the game's own executable, so it is never published: every user builds it on their own
+machine from their own disc image. No game data is downloaded, copied or written into the repository;
+the tools read the image in place and extract only the boot executable into the ignored `cache/` folder.
+
+> **Status.** These are the steps used on the development machine for v0.1.0. A full rebuild from a
+> fresh clone on a second machine has not been verified for this release yet. If a step fails, please
+> open an issue with the tool's log (see *Logs*).
+
+## 1. Requirements
+
+### Disc image
+
+Only one disc is supported: **Tekken 4, PAL, SCES-50878, version 1.00** (languages Es/Fr/De/En/It).
+You need a 1:1 ISO image of your own disc:
+
+| Property | Expected value |
+|---|---|
+| Size | 4,476,272,640 bytes |
+| SHA-256 | `826121dcb5a85a8f085c267bcd385114e2d9c160b921291bce9d95a3376f3e6a` |
+
+Other regions, versions or modified images are rejected by `tools/disc.py verify`.
+
+### Toolchain (pinned in `toolchain.lock.json`)
+
+| Tool | Version |
+|---|---|
+| Windows | 10 1903 or later, 64-bit (tested on Windows 11) |
+| clang / LLVM | **23.1.4 exactly** (the translated code is certified with this compiler) |
+| CMake | 3.24 or later (tested 4.4.4) |
+| Ninja | 1.11 or later (tested 1.13.2) |
+| Python | 3.10 or later (tested 3.10.5) |
+| Git | 2.40 or later |
+| MSVC runtime and libraries | Visual Studio 2022 Build Tools, MSVC 14.44 |
+| Windows SDK | 10.0.26100.0 |
+| Vulkan | runtime 1.2 or later from your GPU driver (no Vulkan SDK needed) |
+| .NET Framework | 4.8 (part of Windows 10/11; builds and runs the launcher) |
+
+`tools/bootstrap.py` checks all of them and prints the pinned version of anything missing. It installs
+nothing. Third-party sources (ps2-web-recomp, SDL3, Vulkan-Headers, glslang) are downloaded by
+`tools/fetch_deps.py` at the commits and hashes pinned in `deps.lock.json`.
+
+### Disk space
+
+About 1 GB for the repository, dependencies, translated code and build folders (measured: deps 0.2 GB,
+engine build 0.14 GB, IronGS build 0.04 GB), plus your disc image.
+
+## 2. Build
+
+Run every command from the repository root, in a terminal where clang, CMake and Ninja are on `PATH`.
+
+```powershell
+git clone --recurse-submodules https://github.com/Isaaki87/Tekken4NativeRecomp.git
+cd Tekken4NativeRecomp
+python tools/bootstrap.py
+python tools/fetch_deps.py
+python tools/disc.py verify --iso "D:\path\to\Tekken 4.iso"
+python tools/disc.py extract-elf --iso "D:\path\to\Tekken 4.iso"
+python tools/build_irongs.py
+python tools/build_recomp.py
+python tools/gen_recomp.py --check-determinism
+python tools/vu_aot.py
+python tools/build_runtime.py
+python tools/build_launcher.py --self-test "D:\path\to\Tekken 4.iso"
+python tools/make_package.py
+```
+
+What each step does:
+
+1. `bootstrap.py`: checks the toolchain.
+2. `fetch_deps.py`: downloads the pinned third-party sources into `deps/`.
+3. `disc.py verify`: checks the size, SHA-256, ISO9660 volume, `SYSTEM.CNF` and boot executable.
+4. `disc.py extract-elf`: writes only the boot executable to `cache/tekken4/` (hash-checked).
+5. `build_irongs.py`: builds the IronGS graphics backend (submodule `irongs/`).
+6. `build_recomp.py`: builds the pinned static recompiler tools.
+7. `gen_recomp.py --check-determinism`: translates the game executable to C++ in `generated/`
+   twice and checks that both runs are identical and match the hashes in `games/tekken4/generated.lock.json`.
+8. `vu_aot.py`: translates the VU1 microcode ahead of time, also checked against pinned hashes.
+9. `build_runtime.py`: compiles the engine, `build/runtime/t4native.exe`.
+10. `build_launcher.py`: compiles the launcher, `build/launcher/Tekken4Launcher.exe`, and runs its self-test.
+11. `make_package.py`: assembles a ready-to-play folder and ZIP in `build/package/`
+    (`Tekken4NativeRecomp-v0.1.0-win64-PRIVADO`), with the licence files.
+
+Every hash check that fails stops the build: a mismatch means a different disc, a different compiler
+or a modified tool, and the result would not be the certified one.
+
+`generated/`, `cache/`, `build/` and `deps/` are ignored by Git. **Do not share the engine, the package
+or `generated/`: they contain code derived from the game.**
+
+## 3. Play
+
+1. Open `build/package/Tekken4NativeRecomp-v0.1.0-win64-PRIVADO/Tekken4Launcher.exe`
+   (you can move that folder anywhere).
+2. *Choose ISO…*: pick your disc image. It is checked the first time.
+3. Choose the language, the refresh rate (60 Hz or 50 Hz progressive) and the picture format
+   (4:3, or experimental 16:9), then press **PLAY**.
+4. In the game, **F11** toggles fullscreen and **Esc** quits.
+
+Keyboard defaults (player 1): arrows = d-pad, Z = Cross, X = Circle, A = Square, S = Triangle,
+Q = L1, W = R1, 1 = L2, 2 = R2, Enter = Start, Backspace = Select, I/J/K/L = left stick.
+Gamepads are detected automatically and can be remapped in the launcher.
+
+Settings, the memory card (`cards\Card1.ps2`, with automatic backups of the last 5 sessions) and logs
+are kept in `%LOCALAPPDATA%\Tekken4NativeRecomp`. Put an empty `portable.txt` next to the launcher to
+keep them in a `user` folder beside it instead.
+
+## Logs
+
+The launcher's *About → Open logs folder* opens `launcher.log` and `engine-*.log`. The build tools
+write their logs to `logs/`. Logs contain no game data and can be attached to an issue.
+
+## Advanced: engine profile
+
+`auto` (default) uses the optimised threading with 4 or more physical cores and the RC2 sequential
+threading otherwise. You can force one with the environment variable `T4_PROFILE=compas` or
+`T4_PROFILE=secuencial`, or with `profile=` in the engine settings file.

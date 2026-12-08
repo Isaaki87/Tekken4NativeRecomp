@@ -1,0 +1,59 @@
+# Changelog
+
+All notable changes to Tekken 4 Native Recomp are listed here. Versions follow
+[Semantic Versioning](https://semver.org/). Results marked *lab* were certified on the development
+bench (Ryzen 7 5700X3D + RTX 4080 SUPER) against recorded reference runs; they have not yet been
+measured on other hardware.
+
+## [0.1.0] — 2026-12-08 — "First Strike"
+
+First public source release. No binaries are distributed: you build the engine from this source and
+your own disc image (see [docs/BUILDING.md](docs/BUILDING.md)).
+
+### Base: release candidate RC2
+
+- Static recompilation of the PAL game executable (SCES-50878, v1.00) to native x86-64 code on top of
+  the ps2-web-recomp runtime; ahead-of-time VU1 microcode translation.
+- IronGS native Vulkan graphics backend (a CoreGS fork), native x1 internal resolution.
+- SDL3 window, audio and input: keyboard and gamepads (hot-plug, two players, remapping).
+- PS2 memory card in a file, with automatic backups of the last 5 sessions.
+- Graphical launcher (Windows, .NET Framework 4.8): ISO verification, game language
+  (English, Spanish, French, German, Italian), display, audio and control settings, logs.
+- Window and fullscreen (F11), V-Sync, 60 Hz progressive (480p) mode.
+
+### Added
+
+- **50 Hz progressive mode** (Panoramic Steel 50): the game's own PAL 50 Hz timing, shown as a full
+  progressive picture instead of interlaced fields. *Lab: 50.00 fps, frame time P99 20.1 ms on 4 cores.*
+- **Experimental 16:9 widescreen (Hor+)**: the fight camera widens horizontally with the same vertical
+  field of view, camera and gameplay. Menus, character select and videos stay 4:3 with side bars; the
+  picture format is switched per frame on black transition frames, so 3D is never shown squeezed.
+  The window opens at 1280×720 in 16:9 and 1280×960 in 4:3. See *Known limitations*.
+- **Engine profile** (`auto`, `compas`, `secuencial`). `auto` (default) picks the optimised threading on
+  machines with 4 or more physical cores (counted within the process affinity) and the RC2 sequential
+  threading otherwise. The engine log names the profile in use.
+
+### Changed
+
+- **Steel Trident** (F9.2): VU1 runs on its own thread, in parallel with the EE.
+- **Steel Compass** (F9.3): the GS thread wakes on events instead of polling, the frame pacer uses a
+  single high-resolution wait, input is polled as late as possible and the VU ring signals on every
+  submission. Active with the `compas` profile.
+- **Steel Core** (F10): exact memoisation of CLUT decoding and of the palette keys in IronGS, on by
+  default (`COREGS_CLUT_DECODE_MEMO=0` / `COREGS_CORE2_PALETTE_KEY_MEMO=0` switch them off).
+- Every change above was certified as exact in the lab: 7/7 reference runs (picture, audio and game
+  state hashes) match the RC2 behaviour, and the sequential profile still matches.
+
+### Known limitations
+
+- 16:9 is experimental: the fight HUD, rankings and other 2D drawn over 3D scenes are stretched, and
+  objects at the far left and right edges can be missing (the game's own culling is unchanged).
+- A rare pause of about 0.5 s (roughly once every 20–40 minutes, seen only with the 4-core profile).
+  The game then continues normally, with no audio cut. The cause is under investigation.
+- On 2 physical cores 60 Hz does not hold (≈57 fps); 50 Hz does.
+- The performance changes of this version have not yet been measured on the ROG Ally X. The previous
+  engine on battery reached ≈57 fps (Turbo) and ≈52 fps (13 W) at 60 Hz.
+- Native x1 internal resolution only (HD scaling is planned for v0.1.1).
+- Windows x64 only.
+
+[0.1.0]: https://github.com/Isaaki87/Tekken4NativeRecomp/releases/tag/v0.1.0

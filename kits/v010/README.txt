@@ -57,6 +57,8 @@ Known limitations
   13 W ≈52 fps). If it does not reach 60 on battery, 50 Hz progressive is an exact alternative of the game itself.
 - With 2 physical cores, 60 Hz does not hold (≈57 fps); 50 Hz does.
 - 16:9 is experimental: HUD and texts over 3D are stretched.
+- Rarely (about once every 20-40 minutes, seen only on 4+ core machines) the game can freeze for about
+  half a second and then continue normally (no audio cut, no change to the match). Cause still under investigation.
 - Native x1 internal resolution; no advanced scaling in this version.
 - The French, German and Italian launcher texts have not been reviewed by native speakers.
 

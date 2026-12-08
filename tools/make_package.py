@@ -25,10 +25,10 @@ def sha(p):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument('--version', default='0.1.0-rc2')
+    ap.add_argument('--version', default='0.1.0')
     ap.add_argument('--engine', default=L.path('build', 'runtime', 't4native.exe'))
     ap.add_argument('--launcher', default=L.path('build', 'launcher', 'Tekken4Launcher.exe'))
-    ap.add_argument('--texts', default=L.path('kits', 'rc'))
+    ap.add_argument('--texts', default=L.path('kits', 'v010'))
     a = ap.parse_args()
     L.start('make_package')
     name = 'Tekken4NativeRecomp-v%s-win64-PRIVADO' % a.version

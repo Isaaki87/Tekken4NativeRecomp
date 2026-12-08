@@ -7,7 +7,15 @@ Antes de empezar:
 - Actualiza este archivo después de cada avance significativo.
 - No hagas copias de estos documentos.
 
-## Última entrada — 2026-12-08 (Claude 1, preparación de la v0.1.0 privada) — PAQUETE LISTO, SIN PUBLICAR, DEFECTO CONOCIDO ABIERTO
+## Última entrada — 2026-12-08 (Claude 1, «Estreno de Acero»: publicación de la v0.1.0) — PUBLICACIÓN DE CÓDIGO FUENTE
+
+- Autorización del usuario: estado visual aceptado, desarrollo de la v0.1.0 congelado, publicar. Sin binarios del motor (contiene código traducido del juego): la v0.1.0 es una publicación **solo de código fuente**; cada usuario compila con su ISO (`docs/BUILDING.md`).
+- Nuevos: `README.md` (inglés, revisado a partir del README del usuario `12ca6e0`), `CHANGELOG.md`, `docs/BUILDING.md`; parón de ≈0,5 s añadido a `kits/v010`; `make_package.py` por defecto `0.1.0` y `kits/v010`.
+- Auditoría: `repo_audit.py` OK; historial de ambos repositorios sin archivos protegidos, código generado ni secretos; las rutas `C:\Users\<usuario>` y el correo del autor de los commits quedan como datos personales visibles si el repositorio se hace público (decisión del usuario).
+- `main` = `v010-privada`, etiqueta `v0.1.0` (principal e IronGS). Repositorios **privados**: hacerlos públicos y crear la GitHub Release (sin binarios) los decide y hace el usuario. Informe `reports/INFORME_PUBLICACION_V0_1_0.md`.
+- Sin `recovery_test`. Validación física de la v0.1.0 pendiente; parones de ≈0,5 s abiertos.
+
+## Entrada anterior — 2026-12-08 (Claude 1, preparación de la v0.1.0 privada) — PAQUETE LISTO, SIN PUBLICAR, DEFECTO CONOCIDO ABIERTO
 
 - **Actualización (corrección 16:9, `ce1985f`):** Hor+ solo en la cámara del escenario y formato por imagen en el hilo GS (D-F11-3). Paquete regenerado `82898e64…`; kit `build/kit_panoramico50.zip` `9d559b67…` con el motor v0.1.0 (`346d398b…`).
 

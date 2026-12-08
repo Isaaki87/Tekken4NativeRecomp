@@ -58,6 +58,8 @@ Limitaciones conocidas
   Si con batería no llega a 60, 50 Hz progresivo es una alternativa exacta del propio juego.
 - Con 2 núcleos físicos, 60 Hz no se sostiene (≈57 fps); 50 Hz sí.
 - 16:9 experimental: HUD y textos sobre 3D estirados.
+- En raras ocasiones (una vez cada 20-40 minutos, solo visto con 4 núcleos o más) el juego puede detenerse
+  medio segundo y continuar con normalidad (sin corte de audio ni cambio en el combate). La causa sigue en estudio.
 - Resolución interna nativa x1; sin escalado avanzado en esta versión.
 - Los textos del launcher en francés, alemán e italiano no han sido revisados por hablantes nativos.
 
