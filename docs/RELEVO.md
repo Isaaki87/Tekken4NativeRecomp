@@ -7,7 +7,15 @@ Antes de empezar:
 - Actualiza este archivo después de cada avance significativo.
 - No hagas copias de estos documentos.
 
-## Última entrada — 2026-12-08 (Claude 1, F11 «Acero Panorámico 50») — 50p GO DE LABORATORIO, 16:9 EXPERIMENTAL, PENDIENTE LA PRUEBA FÍSICA
+## Última entrada — 2026-12-08 (Claude 1, preparación de la v0.1.0 privada) — PAQUETE LISTO, SIN PUBLICAR, DEFECTO CONOCIDO ABIERTO
+
+- Informe: `reports/INFORME_PREPARACION_V0_1_0_PRIVADA.md`. Rama `v010-privada` (principal `3cd897b`, IronGS `3cd71b5`); `main` = RC2 intacta; `build/runtime` = RC2.
+- v0.1.0 = RC2 + Compás (F9.2+F9.3) con ≥4 núcleos físicos (perfil `auto`; secuencial por debajo) + Núcleo siempre + 50p y 16:9 (experimental) en el launcher. Motor `8b2ce3e4…` en `build/v010/bin`.
+- Paquete `build/package/Tekken4NativeRecomp-v0.1.0-win64-PRIVADO.zip` (7 433 148 B, `0183e541…`). 7/7 MATCH por defecto, 144/144 imágenes idénticas, control negativo detectado, launcher PASS.
+- **Abierto:** parones aislados de ≈0,5 s (hilo GS parado, todos los hilos casi ociosos), ≈1 cada 20–40 min, solo vistos con Compás/Núcleo. El usuario debe decidir: publicar documentado, perfil secuencial por defecto, o investigar.
+- **No publicar, no fusionar con `main`, no `recovery_test` sin autorización expresa del usuario.** ACERO HD = v0.1.1.
+
+## Entrada anterior — 2026-12-08 (Claude 1, F11 «Acero Panorámico 50») — 50p GO DE LABORATORIO, 16:9 EXPERIMENTAL, PENDIENTE LA PRUEBA FÍSICA
 
 **Tarea:** cuatro modos seleccionables (60/50 Hz progresivos × 4:3/16:9). **HECHO en laboratorio.**
 
