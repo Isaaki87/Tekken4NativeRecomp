@@ -23,6 +23,8 @@ ROUTES.update({n: ('mode_480p', (1900, 2400), 1000 / 60) for n in ('480p_juego',
 ROUTES.update({n: ('mode_480p', (1900, 2400), 1000 / 60) for n in ('480p_juego_vu', '480p_max_vu')})
 # F9.3 (medir.ps1 -Compas): Tridente with the GS wake-on-events, high-resolution pacer and late input read
 ROUTES['480p_juego_compas'] = ('mode_480p', (1900, 2400), 1000 / 60)
+# F10 (medir.ps1 -Nucleo): the final Compás + IronGS's palette decode memo
+ROUTES['480p_juego_nucleo'] = ('mode_480p', (1900, 2400), 1000 / 60)
 BS = chr(92)
 
 

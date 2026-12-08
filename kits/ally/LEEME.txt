@@ -80,3 +80,15 @@ Con BATERÍA, primero 17 W y después 13 W:
    medir.cmd -Iso "D:\juegos\Tekken 4.iso" -Label compas_17w_bat -Rondas 3 -Compas
    medir.cmd -Iso "D:\juegos\Tekken 4.iso" -Label compas_13w_bat -Rondas 3 -Compas
 Unos 2,5 minutos por ronda. Trae los results_<etiqueta>.zip. Anota si notas los ventiladores.
+
+Prueba F10 (kit_nucleo: Núcleo de Acero, EXPERIMENTAL)
+======================================================
+El motor de este kit es experimental (no es la RC2). Con -Nucleo compara dos formas de ejecutar el juego
+a 480p y 60 Hz, como se juega, alternando el orden en cada ronda:
+   - 480p_juego_compas:  el Compás final (como kit_compas).
+   - 480p_juego_nucleo:  Compás + Núcleo (IronGS recuerda las últimas paletas que ya decodificó y su
+                         clave, comparándolas byte a byte: la misma imagen, menos trabajo del hilo GS).
+Con BATERÍA, primero 17 W y después 13 W:
+   medir.cmd -Iso "D:\juegos\Tekken 4.iso" -Label nucleo_17w_bat -Rondas 4 -Nucleo
+   medir.cmd -Iso "D:\juegos\Tekken 4.iso" -Label nucleo_13w_bat -Rondas 4 -Nucleo
+Unos 1,7 minutos por ronda. Trae los results_<etiqueta>.zip. Anota si notas los ventiladores.
