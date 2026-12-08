@@ -84,6 +84,7 @@ void IronGsObserver::vblank(bool odd_field) {
         ++t_.vblanks;
     }
     const std::uint64_t frame = ps2::gs::observed_frame();  // F7.5: the VBlank's own frame, on any thread
+    if (before_present_) before_present_(frame);
     if (!dump_dir_.empty() && dump_every_ && frame % dump_every_ == 0) dump(frame, odd_field);
     if ((hash_file_ && frame >= hash_from_ && frame <= hash_to_) || raw_frames_.count(frame)) diagnose(frame, odd_field);
     if (present_) {

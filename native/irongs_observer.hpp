@@ -10,6 +10,7 @@
 #include "ps2/gs_observer.hpp"
 
 #include <atomic>
+#include <functional>
 #include <cstdint>
 #include <mutex>
 #include <set>
@@ -49,6 +50,9 @@ public:
     // GPU schedule, which is why it is optional.
     void set_hashes(const std::string &path, std::uint64_t from, std::uint64_t to, bool vram);
     void set_raw(const std::string &dir, std::set<std::uint64_t> frames) { raw_dir_ = dir, raw_frames_ = std::move(frames); }
+    // v0.1.0: called on the observer's thread with the VBlank's frame right before its picture is composed and
+    // presented (the 16:9 mode sets the display aspect of that very picture).
+    void set_before_present(std::function<void(std::uint64_t)> f) { before_present_ = std::move(f); }
     ~IronGsObserver() override;
     // A copy of the counters (F7.5: the observer may run on the GS thread while the host reads them).
     IronGsTimes times() const {
@@ -72,6 +76,7 @@ private:
     coregs::Renderer &r_;
     std::uint64_t smode2_ = 0;
     bool present_ = true;
+    std::function<void(std::uint64_t)> before_present_;
     std::string dump_dir_;
     std::uint32_t dump_every_ = 0;
     IronGsTimes t_;

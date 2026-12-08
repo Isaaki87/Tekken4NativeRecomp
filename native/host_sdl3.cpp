@@ -118,6 +118,7 @@ struct Host {
     bool video_mode_env = false;             // T4_VIDEO_MODE given (then it applies to scripted runs too)
     bool video_mode_set = false;             // video_mode given (file or environment): `refresh` does not apply
     int refresh = 60;                        // F11: 60 = progressive 480p, 50 = PAL50 shown progressive (pal50p)
+    int wide_log = 0;                        // T4_WIDE_LOG: 1 aspect switches, 2 every VBlank (diagnostics)
     std::uint64_t wide_switches = 0;         // F11: 16:9 <-> 4:3 changes of the shown aspect
     bool wide = false;                       // F11: aspect = 16:9 (Hor+ through the probes, panoramico.cpp); false: 4:3
     std::string profile = "auto";            // v0.1.0: auto | compas | secuencial (engine threads, see choose_profile)
@@ -620,31 +621,31 @@ void poll_input() {
     g.poll_ms_total += std::chrono::duration<double, std::milli>(Clock::now() - t0).count();
 }
 
-// F11 16:9: pictures drawn with the Hor+ projection (the game builds it in every VBlank of a 3D scene) are shown at 16:9;
-// the others (menus, videos, logos: 2D drawn for 4:3) at 4:3 with bars, so 2D keeps its proportions. The shown aspect
-// changes after 8 VBlanks in the new state (lone builds during 2D screens and short gaps do not flicker it).
-void update_wide_aspect() {
-    if (!g.wide || !g.gs) return;
-    constexpr int kSettle = 8;
-    static int shown = -1, streak = 0;
-    const std::uint64_t frame = ps2::frame_count(), built = t4::wide_counters().last_projection_frame;
-    const int now = built != 0 && frame - built <= 1 ? 1 : 0;
-    streak = now == shown ? 0 : streak + 1;
-    if (shown >= 0 && streak < kSettle) return;
-    if (now == shown) return;
-    const int wide = now;
+// F11 16:9 (v0.1.0): each picture drawn with the widened stage projection is shown at 16:9, every other one (menus,
+// videos, character select, logos: drawn for 4:3) at 4:3 with bars, so nothing is squeezed or stretched. Decided per
+// picture on the observer's thread right before it is presented (t4::wide_picture), so the aspect changes with the
+// picture itself, never a frame early or late; screen changes go through black pictures in the game.
+void apply_wide_aspect(std::uint64_t frame) {
+    static int shown = -1;
+    if (g.wide_log > 1) {  // diagnostics: GS packets of the frame just emulated and the decision, every VBlank
+        static std::uint64_t gif_calls = 0;
+        const std::uint64_t now = g.observer->times().gif_calls;
+        std::fprintf(stderr, "[wide] vblank %llu gif %llu wide %d\n", static_cast<unsigned long long>(frame),
+                     static_cast<unsigned long long>(now - gif_calls), t4::wide_picture(frame) ? 1 : 0);
+        gif_calls = now;
+    }
+    const int wide = t4::wide_picture(frame) ? 1 : 0;
+    if (wide == shown) return;
     shown = wide;
-    streak = 0;
     g.gs->set_display_aspect(true, wide ? 16u * 1000000u / 9u : 4u * 1000000u / 3u);
     g.wide_switches++;
-    if (env_on("T4_WIDE_LOG", false))
-        std::fprintf(stderr, "[wide] frame %llu: %s\n", static_cast<unsigned long long>(frame), wide ? "16:9" : "4:3");
+    if (g.wide_log)
+        std::fprintf(stderr, "[wide] picture %llu: %s\n", static_cast<unsigned long long>(frame), wide ? "16:9" : "4:3");
 }
 
 // Called by the runtime once per guest VBlank (before the GS VBlank, so the present that follows in
 // the observer happens after the pacing wait).
 void on_vblank() {
-    update_wide_aspect();
     // F6.1: decided at the first VBlank, when a loaded snapshot (frame far from 0) can be told from a boot.
     static bool planned = false;
     if (!planned) {
@@ -1061,6 +1062,7 @@ bool open_window(bool fullscreen) {
     }
     if (const char *v = std::getenv("T4_REFRESH"); v && *v) set_refresh(v);
     if (const char *v = std::getenv("T4_ASPECT"); v && *v) set_aspect(v);
+    if (const char *v = std::getenv("T4_WIDE_LOG")) g.wide_log = std::atoi(v);
     if (const char *v = std::getenv("T4_VIDEO_MODE"); v && *v) g.video_mode = v, g.video_mode_env = g.video_mode_set = true;
     if (!g.video_mode_set) g.video_mode = g.refresh == 50 ? "pal50p" : "progressive";
     if (const char *v = std::getenv("T4_LANGUAGE"); v && *v) set_language(v);
@@ -1177,9 +1179,10 @@ int run_window(const std::function<int()> &emulate) {
                 return 1;
             }
             // the game's 4:3 picture
-            g.gs->set_display_aspect(true, 4u * 1000000u / 3u);  // F11 16:9: update_wide_aspect() switches per picture
+            g.gs->set_display_aspect(true, 4u * 1000000u / 3u);  // F11 16:9: apply_wide_aspect() switches per picture
         }
         g.observer = std::make_unique<t4::IronGsObserver>(*g.gs);
+        if (g.wide) g.observer->set_before_present(apply_wide_aspect);  // v0.1.0: 16:9 per picture, GS thread
         g.observer->set_dumps(g.frames_dir, ps2::g_options.frame_every);
         // F5.1 diagnostics: T4_HASHES=file, T4_HASH_RANGE=from-to, T4_HASH_VRAM=1, T4_RAW_FRAMES=a,b,c (into T4_FRAMES_DIR).
         if (const char *v = std::getenv("T4_HASHES")) {
