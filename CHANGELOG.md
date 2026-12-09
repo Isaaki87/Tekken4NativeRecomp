@@ -5,6 +5,29 @@ All notable changes to Tekken 4 Native Recomp are listed here. Versions follow
 bench (Ryzen 7 5700X3D + RTX 4080 SUPER) against recorded reference runs; they have not yet been
 measured on other hardware.
 
+## Unreleased
+
+## [0.1.1] — 2026-12-10 — "Steel Shield"
+
+Maintenance, security and RecompLauncher integration release. **The engine is the v0.1.0 one, unchanged**
+(`t4native.exe` SHA-256 `63ed0b61…`); only the launcher and the package change.
+
+- Added Windows Easy Setup, direct Play and in-launcher settings for RecompLauncher.
+  Managed settings and memory cards live in RecompLauncher's data folder.
+- Launcher hardening (engine unchanged): the engine and the gamepad probe inherit only the handles they
+  need (`PROC_THREAD_ATTRIBUTE_HANDLE_LIST`); a package never starts an engine outside its own folder;
+  Explorer is started from the Windows folder; no reflection in the self-test; version information in the
+  executable; high-entropy ASLR; deterministic build (Roslyn `/deterministic`, .NET Framework 4.8 reference
+  assemblies), with `tools/build_launcher.py --verify-reproducible`.
+- Engine integrity check: the packaged launcher carries the SHA-256 of `engine\t4native.exe` and of the
+  Visual C++ runtime DLLs (`build_launcher.py --engine --crt`) and refuses to start a modified, missing or
+  foreign file (any unlisted DLL in `engine\` too). The verified files stay locked against writing while
+  the launcher holds the engine. `make_package.py` refuses a launcher whose catalog differs from the package.
+- The launcher is built as an explicit x64 program (`/platform:x64`, PE32+), matching the x64-only engine.
+  The Roslyn version used for the bit-identical build (4.14.0-3.26424.7) is pinned in `toolchain.lock.json`
+  and the reproducible build is documented in `docs/BUILDING.md`.
+- The launcher reports version 0.1.1 and no longer calls itself a release candidate on its *About* page.
+
 ## [0.1.0] — 2026-12-08 — "First Strike"
 
 First public release: a prebuilt Windows package (`Tekken4NativeRecomp-v0.1.0-win64.zip`, see its
@@ -57,4 +80,5 @@ source (see [docs/BUILDING.md](docs/BUILDING.md)).
 - Native x1 internal resolution only (HD scaling is planned for v0.1.1).
 - Windows x64 only.
 
+[0.1.1]: https://github.com/Isaaki87/Tekken4NativeRecomp/releases/tag/v0.1.1
 [0.1.0]: https://github.com/Isaaki87/Tekken4NativeRecomp/releases/tag/v0.1.0

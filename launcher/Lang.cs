@@ -102,6 +102,11 @@ public static class Lang {
             "Le moteur du jeu est absent ({0}). Réextrayez le paquet complet.",
             "Die Spiel-Engine fehlt ({0}). Entpacke das ganze Paket erneut.",
             "Manca il motore del gioco ({0}). Estrai di nuovo il pacchetto completo."}},
+        {"err_integrity", new[] {"A file of the game engine was modified or does not belong to this package ({0}). Extract the whole package again.",
+            "Un archivo del motor del juego se ha modificado o no pertenece a este paquete ({0}). Vuelve a extraer el paquete completo.",
+            "Un fichier du moteur du jeu a été modifié ou n'appartient pas à ce paquet ({0}). Réextrayez le paquet complet.",
+            "Eine Datei der Spiel-Engine wurde verändert oder gehört nicht zu diesem Paket ({0}). Entpacke das ganze Paket erneut.",
+            "Un file del motore del gioco è stato modificato o non appartiene a questo pacchetto ({0}). Estrai di nuovo il pacchetto completo."}},
         {"err_start", new[] {"The game could not be started: {0}", "No se pudo iniciar el juego: {0}", "Impossible de lancer le jeu : {0}",
             "Das Spiel konnte nicht gestartet werden: {0}", "Impossibile avviare il gioco: {0}"}},
         {"err_exit", new[] {"The game closed with an error (code {0}). Details: {1}", "El juego se cerró con un error (código {0}). Detalles: {1}",
@@ -240,9 +245,6 @@ public static class Lang {
         {"data_note", new[] {"Settings, memory card (with automatic copies) and logs: {0}", "Ajustes, tarjeta de memoria (con copias automáticas) y registros: {0}",
             "Réglages, carte mémoire (avec copies automatiques) et journaux : {0}", "Einstellungen, Memory Card (mit automatischen Kopien) und Protokolle: {0}",
             "Impostazioni, memory card (con copie automatiche) e log: {0}"}},
-        {"rc_note", new[] {"Release candidate for testing — not a final release.", "Versión candidata para pruebas: no es una versión definitiva.",
-            "Version candidate pour tests — pas une version finale.", "Release Candidate zum Testen – keine endgültige Version.",
-            "Versione candidata per i test, non definitiva."}},
     };
 }
 }

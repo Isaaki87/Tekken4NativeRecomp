@@ -2,12 +2,14 @@
 
 **The King of Iron Fist Tournament returns. Natively on PC.**
 
-![Version](https://img.shields.io/badge/version-0.1.0-blue)
+![Version](https://img.shields.io/badge/version-0.1.1-blue)
 ![Platform](https://img.shields.io/badge/platform-Windows%20x64-0078D6)
 ![Renderer](https://img.shields.io/badge/renderer-Vulkan-red)
 ![Graphics](https://img.shields.io/badge/graphics-IronGS-orange)
 ![Status](https://img.shields.io/badge/status-Early%20Release-yellow)
 ![License](https://img.shields.io/badge/license-Apache--2.0-green)
+
+<a href="https://recomplauncher.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://recomplauncher.com/assets/press/launcher/badge-light.svg"><img alt="Get it on RecompLauncher" src="https://recomplauncher.com/assets/press/launcher/badge-dark.svg" height="48"></picture></a>
 
 ---
 
@@ -24,7 +26,7 @@ Our philosophy is simple:
 **Preserve the original game. Reduce hardware requirements. Improve the experience.**
 
 > **Two ways to play, both with your own legally obtained disc image** (it is never included):
-> - **Prebuilt package** (`Tekken4NativeRecomp-v0.1.0-win64.zip` in
+> - **Prebuilt package** (`Tekken4NativeRecomp-v0.1.1-win64.zip` in
 >   [Releases](https://github.com/Isaaki87/Tekken4NativeRecomp/releases)): extract, run `Tekken4Launcher.exe`,
 >   choose your disc image, press PLAY. Its engine contains game code translated automatically from the
 >   original executable; that code has no free licence. See `PROVENANCE.md` in the package.
@@ -91,7 +93,7 @@ The engineering operations behind this release:
 | Panoramic Steel 50 | 50 Hz progressive mode and experimental 16:9 widescreen |
 
 Every optimisation is checked against recorded reference runs: picture, audio and game-state hashes must
-match exactly. For v0.1.0, 7 of 7 reference runs match. See [CHANGELOG.md](CHANGELOG.md).
+match exactly. For the v0.1.0 engine (unchanged in v0.1.1), 7 of 7 reference runs match. See [CHANGELOG.md](CHANGELOG.md).
 
 ## Getting started
 
@@ -121,13 +123,22 @@ Game data is not included and is never downloaded. Use the prebuilt package from
 The prebuilt package also runs on PCs without the build toolchain: it carries the Visual C++ runtime
 DLLs next to the engine, and the launcher needs .NET Framework 4.8 (part of Windows 10 and 11).
 
+For a package with `recomplauncher.json`, select your PAL v1.00 ISO in RecompLauncher Easy Setup and
+keep the ISO available for Play. RecompLauncher keeps its settings, memory card and logs in its
+managed data folder. The standalone launcher uses `%LOCALAPPDATA%\Tekken4NativeRecomp` by default.
+
+Before every start the launcher checks the SHA-256 of `engine	4native.exe` and of the Visual C++ runtime
+DLLs against the list built into it, and refuses a modified, missing or extra file: extract the whole package
+again if it reports one. It has no network access, no updater and no telemetry. Antivirus results can change
+over time and are not a guarantee; the SHA-256 of each release file is published next to it.
+
 ## Tested hardware
 
 | Machine | Result |
 |---|---|
 | Ryzen 7 5700X3D + RTX 4080 SUPER, 32 GB, Windows 11 (development bench) | All four modes hold 60.00 / 50.00 fps on 4 cores; frame time P99 16.8 ms (60 Hz) and 20.1 ms (50 Hz) |
 | Same bench limited to 2 physical cores | 50 Hz holds; 60 Hz does not (≈57 fps) |
-| ASUS ROG Ally X (Windows 11) | Measured with the previous engine only: 60 Hz on battery reached ≈57 fps (Turbo) and ≈52 fps (13 W). v0.1.0 has not been measured on it yet |
+| ASUS ROG Ally X (Windows 11) | Measured with the previous engine only: 60 Hz on battery reached ≈57 fps (Turbo) and ≈52 fps (13 W). the v0.1.0 engine (unchanged in v0.1.1) has not been measured on it yet |
 
 Recommended: 4 or more physical cores. No other minimum requirements are claimed yet. Hardware reports are
 very welcome.
@@ -143,7 +154,7 @@ This is an early release of an ongoing engineering project.
   game can freeze for about half a second and then continue normally (no audio cut, no change to the
   match). The cause is under investigation.
 - On 2 physical cores 60 Hz does not hold; use 50 Hz.
-- Native internal resolution only; HD scaling is planned for v0.1.1.
+- Native internal resolution only; HD scaling is planned for a later version.
 - Only the PAL disc above is supported.
 - Windows x64 only; Linux and Android builds are not currently supported.
 - The French, German and Italian launcher texts have not been reviewed by native speakers.
@@ -159,7 +170,14 @@ This is an early release of an ongoing engineering project.
 - [x] Experimental widescreen
 - [x] Graphical launcher
 
-### v0.1.1 — Operation Steel HD
+### v0.1.1 — Steel Shield (maintenance)
+
+- [x] Launcher security hardening (handle inheritance, engine path, Explorer path)
+- [x] Engine and runtime integrity check before every start
+- [x] Explicit x64 launcher, deterministic and reproducible build
+- [x] RecompLauncher integration (`recomplauncher.json`)
+
+### Next — Operation Steel HD
 
 - [ ] Efficient internal resolution scaling
 - [ ] 2x and 3x rendering modes

@@ -1,0 +1,71 @@
+{
+  "$schema": "https://recomplauncher.com/schema/recomplauncher.json",
+  "format": 1,
+  "name": "Tekken 4 Native Recomp",
+  "repo": "Isaaki87/Tekken4NativeRecomp",
+  "inputs": [
+    {
+      "id": "game",
+      "role": "game",
+      "label": "Your Tekken 4 PAL v1.00 disc image (.iso, SCES-50878)",
+      "formats": [{ "type": "file", "extensions": ["iso"] }],
+      "check": { "ids": ["SCES-50878"], "iso9660": "SCES_508.78" }
+    }
+  ],
+  "prepare": {
+    "program": ["Tekken4Launcher.exe"],
+    "args": ["--prepare", "--game={input:game}"],
+    "label": "Verify the disc and extract the boot executable",
+    "done": ["{data}/cache/SCES_508.78"]
+  },
+  "start": {
+    "program": ["Tekken4Launcher.exe"],
+    "args": ["--game={input:game}"]
+  },
+  "config": [
+    { "format": "json", "file": [{ "path": "{data}/settings.json" }] }
+  ],
+  "settings": [
+    {
+      "id": "refresh",
+      "label": "Video timing",
+      "choices": [
+        { "label": "60 Hz progressive", "set": { "Refresh": "60" } },
+        { "label": "50 Hz PAL progressive", "set": { "Refresh": "50" } }
+      ],
+      "defaults": { "Refresh": "60" }
+    },
+    {
+      "id": "aspect",
+      "label": "Aspect ratio",
+      "choices": [
+        { "label": "4:3", "set": { "Aspect": "4:3" } },
+        { "label": "16:9 (experimental)", "set": { "Aspect": "16:9" } }
+      ],
+      "defaults": { "Aspect": "4:3" }
+    },
+    {
+      "id": "fullscreen",
+      "label": "Display mode",
+      "choices": [
+        { "label": "Windowed", "set": { "Fullscreen": "false" } },
+        { "label": "Fullscreen", "set": { "Fullscreen": "true" } }
+      ],
+      "defaults": { "Fullscreen": "false" }
+    },
+    {
+      "id": "vsync",
+      "label": "VSync",
+      "choices": [
+        { "label": "Off", "set": { "VSync": "false" } },
+        { "label": "On", "set": { "VSync": "true" } }
+      ],
+      "defaults": { "VSync": "false" }
+    }
+  ],
+  "saves": ["{data}/cards"],
+  "folders": {
+    "saves": [{ "path": "{data}/cards" }],
+    "logs": [{ "path": "{data}/logs" }]
+  }
+}

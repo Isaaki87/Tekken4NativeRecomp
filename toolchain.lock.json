@@ -8,6 +8,7 @@
     "git": {"min": "2.40", "certified": "2.47.1", "probe": ["git", "--version"]},
     "msvc_crt": {"certified": "14.44.35207", "note": "VS 2022 Build Tools: libraries and headers used by clang (x86_64-pc-windows-msvc)"},
     "windows_sdk": {"certified": "10.0.26100.0"},
+    "csc_roslyn": {"certified": "4.14.0-3.26424.7", "note": "launcher only: VS 2022 Build Tools MSBuild/Current/Bin/Roslyn/csc.exe + .NET Framework 4.8 reference assemblies; this exact version gives the bit-identical launcher"},
     "vulkan_runtime": {"min": "1.2", "note": "system vulkan-1.dll from the GPU driver; certified 1.4.341.0. The Vulkan SDK is NOT required."}
   },
   "linux-x86_64": {

@@ -9,6 +9,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
+using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
@@ -24,6 +25,8 @@ public static class Program {
     [STAThread]
     public static int Main(string[] args) {
         if (args.Length > 0 && args[0] == "--self-test") return SelfTest.Run(args);
+        if (args.Length > 0 && (args[0] == "--prepare" || args[0].StartsWith("--game=", StringComparison.Ordinal)))
+            return RunDirect(args);
         var app = new Application { ShutdownMode = ShutdownMode.OnMainWindowClose };
         Store store;
         try {
@@ -41,6 +44,62 @@ public static class Program {
             e.Handled = true;
         };
         return app.Run(new Shell(store));
+    }
+
+    static int RunDirect(string[] args) {
+        // A Windows GUI executable may have redirected handles but no console to set an encoding on.
+        using (var output = new StreamWriter(Console.OpenStandardOutput(), new UTF8Encoding(false)) { AutoFlush = true })
+        using (var error = new StreamWriter(Console.OpenStandardError(), new UTF8Encoding(false)) { AutoFlush = true })
+            return RunDirect(args, output, error);
+    }
+
+    static int RunDirect(string[] args, TextWriter output, TextWriter error) {
+        const string gameOption = "--game=";
+        bool setup = args[0] == "--prepare";
+        int gameArg = setup ? 1 : 0;
+        if (args.Length <= gameArg || !args[gameArg].StartsWith(gameOption, StringComparison.Ordinal) ||
+            args[gameArg].Length == gameOption.Length) {
+            error.WriteLine("Specify the disc image with --game=<ISO path>.");
+            return 1;
+        }
+
+        Store store = null;
+        try {
+            store = new Store();
+            var engine = new Engine(store);
+            if (!engine.Present) throw new FileNotFoundException("The package is missing engine/t4native.exe.");
+            string iso = Path.GetFullPath(args[gameArg].Substring(gameOption.Length));
+            var prep = new Preparation(store);
+            // The disc is still needed at runtime. The cached ELF is valid only for the checked copy.
+            if (store.Config.IsoPath == iso && prep.Ready &&
+                Disc.Sha256(store.ElfPath, null, CancellationToken.None) == DiscIdentity.ElfSha256) {
+                if (setup) output.WriteLine("progress 1 Already built");
+            } else {
+                prep.Run(iso, (stage, percent) => {
+                    if (!setup) return;
+                    string fraction = stage == "st_hashing" ? (percent * 0.009).ToString("0.000", System.Globalization.CultureInfo.InvariantCulture)
+                                    : stage == "st_preparing" ? "0.95" : "0";
+                    output.WriteLine("progress " + fraction + " " + Lang.T(stage));
+                }, CancellationToken.None);
+                if (setup) output.WriteLine("progress 1 Disc ready");
+            }
+            if (setup) return 0;
+
+            string logPath;
+            using (var process = engine.Start(out logPath)) {
+                process.Wait(uint.MaxValue);
+                return process.ExitCode;
+            }
+        } catch (DiscException e) {
+            string message = Lang.T(e.Key, e.Args);
+            if (store != null) store.Log(message);
+            error.WriteLine((setup ? "wrong-input game " : "") + message);
+            return 1;
+        } catch (Exception e) {
+            if (store != null) store.Log(e.Message);
+            error.WriteLine(e.Message);
+            return 1;
+        }
     }
 }
 
@@ -384,7 +443,6 @@ public class Shell : Window {
     void BuildAbout(StackPanel c) {
         c.Children.Add(Header(Product.Name));
         c.Children.Add(Text(Lang.T("about_version", Product.Version), 14, true));
-        c.Children.Add(Text(Lang.T("rc_note"), 13, false, Muted));
         string engineInfo;
         if (engine.Present) {
             var fi = new FileInfo(engine.Path_);
@@ -397,12 +455,17 @@ public class Shell : Window {
         c.Children.Add(Check(Lang.T("close_on_play"), store.Config.CloseOnPlay, v => { store.Config.CloseOnPlay = v; TrySave(); }));
         var row = new WrapPanel { Margin = new Thickness(0, 10, 0, 0) };
         var data = Btn(Lang.T("open_data"));
-        data.Click += delegate { Process.Start("explorer.exe", Engine.Quote(store.Root)); };
+        data.Click += delegate { OpenFolder(store.Root); };
         var logs = Btn(Lang.T("open_logs"));
-        logs.Click += delegate { Process.Start("explorer.exe", Engine.Quote(store.Logs)); };
+        logs.Click += delegate { OpenFolder(store.Logs); };
         row.Children.Add(data);
         row.Children.Add(logs);
         c.Children.Add(row);
+    }
+
+    // Explorer from the Windows folder (never found through the search path).
+    static void OpenFolder(string dir) {
+        Process.Start(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Windows), "explorer.exe"), Engine.Quote(dir));
     }
 
     // ---- status ----
@@ -549,7 +612,7 @@ public class Shell : Window {
     }
 
     // WPF key -> the key name the engine looks up in the user's layout (SDL key names).
-    static string KeyName(Key k) {
+    internal static string KeyName(Key k) {
         if (k >= Key.A && k <= Key.Z) return ((char)('A' + (k - Key.A))).ToString();
         if (k >= Key.D0 && k <= Key.D9) return ((char)('0' + (k - Key.D0))).ToString();
         if (k >= Key.NumPad0 && k <= Key.NumPad9) return "Keypad " + (k - Key.NumPad0);

@@ -79,11 +79,10 @@ public static class SelfTest {
         }
 
         // Key names: every name the window can produce is accepted by the settings check.
-        var keyName = typeof(Shell).GetMethod("KeyName", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static);
-        var names = Enum.GetValues(typeof(Key)).Cast<Key>().Select(k => (string)keyName.Invoke(null, new object[] { k })).Where(n => n != null).Distinct().ToList();
+        var names = Enum.GetValues(typeof(Key)).Cast<Key>().Select(k => Shell.KeyName(k)).Where(n => n != null).Distinct().ToList();
         var bad = names.Where(n => !Bindings.IsKeyName(n)).ToList();
         Check("all " + names.Count + " key names valid", bad.Count == 0, string.Join(" ", bad));
-        Check("Esc and F11 refused", !Bindings.IsKeyName("Escape") && !Bindings.IsKeyName("F11") && keyName.Invoke(null, new object[] { Key.F11 }) == null);
+        Check("Esc and F11 refused", !Bindings.IsKeyName("Escape") && !Bindings.IsKeyName("F11") && Shell.KeyName(Key.F11) == null);
         Check("defaults cover every pad button", Bindings.PadButtons.All(b => Bindings.DefaultPads.ContainsKey(b)));
 
         // Command-line quoting (paths with spaces, brackets, quotes, trailing backslash).
@@ -103,6 +102,43 @@ public static class SelfTest {
             Check("missing file refused", Expect(delegate { Disc.CheckStructure(Path.Combine(dir, "none.iso")); }) == "err_notfound");
         } finally {
             Directory.Delete(dir, true);
+        }
+
+        // Engine catalog: the files listed pass, a changed byte, a missing file or an unlisted DLL is refused,
+        // and the verified files cannot be written while they are held.
+        var eng = Path.Combine(Path.GetTempPath(), "t4l engine [ñ] (" + Guid.NewGuid().ToString("N").Substring(0, 6) + ")");
+        Directory.CreateDirectory(eng);
+        try {
+            File.WriteAllBytes(Path.Combine(eng, "t4native.exe"), Encoding.ASCII.GetBytes("engine"));
+            File.WriteAllBytes(Path.Combine(eng, "vcruntime140.dll"), Encoding.ASCII.GetBytes("runtime"));
+            var cat = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase) {
+                {"t4native.exe", Disc.Sha256(Path.Combine(eng, "t4native.exe"), null, CancellationToken.None)},
+                {"vcruntime140.dll", Disc.Sha256(Path.Combine(eng, "vcruntime140.dll"), null, CancellationToken.None)} };
+            string refused = "";
+            using (var held = EngineCatalog.Verify(eng, cat)) {
+                Check("engine catalog: listed files pass", held.Files.Count == 2);
+                Check("engine catalog: verified files locked against writing",
+                      Expect(delegate { File.WriteAllText(Path.Combine(eng, "t4native.exe"), "x"); }) == "IOException");
+            }
+            File.WriteAllBytes(Path.Combine(eng, "t4native.exe"), Encoding.ASCII.GetBytes("enginE"));
+            try { EngineCatalog.Verify(eng, cat).Dispose(); } catch (EngineIntegrityException e) { refused = e.File; }
+            Check("engine catalog: modified engine refused", refused == "t4native.exe", refused);
+            File.WriteAllBytes(Path.Combine(eng, "t4native.exe"), Encoding.ASCII.GetBytes("engine"));
+            File.WriteAllBytes(Path.Combine(eng, "version.dll"), new byte[16]);
+            refused = "";
+            try { EngineCatalog.Verify(eng, cat).Dispose(); } catch (EngineIntegrityException e) { refused = e.File; }
+            Check("engine catalog: unlisted DLL refused", refused == "version.dll", refused);
+            File.Delete(Path.Combine(eng, "version.dll"));
+            File.Delete(Path.Combine(eng, "vcruntime140.dll"));
+            refused = "";
+            try { EngineCatalog.Verify(eng, cat).Dispose(); } catch (EngineIntegrityException e) { refused = e.File; }
+            Check("engine catalog: missing file refused", refused == "vcruntime140.dll", refused);
+            var embedded = EngineCatalog.Embedded();
+            report.AppendLine("embedded engine catalog: " + (embedded.Count == 0 ? "none (source build)" :
+                              string.Join(", ", embedded.OrderBy(k => k.Key, StringComparer.Ordinal).Select(k => k.Key + " " + k.Value.Substring(0, 8)))));
+            Check("embedded engine catalog readable", embedded.Count == 0 || embedded.ContainsKey("t4native.exe"));
+        } finally {
+            Directory.Delete(eng, true);
         }
 
         // The real disc, when given: structure, preparation into a data folder, quick second check, ini.

@@ -21,7 +21,7 @@ using System.Threading;
 namespace T4Launcher {
 
 public static class Product {
-    public const string Version = "0.1.0";
+    public const string Version = "0.1.1";
     public const string Name = "Tekken 4 Native Recomp";
 }
 
@@ -152,7 +152,9 @@ public class Store {
     public Store() {
         AppDir = Path.GetDirectoryName(Path.GetFullPath(System.Reflection.Assembly.GetExecutingAssembly().Location));
         var forced = Environment.GetEnvironmentVariable("T4_LAUNCHER_DATA");  // tests only
-        Root = !string.IsNullOrEmpty(forced) ? Path.GetFullPath(forced)
+        var managed = Environment.GetEnvironmentVariable("RECOMPLAUNCHER_DATA");
+        Root = !string.IsNullOrEmpty(managed) ? Path.GetFullPath(managed)
+             : !string.IsNullOrEmpty(forced) ? Path.GetFullPath(forced)
              : File.Exists(Path.Combine(AppDir, "portable.txt")) ? Path.Combine(AppDir, "user")
              : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Tekken4NativeRecomp");
         Logs = Path.Combine(Root, "logs");
@@ -255,6 +257,12 @@ public class Disc {
 
     public static string Sha256(string path, Action<int> progress, CancellationToken ct) {
         using (var f = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read, 1 << 20, FileOptions.SequentialScan))
+            return Sha256(f, progress, ct);
+    }
+
+    // From the start of an open stream (EngineCatalog hashes through the handle it keeps).
+    public static string Sha256(Stream f, Action<int> progress, CancellationToken ct) {
+        f.Position = 0;
         using (var sha = SHA256.Create()) {
             var buf = new byte[4 << 20];
             long done = 0;
@@ -375,10 +383,12 @@ public class Engine {
     readonly Store store;
     public Engine(Store s) { store = s; }
 
+    // A package (manifest.json next to the launcher) only ever uses its own engine folder; the build-tree
+    // fallback (build\launcher -> build\runtime) is for source builds, which have no manifest.
     public string Path_ {
         get {
             var a = Path.Combine(store.AppDir, "engine", "t4native.exe");
-            if (File.Exists(a)) return a;
+            if (File.Exists(a) || File.Exists(Path.Combine(store.AppDir, "manifest.json"))) return a;
             var b = Path.GetFullPath(Path.Combine(store.AppDir, "..", "runtime", "t4native.exe"));
             return File.Exists(b) ? b : a;
         }
@@ -386,16 +396,28 @@ public class Engine {
 
     public bool Present { get { return File.Exists(Path_); } }
 
+    // The launcher's environment without the engine's lab switches (T4_*, PS2_*, COREGS_*): a clean start.
+    static Dictionary<string, string> CleanEnvironment() {
+        var env = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        foreach (System.Collections.DictionaryEntry e in Environment.GetEnvironmentVariables()) {
+            var k = (string)e.Key;
+            if (k.StartsWith("T4_", StringComparison.OrdinalIgnoreCase) || k.StartsWith("PS2_", StringComparison.OrdinalIgnoreCase) ||
+                k.StartsWith("COREGS_", StringComparison.OrdinalIgnoreCase)) continue;
+            env[k] = (string)e.Value;
+        }
+        return env;
+    }
+
     // The connected gamepads as the engine (SDL) names them.
     public List<string> ListGamepads() {
         var list = new List<string>();
         var file = Path.Combine(store.Root, "gamepads.txt");
         if (File.Exists(file)) File.Delete(file);
-        var p = new ProcessStartInfo(Path_, "none --window") { UseShellExecute = false, CreateNoWindow = true,
-                                                                  WorkingDirectory = Path.GetDirectoryName(Path_) };
-        p.EnvironmentVariables["T4_LIST_GAMEPADS"] = file;
-        using (var proc = Process.Start(p)) {
-            if (!proc.WaitForExit(8000)) { try { proc.Kill(); } catch { } }
+        var env = CleanEnvironment();
+        env["T4_LIST_GAMEPADS"] = file;
+        using (Check())
+        using (var proc = NativeSpawn.Start(Path_, "none --window", Path.GetDirectoryName(Path_), env, null)) {
+            if (!proc.Wait(8000)) proc.Kill();
         }
         if (File.Exists(file))
             foreach (var line in File.ReadAllLines(file, Encoding.UTF8))
@@ -420,6 +442,19 @@ public class Engine {
     }
 
     // Starts the game with its output in logs\engine-<time>.log (the newest 10 kept). Returns the process.
+    // Before every start of the engine: its files against the catalog built into this launcher. A launcher built
+    // without a catalog (a source build: build_launcher.py without --engine) has nothing to check against.
+    public EngineLock Check() {
+        var catalog = EngineCatalog.Embedded();
+        if (catalog.Count == 0) {
+            store.Log("engine check skipped: this launcher was built without an engine catalog");
+            return new EngineLock();
+        }
+        var held = EngineCatalog.Verify(Path.GetDirectoryName(Path_), catalog);
+        store.Log("engine files verified: " + string.Join(", ", catalog.Keys.OrderBy(k => k, StringComparer.Ordinal)));
+        return held;
+    }
+
     public EngineProcess Start(out string logPath) {
         var c = store.Config;
         store.WriteIni();
@@ -428,17 +463,19 @@ public class Engine {
         foreach (var old in Directory.GetFiles(store.Logs, "engine-*.log").OrderByDescending(x => x, StringComparer.Ordinal).Skip(9))
             try { File.Delete(old); } catch { }
         var args = Quote(store.ElfPath) + " --disc " + Quote(c.IsoPath) + " --memcard " + Quote(store.CardPath) + " --window";
-        var env = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
-        foreach (System.Collections.DictionaryEntry e in Environment.GetEnvironmentVariables()) {
-            var k = (string)e.Key;
-            if (k.StartsWith("T4_", StringComparison.OrdinalIgnoreCase) || k.StartsWith("PS2_", StringComparison.OrdinalIgnoreCase) ||
-                k.StartsWith("COREGS_", StringComparison.OrdinalIgnoreCase)) continue;  // a clean start: no lab switches
-            env[k] = (string)e.Value;
-        }
+        var env = CleanEnvironment();
         env["T4_CONFIG"] = store.IniPath;
         env["T4_GS"] = "irongs";
-        store.Log("start: " + Path_ + " " + args);
-        return NativeSpawn.Start(Path_, args, Path.GetDirectoryName(Path_), env, logPath);
+        var held = Check();
+        try {
+            store.Log("start: " + Path_ + " " + args);
+            var proc = NativeSpawn.Start(Path_, args, Path.GetDirectoryName(Path_), env, logPath);
+            proc.Hold(held);  // released when the launcher lets go of the process
+            return proc;
+        } catch {
+            held.Dispose();
+            throw;
+        }
     }
 }
 
@@ -447,16 +484,82 @@ public class EngineProcess : IDisposable {
     [DllImport("kernel32.dll")] static extern uint WaitForSingleObject(IntPtr h, uint ms);
     [DllImport("kernel32.dll")] static extern bool GetExitCodeProcess(IntPtr h, out uint code);
     IntPtr handle;
+    EngineLock held;
     public readonly int Id;
     public EngineProcess(IntPtr h, int id) { handle = h; Id = id; }
+    // The verified engine files stay locked against changes while the launcher keeps this process.
+    public void Hold(EngineLock l) { held = l; }
     // true when it ended within ms (0xFFFFFFFF = wait for ever)
     public bool Wait(uint ms) { return WaitForSingleObject(handle, ms) == 0; }
     public int ExitCode { get { uint c; GetExitCodeProcess(handle, out c); return unchecked((int)c); } }
-    public void Dispose() { if (handle != IntPtr.Zero) { NativeSpawn.CloseHandle(handle); handle = IntPtr.Zero; } }
+    // Only for the gamepad probe that does not answer in time: ends the process this launcher started.
+    public void Kill() { if (handle != IntPtr.Zero) NativeSpawn.TerminateProcess(handle, 1); }
+    public void Dispose() {
+        if (handle != IntPtr.Zero) { NativeSpawn.CloseHandle(handle); handle = IntPtr.Zero; }
+        if (held != null) { held.Dispose(); held = null; }
+    }
+}
+
+public class EngineIntegrityException : Exception {
+    public readonly string File;
+    public EngineIntegrityException(string file) : base(Lang.T("err_integrity", file)) { File = file; }
+}
+
+// The verified engine files, open for reading: others may read them (the loader too) but nobody may write,
+// rename or delete them until this is disposed.
+public class EngineLock : IDisposable {
+    public readonly List<FileStream> Files = new List<FileStream>();
+    public void Dispose() { foreach (var f in Files) f.Dispose(); Files.Clear(); }
+}
+
+// SHA-256 of engine\t4native.exe and of the DLLs next to it, fixed when the launcher is built
+// (tools/build_launcher.py --engine --crt writes the resource engine-catalog.json). Like the catalog of the
+// Tekken Tag Native Recomp launcher: a modified or foreign engine file is refused before it runs.
+public static class EngineCatalog {
+    public static Dictionary<string, string> Embedded() {
+        var result = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        using (var s = typeof(EngineCatalog).Assembly.GetManifestResourceStream("engine-catalog.json")) {
+            if (s == null) return result;
+            var d = (Dictionary<string, string>)new DataContractJsonSerializer(typeof(Dictionary<string, string>),
+                new DataContractJsonSerializerSettings { UseSimpleDictionaryFormat = true }).ReadObject(s);
+            foreach (var kv in d) result[kv.Key] = kv.Value.ToLowerInvariant();
+        }
+        return result;
+    }
+
+    // Every listed file opened (kept open in the returned lock) and hashed through that handle; a DLL in the
+    // folder that the catalog does not list is refused too, since the engine would load it.
+    public static EngineLock Verify(string dir, Dictionary<string, string> catalog) {
+        var held = new EngineLock();
+        try {
+            if (!catalog.ContainsKey("t4native.exe")) throw new EngineIntegrityException("t4native.exe");
+            if (Directory.Exists(dir))
+                foreach (var dll in Directory.GetFiles(dir, "*.dll"))
+                    if (!catalog.ContainsKey(Path.GetFileName(dll))) throw new EngineIntegrityException(Path.GetFileName(dll));
+            foreach (var kv in catalog.OrderBy(k => k.Key, StringComparer.Ordinal)) {
+                if (kv.Key != Path.GetFileName(kv.Key)) throw new EngineIntegrityException(kv.Key);
+                FileStream f;
+                try {
+                    f = new FileStream(Path.Combine(dir, kv.Key), FileMode.Open, FileAccess.Read, FileShare.Read, 1 << 20, FileOptions.SequentialScan);
+                } catch (IOException) {
+                    throw new EngineIntegrityException(kv.Key);
+                } catch (UnauthorizedAccessException) {
+                    throw new EngineIntegrityException(kv.Key);
+                }
+                held.Files.Add(f);
+                if (Disc.Sha256(f, null, CancellationToken.None) != kv.Value) throw new EngineIntegrityException(kv.Key);
+            }
+            return held;
+        } catch {
+            held.Dispose();
+            throw;
+        }
+    }
 }
 
 // CreateProcess with the child's stdout and stderr in one log file (inherited handle): nothing for the launcher
-// to drain, so it can wait or close.
+// to drain, so it can wait or close. The child inherits exactly the handles in PROC_THREAD_ATTRIBUTE_HANDLE_LIST
+// (NUL for input and the log, or NUL alone when there is no log): no other handle of the launcher.
 static class NativeSpawn {
     [StructLayout(LayoutKind.Sequential)]
     struct SecurityAttributes { public int Length; public IntPtr Descriptor; [MarshalAs(UnmanagedType.Bool)] public bool Inherit; }
@@ -466,36 +569,67 @@ static class NativeSpawn {
         public int X, Y, XSize, YSize, XChars, YChars, Fill, Flags;
         public short ShowWindow, Reserved2; public IntPtr Reserved3, StdInput, StdOutput, StdError;
     }
+    [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
+    struct StartupInfoEx { public StartupInfo Info; public IntPtr AttributeList; }
     [StructLayout(LayoutKind.Sequential)]
     struct ProcessInformation { public IntPtr Process, Thread; public int ProcessId, ThreadId; }
+
+    const uint GenericRead = 0x80000000, GenericWrite = 0x40000000;
+    const uint ExtendedStartupInfoPresent = 0x00080000, CreateUnicodeEnvironment = 0x00000400, CreateNoWindow = 0x08000000;
+    static readonly IntPtr HandleListAttribute = new IntPtr(0x00020002);  // PROC_THREAD_ATTRIBUTE_HANDLE_LIST
+    static readonly IntPtr Invalid = new IntPtr(-1);
 
     [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
     static extern IntPtr CreateFile(string name, uint access, uint share, ref SecurityAttributes sa, uint creation, uint flags, IntPtr template);
     [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
     static extern bool CreateProcess(string app, StringBuilder cmd, IntPtr pa, IntPtr ta, bool inherit, uint flags, IntPtr env,
-                                     string dir, ref StartupInfo si, out ProcessInformation pi);
+                                     string dir, ref StartupInfoEx si, out ProcessInformation pi);
+    [DllImport("kernel32.dll", SetLastError = true)]
+    static extern bool InitializeProcThreadAttributeList(IntPtr list, int count, int flags, ref IntPtr size);
+    [DllImport("kernel32.dll", SetLastError = true)]
+    static extern bool UpdateProcThreadAttribute(IntPtr list, uint flags, IntPtr attribute, IntPtr value, IntPtr size, IntPtr previous, IntPtr returned);
+    [DllImport("kernel32.dll")] static extern void DeleteProcThreadAttributeList(IntPtr list);
     [DllImport("kernel32.dll")] internal static extern bool CloseHandle(IntPtr h);
+    [DllImport("kernel32.dll")] internal static extern bool TerminateProcess(IntPtr h, uint code);
 
+    // log == null: the child's output goes to NUL.
     public static EngineProcess Start(string exe, string args, string dir, Dictionary<string, string> env, string log) {
         var sa = new SecurityAttributes { Length = Marshal.SizeOf(typeof(SecurityAttributes)), Inherit = true };
-        IntPtr nul = CreateFile("NUL", 0x80000000, 3, ref sa, 3, 0x80, IntPtr.Zero);
-        IntPtr outh = CreateFile(log, 0x40000000, 1, ref sa, 2, 0x80, IntPtr.Zero);
-        IntPtr block = IntPtr.Zero;
+        IntPtr nul = CreateFile("NUL", GenericRead | GenericWrite, 3, ref sa, 3, 0x80, IntPtr.Zero);
+        IntPtr outh = log == null ? Invalid : CreateFile(log, GenericWrite, 1, ref sa, 2, 0x80, IntPtr.Zero);
+        IntPtr block = IntPtr.Zero, handles = IntPtr.Zero, attributes = IntPtr.Zero;
+        bool listReady = false;
         try {
-            if (nul == new IntPtr(-1) || outh == new IntPtr(-1)) throw new System.ComponentModel.Win32Exception();
-            var si = new StartupInfo { cb = Marshal.SizeOf(typeof(StartupInfo)), Flags = 0x100, StdInput = nul, StdOutput = outh, StdError = outh };
+            if (nul == Invalid || (log != null && outh == Invalid)) throw new System.ComponentModel.Win32Exception();
+            IntPtr output = log == null ? nul : outh;
+            var inherited = log == null ? new[] { nul } : new[] { nul, outh };
+            handles = Marshal.AllocHGlobal(IntPtr.Size * inherited.Length);
+            for (int i = 0; i < inherited.Length; i++) Marshal.WriteIntPtr(handles, i * IntPtr.Size, inherited[i]);
+            IntPtr size = IntPtr.Zero;
+            InitializeProcThreadAttributeList(IntPtr.Zero, 1, 0, ref size);  // asks for the size only
+            attributes = Marshal.AllocHGlobal(size);
+            if (!InitializeProcThreadAttributeList(attributes, 1, 0, ref size)) throw new System.ComponentModel.Win32Exception();
+            listReady = true;
+            if (!UpdateProcThreadAttribute(attributes, 0, HandleListAttribute, handles, new IntPtr(IntPtr.Size * inherited.Length),
+                                           IntPtr.Zero, IntPtr.Zero))
+                throw new System.ComponentModel.Win32Exception();
+            var si = new StartupInfoEx { AttributeList = attributes };
+            si.Info = new StartupInfo { cb = Marshal.SizeOf(typeof(StartupInfoEx)), Flags = 0x100, StdInput = nul, StdOutput = output, StdError = output };
             var text = string.Join("\0", env.Keys.OrderBy(k => k, StringComparer.OrdinalIgnoreCase).Select(k => k + "=" + env[k])) + "\0\0";
             block = Marshal.StringToHGlobalUni(text);
             ProcessInformation pi;
-            // CREATE_UNICODE_ENVIRONMENT | CREATE_NO_WINDOW (the engine opens its own window; no console)
-            if (!CreateProcess(exe, new StringBuilder(Engine.Quote(exe) + " " + args), IntPtr.Zero, IntPtr.Zero, true, 0x08000400, block, dir,
-                               ref si, out pi))
+            // The engine opens its own window; no console.
+            if (!CreateProcess(exe, new StringBuilder(Engine.Quote(exe) + " " + args), IntPtr.Zero, IntPtr.Zero, true,
+                               ExtendedStartupInfoPresent | CreateUnicodeEnvironment | CreateNoWindow, block, dir, ref si, out pi))
                 throw new System.ComponentModel.Win32Exception();
             CloseHandle(pi.Thread);
             return new EngineProcess(pi.Process, pi.ProcessId);
         } finally {
-            if (nul != new IntPtr(-1)) CloseHandle(nul);
-            if (outh != new IntPtr(-1)) CloseHandle(outh);
+            if (listReady) DeleteProcThreadAttributeList(attributes);
+            if (attributes != IntPtr.Zero) Marshal.FreeHGlobal(attributes);
+            if (handles != IntPtr.Zero) Marshal.FreeHGlobal(handles);
+            if (nul != Invalid) CloseHandle(nul);
+            if (outh != Invalid) CloseHandle(outh);
             if (block != IntPtr.Zero) Marshal.FreeHGlobal(block);
         }
     }

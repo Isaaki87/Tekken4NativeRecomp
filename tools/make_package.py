@@ -55,6 +55,7 @@ def main():
     os.makedirs(os.path.join(dst, 'licencias'))
     files = {
         'Tekken4Launcher.exe': os.path.abspath(a.launcher),
+        'recomplauncher.json': L.path('recomplauncher.json'),
         'engine/t4native.exe': os.path.abspath(a.engine),
         'licencias/LICENSE-Tekken4NativeRecomp-Apache-2.0.txt': L.path('LICENSE'),
         'licencias/NOTICE.txt': L.path('NOTICE'),
@@ -76,6 +77,19 @@ def main():
         if not os.path.isfile(src):
             L.fail('missing: %s' % src)
         shutil.copyfile(src, os.path.join(dst, rel.replace('/', os.sep)))
+    # The launcher only starts the engine folder it was built for (engine-catalog.json next to it, written by
+    # build_launcher.py --engine --crt): the package must hold exactly those files.
+    cat_path = os.path.join(os.path.dirname(os.path.abspath(a.launcher)), 'engine-catalog.json')
+    if not os.path.isfile(cat_path):
+        L.fail('no engine-catalog.json next to the launcher: build it with build_launcher.py --engine --crt')
+    with open(cat_path, encoding='ascii') as f:
+        catalog = json.load(f)
+    engine_dir = os.path.join(dst, 'engine')
+    present = {n: sha(os.path.join(engine_dir, n)) for n in os.listdir(engine_dir) if n == 't4native.exe' or n.lower().endswith('.dll')}
+    if present != catalog:
+        L.fail('the launcher engine catalog does not match the packaged engine folder: catalog %s, package %s'
+               % (sorted((k, v[:12]) for k, v in catalog.items()), sorted((k, v[:12]) for k, v in present.items())))
+    L.log('engine catalog of the launcher matches the packaged engine folder (%d files)' % len(catalog))
     manifest = {'name': name, 'version': a.version, 'private': not a.public,
                 'note': ('Release package. The engine contains game code translated from the original executable, '
                          'without a free licence: see PROVENANCE.md. No game data is included.') if a.public else

@@ -1,0 +1,17 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright (c) 2026 Tekken 4 Native Recomp contributors
+//
+// Version information shown by Windows (file properties) and by analysis services: who makes the program,
+// what it is and under which licence.
+using System.Reflection;
+using System.Runtime.InteropServices;
+
+[assembly: AssemblyTitle("Tekken 4 Native Recomp launcher")]
+[assembly: AssemblyDescription("Checks the user's own Tekken 4 disc image and starts the Tekken 4 Native Recomp engine")]
+[assembly: AssemblyCompany("Tekken 4 Native Recomp contributors")]
+[assembly: AssemblyProduct("Tekken 4 Native Recomp")]
+[assembly: AssemblyCopyright("Copyright (c) 2026 Tekken 4 Native Recomp contributors. Apache-2.0. https://github.com/Isaaki87/Tekken4NativeRecomp")]
+[assembly: AssemblyVersion("0.1.1.0")]
+[assembly: AssemblyFileVersion("0.1.1.0")]
+[assembly: AssemblyInformationalVersion("0.1.1")]
+[assembly: ComVisible(false)]

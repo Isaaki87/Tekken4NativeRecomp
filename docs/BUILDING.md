@@ -1,14 +1,15 @@
 # Building Tekken 4 Native Recomp
 
 This guide builds the engine and the launcher from source. **To just play, the prebuilt package
-`Tekken4NativeRecomp-v0.1.0-win64.zip` from the Releases is enough** (no toolchain needed).
+`Tekken4NativeRecomp-v0.1.1-win64.zip` from the Releases is enough** (no toolchain needed).
 
 The repository contains no game code: the engine's translated code is generated on your machine from your
 own disc image. No game data is downloaded, copied or written into the repository; the tools read the
 image in place and extract only the boot executable into the ignored `cache/` folder.
 
-> **Status.** These are the steps used on the development machine for v0.1.0. A full rebuild from a
-> fresh clone on a second machine has not been verified for this release yet. If a step fails, please
+> **Status.** These are the steps used on the development machine for v0.1.0 and v0.1.1 (v0.1.1 changes
+> only the launcher; the engine is the v0.1.0 one). A full rebuild from a fresh clone on a second machine
+> has not been verified yet. If a step fails, please
 > open an issue with the tool's log (see *Logs*).
 
 ## 1. Requirements
@@ -39,6 +40,7 @@ Other regions, versions or modified images are rejected by `tools/disc.py verify
 | Windows SDK | 10.0.26100.0 |
 | Vulkan | runtime 1.2 or later from your GPU driver (no Vulkan SDK needed) |
 | .NET Framework | 4.8 (part of Windows 10/11; builds and runs the launcher) |
+| C# compiler (launcher) | Roslyn `csc` **4.14.0-3.26424.7** from Visual Studio 2022 Build Tools, with the .NET Framework 4.8 reference assemblies; needed only for a bit-identical launcher (see *Reproducible launcher build*) |
 
 `tools/bootstrap.py` checks all of them and prints the pinned version of anything missing. It installs
 nothing. Third-party sources (ps2-web-recomp, SDL3, Vulkan-Headers, glslang) are downloaded by
@@ -83,7 +85,7 @@ What each step does:
 9. `build_runtime.py`: compiles the engine, `build/runtime/t4native.exe`.
 10. `build_launcher.py`: compiles the launcher, `build/launcher/Tekken4Launcher.exe`, and runs its self-test.
 11. `make_package.py`: assembles a ready-to-play folder and ZIP in `build/package/`
-    (`Tekken4NativeRecomp-v0.1.0-win64-PRIVADO`), with the licence files.
+    (`Tekken4NativeRecomp-v0.1.0-win64-PRIVATE` by default; pass `--version`), with the licence files.
 
 Every hash check that fails stops the build: a mismatch means a different disc, a different compiler
 or a modified tool, and the result would not be the certified one.
@@ -91,9 +93,36 @@ or a modified tool, and the result would not be the certified one.
 `generated/`, `cache/`, `build/` and `deps/` are ignored by Git. `generated/`, the engine and the package
 contain code derived from the game: keep them out of the repository.
 
+### Reproducible launcher build
+
+The launcher is built as an explicit x64 .NET Framework 4.8 program with a deterministic compiler run
+(`/platform:x64 /deterministic /pathmap`, reference assemblies instead of the installed framework). The
+packaged launcher also carries the SHA-256 of the engine and of the Visual C++ runtime DLLs it ships with
+(`engine-catalog.json`, embedded as a resource) and refuses to start anything else.
+
+```powershell
+$crt = "C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Redist\MSVC\14.44.35112\x64\Microsoft.VC143.CRT"
+python tools/build_launcher.py --out build/v011/launcher --engine build/runtime/t4native.exe --crt $crt `
+  --verify-reproducible --self-test "D:\path\to\Tekken 4.iso"
+python tools/make_package.py --version 0.1.1 --public --tag v0.1.1 --texts kits/v011pub `
+  --engine build/runtime/t4native.exe --launcher build/v011/launcher/Tekken4Launcher.exe --crt $crt
+```
+
+- The build log names the compiler (`compiler: Roslyn …`) and the launcher's SHA-256.
+- `--verify-reproducible` builds a second time and stops if the two differ. The result does not depend
+  on the folder the repository is in.
+- Same sources, same Roslyn version (4.14.0-3.26424.7), same reference assemblies, same engine
+  (`63ed0b61…`) and same runtime DLLs (redist 14.44.35112) give the v0.1.1 launcher exactly:
+  `2cd3026729edc6472266f2cae2f918b7deef658cd6b0bf6f786afdc7d8a6d067`. A different engine or runtime
+  changes the embedded list and therefore the hash.
+- Without `--engine` the launcher is a source build: it has no list and checks nothing (logged).
+- Without Roslyn the tool falls back to the .NET Framework `csc` (C# 5): it works, but is not
+  deterministic.
+- `make_package.py` stops if the launcher's list does not match the packaged `engine` folder.
+
 ## 3. Play
 
-1. Open `build/package/Tekken4NativeRecomp-v0.1.0-win64-PRIVADO/Tekken4Launcher.exe`
+1. Open `build/package/Tekken4NativeRecomp-v0.1.0-win64-PRIVATE/Tekken4Launcher.exe`
    (you can move that folder anywhere).
 2. *Choose ISO…*: pick your disc image. It is checked the first time.
 3. Choose the language, the refresh rate (60 Hz or 50 Hz progressive) and the picture format
