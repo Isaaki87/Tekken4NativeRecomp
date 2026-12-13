@@ -1,14 +1,15 @@
 # Building Tekken 4 Native Recomp
 
 This guide builds the engine and the launcher from source. **To just play, the prebuilt package
-`Tekken4NativeRecomp-v0.1.1-win64.zip` from the Releases is enough** (no toolchain needed).
+`Tekken4NativeRecomp-v0.2.0-win64.zip` from the Releases is enough** (no toolchain needed).
 
 The repository contains no game code: the engine's translated code is generated on your machine from your
 own disc image. No game data is downloaded, copied or written into the repository; the tools read the
 image in place and extract only the boot executable into the ignored `cache/` folder.
 
-> **Status.** These are the steps used on the development machine for v0.1.0 and v0.1.1 (v0.1.1 changes
-> only the launcher; the engine is the v0.1.0 one). A full rebuild from a fresh clone on a second machine
+> **Status.** These are the steps used on the development machine for v0.1.0, v0.1.1 and v0.2.0 (for v0.2.0
+> the engine was rebuilt from the tag's sources in a second folder and differs only in the PE link timestamp).
+> A full rebuild from a fresh clone on a second machine
 > has not been verified yet. If a step fails, please
 > open an issue with the tool's log (see *Logs*).
 
@@ -102,18 +103,18 @@ packaged launcher also carries the SHA-256 of the engine and of the Visual C++ r
 
 ```powershell
 $crt = "C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Redist\MSVC\14.44.35112\x64\Microsoft.VC143.CRT"
-python tools/build_launcher.py --out build/v011/launcher --engine build/runtime/t4native.exe --crt $crt `
+python tools/build_launcher.py --out build/v020/launcher --engine build/runtime/t4native.exe --crt $crt `
   --verify-reproducible --self-test "D:\path\to\Tekken 4.iso"
-python tools/make_package.py --version 0.1.1 --public --tag v0.1.1 --texts kits/v011pub `
-  --engine build/runtime/t4native.exe --launcher build/v011/launcher/Tekken4Launcher.exe --crt $crt
+python tools/make_package.py --version 0.2.0 --public --tag v0.2.0 --texts kits/v020pub `
+  --engine build/runtime/t4native.exe --launcher build/v020/launcher/Tekken4Launcher.exe --crt $crt
 ```
 
 - The build log names the compiler (`compiler: Roslyn …`) and the launcher's SHA-256.
 - `--verify-reproducible` builds a second time and stops if the two differ. The result does not depend
   on the folder the repository is in.
 - Same sources, same Roslyn version (4.14.0-3.26424.7), same reference assemblies, same engine
-  (`63ed0b61…`) and same runtime DLLs (redist 14.44.35112) give the v0.1.1 launcher exactly:
-  `2cd3026729edc6472266f2cae2f918b7deef658cd6b0bf6f786afdc7d8a6d067`. A different engine or runtime
+  (`6dc23b0f…`) and same runtime DLLs (redist 14.44.35112) give the v0.2.0 launcher exactly:
+  `221239aadd29db910376c5f82305fcda801e26ed4c20add7bbe4bfb7db3bf894`. A different engine or runtime
   changes the embedded list and therefore the hash.
 - Without `--engine` the launcher is a source build: it has no list and checks nothing (logged).
 - Without Roslyn the tool falls back to the .NET Framework `csc` (C# 5): it works, but is not

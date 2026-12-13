@@ -7,6 +7,37 @@ measured on other hardware.
 
 ## Unreleased
 
+## [0.2.0] — 2026-12-13 — "HD & Ultra"
+
+New engine (`t4native.exe` SHA-256 `6dc23b0f…`) on IronGS 0.2.0 (`4d8f68a`), and launcher 0.2.0.
+
+### Added
+
+- **Graphics profiles**: Original (x1, 640×448, default), HD (x2, 1280×896) and Ultra (x3, 1920×1344): the game's
+  own 3D drawn at a higher internal resolution, no texture packs, same simulation (*lab*: EE cycles and guest
+  state identical at x1/x2/x3 on five routes, 4:3 and 16:9). Launcher selector *Graphics*; engine ini key
+  `graphics = original | hd | ultra` (`T4_GRAPHICS`; `T4_SCALE` still overrides).
+- Automatic presentation filter: FSR 1 EASU when the picture is enlarged to the window, Lanczos-2 when reduced.
+
+### Changed
+
+- IronGS 0.2.0 generic core: scaled render targets with the HD sprite fixes (aligned sprite edges, batch and
+  per-sprite UV clamps) that remove the seams of scaled 2D.
+- 16:9: the render frustum and the model side-plane test follow the wider view (no more bands of missing geometry
+  at the edges), and the fight HUD keeps its proportions (bars, timer, names, damage counters, Tekken Force labels,
+  ranking header).
+- *Lab* performance (Ryzen 7 5700X3D + RTX 4080 SUPER): every profile holds 60.0 fps at 60 Hz progressive and
+  50.0 fps in the game's PAL 50 Hz mode; Ultra costs about +1 ms of GPU and +100 MB of VRAM over Original; CPU
+  unchanged. The 50 Hz lab runs used the game's interlaced PAL mode: 50 Hz *progressive* at HD and Ultra has only
+  been checked functionally (start, 50.00 Hz, scale).
+
+### Known limitations
+
+- ROG Ally X: physical validation of this version pending.
+- HD (x2): a 1-pixel coverage gap on the ground of one outdoor stage was seen in lab tests with the PAL interlaced
+  mode (IronGS rasterisation at exactly x2; Original and Ultra are not affected); left for IronGS 0.2.1.
+- 16:9 remains experimental: some 2D texts and effects may still appear stretched.
+
 ## [0.1.1] — 2026-12-10 — "Steel Shield"
 
 Maintenance, security and RecompLauncher integration release. **The engine is the v0.1.0 one, unchanged**

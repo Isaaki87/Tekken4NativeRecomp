@@ -27,6 +27,16 @@
   ],
   "settings": [
     {
+      "id": "graphics",
+      "label": "Graphics (internal resolution)",
+      "choices": [
+        { "label": "Original (x1, 640x448)", "set": { "Graphics": "original" } },
+        { "label": "HD (x2, 1280x896)", "set": { "Graphics": "hd" } },
+        { "label": "Ultra (x3, 1920x1344)", "set": { "Graphics": "ultra" } }
+      ],
+      "defaults": { "Graphics": "original" }
+    },
+    {
       "id": "refresh",
       "label": "Video timing",
       "choices": [
