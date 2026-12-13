@@ -295,6 +295,21 @@ public class Shell : Window {
         c.Children.Add(Text(Lang.T("fs_note"), 13, false, Muted));
         c.Children.Add(Check(Lang.T("vsync"), cfg.VSync, v => { cfg.VSync = v; TrySave(); }));
         c.Children.Add(Text(Lang.T("vsync_note"), 13, false, Muted));
+        // v0.2.0: graphics profile (IronGS internal scale); the picture is fitted to the window with FSR1 EASU / Lanczos-2.
+        c.Children.Add(Text(Lang.T("graphics"), 14));
+        var graphics = new ComboBox { Width = 360, HorizontalAlignment = HorizontalAlignment.Left, FontSize = 14 };
+        graphics.Items.Add(Lang.T("graphics_original"));
+        graphics.Items.Add(Lang.T("graphics_hd"));
+        graphics.Items.Add(Lang.T("graphics_ultra"));
+        graphics.SelectedIndex = cfg.Graphics == "ultra" ? 2 : cfg.Graphics == "hd" ? 1 : 0;
+        graphics.SelectionChanged += delegate {
+            if (graphics.SelectedIndex < 0) return;
+            cfg.Graphics = graphics.SelectedIndex == 2 ? "ultra" : graphics.SelectedIndex == 1 ? "hd" : "original";
+            TrySave();
+            store.Log("graphics " + cfg.Graphics);
+        };
+        c.Children.Add(graphics);
+        c.Children.Add(Text(Lang.T("graphics_note"), 13, false, Muted));
         // F11: two independent selectors (refresh, picture format); 60 Hz + 4:3 is the original reference mode.
         c.Children.Add(Text(Lang.T("refresh"), 14));
         var refresh = new ComboBox { Width = 360, HorizontalAlignment = HorizontalAlignment.Left, FontSize = 14 };

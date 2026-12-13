@@ -17,6 +17,15 @@ struct WideCounters {
     std::uint64_t widened = 0;      // builds whose horizontal factor was changed (16:9 only)
     std::uint64_t last_projection_frame = 0;
     std::uint64_t stage_builds = 0;  // v0.1.0: builds by the stage camera (the only ones widened)
+    std::uint64_t render_planes = 0;          // v0.1.2: render-frustum builds seen (0x002598A0)
+    std::uint64_t render_planes_widened = 0;  // v0.1.2: render-frustum builds widened to 16:9
+    std::uint64_t model_tests_widened = 0;    // v0.1.2: model-renderer side-plane tests widened to 16:9
+    std::uint64_t hud_vertices = 0;           // v0.1.2 Phase 1.2: queued 2D sprite vertices compressed to 4:3 proportions
+    std::uint64_t hud_glyphs = 0;             // v0.1.2 Phase 1.2: font glyphs compressed to 4:3 proportions
+    std::uint64_t hud_edge_vertices = 0;      // v0.1.2 Phase 1.2: compressed X at/over the frame edge (0 expected: no fades)
+    std::uint64_t hud_anchored_glyphs = 0;    // v0.1.2 Phase 1.3: rect-font glyphs compressed around their string's projected anchor
+    std::uint64_t hud_icons = 0;              // v0.1.2 Phase 1.3: inline text-list button icons compressed
+    std::uint64_t hud_layout_vertices = 0;    // v0.1.2 Phase 1.3: 2D layout object vertices compressed (DAMAGE, Tekken Force HUD)
 };
 
 // Installs the probe handler. wide: 16:9 Hor+ on; trace (T4_PROBE_TRACE=1): each (probe, caller) is printed once with

@@ -2,3 +2,17 @@
 # by native/panoramico.cpp. Addresses only, no game data.
 1D6268   # projection builder (horizontal factor f13)
 2015A8   # view-frustum culling planes (half-width f12)
+2598A0   # render frustum planes (screen half-width f13), v0.1.2 (ACERO PANORAMICO)
+1812FC   # model renderer: inlined side-plane test (|x| in its stack copy), v0.1.2 (ACERO PANORAMICO)
+1F2320   # HUD: 2D sprite-queue flush entry, v0.1.2 (ACERO PANORAMICO 1.2)
+1F24C8   # HUD: 2D sprite-queue flush exit
+292BD0   # HUD: GIF A+D register writer (XYZ2 X of the 2D sprite library: inside the queue flush or from its call sites)
+1EFA20   # HUD: font glyph edges (GS X, 12.4)
+1EFC74   # HUD: large glyph edges (GS X, 12.4)
+1ECD44   # HUD: rect-font glyph edges (GS X, 12.4), v0.1.2 (ACERO PANORAMICO 1.3)
+22D028   # HUD: text-list string start (anchor x)
+1DCB38   # HUD: inline text icon queued (corner X, GS 12.4)
+22C478   # HUD: printf-style text call (Tekken Force enemy label caller 0x261F04)
+235F90   # HUD: 2D pass camera setup (a1 = projection: layout camera or a 3D camera)
+1D9768   # HUD: 2D layout sprite emitted (GIF packet corners, X 12.4)
+1D9870   # HUD: 2D layout strips emitted (GIF packet, X 12.4)

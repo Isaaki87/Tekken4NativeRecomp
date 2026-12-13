@@ -21,7 +21,7 @@ using System.Threading;
 namespace T4Launcher {
 
 public static class Product {
-    public const string Version = "0.1.1";
+    public const string Version = "0.2.0";
     public const string Name = "Tekken 4 Native Recomp";
 }
 
@@ -50,6 +50,7 @@ public class Settings {
     [DataMember] public bool VSync;
     [DataMember] public int Refresh = 60;       // F11: 60 = progressive 480p (default), 50 = PAL 50 Hz shown progressive
     [DataMember] public string Aspect = "4:3";  // F11: "4:3" (default) | "16:9" (Hor+, experimental)
+    [DataMember] public string Graphics = "original";  // v0.2.0: "original" (x1, default) | "hd" (x2) | "ultra" (x3)
     [DataMember] public bool Audio = true;
     [DataMember] public int Volume = 100;
     [DataMember] public string Gamepad = "";    // "" = automatic, else part of the gamepad's name (player 1)
@@ -61,7 +62,7 @@ public class Settings {
     [OnDeserializing]
     void Defaults(StreamingContext c) {
         Format = 1; IsoPath = ""; Language = ""; Audio = true; Volume = 100; Gamepad = "";
-        Refresh = 60; Aspect = "4:3";
+        Refresh = 60; Aspect = "4:3"; Graphics = "original";
         Keys = new Dictionary<string, string>(); Pads = new Dictionary<string, string>();
     }
 
@@ -70,6 +71,7 @@ public class Settings {
         if (Language == null || !Lang.Codes.Contains(Language)) Language = "";
         if (Refresh != 50) Refresh = 60;
         if (Aspect != "16:9") Aspect = "4:3";
+        if (Graphics != "hd" && Graphics != "ultra") Graphics = "original";
         if (Volume < 0) Volume = 0;
         if (Volume > 100) Volume = 100;
         if (Gamepad == null) Gamepad = "";
@@ -204,6 +206,7 @@ public class Store {
         b.AppendLine("vsync = " + (c.VSync ? 1 : 0));
         b.AppendLine("refresh = " + c.Refresh);
         b.AppendLine("aspect = " + c.Aspect);
+        b.AppendLine("graphics = " + c.Graphics);
         b.AppendLine("audio = " + (c.Audio ? 1 : 0));
         b.AppendLine("volume = " + c.Volume);
         b.AppendLine("gamepad = " + (c.Gamepad.Length == 0 ? "auto" : c.Gamepad));

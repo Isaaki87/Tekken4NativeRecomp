@@ -7,7 +7,16 @@ Antes de empezar:
 - Actualiza este archivo después de cada avance significativo.
 - No hagas copias de estos documentos.
 
-## Última entrada — 2026-12-08 (Claude 1, D-P5: binario público de la v0.1.0) — PAQUETE LISTO, SIN PUBLICAR
+## Última entrada — 2026-12-12 (ACERO HD fase 1: migración a IronGS 0.2.0) — GO, FASE 1 CERRADA, SIN PUSH
+
+- Rama local `acero-hd` (desde `main` `424ca42`): submódulo IronGS `3cd71b5` → `4d8f68a` (IronGS 0.2.0, núcleo genérico). Sin cambios de código en Tekken 4. `main`, v0.1.1, paquetes, launcher y `build/runtime`/`build/v010` intactos.
+- Motor 0.2.0 en `build/acero_hd/bin/t4native.exe` (`98ff350c…`); compilar solo ahí (`build_runtime.py --build-dir build/acero_hd/bin --target t4native`; el aviso «ps2run was not linked» es inocuo con `--target t4native`).
+- Certificación frente al motor v0.1.1 (`63ed0b61…`): 7/7 referencias con 172/172 imágenes SHA idénticas, más 50p, 16:9 y 50p+16:9 (188/188); simulación exacta; rendimiento neutro (ABBA en ventana acompasado); 0 cortes de audio. DISPLAY_CONTAIN: 0 activaciones en Tekken 4. La barrera de presentación elimina el `SYNC-HAZARD-WRITE-AFTER-WRITE` de 0.1.0 (capa de validación).
+- A x2/x3 las tres correcciones HD actúan (con ellas apagadas, 0.2.0 = 0.1.0); calidad no evaluada. Escala y Lanczos solo por variable de entorno.
+- Ojo: `run_diag` fuerza `T4_VIDEO_MODE=selector`, así que para 50p hay que añadir `COREGS_CORE2_PROGRESSIVE_CAPTURE=1`.
+- Volver a 0.1.0: `git switch main` + `git -C irongs checkout 3cd71b5`. Informe: `INFORME_OPERACION_ACERO_HD_FASE_1.md` (raíz). **Fase 2, push y fusión: sin autorizar.**
+
+## Entrada anterior — 2026-12-08 (Claude 1, D-P5: binario público de la v0.1.0) — PAQUETE LISTO, SIN PUBLICAR
 
 - Auditoría comparativa Tag/T4 (`reports/INFORME_COMPARATIVO_DISTRIBUCION_TAG_T4.md`): sin diferencia técnica; Tekken Tag ya publica su motor con código traducido. El usuario decide aplicar el mismo criterio (D-P5 resuelta).
 - Paquete `build/package/Tekken4NativeRecomp-v0.1.0-win64.zip` (+ `.sha256`): motor `63ed0b61…` y launcher `d17b08f1…` idénticos al PRIVATE probado, runtime VC++ junto al motor, `PROVENANCE.md`, textos `kits/v010pub`. `make_package.py --public --tag`. Fuentes `…-source.zip` (`39451a72…`).

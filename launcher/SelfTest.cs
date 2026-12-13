@@ -68,10 +68,10 @@ public static class SelfTest {
             var partial = Json.Read<Settings>(f);
             Check("entries missing from the file keep their defaults", partial.Audio && partial.Volume == 100 && partial.Keys != null &&
                   partial.Language == "es");
-            Check("video selectors default to 60 Hz and 4:3", partial.Refresh == 60 && partial.Aspect == "4:3");
-            var odd = new Settings { Refresh = 75, Aspect = "21:9" };
+            Check("video selectors default to 60 Hz, 4:3 and Original", partial.Refresh == 60 && partial.Aspect == "4:3" && partial.Graphics == "original");
+            var odd = new Settings { Refresh = 75, Aspect = "21:9", Graphics = "x6" };
             odd.Validate();
-            Check("unknown refresh or aspect falls back to 60 Hz and 4:3", odd.Refresh == 60 && odd.Aspect == "4:3");
+            Check("unknown refresh, aspect or graphics falls back to 60 Hz, 4:3 and Original", odd.Refresh == 60 && odd.Aspect == "4:3" && odd.Graphics == "original");
             File.WriteAllText(f, "{ not json");
             Check("unreadable settings detected", Expect(delegate { Json.Read<Settings>(f); }) != "no error");
         } finally {
@@ -163,12 +163,17 @@ public static class SelfTest {
             store.WriteIni();
             var ini = File.ReadAllText(store.IniPath);
             Check("ini: language, keys, pads", ini.Contains("language = fr") && ini.Contains("key_cross = Space") && ini.Contains("pad_cross = a") &&
-                  !ini.Contains("video_mode") && ini.Contains("refresh = 60") && ini.Contains("aspect = 4:3"));
+                  !ini.Contains("video_mode") && ini.Contains("refresh = 60") && ini.Contains("aspect = 4:3") && ini.Contains("graphics = original"));
             store.Config.Refresh = 50;
             store.Config.Aspect = "16:9";
+            store.Config.Graphics = "ultra";
             store.WriteIni();
             ini = File.ReadAllText(store.IniPath);
-            Check("ini: 50 Hz and 16:9", ini.Contains("refresh = 50") && ini.Contains("aspect = 16:9"));
+            Check("ini: 50 Hz, 16:9 and Ultra", ini.Contains("refresh = 50") && ini.Contains("aspect = 16:9") && ini.Contains("graphics = ultra"));
+            store.Config.Graphics = "hd";
+            store.WriteIni();
+            Check("ini: HD", File.ReadAllText(store.IniPath).Contains("graphics = hd"));
+            store.Config.Graphics = "original";
             store.Config.Refresh = 60;
             store.Config.Aspect = "4:3";
             var reread = new Store();

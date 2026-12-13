@@ -5,7 +5,7 @@
 
 **The King of Iron Fist Tournament returns. Natively on PC.**
 
-![Version](https://img.shields.io/badge/version-0.1.1-blue)
+![Version](https://img.shields.io/badge/version-0.2.0-blue)
 ![Platform](https://img.shields.io/badge/platform-Windows%20x64-0078D6)
 ![Renderer](https://img.shields.io/badge/renderer-Vulkan-red)
 ![Graphics](https://img.shields.io/badge/graphics-IronGS-orange)
@@ -29,7 +29,7 @@ Our philosophy is simple:
 **Preserve the original game. Reduce hardware requirements. Improve the experience.**
 
 > **Two ways to play, both with your own legally obtained disc image** (it is never included):
-> - **Prebuilt package** (`Tekken4NativeRecomp-v0.1.1-win64.zip` in
+> - **Prebuilt package** (`Tekken4NativeRecomp-v0.2.0-win64.zip` in
 >   [Releases](https://github.com/Isaaki87/Tekken4NativeRecomp/releases)): extract, run `Tekken4Launcher.exe`,
 >   choose your disc image, press PLAY. Its engine contains game code translated automatically from the
 >   original executable; that code has no free licence. See `PROVENANCE.md` in the package.
@@ -41,9 +41,11 @@ Our philosophy is simple:
 - Native x86-64 execution of the statically recompiled game executable.
 - Ahead-of-time VU1 microcode recompilation.
 - Multithreaded execution (EE, VU1 and GS on separate threads on 4+ core CPUs).
-- Native Vulkan rendering through IronGS.
+- Native Vulkan rendering through IronGS 0.2.0.
+- Graphics profiles: Original (x1, 640×448), HD (x2, 1280×896) and Ultra (x3, 1920×1344) internal resolution.
+- Automatic presentation scaling: FSR 1 EASU when enlarging, Lanczos-2 when reducing.
 - Progressive 50 Hz and 60 Hz video modes.
-- Experimental Hor+ 16:9 widescreen for fights.
+- Experimental Hor+ 16:9 widescreen with corrected fight HUD proportions.
 - High-resolution frame pacing and independent audio timing.
 - Keyboard and gamepads (hot-plug, two players, remapping).
 - Fullscreen and windowed presentation.
@@ -59,6 +61,17 @@ Our philosophy is simple:
 | Progressive Wide (experimental) | 16:9 | 60 |
 | PAL Progressive | 4:3 | 50 |
 | PAL Progressive Wide (experimental) | 16:9 | 50 |
+
+Each mode can be combined with a graphics profile:
+
+| Profile | Internal resolution | Suggested output |
+|---|---|---|
+| Original (default) | 640×448 (x1) | 720p, handhelds, lowest power |
+| HD | 1280×896 (x2) | 1080p |
+| Ultra | 1920×1344 (x3) | 1440p and 4K |
+
+The profiles change only the resolution the game's own 3D is drawn at; the simulation is the same (lab: identical
+EE cycles and game state at x1, x2 and x3 on five routes, 4:3 and 16:9).
 
 The 50 Hz mode keeps the game's original PAL timing and speed while showing the full progressive picture
 instead of the original interlaced output. It is best on a 50/100 Hz or VRR display.
@@ -94,9 +107,10 @@ The engineering operations behind this release:
 | Steel Compass | Event-driven GS thread, single-wait frame pacing, late input polling |
 | Steel Core | Exact caching of palette (CLUT) decoding in IronGS |
 | Panoramic Steel 50 | 50 Hz progressive mode and experimental 16:9 widescreen |
+| Steel HD / Panoramic Steel (v0.2.0) | IronGS 0.2.0 scaled rendering (x2/x3), HD sprite fixes, 16:9 HUD and edge fixes |
 
 Every optimisation is checked against recorded reference runs: picture, audio and game-state hashes must
-match exactly. For the v0.1.0 engine (unchanged in v0.1.1), 7 of 7 reference runs match. See [CHANGELOG.md](CHANGELOG.md).
+match exactly. See [CHANGELOG.md](CHANGELOG.md).
 
 ## Getting started
 
@@ -130,7 +144,7 @@ For a package with `recomplauncher.json`, select your PAL v1.00 ISO in RecompLau
 keep the ISO available for Play. RecompLauncher keeps its settings, memory card and logs in its
 managed data folder. The standalone launcher uses `%LOCALAPPDATA%\Tekken4NativeRecomp` by default.
 
-Before every start the launcher checks the SHA-256 of `engine	4native.exe` and of the Visual C++ runtime
+Before every start the launcher checks the SHA-256 of `engine\t4native.exe` and of the Visual C++ runtime
 DLLs against the list built into it, and refuses a modified, missing or extra file: extract the whole package
 again if it reports one. It has no network access, no updater and no telemetry. Antivirus results can change
 over time and are not a guarantee; the SHA-256 of each release file is published next to it.
@@ -141,7 +155,8 @@ over time and are not a guarantee; the SHA-256 of each release file is published
 |---|---|
 | Ryzen 7 5700X3D + RTX 4080 SUPER, 32 GB, Windows 11 (development bench) | All four modes hold 60.00 / 50.00 fps on 4 cores; frame time P99 16.8 ms (60 Hz) and 20.1 ms (50 Hz) |
 | Same bench limited to 2 physical cores | 50 Hz holds; 60 Hz does not (≈57 fps) |
-| ASUS ROG Ally X (Windows 11) | Measured with the previous engine only: 60 Hz on battery reached ≈57 fps (Turbo) and ≈52 fps (13 W). the v0.1.0 engine (unchanged in v0.1.1) has not been measured on it yet |
+| Same bench, v0.2.0 profiles | Original, HD and Ultra hold 60.00 fps at 60 Hz progressive and 50.00 fps in the game's PAL 50 Hz mode; Ultra costs ≈ +1 ms GPU and +100 MB VRAM. 50 Hz progressive at HD/Ultra checked functionally only |
+| ASUS ROG Ally X (Windows 11) | Measured with an older engine only: 60 Hz on battery reached ≈57 fps (Turbo) and ≈52 fps (13 W). v0.2.0 has not been validated on it yet |
 
 Recommended: 4 or more physical cores. No other minimum requirements are claimed yet. Hardware reports are
 very welcome.
@@ -150,14 +165,15 @@ very welcome.
 
 This is an early release of an ongoing engineering project.
 
-- **16:9 is experimental.** The fight HUD, rankings and other 2D graphics drawn over 3D scenes are
-  stretched horizontally, and objects at the far left and right edges can be missing because the game's
-  own culling is unchanged. Use 4:3 for maximum visual fidelity.
+- **16:9 is experimental.** The fight HUD keeps its proportions and the edges are no longer culled, but some
+  2D texts and effects may still appear stretched. Use 4:3 for maximum visual fidelity.
+- **HD (x2):** a 1-pixel line on the ground of one outdoor stage was seen in lab tests with the game's interlaced
+  PAL mode. Original and Ultra are not affected. A fix is planned for IronGS 0.2.1.
+- **ROG Ally X:** physical validation of v0.2.0 is pending. On handhelds use Original.
 - **Rare pause of about 0.5 s.** Roughly once every 20–40 minutes, seen only with the 4-core profile, the
   game can freeze for about half a second and then continue normally (no audio cut, no change to the
   match). The cause is under investigation.
 - On 2 physical cores 60 Hz does not hold; use 50 Hz.
-- Native internal resolution only; HD scaling is planned for a later version.
 - Only the PAL disc above is supported.
 - Windows x64 only; Linux and Android builds are not currently supported.
 - The French, German and Italian launcher texts have not been reviewed by native speakers.
@@ -180,12 +196,20 @@ This is an early release of an ongoing engineering project.
 - [x] Explicit x64 launcher, deterministic and reproducible build
 - [x] RecompLauncher integration (`recomplauncher.json`)
 
-### Next — Operation Steel HD
+### v0.2.0 — HD & Ultra
 
-- [ ] Efficient internal resolution scaling
-- [ ] 2x and 3x rendering modes
-- [ ] Improved HD presentation
-- [ ] Preservation of low-power performance at native resolution
+- [x] IronGS 0.2.0 scaled rendering
+- [x] 2x and 3x rendering modes (HD and Ultra)
+- [x] Automatic EASU / Lanczos-2 presentation
+- [x] 16:9 HUD proportions and edge culling fixes
+- [x] Original (x1) stays the default for low-power devices
+- [ ] Physical validation on ROG Ally X
+
+### Next — v0.2.1
+
+- [ ] Output resolution selector (automatic, 720p, 900p, 1080p, 1440p, 2160p)
+- [ ] Fractional internal scale x1.5 (960×672), under investigation
+- [ ] Fix of the HD (x2) ground line in IronGS 0.2.1
 
 ### Future operations
 

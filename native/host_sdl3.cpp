@@ -11,7 +11,8 @@
 //
 // Other switches: T4_HEADLESS=1 (no window, no input, no pacing), T4_PACE=0 (uncapped), T4_INPUT=0,
 // T4_AUDIO=0/1 (SPU2 output, on by default since F7.8), T4_FRAMES_DIR=dir (IronGS frame dumps every --frame-every),
-// T4_STATS=file.json (timings and counters at exit), T4_SCALE=n (IronGS internal scale, default 1).
+// T4_STATS=file.json (timings and counters at exit), T4_SCALE=n (IronGS internal scale, default 1; overrides
+// T4_GRAPHICS / the ini key graphics = original | hd | ultra, x1 / x2 / x3).
 //
 // F6 user configuration: t4native.ini next to the executable (created with defaults on the first interactive
 // run; T4_CONFIG=file or none). Keys language (F8: es|en|fr|de|it, the console language the game reads),
@@ -207,6 +208,9 @@ constexpr const char *kConfigTemplate =
     "refresh = 60\n"
     "# aspect: 4:3 = the game's own picture (default); 16:9 = native widescreen (Hor+, same vertical field of view)\n"
     "aspect = 4:3\n"
+    "# graphics: original = the game's own resolution (x1, 640x448, lowest cost, default); hd = x2 internal resolution;\n"
+    "# ultra = x3 (T4_SCALE overrides it). The picture is fitted to the window with FSR1 EASU (larger) or Lanczos-2 (smaller)\n"
+    "graphics = original\n"
     "# language: es | en | fr | de | it (the console language the game reads at start)\n"
     "language = en\n"
     "# fullscreen: 0 window, 1 fullscreen (F11 toggles while playing)\n"
@@ -325,6 +329,14 @@ void set_refresh(const std::string &value) {
     else std::fprintf(stderr, "[host] refresh \"%s\" unknown (50, 60): %d kept\n", value.c_str(), g.refresh);
 }
 
+// v0.1.2 ACERO PANORAMICO F2: graphics = original (x1) | hd (x2) | ultra (x3), IronGS's internal scale.
+void set_graphics(const std::string &value) {
+    if (value == "original") g.scale = 1;
+    else if (value == "hd") g.scale = 2;
+    else if (value == "ultra") g.scale = 3;
+    else std::fprintf(stderr, "[host] graphics \"%s\" unknown (original, hd, ultra): x%u kept\n", value.c_str(), g.scale);
+}
+
 // F11: aspect = 4:3 (the game's own picture, default) | 16:9 (Hor+: same vertical field of view, wider horizontal one).
 void set_aspect(const std::string &value) {
     if (value == "4:3" || value == "16:9") g.wide = value == "16:9";
@@ -346,6 +358,7 @@ void load_config(bool &fullscreen) {
         if (key == "video_mode") g.video_mode = value, g.video_mode_set = true;
         else if (key == "refresh") set_refresh(value);
         else if (key == "aspect") set_aspect(value);
+        else if (key == "graphics") set_graphics(value);
         else if (key == "profile") g.profile = value;
         else if (key == "language") set_language(value);
         else if (key == "fullscreen") fullscreen = fullscreen || flag_value(value);
@@ -819,9 +832,19 @@ void write_stats(int result) {
         const t4::WideCounters &w = t4::wide_counters();
         num("aspect_wide", g.wide ? 1 : 0);
         num("refresh_setting", g.refresh);
+        num("internal_scale", g.scale);
         num("wide_projection_builds", static_cast<double>(w.projections));
         num("wide_culling_builds", static_cast<double>(w.culling));
         num("wide_widened_builds", static_cast<double>(w.widened));
+        num("wide_render_planes", static_cast<double>(w.render_planes));
+        num("wide_render_planes_widened", static_cast<double>(w.render_planes_widened));
+        num("wide_model_tests_widened", static_cast<double>(w.model_tests_widened));
+        num("wide_hud_vertices", static_cast<double>(w.hud_vertices));
+        num("wide_hud_glyphs", static_cast<double>(w.hud_glyphs));
+        num("wide_hud_edge_vertices", static_cast<double>(w.hud_edge_vertices));
+        num("wide_hud_anchored_glyphs", static_cast<double>(w.hud_anchored_glyphs));
+        num("wide_hud_layout_vertices", static_cast<double>(w.hud_layout_vertices));
+        num("wide_hud_icons", static_cast<double>(w.hud_icons));
         num("wide_aspect_switches", static_cast<double>(g.wide_switches));
     }
     if (!g.input_latency.empty()) {
@@ -1087,7 +1110,8 @@ bool open_window(bool fullscreen) {
         if ((g.frame_csv = std::fopen(v, "w"))) std::fputs("frame,frame_ms,work_ms,gs_ms,vu1_interpreted_calls,iop_ms,spu2_ms,vu0_micro_ms,vu1_micro_ms,vu1_compiled_calls,latency_ms,lag_ms,gs_wait_ms,gpu_ms,gs_idle_ms", g.frame_csv);
         if (g.frame_csv) std::fputs(",emu_cpu_ms,gs_cpu_ms,vu_cpu_ms,input_latency_ms", g.frame_csv);  // F9.3
         if (g.frame_csv) std::fputs(g.vu_thread ? ",vu_idle_ms,vu_sync_ms\n" : "\n", g.frame_csv);
-    if (const char *v = std::getenv("T4_SCALE")) g.scale = static_cast<std::uint32_t>(std::strtoul(v, nullptr, 10));
+    if (const char *v = std::getenv("T4_GRAPHICS"); v && *v) set_graphics(v);
+    if (const char *v = std::getenv("T4_SCALE"); v && *v) g.scale = std::max(1u, static_cast<std::uint32_t>(std::strtoul(v, nullptr, 10)));
     SDL_InitFlags flags = 0;
     if (!g.headless) flags |= SDL_INIT_VIDEO | SDL_INIT_GAMEPAD;
     if (g.audio) flags |= SDL_INIT_AUDIO;
@@ -1159,7 +1183,8 @@ int run_window(const std::function<int()> &emulate) {
             std::fprintf(stderr, "[host] %s\n", e.what());
             return 1;
         }
-        if (std::getenv("T4_SCALE") || !std::getenv("COREGS_HW_SCALE")) options.scale = std::max(1u, g.scale);
+        const char *t4_scale = std::getenv("T4_SCALE");
+        if ((t4_scale && *t4_scale) || !std::getenv("COREGS_HW_SCALE")) options.scale = std::max(1u, g.scale);
         options.gpu_timing = env_on("T4_GPU_TIMING", true);
         std::string error;
         if (!g.gs->init(options, error)) {
