@@ -1,3 +1,6 @@
+<p align="center">
+  <img src="./banner.png" alt="Tekken 4 Native Recomp" width="100%">
+</p>
 # TEKKEN 4 — NATIVE RECOMP
 
 **The King of Iron Fist Tournament returns. Natively on PC.**
