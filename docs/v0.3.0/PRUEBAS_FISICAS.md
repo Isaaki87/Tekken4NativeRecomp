@@ -7,7 +7,7 @@ Apunta Sí o No y, al terminar, genera el informe en Sistema → Diagnóstico.
 
 | # | Qué hacer | Qué debe pasar |
 |---|---|---|
-| 1 | Extraer el ZIP en una carpeta nueva y abrir `Tekken4Launcher.exe` | Se abre. Apunta si SmartScreen o el antivirus avisan |
+| 1 | Extraer el ZIP en una carpeta nueva y abrir `Tekken4Launcher.exe` | Se abre. Apunta si SmartScreen o el antivirus avisan. Si falta Visual C++, lo dice y «Descargar de Microsoft» abre la descarga; al volver, sigue sin reiniciar |
 | 2 | Elegir tu ISO | La comprueba y empieza a crear el motor sin pedir programas |
 | 3 | Pulsar «Detener por ahora» a la mitad y volver a abrir | Continúa donde estaba. Apunta el tiempo total |
 | 4 | Mirar Gráficos antes de tocar nada | DirectX 11, x1, bilineal, salida automática, 4:3, 60 Hz, VSync, pantalla completa; trucos apagados |

@@ -1,6 +1,7 @@
 # Publicar la v0.3.0 y retirar los paquetes antiguos
 
-Nada de esto se ha hecho. Cada paso marcado con **[OK]** necesita la autorización expresa del propietario.
+El propietario autorizó el 2026-12-25 los pasos 2, 7, 8 y 9, a condición de resolver antes las claves y las pruebas físicas. Los del apartado C
+siguen necesitando otra autorización expresa: **[OK]**.
 
 ## A. Preparar
 
@@ -10,7 +11,7 @@ Nada de esto se ha hecho. Cada paso marcado con **[OK]** necesita la autorizaci�
 3. Con las claves cambian launcher y actualizador, no el motor. Compilar, repetir `--ui-test`, la auditoría del ZIP y una instalación limpia.
 4. `make_package.py --public` (se niega si falta la clave o si hay algo del juego). Apuntar los hashes en `RELEASE_NOTES.md`.
 5. El propietario firma en su propia ventana con `make_update.py`. Comprobar `IronSign verify`.
-6. ZIP de fuentes, con IronGS dentro. Comprobar que no lleva `generated/`, `cache/`, ISO ni ELF.
+6. ZIP de fuentes, con IronGS dentro: `tools/make_source.py --version 0.3.0 --rev v0.3.0`. Se niega si hay `generated/`, `cache/`, ISO, ELF o claves.
 
 ## B. Publicar
 
@@ -29,7 +30,7 @@ para que nadie se quede sin versión.
 | v0.1.1 | `…-v0.1.1-win64.zip` y su `.sha256` | tag, notas, fuentes |
 | v0.2.0 | `…-v0.2.0-win64.zip` y su `.sha256` | tag, notas, fuentes |
 
-10. Guardar una copia privada de esos archivos y de sus hashes, fuera de GitHub.
+10. Descargar de GitHub una copia privada de esos archivos y comprobar sus hashes. El de la v0.1.0 (`f721f8eb…`) **no** es el que hay en `build/package` (`6b20b39b…`).
 11. Revisar que los tres ZIP de fuentes no llevan código traducido antes de decidir que se quedan.
 12. **[OK]** Añadir arriba de cada nota: «El paquete de esta versión se ha retirado. Usa la v0.3.0, que crea el motor en tu PC».
 13. **[OK]** Borrar los archivos `win64`. Los enlaces directos dejarán de funcionar y no se puede deshacer: solo se podrían volver a subir.
