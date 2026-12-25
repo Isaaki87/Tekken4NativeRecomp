@@ -28,7 +28,11 @@ Mando
 Cómo empieza una instalación nueva (perfil Original)
 - DirectX 11, resolución original (x1), filtro bilineal, salida automática, 4:3, 60 Hz progresivos, VSync, pantalla completa y sin trucos.
 - Si tu PC no puede usar DirectX 11, el launcher lo dice y ofrece otra API. Todo se cambia en Gráficos.
-- Si actualizas, se respetan tus ajustes.
+- Si vienes de otra versión, se respetan tus ajustes.
+
+Actualizaciones: en esta versión son manuales. El launcher no busca ni descarga nada. Las versiones nuevas están en
+https://github.com/Isaaki87/Tekken4NativeRecomp/releases: extrae el ZIP en una carpeta nueva; tus datos se conservan.
+(Si usas «portable.txt», copia antes la carpeta «user» y ese archivo.)
 
 En el juego: F11 pantalla completa, Esc salir. El launcher se oculta y vuelve al cerrar el juego.
 

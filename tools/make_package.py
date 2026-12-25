@@ -47,6 +47,7 @@ def main():
     ap.add_argument('--public', action='store_true',
                     help='release package: no suffix, PROVENANCE.md from --texts, without the VC++ runtime, .sha256 written next '
                          'to the zip. The engine has code translated from the game, so it stays out: --builder is required')
+    ap.add_argument('--no-updates', action='store_true', help='with --public: accept an updater without the official key. The launcher then never looks for updates')
     ap.add_argument('--tag', help='source tag the engine and launcher were built from (recorded in the manifest)')
     a = ap.parse_args()
     L.start('make_package')
@@ -69,8 +70,8 @@ def main():
     updater_exe = os.path.abspath(os.path.join(a.updater, 'IronUpdater.exe'))
     if updater['lab'] and not a.rehearsal or updater['sha256'] != sha(updater_exe):
         L.fail('IronUpdater.exe is a build of the tests or has changed: run build_updater.py')
-    if a.public and not a.rehearsal and not updater['keys']:
-        L.fail('IronUpdater.exe has no official key (ironupdater/product.json): the package could never be updated')
+    if a.public and not a.rehearsal and not updater['keys'] and not a.no_updates:
+        L.fail('IronUpdater.exe has no official key (ironupdater/product.json): the package could never update itself (--no-updates to accept it)')
     name = 'Tekken4NativeRecomp-v%s-win64' % a.version + ('' if a.public and not a.rehearsal else '-' + a.suffix)
     out_root = L.path('build', 'package')
     dst = os.path.join(out_root, name)

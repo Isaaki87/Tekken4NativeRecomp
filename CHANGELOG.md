@@ -7,7 +7,7 @@ measured on other hardware.
 
 ## Unreleased
 
-## [0.3.0] — "Renaissance of Steel"
+## [0.3.0] — 2026-12-25 — "Renaissance of Steel"
 
 New engine (`cd372413…`) on IronGS Core, and launcher 0.3.0.
 
@@ -17,7 +17,8 @@ New engine (`cd372413…`) on IronGS Core, and launcher 0.3.0.
   their own disc image, without installing anything, and accepts only the certified result.
 - DirectX 11 and DirectX 12 besides Vulkan; internal scales x1, x1.25, x1.5, x1.75, x2 and x3; output resolution; bilinear, Lanczos,
   EASU and IronScaler filters.
-- **IronUpdater**: signed updates that undo themselves if something fails. **IronCheats**: temporary cheats and permanent unlocks.
+- **IronUpdater**, for signed updates that undo themselves if something fails. It is included but off: there is no official key yet, so
+  new versions are installed by hand. **IronCheats**: temporary cheats and permanent unlocks.
 - SSE2, SSE4.1 and AVX2 versions of the translated code, chosen at start.
 
 ### Changed

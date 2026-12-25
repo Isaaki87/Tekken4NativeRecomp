@@ -29,7 +29,8 @@ It contains no Visual Studio, Windows SDK, Python, CMake, linker or import libra
 
 ## Other files / Otros archivos
 
-- `Tekken4Launcher.exe`, `IronUpdater.exe`: project code, C#, .NET Framework 4.8; Apache-2.0 and MIT.
+- `Tekken4Launcher.exe`, `IronUpdater.exe`: project code, C#, .NET Framework 4.8; Apache-2.0 and MIT. IronUpdater has no official key in
+  v0.3.0 and does nothing. / IronUpdater no lleva clave oficial en la v0.3.0 y no hace nada.
 - The Microsoft Visual C++ runtime DLLs are **not** in the package: the launcher checks that Windows has them (14.44 or later) and, if not,
   offers Microsoft's own installer. / Las DLL del runtime de Visual C++ **no** van en el paquete: si faltan, se ofrece el instalador de Microsoft.
 - `engine/dxcompiler.dll`: DirectX Shader Compiler, unmodified, from the Vulkan SDK 1.4.363.1 (signed by LunarG); University of Illinois/NCSA licence.

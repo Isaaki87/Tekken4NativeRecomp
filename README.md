@@ -44,7 +44,8 @@ Our philosophy is simple:
 - Internal resolution x1 (640×448), x1.25, x1.5, x1.75, x2 (1280×896) and x3 (1920×1344), and an output resolution selector.
 - Bilinear, Lanczos, automatic (FSR 1 EASU / Lanczos) and IronScaler upscaling filters.
 - **IronBuilder**: the engine is made on your PC from your own disc image. The download has no game code.
-- **IronUpdater**: signed updates that undo themselves if something fails, with your settings and saves kept.
+- **IronUpdater** (included, **not active yet**): signed updates that undo themselves if something fails. Until the project's official key
+  exists, new versions are installed by hand.
 - **IronCheats**: optional temporary cheats (nothing is saved while one is on) and permanent unlocks with a copy of the card.
 - Progressive 50 Hz and 60 Hz video modes.
 - Experimental Hor+ 16:9 widescreen with corrected fight HUD proportions.
@@ -145,9 +146,8 @@ keep the ISO available for Play. RecompLauncher keeps its settings, memory card 
 managed data folder. The standalone launcher uses `%LOCALAPPDATA%\Tekken4NativeRecomp` by default.
 
 Before every start the launcher checks the SHA-256 of `engine\t4native.exe` and of the DLL next to it against the
-list built into it, and refuses a modified, missing or extra file. The only thing it connects to is this project's GitHub
-releases, to look for updates (it can be turned off in *System*); an update is installed only with the project's signature.
-There is no telemetry. Do not share `engine\t4native.exe` or the `.ironbuilder` folder: they carry code translated from your disc. Antivirus results can change
+list built into it, and refuses a modified, missing or extra file. It does not connect to the internet: IronUpdater is off in v0.3.0,
+so look for new versions in [Releases](https://github.com/Isaaki87/Tekken4NativeRecomp/releases). There is no telemetry. Do not share `engine\t4native.exe` or the `.ironbuilder` folder: they carry code translated from your disc. Antivirus results can change
 over time and are not a guarantee; the SHA-256 of each release file is published next to it.
 
 ## Tested hardware
@@ -169,7 +169,9 @@ This is an early release of an ongoing engineering project.
 
 - **16:9 is experimental.** The fight HUD keeps its proportions and the edges are no longer culled, but some
   2D texts and effects may still appear stretched. Use 4:3 for maximum visual fidelity.
-- **ROG Ally X, AMD and Intel graphics:** v0.3.0 has not been validated on them yet. On handhelds use Original.
+- **Physical tests are pending.** v0.3.0 was tested on one PC, mostly by automatic tests with hidden windows and no sound. Not verified: ROG Ally X,
+  a second PC, AMD and Intel graphics, sound by ear, a real gamepad, visible full screen, and a PC without the Visual C++ runtime.
+- **Updates are manual** in v0.3.0: it cannot update itself, not even once later versions have the official key.
 - **x2 scale:** v0.2.0 showed a 1-pixel line on the ground of one outdoor stage in the game's interlaced PAL mode. It has not been checked
   again in v0.3.0; the default mode is progressive.
 - The programs have no Authenticode signature: Windows SmartScreen may warn.
@@ -213,7 +215,8 @@ This is an early release of an ongoing engineering project.
 - [x] Fractional internal scales, output resolution selector and IronScaler
 - [x] SSE2, SSE4.1 and AVX2 translated code
 - [x] 16:9 spectators and Tekken Force life bar fixes
-- [x] New launcher, IronCheats, IronBuilder and IronUpdater
+- [x] New launcher, IronCheats and IronBuilder
+- [ ] IronUpdater active (needs the official key)
 - [ ] Physical validation on ROG Ally X
 
 ### Future operations

@@ -3,6 +3,10 @@
 El propietario autorizó el 2026-12-25 los pasos 2, 7, 8 y 9, a condición de resolver antes las claves y las pruebas físicas. Los del apartado C
 siguen necesitando otra autorización expresa: **[OK]**.
 
+**v0.3.0 (2026-12-25):** el propietario autorizó publicarla sin claves y con las pruebas físicas pendientes. Se monta con
+`make_package.py --public --no-updates`, sin `update.json`. No se podrá actualizar sola: la primera versión con clave se instala a mano.
+Los pasos 1, 3 y 5 quedan para esa versión.
+
 ## A. Preparar
 
 1. Clave oficial y clave de reserva: `docs/CLAVE_OFICIAL.md`. Las dos claves públicas en `ironupdater/product.json`.

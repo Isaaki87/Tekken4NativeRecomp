@@ -26,7 +26,11 @@ not work with a gamepad: use "Search this PC" or the touch screen. In the game: 
 
 A new installation starts with the Original profile: DirectX 11, original resolution (x1), bilinear filter, automatic output, 4:3, progressive
 60 Hz, VSync, full screen and no cheats. If your PC cannot use DirectX 11, the launcher says so and offers another API. Everything can be
-changed in Graphics. An update keeps your settings.
+changed in Graphics. Settings of an earlier version are kept.
+
+Updates are manual in this version: the launcher neither looks for nor downloads anything. New versions are in
+https://github.com/Isaaki87/Tekken4NativeRecomp/releases: extract the ZIP to a new folder; your data are kept.
+(With "portable.txt", first copy that file and the "user" folder.)
 
 Your data (settings, memory card, copies) are in %LOCALAPPDATA%\Tekken4NativeRecomp and are kept from earlier versions. With an empty
 "portable.txt" next to the launcher they stay in its "user" folder.
