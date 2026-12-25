@@ -26,6 +26,16 @@ struct WideCounters {
     std::uint64_t hud_anchored_glyphs = 0;    // v0.1.2 Phase 1.3: rect-font glyphs compressed around their string's projected anchor
     std::uint64_t hud_icons = 0;              // v0.1.2 Phase 1.3: inline text-list button icons compressed
     std::uint64_t hud_layout_vertices = 0;    // v0.1.2 Phase 1.3: 2D layout object vertices compressed (DAMAGE, Tekken Force HUD)
+    std::uint64_t hud_polygon_vertices = 0;   // v0.3.0: 2D layout polygon vertices compressed (Tekken Force life bar fill)
+    std::uint64_t people_tests_widened = 0;   // v0.3.0: visibility tests of the stage's people widened to 16:9
+    std::uint64_t people_extra_drawn = 0;     // v0.3.0: people drawn that 4:3 would not show (their random numbers given back)
+    std::uint64_t people_extra_effects = 0;   // v0.3.0: effects of those people
+    std::uint64_t people_slots_given = 0;     // v0.3.0: detailed-model slots given because 4:3 gives them
+    std::uint64_t people_held = 0;            // v0.3.0: updates left out because 4:3 leaves them out
+    std::uint64_t people_poses_kept_apart = 0;  // v0.3.0: poses used only for drawing
+    std::uint64_t people_copy_runs = 0;  // v0.3.0: poses used only for drawing
+    std::uint64_t people_over_quota = 0;      // v0.3.0: hand-outs that ended above the stage's quota
+    std::uint64_t frozen_frames = 0;          // v0.3.0: frames that only faded out the last stage picture (kept at 16:9)
 };
 
 // Installs the probe handler. wide: 16:9 Hor+ on; trace (T4_PROBE_TRACE=1): each (probe, caller) is printed once with
@@ -37,7 +47,8 @@ const WideCounters &wide_counters();
 // v0.1.0: whether the picture presented at GS VBlank `vblank_frame` was drawn with the widened (Hor+) stage
 // projection. Measured: the picture presented at VBlank v is the one the game drew during guest frame v - 2 (its own
 // double buffering); the stage camera rebuilds its projection in every frame it draws, except that the last 3D picture
-// before a screen change may be drawn once more with it (so v - 3 counts too). Safe to call from the GS thread.
+// before a screen change may be drawn once more with it (so v - 3 counts too). v0.3.0: also true while the game fades out
+// a frozen stage picture. Safe to call from the GS thread.
 bool wide_picture(std::uint64_t vblank_frame);
 
 }

@@ -8,7 +8,8 @@ own disc image. No game data is downloaded, copied or written into the repositor
 image in place and extract only the boot executable into the ignored `cache/` folder.
 
 > **Status.** These are the steps used on the development machine for v0.1.0, v0.1.1 and v0.2.0 (for v0.2.0
-> the engine was rebuilt from the tag's sources in a second folder and differs only in the PE link timestamp).
+> the engine was rebuilt from the tag's sources in a second folder and differs only in the PE link timestamp; since v0.3.0
+> the rebuilt engine is identical, see *Reproducible engine*).
 > A full rebuild from a fresh clone on a second machine
 > has not been verified yet. If a step fails, please
 > open an issue with the tool's log (see *Logs*).
@@ -69,6 +70,7 @@ python tools/gen_recomp.py --check-determinism
 python tools/vu_aot.py
 python tools/build_runtime.py
 python tools/build_launcher.py --self-test "D:\path\to\Tekken 4.iso"
+python tools/build_updater.py
 python tools/make_package.py
 ```
 
@@ -85,7 +87,8 @@ What each step does:
 8. `vu_aot.py`: translates the VU1 microcode ahead of time, also checked against pinned hashes.
 9. `build_runtime.py`: compiles the engine, `build/runtime/t4native.exe`.
 10. `build_launcher.py`: compiles the launcher, `build/launcher/Tekken4Launcher.exe`, and runs its self-test.
-11. `make_package.py`: assembles a ready-to-play folder and ZIP in `build/package/`
+11. `build_updater.py`: compiles `IronUpdater.exe`, which the package needs (see `ironupdater/README.md`).
+12. `make_package.py`: assembles a ready-to-play folder and ZIP in `build/package/`
     (`Tekken4NativeRecomp-v0.1.0-win64-PRIVATE` by default; pass `--version`), with the licence files.
 
 Every hash check that fails stops the build: a mismatch means a different disc, a different compiler
@@ -120,6 +123,36 @@ python tools/make_package.py --version 0.2.0 --public --tag v0.2.0 --texts kits/
 - Without Roslyn the tool falls back to the .NET Framework `csc` (C# 5): it works, but is not
   deterministic.
 - `make_package.py` stops if the launcher's list does not match the packaged `engine` folder.
+
+### Reproducible engine and the public generator
+
+The same sources and tools give `t4native.exe` bit for bit, in any folder and with any number of parallel jobs. Four things used to
+change it and are now fixed in `native/CMakeLists.txt` and in the recipe: the PE link date (`T4_PE_TIMESTAMP`), the
+text IronGS took from `git describe` (`T4_IRONGS_COMMIT`) and, in the public generator, the Visual Studio version clang looks for;
+and the folder of the sources, which clang hashes into the names of anonymous namespaces (`-ffile-prefix-map`).
+The v0.3.0 engine is `cd372413e2ce2a75392e689241a1f6119d73fe8fca00a0b4078f1cbebb720536`. Both values change only with a new engine.
+
+The engine carries code translated from the game, so it is never published. The public package has a `builder` folder instead:
+
+```powershell
+python tools/make_builder.py                      # build/ironbuilder: from build/runtime/t4native.exe and its .map
+python tools/make_package.py --public --version 0.3.0 --builder build/ironbuilder --dxc <dxcompiler.dll> ...
+```
+
+- `tools/hollow.py` takes the translated code out of the engine (it becomes zeros in `engine.part`) and records where each piece goes.
+- `builder/IronBuilder.cs` (.NET Framework 4.8, part of Windows) reads the boot executable from the user's ISO, translates it with
+  `eerecomp`/`vurecomp`, compiles it with `clang.exe` for SSE2, SSE4.1 and AVX2 against the small headers of `builder/include`, puts
+  the pieces in their places and accepts the result only if it has the SHA-256 of the engine above. Nothing has to be
+  installed: no Visual Studio, Windows SDK, Python, CMake or LLVM.
+- `recipe.json` has the SHA-256 of every tool, translated source, object and of the engine. Finished objects stay in `.ironbuilder`
+  under their hash: a stopped run goes on, and an engine update compiles only what changed.
+- The public package does not carry the Visual C++ runtime DLLs: build its launcher without `--crt`. The launcher checks the runtime of
+  Windows (14.44 or later) and offers Microsoft's installer when it is missing.
+- `make_builder.py` ends with an audit of the folder; `make_package.py` stops if it found anything of the game.
+
+`IronBuilder --disc <iso> --out <folder> --cache <folder> [--jobs n]`. Exit codes: 0 done, 2 usage, 3 wrong disc, 4 no space, 5 a file of
+`builder` is damaged, 6 the compiler failed, 7 the result is not the certified one, 8 already running, 1 anything else.
+By default it uses half of the logical processors (2 to 8), below normal priority, and starts no compiler with less than 700 MB of free memory.
 
 ## 3. Play
 

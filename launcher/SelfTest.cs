@@ -40,6 +40,10 @@ public static class SelfTest {
         return failures == 0 ? 0 : 1;
     }
 
+    static bool IsDefault(Settings s) {
+        return s.Refresh == 60 && s.Aspect == "4:3" && s.Scale == "1" && s.Api == "d3d11" && s.Output == "native" && s.Upscale == "bilinear" && !s.SeamWeld && s.Fullscreen && s.VSync;
+    }
+
     static void Body(string[] args) {
         report.AppendLine("Tekken 4 Native Recomp launcher " + Product.Version + " self-test " + DateTime.Now.ToString("s"));
         // Texts: five languages, same placeholders in each.
@@ -64,19 +68,96 @@ public static class SelfTest {
             Check("settings round trip", r.Language == "it" && r.Volume == 100 && r.Keys.Count == 1 && r.Keys["cross"] == "Space" &&
                   r.Pads.Count == 1 && r.Pads["cross"] == "b" && File.Exists(f + ".bak"));
             Check("gamepad name cannot inject configuration lines", !r.Gamepad.Contains("\n") && !r.Gamepad.Contains("="), r.Gamepad);
-            File.WriteAllText(f, "{\"Format\":1,\"Language\":\"es\"}");
+            File.WriteAllText(f, "{\"Language\":\"es\"}");
             var partial = Json.Read<Settings>(f);
             Check("entries missing from the file keep their defaults", partial.Audio && partial.Volume == 100 && partial.Keys != null &&
                   partial.Language == "es");
-            Check("video selectors default to 60 Hz, 4:3 and Original", partial.Refresh == 60 && partial.Aspect == "4:3" && partial.Graphics == "original");
-            var odd = new Settings { Refresh = 75, Aspect = "21:9", Graphics = "x6" };
+            partial.Validate();
+            Check("graphics defaults", IsDefault(partial) && IsDefault(new Settings()) && Profile.Current(partial) == "original");
+            var odd = new Settings { Refresh = 75, Aspect = "21:9", Scale = "6", Api = "opengl", Output = "480", Upscale = "x\napi = d3d11" };
             odd.Validate();
-            Check("unknown refresh, aspect or graphics falls back to 60 Hz, 4:3 and Original", odd.Refresh == 60 && odd.Aspect == "4:3" && odd.Graphics == "original");
+            Check("unknown values fall back to the defaults", IsDefault(odd));
+            // Settings of v0.2.0 (its three names), and going back to it.
+            foreach (var old in new[] { "original=1", "hd=2", "ultra=3" }) {
+                var kv = old.Split('=');
+                File.WriteAllText(f, "{\"Format\":1,\"Graphics\":\"" + kv[0] + "\",\"Aspect\":\"16:9\",\"Refresh\":50,\"Volume\":35,\"Fullscreen\":false,\"VSync\":false,\"Keys\":{\"cross\":\"P\"}}");
+                var m = Json.Read<Settings>(f);
+                m.Validate();
+                Check("v0.2.0 settings: " + kv[0] + " becomes x" + kv[1], m.Scale == kv[1] && m.Aspect == "16:9" && m.Refresh == 50 && m.Volume == 35 && m.Keys["cross"] == "P" &&
+                      !m.SeamWeld && m.Api == "auto" && m.Upscale == "auto" && !m.Fullscreen && !m.VSync && m.Graphics == kv[0] && m.Format == Settings.CurrentFormat);
+            }
+            var full = new Settings { Scale = "1.75", Api = "d3d12", Output = "1440", Upscale = "ironscaler", SeamWeld = true, Fullscreen = true, VSync = true, Refresh = 50,
+                                      Aspect = "16:9", Audio = false, Volume = 5, CloseOnPlay = true, Language = "de" };
+            Json.Write(f, full);
+            var back = Json.Read<Settings>(f);
+            back.Validate();
+            Check("every new setting survives the file", back.Scale == "1.75" && back.Api == "d3d12" && back.Output == "1440" && back.Upscale == "ironscaler" && back.SeamWeld &&
+                  back.Fullscreen && back.VSync && back.Refresh == 50 && back.Aspect == "16:9" && !back.Audio && back.Volume == 5 && back.CloseOnPlay && back.Language == "de");
+            foreach (var p in Profile.All) {
+                var t = new Settings { Api = "d3d11", VSync = true, Volume = 20, Scale = "3", SeamWeld = true };
+                p.Apply(t);
+                Check("profile " + p.Id + " recognised, and leaves the rest", Profile.Current(t) == p.Id && t.Api == "d3d11" && t.VSync && t.Volume == 20 && !t.SeamWeld);
+                if (p.Id != "original") { t.Api = "vulkan"; t.VSync = false; t.Fullscreen = false; p.Apply(t); Check("profile " + p.Id + " keeps API, VSync and window", Profile.Current(t) == p.Id && t.Api == "vulkan" && !t.VSync && !t.Fullscreen); }
+            }
             File.WriteAllText(f, "{ not json");
             Check("unreadable settings detected", Expect(delegate { Json.Read<Settings>(f); }) != "no error");
         } finally {
             Directory.Delete(tmp, true);
         }
+
+        // Names and folders that a report must not carry.
+        var who = new Settings { IsoPath = @"D:\My Games\T4 mine.iso" };
+        var dirty = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile) + @"\x | " + Environment.MachineName + " | " + who.IsoPath + " | D:/My Games/T4 mine.iso | \"E:\\Other\\old one.ISO\" | someone@example.com | " + Environment.UserName;
+        var clean = Diagnostics.Clean(dirty, who);
+        Check("report without personal data", clean.IndexOf(Environment.UserName, StringComparison.OrdinalIgnoreCase) < 0 && clean.IndexOf(Environment.MachineName, StringComparison.OrdinalIgnoreCase) < 0 &&
+              !clean.Contains("mine") && !clean.Contains("My Games") && !clean.Contains("old one") && !clean.Contains("example.com"), clean);
+
+        // Updates: versions, no key in this file means no search, the shader cache goes only when its format changes.
+        var order = new[] { "0.2.9", "0.3.0-f5", "0.3.0-rc.2", "0.3.0-rc.10", "0.3.0", "0.10.0", "1.0.0" }.Select(IronUpdater.SemVersion.Parse).ToList();
+        Check("versions in order", Enumerable.Range(0, order.Count - 1).All(i => order[i].CompareTo(order[i + 1]) < 0) && IronUpdater.SemVersion.Parse("v0.3.0+x").CompareTo(order[4]) == 0 &&
+              new[] { "0.3", "x", "", null, "01.0.0", "1.0.0-01", "1.0.0 ", "1.0.0\n", "9999999999.0.0" }.All(x => { IronUpdater.SemVersion v; return !IronUpdater.SemVersion.TryParse(x, out v); }));
+        Check("updater texts: five languages", IronUpdater.Texts.Rows.All(r => r.Value.Length == 5 && r.Value.All(t => t.Length > 0)));
+        var fresh = new Settings();
+        Check("updates: looks at the opening, never installs by itself nor takes previews unless told", fresh.UpdateCheck && !fresh.UpdateAuto && !fresh.UpdatePreview);
+        var caches = Path.Combine(Path.GetTempPath(), "t4c-" + Guid.NewGuid().ToString("N"));
+        try {
+            foreach (var f in new[] { @"shaders\pipelines.bin", @"cache\" + DiscIdentity.ElfName, @"cards\Card1.ps2" }) { Directory.CreateDirectory(Path.GetDirectoryName(Path.Combine(caches, f))); File.WriteAllText(Path.Combine(caches, f), f); }
+            bool kept = !Caches.Check(caches) && !Caches.Check(caches) && File.Exists(Path.Combine(caches, @"shaders\pipelines.bin"));
+            bool gone = Caches.Check(caches, "2") && !Directory.Exists(Path.Combine(caches, "shaders")) && File.Exists(Path.Combine(caches, @"cards\Card1.ps2")) && File.Exists(Path.Combine(caches, "cache", DiscIdentity.ElfName));
+            Check("caches: kept in the same format, only the incompatible one removed", kept && gone && !Caches.Check(caches, "2"));
+        } finally { Directory.Delete(caches, true); }
+
+        // One launcher per data folder; the second calls the first.
+        using (var called = new ManualResetEvent(false))
+        using (var first = new SingleInstance(@"C:\t4 selftest\" + Guid.NewGuid().ToString("N"))) {
+            first.OnCall(delegate { called.Set(); });
+            Check("single instance: first", first.First);
+        }
+
+        // Gamepad: Xbox and Sony buttons, the stick, and one press at a time.
+        Check("gamepad buttons", PadReader.FromXInput(0x1000, 0, 0) == Nav.Accept && PadReader.FromXInput(0x2000, 0, 0) == Nav.Back && PadReader.FromXInput(0x10, 0, 0) == Nav.Play &&
+              PadReader.FromXInput(0x100, 0, 0) == Nav.PreviousPage && PadReader.FromXInput(0x200, 0, 0) == Nav.NextPage && PadReader.FromXInput(1, 0, 0) == Nav.Up &&
+              PadReader.FromXInput(0, 0, -30000) == Nav.Down && PadReader.FromXInput(0, 30000, 9000) == Nav.Right && PadReader.FromXInput(0, 9000, 9000) == Nav.None &&
+              PadReader.FromSony(2, 65535, 32768, 32768) == Nav.Accept && PadReader.FromSony(0, 18000, 32768, 32768) == Nav.Down && PadReader.FromSony(0, 0, 32768, 32768) == Nav.Up &&
+              PadReader.FromSony(0, 65535, 0, 32768) == Nav.Left && PadReader.FromSony(0, 65535, 32768, 32768) == Nav.None);
+        var reader = new PadReader();
+        PadState live = null;
+        var clock = System.Diagnostics.Stopwatch.StartNew();
+        for (int i = 0; i < 250; i++) live = reader.Read();  // ten seconds of the window's own pace
+        Check("gamepad: the real reader answers", live != null && clock.ElapsedMilliseconds < 1000,
+              (live != null && live.Connected ? "one connected" : "none connected") + ", 250 reads in " + clock.ElapsedMilliseconds + " ms");
+        var rep = new PadRepeater();
+        var got = new[] { rep.Step(Nav.Accept, 0), rep.Step(Nav.None, 10), rep.Step(Nav.Down, 20), rep.Step(Nav.Down, 60), rep.Step(Nav.Down, 460), rep.Step(Nav.Down, 500), rep.Step(Nav.Down, 580),
+                          rep.Step(Nav.None, 600), rep.Step(Nav.Accept, 610), rep.Step(Nav.Accept, 5000) };
+        Check("gamepad: held button of the game ignored, directions repeat, buttons do not",
+              got.SequenceEqual(new[] { Nav.None, Nav.None, Nav.Down, Nav.None, Nav.Down, Nav.None, Nav.Down, Nav.None, Nav.Accept, Nav.None }), string.Join(" ", got));
+
+        // Why the game ended.
+        var logFile = Path.Combine(Path.GetTempPath(), "t4l-" + Guid.NewGuid().ToString("N") + ".log");
+        File.WriteAllText(logFile, "[host] x\n[host] IronGS init failed: no Vulkan 1.2\n");
+        string detail, reason = EngineLog.Reason(logFile, out detail);
+        File.Delete(logFile);
+        Check("graphics failure recognised in the log", reason == "err_gfx" && detail == "no Vulkan 1.2");
 
         // Key names: every name the window can produce is accepted by the settings check.
         var names = Enum.GetValues(typeof(Key)).Cast<Key>().Select(k => Shell.KeyName(k)).Where(n => n != null).Distinct().ToList();
@@ -99,10 +180,28 @@ public static class SelfTest {
             var small = Path.Combine(dir, "small.iso");
             File.WriteAllBytes(small, new byte[40000]);
             Check("wrong size refused", Expect(delegate { Disc.CheckStructure(small); }) == "err_size");
+            Check("search does not take other files", IsoFinder.Find(new[] { dir }, 2, TimeSpan.FromSeconds(5), CancellationToken.None).Count == 0);
             Check("missing file refused", Expect(delegate { Disc.CheckStructure(Path.Combine(dir, "none.iso")); }) == "err_notfound");
         } finally {
             Directory.Delete(dir, true);
         }
+
+        // The Visual C++ runtime: missing, old, next to the engine, and the one of this PC.
+        var vc = Path.Combine(Path.GetTempPath(), "t4l vc " + Guid.NewGuid().ToString("N").Substring(0, 6));
+        Directory.CreateDirectory(Path.Combine(vc, "engine"));
+        var windows = VcRuntime.Folder;
+        try {
+            var beside = Path.Combine(vc, "engine");
+            Check("visual c++ runtime of this PC accepted", VcRuntime.Missing(beside) == null, VcRuntime.Missing(beside) ?? "");
+            VcRuntime.Folder = vc;
+            Check("visual c++ runtime missing: noticed", VcRuntime.Missing(beside) == "msvcp140.dll");
+            foreach (var f in VcRuntime.Files) File.Copy(Path.Combine(windows, f), Path.Combine(vc, f));
+            Check("visual c++ runtime complete", VcRuntime.Missing(beside) == null);
+            File.WriteAllBytes(Path.Combine(vc, "vcruntime140_1.dll"), new byte[16]);  // no version: older than any
+            Check("visual c++ runtime too old: noticed", VcRuntime.Missing(beside) == "vcruntime140_1.dll");
+            File.WriteAllBytes(Path.Combine(beside, "vcruntime140_1.dll"), new byte[16]);
+            Check("visual c++ runtime next to the engine: enough", VcRuntime.Missing(beside) == null);
+        } finally { VcRuntime.Folder = windows; Directory.Delete(vc, true); }
 
         // Engine catalog: the files listed pass, a changed byte, a missing file or an unlisted DLL is refused,
         // and the verified files cannot be written while they are held.
@@ -162,20 +261,9 @@ public static class SelfTest {
             store.Config.Keys["cross"] = "Space";
             store.WriteIni();
             var ini = File.ReadAllText(store.IniPath);
-            Check("ini: language, keys, pads", ini.Contains("language = fr") && ini.Contains("key_cross = Space") && ini.Contains("pad_cross = a") &&
-                  !ini.Contains("video_mode") && ini.Contains("refresh = 60") && ini.Contains("aspect = 4:3") && ini.Contains("graphics = original"));
-            store.Config.Refresh = 50;
-            store.Config.Aspect = "16:9";
-            store.Config.Graphics = "ultra";
-            store.WriteIni();
-            ini = File.ReadAllText(store.IniPath);
-            Check("ini: 50 Hz, 16:9 and Ultra", ini.Contains("refresh = 50") && ini.Contains("aspect = 16:9") && ini.Contains("graphics = ultra"));
-            store.Config.Graphics = "hd";
-            store.WriteIni();
-            Check("ini: HD", File.ReadAllText(store.IniPath).Contains("graphics = hd"));
-            store.Config.Graphics = "original";
-            store.Config.Refresh = 60;
-            store.Config.Aspect = "4:3";
+            Check("ini: language, keys, pads", ini.Contains("language = fr") && ini.Contains("key_cross = Space") && ini.Contains("pad_cross = a") && !ini.Contains("video_mode"));
+            foreach (var line in new[] { "refresh = 60", "aspect = 4:3", "scale = 1\r\n", "api = d3d11", "output = native", "upscale = bilinear", "seam_weld = 0", "fullscreen = 1", "vsync = 1" })
+                Check("ini default: " + line.Trim(), ini.Contains(line));
             var reread = new Store();
             Check("settings persist", reread.Config.IsoVerified && reread.Config.IsoPath == iso);
         }

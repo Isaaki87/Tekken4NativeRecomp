@@ -11,7 +11,7 @@
 //
 // Other switches: T4_HEADLESS=1 (no window, no input, no pacing), T4_PACE=0 (uncapped), T4_INPUT=0,
 // T4_AUDIO=0/1 (SPU2 output, on by default since F7.8), T4_FRAMES_DIR=dir (IronGS frame dumps every --frame-every),
-// T4_STATS=file.json (timings and counters at exit), T4_SCALE=n (IronGS internal scale, default 1; overrides
+// T4_STATS=file.json (timings and counters at exit), T4_SCALE=n (IronGS internal scale 1|1.25|1.5|1.75|2|3, default 1; overrides
 // T4_GRAPHICS / the ini key graphics = original | hd | ultra, x1 / x2 / x3).
 //
 // F6 user configuration: t4native.ini next to the executable (created with defaults on the first interactive
@@ -29,8 +29,13 @@
 
 #include "cpu_place.hpp"
 #include "irongs_observer.hpp"
+#include "isa.hpp"
+#include "cpu_features.hpp"
 #include "panoramico.hpp"
+#include "ironcheats/t4_cheats.hpp"
 #include "sampler.hpp"
+#include "coregs/caps.h"
+#include "coregs/version.h"
 #include "ps2/gs_observer.hpp"
 #include "ps2/memory.hpp"
 #include "ps2/system.hpp"
@@ -44,6 +49,7 @@
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
+#include <filesystem>
 #include <memory>
 #include <string>
 #include <thread>
@@ -87,7 +93,12 @@ struct Host {
     Backend backend = Backend::irongs;
     bool headless = false, fullscreen = false, pace = true, input = true, audio = true;  // audio on since F7.8 (D-F7-14)
     std::string frames_dir, stats_path;
-    std::uint32_t scale = 1;
+    std::uint32_t scale = 4;                 // IronGS's internal scale in quarters: 4 x1, 5 x1.25, 6 x1.5, 7 x1.75, 8 x2, 12 x3
+    std::string api = "auto";                // v0.3.0: auto (Vulkan, then Direct3D 12, then 11, by what the card has) | vulkan | d3d12 | d3d11
+    bool hidden = false;                     // T4_HIDDEN=1 (tests): the window is made and presented to, never shown
+    int output = 0;                          // v0.3.0: height of the shown picture (720, 900, 1080, 1440, 2160); 0: the window's own size
+    bool seam_weld = true;                   // v0.3.0 F3, experimental: join corners 1/16 of a pixel apart above x1
+    std::string upscale = "auto";            // v0.3.0: auto (FSR 1 EASU, Lanczos-2 when it shrinks) | lanczos | ironscaler | bilinear
     SDL_Window *window = nullptr;
     SDL_Renderer *sdl_renderer = nullptr;  // software backend only
     SDL_Texture *texture = nullptr;
@@ -106,6 +117,7 @@ struct Host {
     std::vector<float> frame_ms, work_ms;
     double wait_ms_total = 0, poll_ms_total = 0, soft_present_ms_total = 0;
     std::vector<ps2::Press> input_test;  // T4_INPUT_TEST: virtual key presses fed through the live-input path
+    std::vector<ps2::Press> pad2_test;   // T4_PAD2_TEST: scripted presses of a second pad (headless; --press only drives the first)
     std::FILE *frame_csv = nullptr;  // T4_FRAMETIMES: one line per guest frame
     double last_gs_ms = 0;
     double frame_lag_ms = 0, last_gs_wait_us = 0, last_gpu_us = 0;  // F7.7B: per-frame CSV columns
@@ -211,6 +223,18 @@ constexpr const char *kConfigTemplate =
     "# graphics: original = the game's own resolution (x1, 640x448, lowest cost, default); hd = x2 internal resolution;\n"
     "# ultra = x3 (T4_SCALE overrides it). The picture is fitted to the window with FSR1 EASU (larger) or Lanczos-2 (smaller)\n"
     "graphics = original\n"
+    "# scale: internal resolution in more steps, instead of graphics: 1 | 1.25 | 1.5 | 1.75 | 2 (recommended maximum) | 3\n"
+    "# scale = 1.5\n"
+    "# api: auto (Vulkan, then Direct3D 12, then Direct3D 11, by what the card has) | vulkan | d3d12 | d3d11\n"
+    "api = auto\n"
+    "# output: size of the shown picture, whatever the internal resolution: native (the window or screen) | 720 | 900 | 1080 |\n"
+    "# 1440 | 2160. Fullscreen uses that mode of the screen when it has it\n"
+    "output = native\n"
+    "# upscale: how the picture is fitted to it: auto (FSR 1 EASU, Lanczos-2 when it shrinks) | lanczos |\n"
+    "# ironscaler (experimental: Lanczos-2 that undoes the shift and the dither of the game's last copy) | bilinear\n"
+    "upscale = auto\n"
+    "# seam_weld: 1 = above x1, join the corners the game leaves 1/16 of a pixel apart (experimental), 0 = off\n"
+    "seam_weld = 0\n"
     "# language: es | en | fr | de | it (the console language the game reads at start)\n"
     "language = en\n"
     "# fullscreen: 0 window, 1 fullscreen (F11 toggles while playing)\n"
@@ -329,18 +353,67 @@ void set_refresh(const std::string &value) {
     else std::fprintf(stderr, "[host] refresh \"%s\" unknown (50, 60): %d kept\n", value.c_str(), g.refresh);
 }
 
-// v0.1.2 ACERO PANORAMICO F2: graphics = original (x1) | hd (x2) | ultra (x3), IronGS's internal scale.
+// v0.3.0: the internal scales offered. IronGS keeps fractions as quarters; x2 is the recommended maximum, x3 stays for
+// v0.2.0's "ultra".
+struct Scale { const char *name; std::uint32_t quarters; };
+constexpr Scale kScales[] = {{"1", 4}, {"1.25", 5}, {"1.5", 6}, {"1.75", 7}, {"2", 8}, {"3", 12}};
+
+void set_scale(const std::string &value) {
+    for (const Scale &x : kScales)
+        if (value == x.name) {
+            g.scale = x.quarters;
+            return;
+        }
+    std::fprintf(stderr, "[host] scale \"%s\" unknown (1, 1.25, 1.5, 1.75, 2, 3): x%g kept\n", value.c_str(), g.scale / 4.0);
+}
+
+// graphics = original (x1) | hd (x2) | ultra (x3): v0.2.0's names, what its launcher writes; `scale` after it wins.
 void set_graphics(const std::string &value) {
-    if (value == "original") g.scale = 1;
-    else if (value == "hd") g.scale = 2;
-    else if (value == "ultra") g.scale = 3;
-    else std::fprintf(stderr, "[host] graphics \"%s\" unknown (original, hd, ultra): x%u kept\n", value.c_str(), g.scale);
+    if (value == "original") g.scale = 4;
+    else if (value == "hd") g.scale = 8;
+    else if (value == "ultra") g.scale = 12;
+    else std::fprintf(stderr, "[host] graphics \"%s\" unknown (original, hd, ultra): x%g kept\n", value.c_str(), g.scale / 4.0);
+}
+
+void set_api(const std::string &value) {
+    if (value == "auto" || value == "vulkan" || value == "d3d12" || value == "d3d11") g.api = value;
+    else std::fprintf(stderr, "[host] api \"%s\" unknown (auto, vulkan, d3d12, d3d11): %s kept\n", value.c_str(), g.api.c_str());
+}
+
+void set_output(const std::string &value) {
+    if (value == "native") g.output = 0;
+    else if (value == "720" || value == "900" || value == "1080" || value == "1440" || value == "2160") g.output = std::atoi(value.c_str());
+    else std::fprintf(stderr, "[host] output \"%s\" unknown (native, 720, 900, 1080, 1440, 2160): %d kept\n", value.c_str(), g.output);
+}
+
+void set_upscale(const std::string &value) {
+    if (value == "auto" || value == "lanczos" || value == "ironscaler" || value == "bilinear") g.upscale = value;
+    else std::fprintf(stderr, "[host] upscale \"%s\" unknown (auto, lanczos, ironscaler, bilinear): %s kept\n", value.c_str(), g.upscale.c_str());
+}
+
+// A setting for IronGS, which reads the process environment (SDL_setenv only changes SDL's copy). What is there wins.
+void irongs_default(const char *name, const std::string &value) {
+    if (std::getenv(name)) return;
+#ifdef _WIN32
+    _putenv_s(name, value.c_str());
+#else
+    setenv(name, value.c_str(), 1);
+#endif
 }
 
 // F11: aspect = 4:3 (the game's own picture, default) | 16:9 (Hor+: same vertical field of view, wider horizontal one).
 void set_aspect(const std::string &value) {
     if (value == "4:3" || value == "16:9") g.wide = value == "16:9";
     else std::fprintf(stderr, "[host] aspect \"%s\" unknown (4:3, 16:9): %s kept\n", value.c_str(), g.wide ? "16:9" : "4:3");
+}
+
+// v0.3.0 F4: the temporary cheats' switches: T4_CHEATS=file | none, or ironcheats.ini beside the configuration file.
+std::string cheats_file() {
+    if (const char *v = std::getenv("T4_CHEATS"); v && *v) return std::strcmp(v, "none") == 0 ? std::string() : v;
+    std::string config = g.config_path;
+    if (const char *v = std::getenv("T4_CONFIG"); config.empty() && v && *v) config = std::strcmp(v, "none") == 0 ? "" : v;
+    else if (const char *base = config.empty() ? SDL_GetBasePath() : nullptr) config = std::string(base) + "t4native.ini";
+    return config.empty() ? config : (std::filesystem::path(config).parent_path() / "ironcheats.ini").string();
 }
 
 void load_config(bool &fullscreen) {
@@ -359,7 +432,12 @@ void load_config(bool &fullscreen) {
         else if (key == "refresh") set_refresh(value);
         else if (key == "aspect") set_aspect(value);
         else if (key == "graphics") set_graphics(value);
+        else if (key == "scale") set_scale(value);
+        else if (key == "api") set_api(value);
+        else if (key == "output") set_output(value);
+        else if (key == "upscale") set_upscale(value);
         else if (key == "profile") g.profile = value;
+        else if (key == "seam_weld") g.seam_weld = flag_value(value);
         else if (key == "language") set_language(value);
         else if (key == "fullscreen") fullscreen = fullscreen || flag_value(value);
         else if (key == "vsync") g.vsync = flag_value(value);
@@ -543,8 +621,33 @@ void poll_port(int port) {
     ps2::set_pad_axis(3, ly, port);
 }
 
+// v0.3.0: fullscreen at `output` uses that mode of the screen; without `output`, or on a screen without it, the desktop's own
+// size without borders (the picture then fills the screen). Of several rates, a multiple of the game's shows every picture
+// for the same time.
+void choose_screen_mode() {
+    const SDL_DisplayID display = SDL_GetDisplayForWindow(g.window);
+    const SDL_DisplayMode *desktop = SDL_GetDesktopDisplayMode(display), *best = nullptr;
+    int count = 0;
+    SDL_DisplayMode **modes = g.output && desktop && desktop->h != g.output ? SDL_GetFullscreenDisplayModes(display, &count) : nullptr;
+    const auto steady = [](const SDL_DisplayMode *m) {
+        const float times = m->refresh_rate / static_cast<float>(g.refresh);
+        return times > 0.99f && SDL_fabsf(times - SDL_roundf(times)) < 0.004f;
+    };
+    for (int i = 0; modes && i < count; ++i) {
+        const SDL_DisplayMode *m = modes[i];
+        if (m->h != g.output || m->w != g.output * 16 / 9) continue;
+        if (!best || (steady(m) && !steady(best)) || (steady(m) == steady(best) && m->refresh_rate > best->refresh_rate)) best = m;
+    }
+    if (g.output && desktop && desktop->h != g.output && !best)
+        std::fprintf(stderr, "[host] this screen has no %dx%d mode: its own size is used\n", g.output * 16 / 9, g.output);
+    SDL_SetWindowFullscreenMode(g.window, best);  // null: the desktop as it is
+    if (best) std::fprintf(stderr, "[host] screen mode %dx%d at %.2f Hz\n", best->w, best->h, static_cast<double>(best->refresh_rate));
+    SDL_free(modes);
+}
+
 void toggle_fullscreen() {
     const bool full = SDL_GetWindowFlags(g.window) & SDL_WINDOW_FULLSCREEN;
+    if (!full) choose_screen_mode();
     SDL_SetWindowFullscreen(g.window, !full);
     if (full) SDL_ShowCursor(); else SDL_HideCursor();
 }
@@ -628,6 +731,14 @@ void poll_input() {
     const auto t0 = Clock::now();
     if (!g.headless) poll_events();
     else if (!g.input_test.empty() && ps2::frame_count() > g.last_scripted) poll_port(0);
+    if (g.headless && !g.pad2_test.empty()) {
+        if (!g.plugged[1]) ps2::set_pad_connected(1, g.plugged[1] = true);
+        const std::uint64_t f = ps2::frame_count();
+        std::uint16_t pressed = 0;
+        for (const ps2::Press &p : g.pad2_test)
+            if (f >= p.frame && f < p.frame + p.frames) pressed |= p.buttons;
+        ps2::set_pad_buttons(pressed, 1);
+    }
     g.poll_prev_ns = g.poll_ns;
     g.poll_ns = std::chrono::duration_cast<std::chrono::nanoseconds>(Clock::now().time_since_epoch()).count();
     g.poll_hist[2] = g.poll_hist[1], g.poll_hist[1] = g.poll_hist[0], g.poll_hist[0] = g.poll_ns;
@@ -832,7 +943,8 @@ void write_stats(int result) {
         const t4::WideCounters &w = t4::wide_counters();
         num("aspect_wide", g.wide ? 1 : 0);
         num("refresh_setting", g.refresh);
-        num("internal_scale", g.scale);
+        num("internal_scale", g.scale / 4.0);
+        str("isa", t4::isa_name());
         num("wide_projection_builds", static_cast<double>(w.projections));
         num("wide_culling_builds", static_cast<double>(w.culling));
         num("wide_widened_builds", static_cast<double>(w.widened));
@@ -845,6 +957,16 @@ void write_stats(int result) {
         num("wide_hud_anchored_glyphs", static_cast<double>(w.hud_anchored_glyphs));
         num("wide_hud_layout_vertices", static_cast<double>(w.hud_layout_vertices));
         num("wide_hud_icons", static_cast<double>(w.hud_icons));
+        num("wide_hud_polygon_vertices", static_cast<double>(w.hud_polygon_vertices));
+        num("wide_people_tests_widened", static_cast<double>(w.people_tests_widened));
+        num("wide_people_extra_drawn", static_cast<double>(w.people_extra_drawn));
+        num("wide_people_extra_effects", static_cast<double>(w.people_extra_effects));
+        num("wide_people_slots_given", static_cast<double>(w.people_slots_given));
+        num("wide_people_held", static_cast<double>(w.people_held));
+        num("wide_people_poses_kept_apart", static_cast<double>(w.people_poses_kept_apart));
+        num("wide_people_copy_runs", static_cast<double>(w.people_copy_runs));
+        num("wide_people_over_quota", static_cast<double>(w.people_over_quota));
+        num("wide_frozen_frames", static_cast<double>(w.frozen_frames));
         num("wide_aspect_switches", static_cast<double>(g.wide_switches));
     }
     if (!g.input_latency.empty()) {
@@ -992,6 +1114,8 @@ void write_stats(int result) {
         num("irongs_vblanks_interlaced", static_cast<double>(c.vblanks_interlaced));
         num("irongs_vblanks_progressive", static_cast<double>(c.vblanks_progressive));
         str("irongs_device", g.gs->device_report().device_name);
+        str("irongs_api", g.gs->device_report().api);
+        str("irongs_version", coregs::version());
         str("irongs_present_path", s.present_path ? s.present_path : "");
     }
     num("frames_timed", static_cast<double>(g.frame_ms.size()), true);
@@ -1026,8 +1150,34 @@ void write_stats(int result) {
     std::exit(result);
 }
 
+// v0.3.0 F5: T4_SYSTEM_REPORT=file writes what the launcher's Graphics and System pages show (processor, translated code in
+// use, what each graphics API offers here and which one "auto" takes) as JSON, and ends the process.
+[[noreturn]] void write_system_report(const char *path) {
+    const auto quoted = [](const std::string &text) {
+        std::string out = "\"";
+        for (const char c : text) {
+            if (c == '"' || c == '\\') out += '\\';
+            out += static_cast<unsigned char>(c) < 0x20 ? ' ' : c;
+        }
+        return out + "\"";
+    };
+    const t4::simd::CpuFeatures cpu = t4::simd::detect();
+    const std::vector<coregs::caps::Report> reports = coregs::caps::probe_all();
+    const coregs::caps::Choice choice = coregs::caps::choose(reports, "auto");
+    std::string j = "{\n\"cpu\": " + quoted(trim(cpu.brand)) + ",\n\"simd\": " + quoted(t4::isa_name()) + ",\n\"physical_cores\": " +
+                    std::to_string(t4::physical_cores()) + ",\n\"logical_cpus\": " + std::to_string(std::thread::hardware_concurrency()) +
+                    ",\n\"irongs\": " + quoted(coregs::version()) + ",\n\"auto_api\": " + quoted(choice.ok ? coregs::caps::name(choice.api) : "") +
+                    ",\n\"auto_adapter\": " + quoted(choice.adapter) + ",\n\"caps\": " + coregs::caps::json(reports) + "}\n";
+    std::FILE *f = std::fopen(path, "wb");
+    const bool ok = f && std::fwrite(j.data(), 1, j.size(), f) == j.size();
+    std::exit(f && std::fclose(f) == 0 && ok ? 0 : 1);
+}
+
 bool open_window(bool fullscreen) {
     if (const char *v = std::getenv("T4_LIST_GAMEPADS"); v && *v) list_gamepads(v);
+    if (const char *v = std::getenv("T4_SYSTEM_REPORT"); v && *v) write_system_report(v);
+    // v0.3.0 F4: one order of IronCheats (docs/IRONCHEATS.md) and out, before anything of the game is loaded.
+    if (const char *v = std::getenv("T4_CHEATS_DO"); v && *v) std::exit(t4::run_command(v, cheats_file(), ps2::g_options.memcard_path, std::getenv("T4_CHEATS_OUT")));
     g.fullscreen = fullscreen;
     const char *backend = std::getenv("T4_GS");
     if (!backend || !*backend || std::strcmp(backend, "irongs") == 0) g.backend = Backend::irongs;
@@ -1094,24 +1244,33 @@ bool open_window(bool fullscreen) {
     g.volume = std::clamp(g.volume, 0, 100);
     if (const char *v = std::getenv("T4_FRAMES_DIR")) g.frames_dir = v;
     if (const char *v = std::getenv("T4_STATS")) g.stats_path = v;
-    if (const char *v = std::getenv("T4_INPUT_TEST"))
-        if (std::FILE *f = std::fopen(v, "r")) {
-            char line[256];
-            while (std::fgets(line, sizeof line, f)) {
-                char spec[128];
-                ps2::Press p;
-                if (std::sscanf(line, " --press %127s", spec) == 1 && ps2::parse_press(spec, p)) g.input_test.push_back(p);
-            }
-            std::fclose(f);
-            g.input = true;
-            std::fprintf(stderr, "[host] input self-test: %zu virtual key presses\n", g.input_test.size());
+    const auto read_presses = [](const char *file, std::vector<ps2::Press> &out) {
+        std::FILE *f = std::fopen(file, "r");
+        if (!f) return false;
+        char line[256];
+        while (std::fgets(line, sizeof line, f)) {
+            char spec[128];
+            ps2::Press p;
+            if (std::sscanf(line, " --press %127s", spec) == 1 && ps2::parse_press(spec, p)) out.push_back(p);
         }
+        std::fclose(f);
+        return true;
+    };
+    if (const char *v = std::getenv("T4_INPUT_TEST"); v && read_presses(v, g.input_test)) {
+        g.input = true;
+        std::fprintf(stderr, "[host] input self-test: %zu virtual key presses\n", g.input_test.size());
+    }
+    if (const char *v = std::getenv("T4_PAD2_TEST")) read_presses(v, g.pad2_test);
     if (const char *v = std::getenv("T4_FRAMETIMES"))
         if ((g.frame_csv = std::fopen(v, "w"))) std::fputs("frame,frame_ms,work_ms,gs_ms,vu1_interpreted_calls,iop_ms,spu2_ms,vu0_micro_ms,vu1_micro_ms,vu1_compiled_calls,latency_ms,lag_ms,gs_wait_ms,gpu_ms,gs_idle_ms", g.frame_csv);
         if (g.frame_csv) std::fputs(",emu_cpu_ms,gs_cpu_ms,vu_cpu_ms,input_latency_ms", g.frame_csv);  // F9.3
         if (g.frame_csv) std::fputs(g.vu_thread ? ",vu_idle_ms,vu_sync_ms\n" : "\n", g.frame_csv);
     if (const char *v = std::getenv("T4_GRAPHICS"); v && *v) set_graphics(v);
-    if (const char *v = std::getenv("T4_SCALE"); v && *v) g.scale = std::max(1u, static_cast<std::uint32_t>(std::strtoul(v, nullptr, 10)));
+    if (const char *v = std::getenv("T4_SCALE"); v && *v) set_scale(v);
+    if (const char *v = std::getenv("T4_API"); v && *v) set_api(v);
+    if (const char *v = std::getenv("T4_OUTPUT"); v && *v) set_output(v);
+    if (const char *v = std::getenv("T4_UPSCALE"); v && *v) set_upscale(v);
+    g.hidden = env_on("T4_HIDDEN", false);
     SDL_InitFlags flags = 0;
     if (!g.headless) flags |= SDL_INIT_VIDEO | SDL_INIT_GAMEPAD;
     if (g.audio) flags |= SDL_INIT_AUDIO;
@@ -1123,18 +1282,28 @@ bool open_window(bool fullscreen) {
     if (!g.headless) {
         // F11: the window takes the chosen picture format (16:9 → 1280x720), so the widescreen picture fills it; the
         // 4:3 screens of the 16:9 mode (menus, videos) get side bars in it. 4:3 keeps 1280x960.
-        g.window = SDL_CreateWindow("Tekken 4 Native Recomp", 1280, g.wide ? 720 : 960, SDL_WINDOW_RESIZABLE | SDL_WINDOW_HIGH_PIXEL_DENSITY |
-                                                                         (fullscreen ? SDL_WINDOW_FULLSCREEN : 0));
+        const int height = g.output ? g.output : g.wide ? 720 : 960, width = g.output && !g.wide ? height * 4 / 3 : g.wide ? height * 16 / 9 : 1280;
+        g.window = SDL_CreateWindow("Tekken 4 Native Recomp", width, height, SDL_WINDOW_RESIZABLE | SDL_WINDOW_HIGH_PIXEL_DENSITY |
+                                                                               (g.hidden ? SDL_WINDOW_HIDDEN : 0));
         if (!g.window) {
             std::fprintf(stderr, "[host] SDL_CreateWindow: %s\n", SDL_GetError());
             return false;
         }
-        if (fullscreen) SDL_HideCursor();
+        if (fullscreen) {
+            choose_screen_mode();
+            if (!g.hidden) {
+                SDL_SetWindowFullscreen(g.window, true);
+                SDL_SyncWindow(g.window);
+                SDL_HideCursor();
+            }
+        }
     }
     return true;
 }
 
 int run_window(const std::function<int()> &emulate) {
+    t4::start_cheats(cheats_file(), ps2::g_options.memcard_path);
+    if (g.window && t4::cheats_active()) SDL_SetWindowTitle(g.window, "Tekken 4 Native Recomp (IronCheats: this session is not saved)");
     t4::install_wide(g.wide, env_on("T4_PROBE_TRACE", false));  // F11: the probes of games/tekken4/probes.txt
     std::fprintf(stderr, "[host] backend %s, %s, pacing %s, input %s, audio %s (volume %d %%), video mode %s, language %d, vsync %s, config %s\n",
                  g.backend == Backend::irongs ? "irongs" : g.backend == Backend::both ? "both" : "software",
@@ -1146,33 +1315,27 @@ int run_window(const std::function<int()> &emulate) {
                  g.gs_wake_events ? "events" : g.gs_wake ? "on" : "off", g.pacer == 1 ? "hr" : g.pacer == 2 ? "sleep" : "sdl",
                  g.poll_late ? "on" : "off");
     if (g.backend != Backend::software) {
-        // IronGS reads its present mode from the process environment (SDL_setenv only changes SDL's copy).
         // vsync off: mailbox (a present never waits for the monitor); on: fifo.
-        if (!std::getenv("COREGS_PRESENT_MODE")) {
-#ifdef _WIN32
-            _putenv_s("COREGS_PRESENT_MODE", g.vsync ? "fifo" : "mailbox");
-#else
-            setenv("COREGS_PRESENT_MODE", g.vsync ? "fifo" : "mailbox", 1);
-#endif
-        }
+        irongs_default("COREGS_PRESENT_MODE", g.vsync ? "fifo" : "mailbox");
         // v0.1.0: F10 Núcleo (IN-546, IN-547: exact palette memos) on by default; COREGS_*=0 turns each off.
-        for (const char *name : {"COREGS_CLUT_DECODE_MEMO", "COREGS_CORE2_PALETTE_KEY_MEMO"}) {
-            if (!std::getenv(name)) {
-#ifdef _WIN32
-                _putenv_s(name, "1");
-#else
-                setenv(name, "1", 1);
-#endif
-            }
-        }
+        // v0.3.0 F3: the direct decode and the fast key are cheaper than the memos; same palettes ("1" = the memos, "0" = neither).
+        irongs_default("COREGS_CLUT_DECODE_MEMO", "direct");
+        irongs_default("COREGS_CORE2_PALETTE_KEY_MEMO", "fast");
+        // v0.3.0 F3: only the texels a batch can sample, uploads with partial blocks
+        // remembered, and drawn pixels stored to GS memory only if something reads them. Exact; "0" turns each off.
+        irongs_default("COREGS_CORE2_TEXTURE_TRIM", "1");
+        irongs_default("COREGS_CORE2_UPLOAD_MEMO_EDGES", "1");
+        irongs_default("COREGS_CORE2_STORE_LAZY", "1");
+        // v0.3.0 F3: above x1 only: corners the game places 1/16 of a pixel apart are joined (airport floor line at x2).
+        irongs_default("COREGS_CORE2_SEAM_WELD", g.seam_weld ? "1" : "0");
         // F11 (IN-548): pal50p shows PAL50's frames whole and progressive; the switch is IronGS's (environment, read once).
-        if (g.video_mode == "pal50p" && !std::getenv("COREGS_CORE2_PROGRESSIVE_CAPTURE")) {
-#ifdef _WIN32
-            _putenv_s("COREGS_CORE2_PROGRESSIVE_CAPTURE", "1");
-#else
-            setenv("COREGS_CORE2_PROGRESSIVE_CAPTURE", "1", 1);
-#endif
-        }
+        if (g.video_mode == "pal50p") irongs_default("COREGS_CORE2_PROGRESSIVE_CAPTURE", "1");
+        // v0.3.0: an API asked for by name is that one or an error; auto lets IronGS choose by what the card has.
+        if (g.api != "auto") irongs_default("COREGS_HW_API", g.api);
+        if (g.upscale != "auto") irongs_default("COREGS_CORE2_PRESENT_FILTER", g.upscale);
+        // IronShaderCache: IronGS's own shaders, compiled once on this machine; the folder may be deleted at any time.
+        // Runs without a configuration file (the reference tools) keep none.
+        if (!g.config_path.empty()) irongs_default("COREGS_HW_SHADER_CACHE", (std::filesystem::path(reinterpret_cast<const char8_t *>(g.config_path.c_str())).parent_path() / "shaders").string());
         g.gs = std::make_unique<coregs::Renderer>();
         // COREGS_HW_* (IronGS chapter 12.8) apply, for diagnosis and bisection; T4_SCALE and T4_GPU_TIMING keep
         // their meaning when set.
@@ -1184,7 +1347,10 @@ int run_window(const std::function<int()> &emulate) {
             return 1;
         }
         const char *t4_scale = std::getenv("T4_SCALE");
-        if ((t4_scale && *t4_scale) || !std::getenv("COREGS_HW_SCALE")) options.scale = std::max(1u, g.scale);
+        if ((t4_scale && *t4_scale) || !std::getenv("COREGS_HW_SCALE")) {
+            options.scale = (g.scale + 3) / 4;  // a fraction is given as the whole scale above it and its quarters
+            options.scale_quarters = g.scale % 4 ? g.scale : 0;
+        }
         options.gpu_timing = env_on("T4_GPU_TIMING", true);
         std::string error;
         if (!g.gs->init(options, error)) {
@@ -1227,8 +1393,9 @@ int run_window(const std::function<int()> &emulate) {
             g.observer->set_raw(g.frames_dir.empty() ? std::string(".") : g.frames_dir, std::move(frames));
         }
         ps2::gs::set_observer(g.observer.get(), g.backend == Backend::irongs);
-        std::fprintf(stderr, "[host] IronGS on %s, scale %u, present %s\n", g.gs->device_report().device_name.c_str(),
-                     options.scale, std::getenv("COREGS_PRESENT_MODE"));
+        std::fprintf(stderr, "[host] %s, %s on %s, scale %g, output %d, upscale %s, present %s, format %s, seam weld %s\n", coregs::version(), g.gs->device_report().api.c_str(),
+                     g.gs->device_report().device_name.c_str(), options.scale_quarters ? options.scale_quarters / 4.0 : options.scale, g.output, g.upscale.c_str(),
+                     std::getenv("COREGS_PRESENT_MODE"), g.wide ? "16:9" : "4:3", std::getenv("COREGS_CORE2_SEAM_WELD"));
     } else if (g.window) {
         g.sdl_renderer = SDL_CreateRenderer(g.window, nullptr);
         if (!g.sdl_renderer) {
@@ -1370,6 +1537,7 @@ int run_window(const std::function<int()> &emulate) {
         g.gs_worker.join();
     }
     ps2::g_options.on_vblank = nullptr;
+    t4::report_cheats();
     ps2::gs::set_observer(nullptr, false);
     if (g.gs) g.gs->wait_idle();
     write_stats(result);

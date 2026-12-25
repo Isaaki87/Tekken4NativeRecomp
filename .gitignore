@@ -17,6 +17,7 @@ Tekken 4*/
 # Código traducido del juego, estados, tarjetas, capturas
 /generated/
 /build*/
+!/builder/
 /out/
 /private/
 *.state

@@ -12,14 +12,14 @@
 #include <cstring>
 
 #ifdef T4_VU1_AOT_LINKED
-void t4_register_vu1_aot();
+#include "isa.hpp"
 #endif
 
 void register_generated_vu() {
     const char *v = std::getenv("T4_VU1_AOT");
     const bool on = !v || (std::strcmp(v, "0") != 0 && std::strcmp(v, "off") != 0);
 #ifdef T4_VU1_AOT_LINKED
-    if (on) t4_register_vu1_aot();
+    if (on) t4::register_vu1_programs();
     std::fprintf(stderr, "[host] VU1 %s\n", on ? "AOT programs" : "interpreter (T4_VU1_AOT=0)");
 #else
     std::fprintf(stderr, "[host] VU1 interpreter: this build has no generated VU1 code (tools/vu_aot.py)%s\n", on && v ? "; T4_VU1_AOT ignored" : "");

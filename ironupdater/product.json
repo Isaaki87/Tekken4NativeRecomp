@@ -1,0 +1,15 @@
+{
+  "id": "tekken4-native-recomp",
+  "name": "Tekken 4 Native Recomp",
+  "owner": "Isaaki87",
+  "repository": "Tekken4NativeRecomp",
+  "package": "Tekken4NativeRecomp-v{version}-win64.zip",
+  "launcher": "Tekken4Launcher.exe",
+  "updater": "IronUpdater.exe",
+  "health": "--self-check",
+  "keys": [],
+  "protected": ["user", "portable.txt", ".ironbuilder"],
+  "forbidden": [".iso", ".bin", ".cue", ".chd", ".cso", ".img", ".mdf", ".elf", ".irx", ".ps2", ".mc2", ".state", ".pss", ".url", ".lnk"],
+  "never": ["engine/t4native.exe"],
+  "max_bytes": 536870912
+}

@@ -1,0 +1,43 @@
+﻿TEKKEN 4 NATIVE RECOMP — v0.3.0
+===============================
+
+Este paquete no contiene nada del juego. Necesitas tu propia imagen (ISO 1:1) de Tekken 4 PAL (SCES-50878, v1.00).
+
+La primera vez
+1. Extrae el ZIP completo en una carpeta donde puedas escribir (no en «Archivos de programa»).
+2. Abre Tekken4Launcher.exe y elige tu ISO. Si la encuentra en tu PC, te la ofrece.
+3. El motor del juego se crea solo, a partir de tu ISO. Tarda unos minutos y solo se hace una vez.
+4. Pulsa JUGAR.
+
+Mientras se crea el motor
+- Puedes seguir usando el PC. «Detener por ahora» o cerrar la ventana no pierde lo hecho: luego continúa donde estaba.
+- No hay que instalar herramientas de desarrollo: ni Visual Studio, ni Python, ni CMake, ni LLVM.
+- Hacen falta unos 200 MB libres, además del paquete. No se conecta a internet.
+- Si el antivirus retira algún archivo de la carpeta «builder», el launcher lo dirá: vuelve a extraer el paquete.
+
+Requisitos
+- Windows 10 (1903) u 11 de 64 bits, .NET Framework 4.8 (ya viene con Windows) y 4 GB de memoria.
+- Microsoft Visual C++ Redistributable (x64) actual. Muchos PC ya lo tienen. Si falta, el launcher lo dice y abre la descarga oficial:
+  https://aka.ms/vc14/vc_redist.x64.exe
+- Gráfica con DirectX 11, DirectX 12 o Vulkan 1.2, con su controlador al día.
+
+Mando
+- Cruceta o stick: moverse. A: elegir. B: volver. LB/RB: cambiar de apartado. Menú: jugar.
+- La ventana de Windows para elegir la ISO no se maneja con mando: usa «Buscar en este PC» o la pantalla táctil.
+
+Cómo empieza una instalación nueva (perfil Original)
+- DirectX 11, resolución original (x1), filtro bilineal, salida automática, 4:3, 60 Hz progresivos, VSync, pantalla completa y sin trucos.
+- Si tu PC no puede usar DirectX 11, el launcher lo dice y ofrece otra API. Todo se cambia en Gráficos.
+- Si actualizas, se respetan tus ajustes.
+
+En el juego: F11 pantalla completa, Esc salir. El launcher se oculta y vuelve al cerrar el juego.
+
+Tus datos (ajustes, tarjeta de memoria, copias) están en %LOCALAPPDATA%\Tekken4NativeRecomp. Si vienes de una versión anterior, se
+conservan. Con un archivo vacío «portable.txt» junto al launcher se guardan en su carpeta «user».
+
+IronCheats: con un truco temporal activo NO se guarda nada en toda la sesión. Los desbloqueos permanentes preguntan antes y guardan una copia.
+
+El motor creado (engine\t4native.exe) y la carpeta oculta .ironbuilder llevan código traducido de tu disco: son para ti, no los
+compartas. Puedes borrar .ironbuilder; solo sirve para que las próximas actualizaciones del motor tarden menos.
+
+Problemas: Sistema → Diagnóstico → Generar informe. No lleva tu nombre ni tus carpetas y no se envía solo.

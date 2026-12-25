@@ -20,9 +20,11 @@ the catalog is empty and the launcher does not check (source builds).
 import argparse, glob, json, os, shutil, subprocess, sys
 import t4lib as L
 
-SOURCES = ['AssemblyInfo.cs', 'Core.cs', 'Lang.cs', 'UI.cs', 'SelfTest.cs']
-REFS = ['System.dll', 'System.Core.dll', 'System.Xml.dll', 'System.Runtime.Serialization.dll', 'System.Xaml.dll']
-WPF = ['WindowsBase.dll', 'PresentationCore.dll', 'PresentationFramework.dll']
+SOURCES = ['AssemblyInfo.cs', 'Core.cs', 'Generator.cs', 'Services.cs', 'Update.cs', 'Gamepad.cs', 'Lang.cs', 'UI.cs', 'Program.cs', 'SelfTest.cs', 'UiTest.cs',
+           '../ironupdater/Core.cs', '../ironupdater/Texts.cs']
+REFS = ['System.dll', 'System.Core.dll', 'System.Xml.dll', 'System.Runtime.Serialization.dll', 'System.Xaml.dll',
+        'System.IO.Compression.dll', 'System.IO.Compression.FileSystem.dll']
+WPF = ['WindowsBase.dll', 'PresentationCore.dll', 'PresentationFramework.dll', 'UIAutomationProvider.dll', 'UIAutomationTypes.dll']
 CRT_DLLS = ('msvcp140.dll', 'msvcp140_atomic_wait.dll', 'vcruntime140.dll', 'vcruntime140_1.dll')  # as make_package.py
 
 
@@ -42,7 +44,7 @@ def find_roslyn():
     return (sorted(found)[0], refs) if found else None
 
 
-def write_catalog(path, engine, crt):
+def write_catalog(path, engine, crt, dxc=None):
     """engine-catalog.json: file name -> SHA-256 of the engine folder of a package ({} without --engine)."""
     catalog = {}
     if engine:
@@ -52,25 +54,27 @@ def write_catalog(path, engine, crt):
             if not os.path.isfile(p):
                 L.fail('runtime DLL not found: %s' % p)
             catalog[dll] = L.sha256_file(p)
+        if dxc:
+            catalog['dxcompiler.dll'] = L.sha256_file(dxc)
     with open(path, 'w', encoding='ascii', newline='\n') as f:
         f.write(json.dumps(catalog, indent=1, sort_keys=True) + '\n')
     return catalog
 
 
-def compile_launcher(compiler, src, exe, catalog):
+def compile_launcher(compiler, src, exe, catalog, product, lab=False):
     common = ['/nologo', '/target:winexe', '/platform:x64', '/optimize+', '/debug-', '/highentropyva+', '/utf8output',
-              '/codepage:65001', '/warnaserror+', '/out:' + exe, '/win32manifest:' + os.path.join(src, 'app.manifest'),
+              '/codepage:65001', '/warnaserror+', '/nowarn:1701,1702', '/out:' + exe, '/win32manifest:' + os.path.join(src, 'app.manifest'),
               '/win32icon:' + os.path.join(src, 't4.ico'), '/resource:%s,t4.ico' % os.path.join(src, 't4.ico'),
-              '/resource:%s,engine-catalog.json' % catalog]
+              '/resource:%s,engine-catalog.json' % catalog, '/resource:%s,product.json' % product] + (['/define:IRONUPDATER_TEST'] if lab else [])
     if compiler[0] == 'roslyn':
         csc, refs = compiler[1], compiler[2]
-        cmd = [csc, '/noconfig', '/nostdlib+', '/deterministic+', '/langversion:5', '/pathmap:%s=launcher' % src] + common
+        cmd = [csc, '/noconfig', '/nostdlib+', '/deterministic+', '/langversion:5', '/pathmap:%s=launcher,%s=ironupdater' % (src, L.path('ironupdater'))] + common
         cmd += ['/r:' + os.path.join(refs, r) for r in ['mscorlib.dll'] + REFS + WPF]
     else:
         fw = compiler[1]
         cmd = [os.path.join(fw, 'csc.exe')] + common
         cmd += ['/r:' + os.path.join(fw, r) for r in REFS] + ['/r:' + os.path.join(fw, 'WPF', r) for r in WPF]
-    cmd += [os.path.join(src, s) for s in SOURCES]
+    cmd += [os.path.normpath(os.path.join(L.path('launcher') if s.startswith('..') else src, s)) for s in SOURCES]
     L.run(cmd)
 
 
@@ -80,6 +84,10 @@ def main():
     ap.add_argument('--compiler', choices=['auto', 'roslyn', 'framework'], default='auto')
     ap.add_argument('--engine', help='t4native.exe that the packaged launcher will accept (engine catalog)')
     ap.add_argument('--crt', help='Microsoft.VC143.CRT folder whose DLLs are deployed next to the engine')
+    ap.add_argument('--dxc', help='dxcompiler.dll deployed next to the engine (Direct3D 12: IronGS compiles its shaders with it)')
+    ap.add_argument('--product', default=L.path('ironupdater', 'product.json'), help='identity and keys for the updates')
+    ap.add_argument('--lab', action='store_true', help='tests of the updates: a local server is accepted. Never for a package')
+    ap.add_argument('--src', default=L.path('launcher'), help='sources of the launcher (tests: a copy with another version)')
     ap.add_argument('--verify-reproducible', action='store_true', help='build a second time and require identical bytes (Roslyn only)')
     ap.add_argument('--self-test', metavar='ISO', help='run the launcher self-test afterwards (with this disc image; "-" for none)')
     a = ap.parse_args()
@@ -98,15 +106,16 @@ def main():
             L.fail('.NET Framework 4 C# compiler not found: %s' % os.path.join(fw, 'csc.exe'))
         compiler = ('framework', fw)
         L.log('compiler: .NET Framework csc %s (not deterministic)' % os.path.join(fw, 'csc.exe'))
-    src = L.path('launcher')
+    src = os.path.abspath(a.src)
+    product = os.path.abspath(a.product)
     os.makedirs(a.out, exist_ok=True)
     exe = os.path.join(a.out, 'Tekken4Launcher.exe')
     if a.crt and not a.engine:
         L.fail('--crt needs --engine')
     catalog_path = os.path.join(a.out, 'engine-catalog.json')
-    catalog = write_catalog(catalog_path, a.engine and os.path.abspath(a.engine), a.crt and os.path.abspath(a.crt))
+    catalog = write_catalog(catalog_path, a.engine and os.path.abspath(a.engine), a.crt and os.path.abspath(a.crt), a.dxc)
     L.log('engine catalog: ' + (', '.join('%s %s' % (k, v[:16]) for k, v in sorted(catalog.items())) or 'empty (no check)'))
-    compile_launcher(compiler, src, exe, catalog_path)
+    compile_launcher(compiler, src, exe, catalog_path, product, a.lab)
     digest = L.sha256_file(exe)
     L.log('launcher built: %s (%d bytes) sha256 %s' % (exe, os.path.getsize(exe), digest))
     if a.verify_reproducible:
@@ -115,7 +124,7 @@ def main():
         again_dir = os.path.join(a.out, 'repro-check')
         os.makedirs(again_dir, exist_ok=True)
         again = os.path.join(again_dir, 'Tekken4Launcher.exe')
-        compile_launcher(compiler, src, again, catalog_path)
+        compile_launcher(compiler, src, again, catalog_path, product, a.lab)
         second = L.sha256_file(again)
         shutil.rmtree(again_dir)
         if second != digest:

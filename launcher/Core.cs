@@ -21,7 +21,7 @@ using System.Threading;
 namespace T4Launcher {
 
 public static class Product {
-    public const string Version = "0.2.0";
+    public const string Version = "0.3.0";
     public const string Name = "Tekken 4 Native Recomp";
 }
 
@@ -39,30 +39,44 @@ public static class DiscIdentity {
 }
 
 [DataContract]
+// The values below are the ones of a new installation (v0.3.0: the "original" profile). What a file of an earlier version does
+// not have keeps the behaviour of that version: Validate.
 public class Settings {
-    [DataMember] public int Format = 1;
+    public const int CurrentFormat = 2;         // 2: v0.3.0 (Scale, Api, Output, Upscale, SeamWeld)
+    [DataMember] public int Format = CurrentFormat;
     [DataMember] public string IsoPath = "";
     [DataMember] public long IsoSize;
     [DataMember] public long IsoWriteTicks;
     [DataMember] public bool IsoVerified;       // full SHA-256 checked for this size and modification time
     [DataMember] public string Language = "";  // "" = from Windows the first time
-    [DataMember] public bool Fullscreen;
-    [DataMember] public bool VSync;
+    [DataMember] public bool Fullscreen = true;
+    [DataMember] public bool VSync = true;
     [DataMember] public int Refresh = 60;       // F11: 60 = progressive 480p (default), 50 = PAL 50 Hz shown progressive
     [DataMember] public string Aspect = "4:3";  // F11: "4:3" (default) | "16:9" (Hor+, experimental)
-    [DataMember] public string Graphics = "original";  // v0.2.0: "original" (x1, default) | "hd" (x2) | "ultra" (x3)
+    // v0.2.0's name of the internal scale: read when Scale is not there, and still written (the nearest of the three) so
+    // that going back to v0.2.0 finds its settings.
+    [DataMember] public string Graphics = "original";
+    [DataMember] public string Scale = "1";         // v0.3.0: internal quality, one of Choices.Scales
+    [DataMember] public string Api = "d3d11";       // Choices.Apis
+    [DataMember] public string Output = "native";   // size of the shown picture, Choices.Outputs
+    [DataMember] public string Upscale = "bilinear"; // Choices.Upscales
+    [DataMember] public bool SeamWeld;              // experimental, off for new settings
     [DataMember] public bool Audio = true;
     [DataMember] public int Volume = 100;
     [DataMember] public string Gamepad = "";    // "" = automatic, else part of the gamepad's name (player 1)
     [DataMember] public Dictionary<string, string> Keys = new Dictionary<string, string>();
     [DataMember] public Dictionary<string, string> Pads = new Dictionary<string, string>();
     [DataMember] public bool CloseOnPlay;
+    [DataMember] public bool UpdateCheck = true;    // look for a new version when the launcher opens
+    [DataMember] public bool UpdateAuto;            // install it without asking
+    [DataMember] public bool UpdatePreview;         // previews too
 
     // The serializer does not run the initialisers above: an entry missing from the file must keep its default.
     [OnDeserializing]
     void Defaults(StreamingContext c) {
-        Format = 1; IsoPath = ""; Language = ""; Audio = true; Volume = 100; Gamepad = "";
-        Refresh = 60; Aspect = "4:3"; Graphics = "original";
+        Format = 0; IsoPath = ""; Language = ""; Audio = true; Volume = 100; Gamepad = ""; UpdateCheck = true;
+        Refresh = 60; Aspect = "4:3"; Graphics = "original"; Scale = null; Api = null; Output = "native"; Upscale = null;
+        Fullscreen = true; VSync = true;  // every version of the launcher writes these two
         Keys = new Dictionary<string, string>(); Pads = new Dictionary<string, string>();
     }
 
@@ -71,7 +85,16 @@ public class Settings {
         if (Language == null || !Lang.Codes.Contains(Language)) Language = "";
         if (Refresh != 50) Refresh = 60;
         if (Aspect != "16:9") Aspect = "4:3";
-        if (Graphics != "hd" && Graphics != "ultra") Graphics = "original";
+        if (Scale == null) Scale = Graphics == "ultra" ? "3" : Graphics == "hd" ? "2" : "1";  // settings of v0.2.0
+        if (!Choices.Scales.Contains(Scale)) Scale = "1";
+        Graphics = Scale == "3" ? "ultra" : Scale == "2" ? "hd" : "original";
+        // Missing: v0.1 and v0.2 (Format 1) chose by themselves; a file without Format is a new one written by RecompLauncher.
+        if (Format != 0 && Api == null) Api = "auto";
+        if (Format != 0 && Upscale == null) Upscale = "auto";
+        if (!Choices.Apis.Contains(Api)) Api = "d3d11";
+        if (!Choices.Outputs.Contains(Output)) Output = "native";
+        if (!Choices.Upscales.Contains(Upscale)) Upscale = "bilinear";
+        Format = CurrentFormat;
         if (Volume < 0) Volume = 0;
         if (Volume > 100) Volume = 100;
         if (Gamepad == null) Gamepad = "";
@@ -82,6 +105,52 @@ public class Settings {
             if (!Bindings.Buttons.Contains(k) || !Bindings.IsKeyName(Keys[k])) Keys.Remove(k);
         foreach (var k in Pads.Keys.ToList())
             if (!Bindings.PadButtons.Contains(k) || !Bindings.PadTargets.Contains(Pads[k])) Pads.Remove(k);
+    }
+}
+
+// The values the engine accepts (native/host_sdl3.cpp: set_scale, set_api, set_output, set_upscale).
+public static class Choices {
+    public static readonly string[] Scales = { "1", "1.25", "1.5", "1.75", "2", "3" };  // 3: advanced, kept from v0.2.0
+    public static readonly string[] Apis = { "auto", "vulkan", "d3d12", "d3d11" };
+    public static readonly string[] Outputs = { "native", "720", "900", "1080", "1440", "2160" };
+    public static readonly string[] Upscales = { "auto", "ironscaler", "lanczos", "bilinear" };
+
+    public static string ScaleSize(string scale) {
+        double s = double.Parse(scale, System.Globalization.CultureInfo.InvariantCulture);
+        return (int)(640 * s) + "×" + (int)(448 * s);
+    }
+
+    public static string ApiName(string api) {
+        return api == "vulkan" ? "Vulkan" : api == "d3d12" ? "DirectX 12" : api == "d3d11" ? "DirectX 11" : api;
+    }
+}
+
+// Quick profiles: only what they name changes; the rest (window, sound…) stays the player's. "original" is how a new
+// installation starts, and also names the API, VSync and the full screen. The profile in
+// use is worked out from the settings, never stored: any other combination is "custom".
+public class Profile {
+    public readonly string Id;
+    readonly string scale, output, upscale;
+    readonly bool original;
+    Profile(string id, string scale, string output, string upscale, bool original) {
+        Id = id; this.scale = scale; this.output = output; this.upscale = upscale; this.original = original;
+    }
+    public static readonly Profile[] All = {
+        new Profile("original", "1", "native", "bilinear", true),
+        new Profile("low", "1", "720", "bilinear", false),
+        new Profile("balanced", "1.5", "native", "auto", false),
+        new Profile("high", "2", "native", "auto", false) };
+
+    public void Apply(Settings s) {
+        s.Scale = scale; s.Output = output; s.Upscale = upscale; s.SeamWeld = false;
+        if (original) { s.Aspect = "4:3"; s.Refresh = 60; s.Api = "d3d11"; s.VSync = s.Fullscreen = true; }
+    }
+    public bool Matches(Settings s) {
+        return s.Scale == scale && s.Output == output && s.Upscale == upscale && !s.SeamWeld && (!original || (s.Aspect == "4:3" && s.Refresh == 60 && s.Api == "d3d11" && s.VSync && s.Fullscreen));
+    }
+    public static string Current(Settings s) {
+        var p = All.FirstOrDefault(x => x.Matches(s));
+        return p == null ? "custom" : p.Id;
     }
 }
 
@@ -174,6 +243,7 @@ public class Store {
             Config = new Settings();
         }
         Config.Validate();
+        try { if (Caches.Check(Root)) Log("shader cache of another format removed"); } catch (Exception e) { Log("caches: " + e.Message); }
         Log("launcher " + Product.Version + " started; data in " + Root);
     }
 
@@ -206,7 +276,11 @@ public class Store {
         b.AppendLine("vsync = " + (c.VSync ? 1 : 0));
         b.AppendLine("refresh = " + c.Refresh);
         b.AppendLine("aspect = " + c.Aspect);
-        b.AppendLine("graphics = " + c.Graphics);
+        b.AppendLine("scale = " + c.Scale);
+        b.AppendLine("api = " + c.Api);
+        b.AppendLine("output = " + c.Output);
+        b.AppendLine("upscale = " + c.Upscale);
+        b.AppendLine("seam_weld = " + (c.SeamWeld ? 1 : 0));
         b.AppendLine("audio = " + (c.Audio ? 1 : 0));
         b.AppendLine("volume = " + c.Volume);
         b.AppendLine("gamepad = " + (c.Gamepad.Length == 0 ? "auto" : c.Gamepad));
@@ -381,6 +455,31 @@ public class Preparation {
     }
 }
 
+// The Microsoft Visual C++ runtime the engine is linked with. The package does not carry it: the player installs it once with
+// Microsoft's own installer. A copy in the engine folder (a private package, a source build) is as good: Windows loads it first.
+public static class VcRuntime {
+    public const string Url = "https://aka.ms/vc14/vc_redist.x64.exe";
+    public static readonly string[] Files = { "msvcp140.dll", "msvcp140_atomic_wait.dll", "vcruntime140.dll", "vcruntime140_1.dll" };
+    static readonly Version Least = new Version(14, 44);  // the tools that build the engine: Microsoft asks for the same or a later one
+    public static string Folder = Environment.SystemDirectory;  // the tests use another one
+
+    // The first file that is not there or is too old; null when the engine can start.
+    public static string Missing(string engineDir) {
+        foreach (var name in Files) {
+            if (File.Exists(Path.Combine(engineDir, name))) continue;
+            var file = Path.Combine(Folder, name);
+            if (!File.Exists(file)) return name;
+            var v = FileVersionInfo.GetVersionInfo(file);
+            if (new Version(v.FileMajorPart, v.FileMinorPart) < Least) return name;
+        }
+        return null;
+    }
+}
+
+public class VcRuntimeException : Exception {
+    public VcRuntimeException(string file) : base(Lang.T("vc_missing") + " " + VcRuntime.Url + " (" + file + ")") { }
+}
+
 // The engine: engine\t4native.exe next to the launcher (package), or ..\runtime\t4native.exe (build tree).
 public class Engine {
     readonly Store store;
@@ -400,6 +499,8 @@ public class Engine {
     public bool Present { get { return File.Exists(Path_); } }
 
     // The launcher's environment without the engine's lab switches (T4_*, PS2_*, COREGS_*): a clean start.
+    public static readonly Dictionary<string, string> TestEnvironment = new Dictionary<string, string>();  // the launcher's own tests
+
     static Dictionary<string, string> CleanEnvironment() {
         var env = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
         foreach (System.Collections.DictionaryEntry e in Environment.GetEnvironmentVariables()) {
@@ -408,6 +509,7 @@ public class Engine {
                 k.StartsWith("COREGS_", StringComparison.OrdinalIgnoreCase)) continue;
             env[k] = (string)e.Value;
         }
+        foreach (var kv in TestEnvironment) env[kv.Key] = kv.Value;
         return env;
     }
 
@@ -418,15 +520,70 @@ public class Engine {
         if (File.Exists(file)) File.Delete(file);
         var env = CleanEnvironment();
         env["T4_LIST_GAMEPADS"] = file;
-        using (Check())
-        using (var proc = NativeSpawn.Start(Path_, "none --window", Path.GetDirectoryName(Path_), env, null)) {
-            if (!proc.Wait(8000)) proc.Kill();
-        }
+        Ask(env, "none --window", 8000);
         if (File.Exists(file))
             foreach (var line in File.ReadAllLines(file, Encoding.UTF8))
                 if (line.Trim().Length > 0) list.Add(line.Trim());
         store.Log("gamepads: " + (list.Count == 0 ? "none" : string.Join(" | ", list)));
         return list;
+    }
+
+    // One question to the engine (it answers in a file and ends, without a window or the game); its exit code.
+    static readonly HashSet<int> questions = new HashSet<int>();  // engines that only answer the launcher: not a game in progress
+
+    int Ask(Dictionary<string, string> env, string args, uint ms) {
+        using (Check()) {
+            EngineProcess proc;
+            lock (questions) {
+                proc = NativeSpawn.Start(Path_, args, Path.GetDirectoryName(Path_), env, null);
+                questions.Add(proc.Id);
+            }
+            using (proc)
+                try {
+                    if (proc.Wait(ms)) return proc.ExitCode;
+                    proc.Kill();
+                    return -1;
+                } finally { lock (questions) questions.Remove(proc.Id); }
+        }
+    }
+
+    public bool Asking { get { lock (questions) return questions.Count > 0; } }
+
+    // What this PC offers: processor, translated code in use, and each graphics API with its cards.
+    public SystemInfo ReadSystem() {
+        var file = Path.Combine(store.Root, "system.json");
+        if (File.Exists(file)) File.Delete(file);
+        var env = CleanEnvironment();
+        env["T4_SYSTEM_REPORT"] = file;
+        int code = Ask(env, "none --window", 20000);
+        if (code != 0 || !File.Exists(file)) throw new InvalidOperationException("system report: code " + code);
+        return Json.Read<SystemInfo>(file);
+    }
+
+    // One order of IronCheats (docs/IRONCHEATS.md). The file with the switches is beside the configuration file.
+    public CheatReply Cheats(string order) {
+        var file = Path.Combine(store.Root, "ironcheats-reply.json");
+        if (File.Exists(file)) File.Delete(file);
+        var env = CleanEnvironment();
+        env["T4_CONFIG"] = store.IniPath;
+        env["T4_CHEATS_DO"] = order;
+        env["T4_CHEATS_OUT"] = file;
+        int code = Ask(env, "none --memcard " + Quote(store.CardPath) + " --window", 20000);
+        if (!File.Exists(file)) throw new InvalidOperationException("IronCheats: code " + code);
+        var reply = Json.Read<CheatReply>(file);
+        store.Log("ironcheats " + order + ": " + reply.Code);
+        return reply;
+    }
+
+    // The game already running from this package (started by another launcher, or left open): its process id, or 0.
+    public int Running() {
+        lock (questions)
+        foreach (var p in Process.GetProcessesByName("t4native"))
+            using (p)
+                try {
+                    if (!questions.Contains(p.Id) && string.Equals(p.MainModule.FileName, Path_, StringComparison.OrdinalIgnoreCase)) return p.Id;
+                } catch (System.ComponentModel.Win32Exception) { } catch (InvalidOperationException) { }
+        return 0;
     }
 
     public static string Quote(string s) {
@@ -448,6 +605,8 @@ public class Engine {
     // Before every start of the engine: its files against the catalog built into this launcher. A launcher built
     // without a catalog (a source build: build_launcher.py without --engine) has nothing to check against.
     public EngineLock Check() {
+        var missing = VcRuntime.Missing(Path.GetDirectoryName(Path_));
+        if (missing != null) throw new VcRuntimeException(missing);  // without this Windows shows its own error for each question
         var catalog = EngineCatalog.Embedded();
         if (catalog.Count == 0) {
             store.Log("engine check skipped: this launcher was built without an engine catalog");

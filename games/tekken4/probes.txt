@@ -16,3 +16,44 @@
 235F90   # HUD: 2D pass camera setup (a1 = projection: layout camera or a 3D camera)
 1D9768   # HUD: 2D layout sprite emitted (GIF packet corners, X 12.4)
 1D9870   # HUD: 2D layout strips emitted (GIF packet, X 12.4)
+2017FC   # visibility of the stage's people: sphere test (|x| in its stack copy), v0.3.0 (RENACIMIENTO DE ACERO F1)
+2515B0   # full-screen fade rectangle (frozen stage pictures stay 16:9 while they fade out), v0.3.0
+1D7C68   # HUD: 2D layout polygon emitted (GIF packet, X 12.4), v0.3.0
+1D7F98   # HUD: 2D layout polygon emitted (GIF packet, X 12.4), v0.3.0
+1D82B8   # HUD: 2D layout polygon emitted (GIF packet, X 12.4), v0.3.0
+1D8604   # HUD: 2D layout polygon emitted (GIF packet, X 12.4), v0.3.0
+1D8978   # HUD: 2D layout polygon emitted (GIF packet, X 12.4), v0.3.0
+1D8D1C   # HUD: 2D layout polygon emitted (GIF packet, X 12.4), v0.3.0
+1D90C0   # HUD: 2D layout polygon emitted (GIF packet, X 12.4), v0.3.0
+1BA300   # people of a stage created (random numbers of the people only 16:9 shows), v0.3.0
+1BB09C   # people: end of the detailed-model slot hand-out (random numbers of the people only 16:9 shows), v0.3.0
+25C898   # person about to be drawn (random numbers of the people only 16:9 shows), v0.3.0
+25C984   # person drawn (random numbers of the people only 16:9 shows), v0.3.0
+234004   # particle effect allocated (random numbers of the people only 16:9 shows), v0.3.0
+2342A8   # particle effect about to run (random numbers of the people only 16:9 shows), v0.3.0
+2342B0   # particle effect done (random numbers of the people only 16:9 shows), v0.3.0
+1BA0C8   # person: in-view flag about to be worked out (random numbers of the people only 16:9 shows), v0.3.0
+25BB1C   # person: joints on screen or not (random numbers of the people only 16:9 shows), v0.3.0
+269D78   # effect recorder of the round replay: recording or not (effects of the people only 16:9 shows), v0.3.0
+1BA2B0   # person: update this frame or not (people only 16:9 shows), v0.3.0
+25B690   # person: pose about to be worked out (people only 16:9 shows), v0.3.0
+25BB48   # person: pose worked out, v0.3.0
+196D04   # main loop: simulation step starts (poses of the people only 16:9 shows), v0.3.0
+196DF0   # main loop: simulation step done, v0.3.0
+1A2740   # person: update (their 16:9 copy goes first), v0.3.0
+1A6508   # person: end of the step, animation it goes on with, v0.3.0
+25C7E8   # person: fade by distance done, v0.3.0
+26163C   # simulation asks whether a person is out of view, v0.3.0
+261648   # simulation asks whether a person has a slot, v0.3.0
+25C8DC   # person: effects of the drawing, v0.3.0
+254B60   # AI of a person asks whether they are on screen, v0.3.0
+25667C   # AI of a person asks whether they are on screen, v0.3.0
+1A6138   # IronCheats: damage about to be taken from life, the game's own "no damage" flag, v0.3.0 (RENACIMIENTO DE ACERO F4)
+1BCDC0   # IronCheats: round clock, the game's own "clock stopped" flag, v0.3.0
+1BE228   # IronCheats: Tekken Force clock about to be stored, v0.3.0
+1EC728   # IronCheats: is this character or costume earned, v0.3.0
+1EC784   # IronCheats: is stage 16 earned, v0.3.0
+1EC7D4   # IronCheats: is stage 10 earned, v0.3.0
+1E0D50   # IronCheats: is Theater open (Mode Select), v0.3.0
+210288   # IronCheats: is this Theater item open (character), v0.3.0
+210298   # IronCheats: is this Theater item open (ending), v0.3.0

@@ -1,0 +1,24 @@
+diff --git a/runtime/include/ps2/system.hpp b/runtime/include/ps2/system.hpp
+index afe4314..f1d8768 100644
+--- a/runtime/include/ps2/system.hpp
++++ b/runtime/include/ps2/system.hpp
+@@ -64,6 +64,7 @@ struct Options {
+     bool interpret = false;
+     std::string memcard_path;
+     std::function<void()> on_memcard_saved;
++    std::function<bool()> may_store_memcard;  // asked before each write of the card file; false: that image stays in memory only
+     std::string save_state_path;
+     std::uint64_t save_state_frame = 0;
+ };
+diff --git a/runtime/src/iop/sio2.cpp b/runtime/src/iop/sio2.cpp
+index aff8342..c757aff 100644
+--- a/runtime/src/iop/sio2.cpp
++++ b/runtime/src/iop/sio2.cpp
+@@ -334,6 +334,7 @@ void flush_cards() {
+     Card &c = g_card;
+     if (!c.dirty || ++c.quiet < 50) return;
+     c.dirty = false;
++    if (g_options.may_store_memcard && !g_options.may_store_memcard()) return;
+     std::ofstream out(g_options.memcard_path, std::ios::binary | std::ios::trunc);
+     if (out) out.write(reinterpret_cast<const char *>(c.data.data()), static_cast<std::streamsize>(c.data.size()));
+     if (!out) {

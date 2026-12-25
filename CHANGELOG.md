@@ -7,6 +7,29 @@ measured on other hardware.
 
 ## Unreleased
 
+## [0.3.0] — "Renaissance of Steel"
+
+New engine (`cd372413…`) on IronGS Core, and launcher 0.3.0.
+
+### Added
+
+- The public package no longer has the engine or any code translated from the game: **IronBuilder** makes it on the player's PC from
+  their own disc image, without installing anything, and accepts only the certified result.
+- DirectX 11 and DirectX 12 besides Vulkan; internal scales x1, x1.25, x1.5, x1.75, x2 and x3; output resolution; bilinear, Lanczos,
+  EASU and IronScaler filters.
+- **IronUpdater**: signed updates that undo themselves if something fails. **IronCheats**: temporary cheats and permanent unlocks.
+- SSE2, SSE4.1 and AVX2 versions of the translated code, chosen at start.
+
+### Changed
+
+- A new installation starts with DirectX 11, x1, the bilinear filter, automatic output, 4:3, progressive 60 Hz, VSync and full screen. So does
+  the Original profile, which also turns the cheats off. Existing settings are kept.
+- The package no longer carries the Visual C++ runtime DLLs: the launcher checks that Windows has them and offers Microsoft's installer.
+
+### Fixed
+
+- 16:9: spectators no longer appear and disappear at the sides; the Tekken Force life bar matches its frame again.
+
 ## [0.2.0] — 2026-12-13 — "HD & Ultra"
 
 New engine (`t4native.exe` SHA-256 `6dc23b0f…`) on IronGS 0.2.0 (`4d8f68a`), and launcher 0.2.0.

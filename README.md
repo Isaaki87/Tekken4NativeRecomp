@@ -5,10 +5,10 @@
 
 **The King of Iron Fist Tournament returns. Natively on PC.**
 
-![Version](https://img.shields.io/badge/version-0.2.0-blue)
+![Version](https://img.shields.io/badge/version-0.3.0-blue)
 ![Platform](https://img.shields.io/badge/platform-Windows%20x64-0078D6)
-![Renderer](https://img.shields.io/badge/renderer-Vulkan-red)
-![Graphics](https://img.shields.io/badge/graphics-IronGS-orange)
+![Renderer](https://img.shields.io/badge/renderer-DX11%20%7C%20DX12%20%7C%20Vulkan-red)
+![Graphics](https://img.shields.io/badge/graphics-IronGS%20Core-orange)
 ![Status](https://img.shields.io/badge/status-Early%20Release-yellow)
 ![License](https://img.shields.io/badge/license-Apache--2.0-green)
 
@@ -22,17 +22,17 @@
 PlayStation 2 version of Tekken 4 to modern PCs.
 
 Rather than recreating the game from scratch, this project recompiles the original game code into native
-x86-64 code, supported by a dedicated PS2 runtime and the IronGS Vulkan graphics backend.
+x86-64 code, supported by a dedicated PS2 runtime and the IronGS Core graphics backend.
 
 Our philosophy is simple:
 
 **Preserve the original game. Reduce hardware requirements. Improve the experience.**
 
 > **Two ways to play, both with your own legally obtained disc image** (it is never included):
-> - **Prebuilt package** (`Tekken4NativeRecomp-v0.2.0-win64.zip` in
->   [Releases](https://github.com/Isaaki87/Tekken4NativeRecomp/releases)): extract, run `Tekken4Launcher.exe`,
->   choose your disc image, press PLAY. Its engine contains game code translated automatically from the
->   original executable; that code has no free licence. See `PROVENANCE.md` in the package.
+> - **Package** (`Tekken4NativeRecomp-v0.3.0-win64.zip` in
+>   [Releases](https://github.com/Isaaki87/Tekken4NativeRecomp/releases)): extract, run `Tekken4Launcher.exe` and
+>   choose your disc image. The engine is made on your PC from it, once, in a few minutes; then press PLAY. The package
+>   contains no game code. See `PROVENANCE.md` in it.
 > - **Build from source**: this repository contains no game code and no game data; you generate and build
 >   the engine on your own PC from your disc image, see **[docs/BUILDING.md](docs/BUILDING.md)**.
 
@@ -41,16 +41,20 @@ Our philosophy is simple:
 - Native x86-64 execution of the statically recompiled game executable.
 - Ahead-of-time VU1 microcode recompilation.
 - Multithreaded execution (EE, VU1 and GS on separate threads on 4+ core CPUs).
-- Native Vulkan rendering through IronGS 0.2.0.
-- Graphics profiles: Original (x1, 640×448), HD (x2, 1280×896) and Ultra (x3, 1920×1344) internal resolution.
-- Automatic presentation scaling: FSR 1 EASU when enlarging, Lanczos-2 when reducing.
+- DirectX 11, DirectX 12 and Vulkan rendering through IronGS Core.
+- SSE2, SSE4.1 and AVX2 versions of the translated code, chosen at start.
+- Internal resolution x1 (640×448), x1.25, x1.5, x1.75, x2 (1280×896) and x3 (1920×1344), and an output resolution selector.
+- Bilinear, Lanczos, automatic (FSR 1 EASU / Lanczos) and IronScaler upscaling filters.
+- **IronBuilder**: the engine is made on your PC from your own disc image. The download has no game code.
+- **IronUpdater**: signed updates that undo themselves if something fails, with your settings and saves kept.
+- **IronCheats**: optional temporary cheats (nothing is saved while one is on) and permanent unlocks with a copy of the card.
 - Progressive 50 Hz and 60 Hz video modes.
 - Experimental Hor+ 16:9 widescreen with corrected fight HUD proportions.
 - High-resolution frame pacing and independent audio timing.
 - Keyboard and gamepads (hot-plug, two players, remapping).
 - Fullscreen and windowed presentation.
 - PS2 memory card in a file, with automatic backups.
-- Graphical launcher in English, Spanish, French, German and Italian.
+- Graphical launcher with profiles, full gamepad use and diagnostics, in English, Spanish, French, German and Italian.
 - The game's own five PAL languages.
 
 ## Video modes
@@ -62,15 +66,10 @@ Our philosophy is simple:
 | PAL Progressive | 4:3 | 50 |
 | PAL Progressive Wide (experimental) | 16:9 | 50 |
 
-Each mode can be combined with a graphics profile:
+A new installation starts with the **Original** profile: DirectX 11, x1, bilinear filter, automatic output, 4:3, progressive 60 Hz, VSync,
+full screen, no cheats. The other profiles and every setting are in *Graphics*. An update keeps your settings.
 
-| Profile | Internal resolution | Suggested output |
-|---|---|---|
-| Original (default) | 640×448 (x1) | 720p, handhelds, lowest power |
-| HD | 1280×896 (x2) | 1080p |
-| Ultra | 1920×1344 (x3) | 1440p and 4K |
-
-The profiles change only the resolution the game's own 3D is drawn at; the simulation is the same (lab: identical
+The scales change only the resolution the game's own 3D is drawn at; the simulation is the same (lab: identical
 EE cycles and game state at x1, x2 and x3 on five routes, 4:3 and 16:9).
 
 The 50 Hz mode keeps the game's original PAL timing and speed while showing the full progressive picture
@@ -95,7 +94,8 @@ efficiency, not into running the game faster.
 
 ### IronGS
 
-A graphics backend based on CoreGS that processes PlayStation 2 GS graphics natively through Vulkan.
+A graphics backend based on CoreGS that processes PlayStation 2 GS graphics natively
+through DirectX 11, DirectX 12 and Vulkan.
 
 ### Project Steel
 
@@ -108,6 +108,7 @@ The engineering operations behind this release:
 | Steel Core | Exact caching of palette (CLUT) decoding in IronGS |
 | Panoramic Steel 50 | 50 Hz progressive mode and experimental 16:9 widescreen |
 | Steel HD / Panoramic Steel (v0.2.0) | IronGS 0.2.0 scaled rendering (x2/x3), HD sprite fixes, 16:9 HUD and edge fixes |
+| Renaissance of Steel (v0.3.0) | IronGS Core with three APIs, fractional scales, SIMD variants, IronBuilder, IronUpdater, IronCheats, new launcher |
 
 Every optimisation is checked against recorded reference runs: picture, audio and game-state hashes must
 match exactly. See [CHANGELOG.md](CHANGELOG.md).
@@ -117,9 +118,11 @@ match exactly. See [CHANGELOG.md](CHANGELOG.md).
 You will need:
 
 - Windows 10 (1903 or later) or Windows 11, 64-bit.
-- A GPU with Vulkan 1.2 or later and a current driver.
+- A GPU with DirectX 11, DirectX 12 or Vulkan 1.2, and a current driver.
+- The current [Microsoft Visual C++ Redistributable (x64)](https://aka.ms/vc14/vc_redist.x64.exe). Many PCs already have it; the launcher
+  says so if it is missing.
 - Your own 1:1 ISO image of the supported disc (below).
-- The build toolchain listed in [docs/BUILDING.md](docs/BUILDING.md) (clang 23.1.4, CMake, Ninja,
+- Only to build from source: the toolchain listed in [docs/BUILDING.md](docs/BUILDING.md) (clang 23.1.4, CMake, Ninja,
   Python, Visual Studio 2022 Build Tools).
 
 ### Supported game version
@@ -134,19 +137,19 @@ You will need:
 | Image size | 4,476,272,640 bytes |
 | Image SHA-256 | `826121dcb5a85a8f085c267bcd385114e2d9c160b921291bce9d95a3376f3e6a` |
 
-Game data is not included and is never downloaded. Use the prebuilt package from
+Game data is not included and is never downloaded. Use the package from
 [Releases](https://github.com/Isaaki87/Tekken4NativeRecomp/releases), or follow
 [docs/BUILDING.md](docs/BUILDING.md) to build the engine and launcher from your own disc image.
-The prebuilt package also runs on PCs without the build toolchain: it carries the Visual C++ runtime
-DLLs next to the engine, and the launcher needs .NET Framework 4.8 (part of Windows 10 and 11).
+The package needs no build toolchain. The launcher needs .NET Framework 4.8 (part of Windows 10 and 11).
 
 For a package with `recomplauncher.json`, select your PAL v1.00 ISO in RecompLauncher Easy Setup and
 keep the ISO available for Play. RecompLauncher keeps its settings, memory card and logs in its
 managed data folder. The standalone launcher uses `%LOCALAPPDATA%\Tekken4NativeRecomp` by default.
 
-Before every start the launcher checks the SHA-256 of `engine\t4native.exe` and of the Visual C++ runtime
-DLLs against the list built into it, and refuses a modified, missing or extra file: extract the whole package
-again if it reports one. It has no network access, no updater and no telemetry. Antivirus results can change
+Before every start the launcher checks the SHA-256 of `engine\t4native.exe` and of the DLL next to it against the
+list built into it, and refuses a modified, missing or extra file. The only thing it connects to is this project's GitHub
+releases, to look for updates (it can be turned off in *System*); an update is installed only with the project's signature.
+There is no telemetry. Do not share `engine\t4native.exe` or the `.ironbuilder` folder: they carry code translated from your disc. Antivirus results can change
 over time and are not a guarantee; the SHA-256 of each release file is published next to it.
 
 ## Tested hardware
@@ -156,7 +159,8 @@ over time and are not a guarantee; the SHA-256 of each release file is published
 | Ryzen 7 5700X3D + RTX 4080 SUPER, 32 GB, Windows 11 (development bench) | All four modes hold 60.00 / 50.00 fps on 4 cores; frame time P99 16.8 ms (60 Hz) and 20.1 ms (50 Hz) |
 | Same bench limited to 2 physical cores | 50 Hz holds; 60 Hz does not (≈57 fps) |
 | Same bench, v0.2.0 profiles | Original, HD and Ultra hold 60.00 fps at 60 Hz progressive and 50.00 fps in the game's PAL 50 Hz mode; Ultra costs ≈ +1 ms GPU and +100 MB VRAM. 50 Hz progressive at HD/Ultra checked functionally only |
-| ASUS ROG Ally X (Windows 11) | Measured with an older engine only: 60 Hz on battery reached ≈57 fps (Turbo) and ≈52 fps (13 W). v0.2.0 has not been validated on it yet |
+| ASUS ROG Ally X (Windows 11) | Measured with an older engine only: 60 Hz on battery reached ≈57 fps (Turbo) and ≈52 fps (13 W). v0.2.0 was not validated on it |
+| First bench, v0.3.0 | DirectX 11 x1, 20 minutes: 60 fps, frame time P99 16.8 ms, no audio cut. DirectX 12 and Vulkan, 4 minutes each: 60 fps |
 
 Recommended: 4 or more physical cores. No other minimum requirements are claimed yet. Hardware reports are
 very welcome.
@@ -167,9 +171,10 @@ This is an early release of an ongoing engineering project.
 
 - **16:9 is experimental.** The fight HUD keeps its proportions and the edges are no longer culled, but some
   2D texts and effects may still appear stretched. Use 4:3 for maximum visual fidelity.
-- **HD (x2):** a 1-pixel line on the ground of one outdoor stage was seen in lab tests with the game's interlaced
-  PAL mode. Original and Ultra are not affected. A fix is planned for IronGS 0.2.1.
-- **ROG Ally X:** physical validation of v0.2.0 is pending. On handhelds use Original.
+- **ROG Ally X, AMD and Intel graphics:** v0.3.0 has not been validated on them yet. On handhelds use Original.
+- **x2 scale:** v0.2.0 showed a 1-pixel line on the ground of one outdoor stage in the game's interlaced PAL mode. It has not been checked
+  again in v0.3.0; the default mode is progressive.
+- The programs have no Authenticode signature: Windows SmartScreen may warn.
 - **Rare pause of about 0.5 s.** Roughly once every 20–40 minutes, seen only with the 4-core profile, the
   game can freeze for about half a second and then continue normally (no audio cut, no change to the
   match). The cause is under investigation.
@@ -203,13 +208,15 @@ This is an early release of an ongoing engineering project.
 - [x] Automatic EASU / Lanczos-2 presentation
 - [x] 16:9 HUD proportions and edge culling fixes
 - [x] Original (x1) stays the default for low-power devices
+
+### v0.3.0 — Renaissance of Steel
+
+- [x] IronGS Core with DirectX 11, DirectX 12 and Vulkan
+- [x] Fractional internal scales, output resolution selector and IronScaler
+- [x] SSE2, SSE4.1 and AVX2 translated code
+- [x] 16:9 spectators and Tekken Force life bar fixes
+- [x] New launcher, IronCheats, IronBuilder and IronUpdater
 - [ ] Physical validation on ROG Ally X
-
-### Next — v0.2.1
-
-- [ ] Output resolution selector (automatic, 720p, 900p, 1080p, 1440p, 2160p)
-- [ ] Fractional internal scale x1.5 (960×672), under investigation
-- [ ] Fix of the HD (x2) ground line in IronGS 0.2.1
 
 ### Future operations
 
@@ -230,7 +237,7 @@ When reporting an issue, please include:
 - Project version (and Git commit if you built from source).
 - Selected video mode and picture format.
 - Steps to reproduce the issue.
-- The launcher and engine logs (launcher: *About → Open logs folder*); they contain no game data.
+- The launcher and engine logs (launcher: *System → Diagnostics → Create report*); they contain no game data.
 
 Please never attach disc images, extracted game files, the `generated/` folder or engine executables.
 
@@ -267,10 +274,9 @@ Entertainment.
 Tekken and all associated characters, trademarks, artwork and game assets belong to their respective
 owners.
 
-No original game assets, game data or disc images are distributed with this project. The prebuilt engine
-in the Releases contains game code translated automatically from the original executable; that code has no
-free licence and belongs to its rights holders, and the project has not obtained rights to distribute it
-(see `PROVENANCE.md` in the package). The repository and the source archive contain no game code.
+No original game assets, game data, disc images or game code are distributed with this project from v0.3.0 on: the engine is made
+on the user's PC from the user's own disc image (see `PROVENANCE.md` in the package). The packages of v0.1.0, v0.1.1 and v0.2.0
+contained an engine with code translated from the game. The repository and the source archives contain no game code.
 
 ---
 

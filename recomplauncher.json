@@ -28,13 +28,51 @@
   "settings": [
     {
       "id": "graphics",
-      "label": "Graphics (internal resolution)",
+      "label": "Internal quality (3D resolution)",
       "choices": [
-        { "label": "Original (x1, 640x448)", "set": { "Graphics": "original" } },
-        { "label": "HD (x2, 1280x896)", "set": { "Graphics": "hd" } },
-        { "label": "Ultra (x3, 1920x1344)", "set": { "Graphics": "ultra" } }
+        { "label": "x1 (640x448, original)", "set": { "Scale": "1" } },
+        { "label": "x1.25", "set": { "Scale": "1.25" } },
+        { "label": "x1.5", "set": { "Scale": "1.5" } },
+        { "label": "x1.75", "set": { "Scale": "1.75" } },
+        { "label": "x2 (1280x896)", "set": { "Scale": "2" } },
+        { "label": "x3 (1920x1344, advanced)", "set": { "Scale": "3" } }
       ],
-      "defaults": { "Graphics": "original" }
+      "defaults": { "Scale": "1" }
+    },
+    {
+      "id": "output",
+      "label": "Output resolution",
+      "choices": [
+        { "label": "Automatic (window or screen)", "set": { "Output": "native" } },
+        { "label": "720p", "set": { "Output": "720" } },
+        { "label": "900p", "set": { "Output": "900" } },
+        { "label": "1080p", "set": { "Output": "1080" } },
+        { "label": "1440p", "set": { "Output": "1440" } },
+        { "label": "2160p", "set": { "Output": "2160" } }
+      ],
+      "defaults": { "Output": "native" }
+    },
+    {
+      "id": "upscale",
+      "label": "Upscaling filter",
+      "choices": [
+        { "label": "Automatic", "set": { "Upscale": "auto" } },
+        { "label": "IronScaler", "set": { "Upscale": "ironscaler" } },
+        { "label": "Lanczos", "set": { "Upscale": "lanczos" } },
+        { "label": "Bilinear", "set": { "Upscale": "bilinear" } }
+      ],
+      "defaults": { "Upscale": "bilinear" }
+    },
+    {
+      "id": "api",
+      "label": "Graphics API",
+      "choices": [
+        { "label": "Automatic", "set": { "Api": "auto" } },
+        { "label": "Vulkan", "set": { "Api": "vulkan" } },
+        { "label": "DirectX 12", "set": { "Api": "d3d12" } },
+        { "label": "DirectX 11", "set": { "Api": "d3d11" } }
+      ],
+      "defaults": { "Api": "d3d11" }
     },
     {
       "id": "refresh",
@@ -61,7 +99,7 @@
         { "label": "Windowed", "set": { "Fullscreen": "false" } },
         { "label": "Fullscreen", "set": { "Fullscreen": "true" } }
       ],
-      "defaults": { "Fullscreen": "false" }
+      "defaults": { "Fullscreen": "true" }
     },
     {
       "id": "vsync",
@@ -70,7 +108,7 @@
         { "label": "Off", "set": { "VSync": "false" } },
         { "label": "On", "set": { "VSync": "true" } }
       ],
-      "defaults": { "VSync": "false" }
+      "defaults": { "VSync": "true" }
     }
   ],
   "saves": ["{data}/cards"],

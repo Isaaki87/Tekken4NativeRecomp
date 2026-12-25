@@ -98,6 +98,16 @@
           "file": "patches/ps2-web-recomp/0018-probe-host-handler.patch",
           "sha256": "f17e427b28d2fe7d4fc0e36b8a481c7510fc4bbb1c628b8e297756d9f751ebbb",
           "why": "F11 (branch f11-panoramico50): the translator's probes call an optional host handler (native/panoramico.cpp: 16:9 Hor+); without a handler they print as before"
+        },
+        {
+          "file": "patches/ps2-web-recomp/0019-isa-inline-namespaces.patch",
+          "sha256": "0c2c02f35788d1b53d8f8e94c7fafb4aaaf60c6ecc5302f24c1821bb837754d6",
+          "why": "v0.3.0 (Tekken 5 Native Recomp's patch, unchanged): the inline functions of the runtime's headers live in a namespace per instruction set, so the translated code can be built for SSE4.1 and AVX2 beside the base and never be mixed; without PS2_ISA_NAMESPACE nothing changes"
+        },
+        {
+          "file": "patches/ps2-web-recomp/0020-memcard-store-gate.patch",
+          "sha256": "0e7312abdf0eda3eb49042efbe0a446c9a9d8c00969f46d830510a3523f4d687",
+          "why": "v0.3.0 F4: the host may keep a memory card image off the disk (IronCheats SaveGuard); without the hook nothing changes"
         }
       ]
     },
